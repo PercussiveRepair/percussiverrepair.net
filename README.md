@@ -11,6 +11,7 @@ layouts/          templates (baseof, home, page, section, term, reactions/page)
 assets/css/       main.css + syntax-highlight themes, bundled and fingerprinted by Hugo
 assets/js/        reactions gallery script (filter, preview, copy link)
 static/           copied as-is: icons, _headers, _redirects
+build.sh          Cloudflare Pages build command (pins the Hugo version)
 hugo.toml         site config, nav menu, social links
 ```
 
@@ -42,10 +43,11 @@ Set these under **Workers & Pages → (this project) → Settings → Build**:
 
 | Setting | Value |
 |---|---|
-| Framework preset | Hugo |
-| Build command | `hugo --gc --minify` |
+| Framework preset | None |
+| Build command | `bash build.sh` |
 | Build output directory | `public` |
-| Environment variable | `HUGO_VERSION` = `0.166.0` (Production **and** Preview) |
+
+`build.sh` downloads a pinned, checksum-verified Hugo (currently 0.166.0) rather than using the build image's default, which is too old (0.118). To upgrade Hugo, edit the version and sha256 at the top of `build.sh`. No `HUGO_VERSION` variable is needed.
 
 Other branches get a preview deployment, so you can check changes before merging.
 
