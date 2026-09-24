@@ -1,0 +1,70 @@
+baseURL = "https://percussiverepair.net/"
+locale = "en-GB"
+title = "PercussiveRepair.net"
+enableRobotsTXT = true
+summaryLength = 40
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  tagline = "Come and have a go, if you think you're nerd enough"
+  description = "Jay Harrison on SRE, DevOps, cloud infrastructure and tech leadership."
+  author = "Jay Harrison"
+  # Used for the fediverse:creator meta tag, so Mastodon credits link previews to you.
+  fediverseCreator = "@percussiverepair@hachyderm.io"
+
+  # Footer links, in display order. `icon` must match a partial in layouts/partials/icons/.
+  # `rel = "me"` lets Mastodon verify this site on your profile.
+  [[params.social]]
+    name = "Mastodon"
+    url = "https://hachyderm.io/@percussiverepair"
+    icon = "mastodon"
+    rel = "me"
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/PercussiveRepair"
+    icon = "github"
+    rel = "me"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/jayaharrison/"
+    icon = "linkedin"
+  [[params.social]]
+    name = "Email"
+    url = "mailto:jay@percussiverepair.net"
+    icon = "email"
+  [[params.social]]
+    name = "RSS"
+    url = "/index.xml"
+    icon = "rss"
+
+[menus]
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "Talks"
+    pageRef = "/talks"
+    weight = 20
+  [[menus.main]]
+    name = "Reactions"
+    pageRef = "/reactions"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 40
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[imaging]
+  # Transparent PNGs/GIFs get flattened onto this when thumbnailed to JPEG.
+  bgColor = "#f4f1f2"
+  [imaging.jpeg]
+    quality = 72

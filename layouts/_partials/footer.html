@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="social" aria-label="Elsewhere">
+      {{- range site.Params.social }}
+      <li><a href="{{ .url }}" title="{{ .name }}" {{- with .rel }} rel="{{ . }}"{{ end }}>
+        {{- partial (printf "icons/%s.html" .icon) . -}}
+        <span class="visually-hidden">{{ .name }}</span></a></li>
+      {{- end }}
+    </ul>
+    <p>© {{ now.Year }} {{ site.Params.author }}</p>
+  </div>
+</footer>

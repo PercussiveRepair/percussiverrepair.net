@@ -1,0 +1,35 @@
+# Cloudflare Pages redirects. https://developers.cloudflare.com/pages/configuration/redirects/
+
+# Old WordPress post URLs (pre-2020)
+/cloudwatchr-for-aws-instances/ /posts/2014-01-13-cloudwatchr-for-aws-instances/ 301
+/cloudwatchr-for-aws-instances /posts/2014-01-13-cloudwatchr-for-aws-instances/ 301
+/saltstack-monitoring/ /posts/2014-02-15-saltstack-monitoring/ 301
+/saltstack-monitoring /posts/2014-02-15-saltstack-monitoring/ 301
+/elasticsearch-on-aws-or-how-i-learned-to-stop-worrying-and-love-the-lucene-index/ /posts/2014-03-18-elasticsearch-on-aws-or-how-i-learned-to-stop-worrying-and-love-the-lucene-index/ 301
+/elasticsearch-on-aws-or-how-i-learned-to-stop-worrying-and-love-the-lucene-index /posts/2014-03-18-elasticsearch-on-aws-or-how-i-learned-to-stop-worrying-and-love-the-lucene-index/ 301
+/further-notes-on-saltstack-monitoring/ /posts/2014-05-03-further-notes-on-saltstack-monitoring/ 301
+/further-notes-on-saltstack-monitoring /posts/2014-05-03-further-notes-on-saltstack-monitoring/ 301
+/the-operations-documentation-problem/ /posts/2014-09-11-the-operations-documentation-problem/ 301
+/the-operations-documentation-problem /posts/2014-09-11-the-operations-documentation-problem/ 301
+/how-to-be-a-good-tech-lead/ /posts/2015-10-24-how-to-be-a-good-tech-lead/ 301
+/how-to-be-a-good-tech-lead /posts/2015-10-24-how-to-be-a-good-tech-lead/ 301
+/traildash-on-ecs/ /posts/2016-03-11-traildash-on-ecs/ 301
+/traildash-on-ecs /posts/2016-03-11-traildash-on-ecs/ 301
+
+# Old WordPress archives and feeds
+/tag/:tag/ /tags/:tag/ 301
+/tag/:tag /tags/:tag/ 301
+/category/* /posts/ 301
+/feed/ /index.xml 301
+/feed /index.xml 301
+/author/* /about/ 301
+
+# Old Hugo (Noteworthy theme) URLs
+/page/* / 301
+/categories/ /tags/ 301
+/categories/* /tags/ 301
+/tags/tech_leadership/ /tags/tech-leadership/ 301
+/tags/tech_leadership/index.xml /tags/tech-leadership/index.xml 301
+
+# Reactions renamed to remove spaces
+/reactions/ui%20vs%20ux.jpg /reactions/ui_vs_ux.jpg 301

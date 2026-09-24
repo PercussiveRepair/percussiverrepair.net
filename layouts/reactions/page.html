@@ -1,0 +1,63 @@
+{{ define "mainClass" }}wide{{ end }}
+{{ define "main" }}
+{{- /*
+  Every image/video in content/reactions/ is listed here automatically.
+  Cloudflare Pages rejects files over 25 MiB, so fail the build early with a clear message.
+*/ -}}
+{{- $maxBytes := mul 25 1024 1024 }}
+{{- $items := slice }}
+{{- range .Resources }}
+  {{- if in (slice "image" "video") .ResourceType }}
+    {{- $size := (os.Stat (path.Join "content" $.File.Dir .Name)).Size }}
+    {{- if gt $size $maxBytes }}
+      {{- errorf "reactions/%s is %.1f MiB; Cloudflare Pages rejects files over 25 MiB. Compress it, or convert a GIF to MP4 (see README)." .Name (div (float $size) 1048576) }}
+    {{- end }}
+    {{- $items = $items | append . }}
+  {{- end }}
+{{- end }}
+<div class="wrap">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Description }}</p>
+  <div class="gallery-tools">
+    <label for="reaction-filter" class="visually-hidden">Filter reactions</label>
+    <input id="reaction-filter" type="search" placeholder="Filter {{ len $items }} reactions…" autocomplete="off" hidden>
+    <p class="hint">Click one to preview and copy its link.</p>
+  </div>
+</div>
+<ul class="gallery" id="gallery">
+  {{- range sort $items "Name" }}
+  {{- $label := .Name | path.BaseName | replaceRE "[_-]+" " " }}
+  <li>
+    <a class="reaction" href="{{ .RelPermalink }}" data-type="{{ .ResourceType }}" data-name="{{ $label | lower }}" title="{{ $label }}">
+      {{- if eq .ResourceType "image" }}
+        {{- /* Some GIFs in the wild are slightly malformed and Go can't decode them; show the original instead. */}}
+        {{- $src := .RelPermalink }}{{ $name := .Name }}
+        {{- with try (.Fill "320x320 Center jpg q70") }}
+          {{- with .Err }}{{ warnf "reactions: no thumbnail for %s, using original (%s)" $name . }}{{ else }}{{ $src = .Value.RelPermalink }}{{ end }}
+        {{- end }}
+        <img src="{{ $src }}" width="160" height="160" alt="{{ $label }}" loading="lazy" decoding="async">
+      {{- else }}
+        <video src="{{ .RelPermalink }}#t=0.1" muted playsinline preload="metadata" aria-label="{{ $label }}"></video>
+      {{- end }}
+      <span class="reaction-label">{{ $label }}</span>
+      {{- if or (eq .MediaType.SubType "gif") (eq .ResourceType "video") }}<span class="badge">{{ cond (eq .ResourceType "video") "video" "gif" }}</span>{{ end }}
+    </a>
+  </li>
+  {{- end }}
+</ul>
+<p class="wrap empty" id="gallery-empty" hidden>Nothing matches. Try another word.</p>
+
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-body">
+    <h2 id="viewer-title"></h2>
+    <div class="viewer-media" id="viewer-media"></div>
+    <div class="viewer-actions">
+      <button type="button" id="viewer-copy">Copy link</button>
+      <a id="viewer-open" href="#" target="_blank" rel="noopener">Open original</a>
+      <button type="button" class="secondary" id="viewer-close">Close</button>
+    </div>
+  </div>
+</dialog>
+{{- $js := resources.Get "js/reactions.js" | js.Build (dict "minify" true) | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
