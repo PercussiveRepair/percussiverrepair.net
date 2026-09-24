@@ -24,4 +24,4 @@ I spend a lot of time with computers and I spend quite a bit of time explaining 
 - [Operations since Twitter](https://en.wikipedia.org/wiki/Twitter)
 - [Systems engineering since 802.11](https://en.wikipedia.org/wiki/IEEE_802.11)
 - [Coding since the ZX Spectrum](https://en.wikipedia.org/wiki/ZX_Spectrum)
-- [Gaming since the VideoMaster Colourscore](https://www.computinghistory.org.uk/det/8396/Videomaster-Colourscore/)
+- [Gaming since the VideoMaster Colourscore](https://en.wikipedia.org/wiki/List_of_first_generation_home_video_game_consoles#:~:text=Colourscore%20II%20(VMV6))

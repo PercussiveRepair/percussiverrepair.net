@@ -14,7 +14,23 @@ summaryLength = 40
   # Used for the fediverse:creator meta tag, so Mastodon credits link previews to you.
   fediverseCreator = "@percussiverepair@hachyderm.io"
 
-  # Footer links, in display order. `icon` must match a partial in layouts/partials/icons/.
+  # Sidebar blurb under the social icons (Noteworthy style). Leave url empty for plain text.
+  [[params.blurb]]
+    text = "Professional Cat Herder & Technical Spiv"
+  [[params.blurb]]
+    text = "Operations since Twitter"
+    url = "https://en.wikipedia.org/wiki/Twitter"
+  [[params.blurb]]
+    text = "Systems Engineering since 802.11"
+    url = "https://en.wikipedia.org/wiki/IEEE_802.11"
+  [[params.blurb]]
+    text = "Coding since ZX Spectrum"
+    url = "https://en.wikipedia.org/wiki/ZX_Spectrum"
+  [[params.blurb]]
+    text = "Gaming since the VideoMaster Colourscore"
+    url = "https://en.wikipedia.org/wiki/List_of_first_generation_home_video_game_consoles#:~:text=Colourscore%20II%20(VMV6)"
+
+  # Sidebar/footer links, in display order. `icon` must match a partial in layouts/partials/icons/.
   # `rel = "me"` lets Mastodon verify this site on your profile.
   [[params.social]]
     name = "Mastodon"
@@ -65,6 +81,6 @@ summaryLength = 40
 
 [imaging]
   # Transparent PNGs/GIFs get flattened onto this when thumbnailed to JPEG.
-  bgColor = "#f4f1f2"
+  bgColor = "#23272b"
   [imaging.jpeg]
     quality = 72

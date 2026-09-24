@@ -1,9 +1,4 @@
 {{ define "main" }}
-<div class="wrap">
-  <section class="intro">
-    <h1>{{ site.Title }}</h1>
-    <p class="lede">{{ site.Params.tagline }}</p>
-  </section>
-  {{- partial "post-list.html" (where site.RegularPages "Section" "posts") }}
-</div>
+<h1 class="visually-hidden">{{ site.Title }}</h1>
+{{- partial "post-list.html" (where site.RegularPages "Section" "posts") }}
 {{ end }}

@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
 <head>
   {{- partial "head.html" . }}
 </head>
-<body>
+<body class="{{ block "bodyClass" . }}{{ end }}">
   <a class="skip-link" href="#main">Skip to content</a>
-  {{- partial "header.html" . }}
-  <main id="main" class="{{ block "mainClass" . }}{{ end }}">
+  {{- partial "sidebar.html" . }}
+  <main id="main" class="content">
     {{- block "main" . }}{{ end }}
   </main>
   {{- partial "footer.html" . }}
+  {{- $js := resources.Get "js/theme.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>
 </html>

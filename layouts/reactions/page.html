@@ -1,4 +1,4 @@
-{{ define "mainClass" }}wide{{ end }}
+{{ define "bodyClass" }}wide{{ end }}
 {{ define "main" }}
 {{- /*
   Every image/video in content/reactions/ is listed here automatically.
@@ -15,7 +15,7 @@
     {{- $items = $items | append . }}
   {{- end }}
 {{- end }}
-<div class="wrap">
+<div class="gallery-head">
   <h1>{{ .Title }}</h1>
   <p class="lede">{{ .Description }}</p>
   <div class="gallery-tools">
@@ -45,7 +45,7 @@
   </li>
   {{- end }}
 </ul>
-<p class="wrap empty" id="gallery-empty" hidden>Nothing matches. Try another word.</p>
+<p class="empty" id="gallery-empty" hidden>Nothing matches. Try another word.</p>
 
 <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
   <div class="viewer-body">

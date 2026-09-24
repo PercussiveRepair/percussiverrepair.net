@@ -1,0 +1,6 @@
+<ul class="blurb">
+  {{- range site.Params.blurb }}
+  <li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</li>
+  {{- end }}
+  <li class="copyright">© {{ now.Year }} {{ site.Params.author }}</li>
+</ul>

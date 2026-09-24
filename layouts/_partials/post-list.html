@@ -1,18 +1,11 @@
-{{- /* Expects a collection of pages as context. Groups posts by year. */ -}}
-{{- range .GroupByDate "2006" }}
-<section class="year">
-  <h2 class="year-heading">{{ .Key }}</h2>
-  <ul class="post-list">
-    {{- range .Pages }}
-    <li>
-      <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <div class="post-meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-        {{- partial "tags.html" . }}
-      </div>
-      <p class="post-summary">{{ .Summary | plainify | htmlUnescape | truncate 180 }}</p>
-    </li>
-    {{- end }}
-  </ul>
-</section>
+{{- /* Noteworthy-style list: serif title, short summary, then date and tags. */ -}}
+{{- range . }}
+<article class="post-summary-item">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | htmlUnescape | truncate 200 }}</p>
+  <div class="post-footer">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    {{- partial "tags.html" . }}
+  </div>
+</article>
 {{- end }}

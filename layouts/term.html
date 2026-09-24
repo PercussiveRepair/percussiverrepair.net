@@ -1,7 +1,5 @@
 {{ define "main" }}
-<div class="wrap">
-  <h1>Posts tagged #{{ .Data.Term }}</h1>
-  {{- partial "post-list.html" .Pages }}
-  <p><a href="{{ "tags/" | relURL }}">All tags</a></p>
-</div>
+<h1>Posts tagged #{{ .Data.Term }}</h1>
+{{- partial "post-list.html" .Pages }}
+<p class="page-footer"><a href="{{ "tags/" | relURL }}">All tags</a></p>
 {{ end }}
