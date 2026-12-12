@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Here Be Dragons · The Lost Isles</title>
+<link rel="stylesheet" href="/lost-isles/assets/fonts/fonts.css">
+<style>
+:root{--ink:#2b1d12;--red:#7a1c1c;--gold:#c59b27;--sea:#6b5a3e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:#1c130b;font-family:"Libre Baskerville",Georgia,serif;color:var(--ink);display:grid;place-items:center;padding:1.2rem}
+.map{position:relative;width:min(1100px,100%);aspect-ratio:16/10;min-height:640px;border:3px solid var(--gold);
+  box-shadow:0 0 0 8px #e8d8b5,0 0 0 11px var(--ink),0 18px 50px rgba(0,0,0,.7);
+  background:radial-gradient(ellipse at 50% 45%,#f4e8d1 0%,#ecdcb9 55%,#d9c08f 85%,#b99a63 100%);overflow:hidden}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 88%,rgba(120,80,30,.18),transparent 22%),radial-gradient(circle at 86% 14%,rgba(120,80,30,.14),transparent 18%),radial-gradient(circle at 70% 80%,rgba(120,80,30,.10),transparent 14%)}
+svg.chart{position:absolute;inset:0;width:100%;height:100%}
+.cartouche{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(25rem,calc(100% - 2rem));padding:1.6rem 1.8rem 1.3rem;text-align:center;
+  background:linear-gradient(#f7eedb,#ead9b4);border:2px solid var(--gold);border-radius:4px;
+  box-shadow:0 0 0 5px #f4e8d1,0 0 0 7px var(--red),0 10px 28px rgba(43,29,18,.45)}
+.cartouche h1{font-family:"Uncial Antiqua",Cinzel,serif;font-weight:400;color:var(--red);font-size:1.9rem;margin:0;letter-spacing:.04em}
+.cartouche .sub{font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.25em;color:var(--sea);margin:.2rem 0 0}
+.rule{height:3px;margin:.8rem auto 1rem;width:85%;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red) 82%,transparent)}
+.cartouche p{line-height:1.6;margin:0 0 .9rem;font-size:.92rem}
+.err{color:var(--red);font-weight:bold;font-style:italic}
+input{width:100%;padding:.6rem .7rem;font:inherit;border:1px solid var(--gold);background:#fffaf0;color:var(--ink)}
+input:focus{outline:2px solid var(--red);outline-offset:1px}
+button{margin-top:.9rem;padding:.6rem 1.7rem;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;color:#f4e8d1;cursor:pointer;
+  background:radial-gradient(circle at 40% 35%,#a83434,#7a1c1c 60%,#5a1212);border:2px solid var(--gold);border-radius:2rem;box-shadow:0 2px 0 #3d0d0d,inset 0 1px 2px rgba(255,255,255,.25)}
+button:hover{filter:brightness(1.1)}
+.back{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--red)}
+@media (max-width:700px){.map{aspect-ratio:auto;min-height:92vh}.cartouche h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main class="map">
+<svg class="chart" viewBox="0 0 1100 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="waves" width="46" height="22" patternUnits="userSpaceOnUse">
+      <path d="M4 14 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#6b5a3e" stroke-width="1.1" opacity=".4"/>
+    </pattern>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+    <radialGradient id="fog" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4e8d1" stop-opacity=".95"/><stop offset="1" stop-color="#f4e8d1" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- sea -->
+  <rect width="1100" height="690" fill="url(#waves)"/>
+
+  <!-- rhumb lines from the compass rose -->
+  <g stroke="#7a1c1c" stroke-width=".7" opacity=".28">
+    <line x1="170" y1="540" x2="1100" y2="0"/><line x1="170" y1="540" x2="1100" y2="300"/><line x1="170" y1="540" x2="1100" y2="690"/>
+    <line x1="170" y1="540" x2="600" y2="0"/><line x1="170" y1="540" x2="0" y2="0"/><line x1="170" y1="540" x2="0" y2="300"/>
+    <line x1="170" y1="540" x2="1100" y2="540"/><line x1="170" y1="540" x2="170" y2="0"/>
+  </g>
+  <g stroke="#2b1d12" stroke-width=".6" opacity=".22">
+    <line x1="930" y1="130" x2="0" y2="690"/><line x1="930" y1="130" x2="0" y2="380"/><line x1="930" y1="130" x2="300" y2="0"/>
+    <line x1="930" y1="130" x2="0" y2="130"/><line x1="930" y1="130" x2="930" y2="690"/><line x1="930" y1="130" x2="1100" y2="420"/>
+  </g>
+
+  <!-- known lands (west), drawn coast -->
+  <g filter="url(#rough)">
+    <path d="M0 150 C60 140 90 180 120 230 C150 280 110 330 140 380 C165 420 120 455 60 470 C30 478 10 470 0 468 Z" fill="#e2cfa3" stroke="#2b1d12" stroke-width="2"/>
+    <path d="M205 300 c25 -18 60 -10 70 14 c10 24 -14 46 -42 44 c-28 -2 -48 -38 -28 -58z" fill="#e2cfa3" stroke="#2b1d12" stroke-width="1.8"/>
+    <path d="M250 120 c18 -10 40 -4 44 12 c4 16 -16 26 -32 22 c-16 -4 -26 -24 -12 -34z" fill="#e2cfa3" stroke="#2b1d12" stroke-width="1.6"/>
+    <path d="M300 600 c30 -24 82 -20 96 6 c12 24 -20 50 -60 48 c-40 -2 -60 -34 -36 -54z" fill="#e2cfa3" stroke="#2b1d12" stroke-width="1.8"/>
+  </g>
+  <g fill="none" stroke="#2b1d12" stroke-width="1.2" opacity=".7">
+    <path d="M40 260 l10 -16 l10 16 M60 262 l9 -14 l9 14 M30 300 l10 -16 l10 16"/>
+    <path d="M85 380 q6 -10 12 0 M70 400 q6 -10 12 0"/>
+  </g>
+  <g font-family="Cinzel,serif" fill="#2b1d12" font-size="13" letter-spacing="2" opacity=".85">
+    <text x="18" y="350" transform="rotate(-8 18 350)">THE MISTY ISLES</text>
+    <text x="212" y="370" font-size="10">Farport</text>
+    <text x="300" y="668" font-size="11">THE FIRE ISLES</text>
+  </g>
+  <g font-family="'Libre Baskerville',serif" font-style="italic" fill="#6b5a3e" font-size="12">
+    <text x="410" y="560">the Lusting Sea</text>
+    <text x="180" y="210" transform="rotate(-12 180 210)">waters charted</text>
+  </g>
+
+  <!-- the unknown east: fog over half-drawn, broken coasts -->
+  <g opacity=".55" filter="url(#rough)" fill="none" stroke="#2b1d12" stroke-width="1.4" stroke-dasharray="7 9">
+    <path d="M760 690 C780 620 840 600 860 540 C880 480 960 470 1010 430 C1050 400 1080 420 1100 410"/>
+    <path d="M700 60 C740 90 800 80 830 40 C850 15 880 10 900 0"/>
+  </g>
+  <ellipse cx="930" cy="400" rx="330" ry="230" fill="url(#fog)"/>
+  <text x="925" y="390" text-anchor="middle" font-family="'Uncial Antiqua',serif" font-size="27" fill="#7a1c1c" opacity=".75" transform="rotate(-6 925 390)" letter-spacing="4">Terra Incognita</text>
+  <text x="930" y="418" text-anchor="middle" font-family="'Libre Baskerville',serif" font-style="italic" font-size="12" fill="#6b5a3e" transform="rotate(-6 930 418)">no map of the Company reaches here</text>
+
+  <!-- sea serpent -->
+  <g transform="translate(700 560)" fill="#3f5b4a" stroke="#2b1d12" stroke-width="2" stroke-linejoin="round">
+    <path d="M-150 30 c10 -40 40 -40 50 0 z"/>
+    <path d="M-80 30 c12 -52 48 -52 60 0 z"/>
+    <path d="M-2 30 c10 -44 42 -44 52 0 z"/>
+    <path d="M70 30 c4 -20 14 -50 26 -62 c14 -14 40 -18 52 -4 c8 10 2 18 -10 18 c-12 0 -18 6 -22 16 c-6 14 -4 26 -2 32 z"/>
+    <path d="M142 -56 l10 -16 l2 18 M126 -64 l4 -18 l8 16" fill="none"/>
+    <circle cx="136" cy="-46" r="3" fill="#f4e8d1"/>
+    <path d="M148 -34 q10 4 18 -2" fill="none" stroke="#7a1c1c"/>
+    <path d="M-160 30 q-10 -14 4 -24" fill="none"/>
+  </g>
+  <path d="M520 592 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#6b5a3e" stroke-width="1.2" opacity=".6"/>
+
+  <!-- dragon in flight, upper right -->
+  <g transform="translate(820 150) scale(1.1)" fill="#7a1c1c" stroke="#2b1d12" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M0 40 C30 30 60 34 90 30 C110 28 126 20 140 14 L156 10 L146 22 L160 26 L140 30 C120 42 96 50 70 52 C44 54 20 52 0 40 Z"/>
+    <path d="M40 38 C40 0 70 -30 110 -40 C96 -20 98 -10 108 -2 C88 -6 80 4 86 16 C70 10 60 18 62 30 Z" fill="#9a2a2a"/>
+    <path d="M0 40 C-20 44 -40 60 -60 56 C-74 54 -80 44 -74 38 C-70 48 -56 48 -46 42 C-30 34 -16 34 0 40 Z"/>
+    <path d="M-74 38 l-10 -6 l12 -2 z"/>
+    <path d="M60 50 l-6 16 M88 48 l4 16" fill="none"/>
+    <circle cx="148" cy="16" r="1.8" fill="#f4e8d1" stroke="none"/>
+  </g>
+
+  <!-- banner: Hic Sunt Dracones -->
+  <g transform="translate(600 40)">
+    <path d="M0 0 h300 l-16 18 l16 18 h-300 l16 -18 z" fill="#f4e8d1" stroke="#c59b27" stroke-width="2"/>
+    <text x="150" y="24" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="15" fill="#7a1c1c" letter-spacing="3">HIC SUNT DRACONES</text>
+  </g>
+  <text x="975" y="660" text-anchor="middle" font-family="'Libre Baskerville',serif" font-style="italic" font-size="14" fill="#7a1c1c" opacity=".8">here be dragons</text>
+
+  <!-- compass rose -->
+  <g transform="translate(170 540)">
+    <circle r="62" fill="none" stroke="#c59b27" stroke-width="2"/>
+    <circle r="54" fill="none" stroke="#2b1d12" stroke-width=".8"/>
+    <g stroke="#2b1d12" stroke-width="1">
+      <path d="M0 -70 L9 -9 L0 0 Z" fill="#7a1c1c"/><path d="M0 -70 L-9 -9 L0 0 Z" fill="#f4e8d1"/>
+      <path d="M70 0 L9 9 L0 0 Z" fill="#7a1c1c"/><path d="M70 0 L9 -9 L0 0 Z" fill="#f4e8d1"/>
+      <path d="M0 70 L-9 9 L0 0 Z" fill="#7a1c1c"/><path d="M0 70 L9 9 L0 0 Z" fill="#f4e8d1"/>
+      <path d="M-70 0 L-9 -9 L0 0 Z" fill="#7a1c1c"/><path d="M-70 0 L-9 9 L0 0 Z" fill="#f4e8d1"/>
+      <g transform="rotate(45)"><path d="M0 -44 L6 -6 L0 0 Z" fill="#c59b27"/><path d="M0 -44 L-6 -6 L0 0 Z" fill="#f4e8d1"/><path d="M0 44 L6 6 L0 0 Z" fill="#c59b27"/><path d="M0 44 L-6 6 L0 0 Z" fill="#f4e8d1"/><path d="M44 0 L6 -6 L0 0 Z" fill="#c59b27"/><path d="M44 0 L6 6 L0 0 Z" fill="#f4e8d1"/><path d="M-44 0 L-6 -6 L0 0 Z" fill="#c59b27"/><path d="M-44 0 L-6 6 L0 0 Z" fill="#f4e8d1"/></g>
+    </g>
+    <circle r="4" fill="#c59b27" stroke="#2b1d12"/>
+    <text y="-76" text-anchor="middle" font-family="'Uncial Antiqua',serif" font-size="16" fill="#7a1c1c">N</text>
+  </g>
+
+  <!-- scale bar -->
+  <g transform="translate(40 655)" font-family="Cinzel,serif" font-size="9" fill="#2b1d12">
+    <rect width="40" height="6" fill="#2b1d12"/><rect x="40" width="40" height="6" fill="#f4e8d1" stroke="#2b1d12"/><rect x="80" width="40" height="6" fill="#2b1d12"/>
+    <text x="0" y="-4">LEAGUES</text>
+  </g>
+</svg>
+
+<section class="cartouche">
+  <h1>Here Be Dragons</h1>
+  <p class="sub">TERRA INCOGNITA</p>
+  <div class="rule"></div>
+  <p>Your Company has not sailed this far. The chart of these waters is sealed. Give the password, and the map will show the way.</p>
+  <!--LOGIN-ERROR-->
+  <form method="post">
+    <input type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="The password" required autofocus>
+    <button type="submit">Break the seal</button>
+  </form>
+  <a class="back" href="/lost-isles/">Return to charted waters</a>
+</section>
+</main>
+</body>
+</html>

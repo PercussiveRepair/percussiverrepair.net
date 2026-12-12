@@ -4,7 +4,7 @@
 // Variables and Secrets -> add a Secret named LOST_ISLES_PASSWORD (Production and Preview).
 // If the secret is missing, the locked pages stay locked for everyone.
 
-// Keep this list in step with static/_routes.json and the lock marks in static/lost-isles/index.html.
+// Keep this list in step with static/_routes.json (which also lists /lost-isles/sealed/*) and the lock marks in static/lost-isles/index.html.
 const LOCKED = ["jaw", "nazjar", "lu-golu-shrine", "sehir", "azjhara", "well"];
 const COOKIE = "lost_isles_key";
 const MAX_AGE = 60 * 60 * 24 * 90; // 90 days
@@ -37,35 +37,22 @@ function readCookie(request, name) {
   return "";
 }
 
-function loginPage(wrong) {
-  const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Sealed Chapter · The Lost Isles</title>
-<link rel="stylesheet" href="/lost-isles/assets/fonts/fonts.css">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b1d12;font-family:"Libre Baskerville",Georgia,serif;color:#2b1d12}
-.page{max-width:26rem;margin:1rem;padding:2.2rem 2rem;background:linear-gradient(#f4e8d1,#e8d8b5);border:2px solid #c59b27;box-shadow:0 0 0 6px #f4e8d1,0 0 0 8px #c59b27,0 10px 30px rgba(0,0,0,.5);text-align:center}
-h1{font-family:Cinzel,serif;color:#7a1c1c;font-size:1.5rem;margin:0 0 .4rem}
-.rule{height:3px;margin:.8rem auto 1.2rem;background:linear-gradient(90deg,transparent,#7a1c1c 15%,#7a1c1c 85%,transparent)}
-p{line-height:1.6;margin:0 0 1rem}
-input{width:100%;box-sizing:border-box;padding:.6rem;font:inherit;border:1px solid #c59b27;background:#fffaf0}
-button{margin-top:1rem;padding:.6rem 1.6rem;font-family:Cinzel,serif;font-weight:700;color:#f4e8d1;background:radial-gradient(#9a2a2a,#7a1c1c);border:2px solid #c59b27;border-radius:2rem;cursor:pointer}
-.err{color:#7a1c1c;font-weight:bold}
-a{color:#7a1c1c}
-</style></head><body>
-<main class="page">
-<h1>A Sealed Chapter</h1>
-<div class="rule"></div>
-<p>This part of the campaign holds secrets your party has not found yet. Speak the password to break the seal.</p>
-${wrong ? '<p class="err">That is not the password.</p>' : ""}
-<form method="post">
-<input type="password" name="password" autocomplete="current-password" aria-label="Password" required autofocus>
-<button type="submit">Break the seal</button>
-</form>
-<p style="margin-top:1.4rem"><a href="/lost-isles/">Back to the book</a></p>
-</main></body></html>`;
+// The password page is a static file (a "Here be dragons" sea chart), so it can be styled
+// like the rest of the book. The function adds the error line and serves it with 401/403.
+const LOGIN_PAGE = "/lost-isles/sealed/";
+
+async function loginPage(context, wrong) {
+  const { request, env } = context;
+  let html = "";
+  try {
+    const res = await env.ASSETS.fetch(new URL(LOGIN_PAGE, request.url));
+    if (res.ok) html = await res.text();
+  } catch (e) {}
+  if (!html) {
+    html = '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sealed</title>' +
+      '<p>This chapter is sealed.</p><!--LOGIN-ERROR--><form method="post"><input type="password" name="password" required> <button>Enter</button></form>';
+  }
+  if (wrong) html = html.replace("<!--LOGIN-ERROR-->", '<p class="err">That is not the password.</p>');
   return new Response(html, {
     status: wrong ? 403 : 401,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
@@ -75,7 +62,10 @@ ${wrong ? '<p class="err">That is not the password.</p>' : ""}
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
-  if (!lockedSlug(url.pathname)) return context.next();
+  // A POST to the password page itself (opened directly) signs in and goes to the contents page.
+  const onLoginPage = url.pathname.startsWith(LOGIN_PAGE);
+  if (onLoginPage && request.method !== "POST") return context.next();
+  if (!onLoginPage && !lockedSlug(url.pathname)) return context.next();
 
   const password = env.LOST_ISLES_PASSWORD || "";
   const expected = password ? await tokenFor(password) : "";
@@ -87,13 +77,13 @@ export async function onRequest(context) {
       return new Response(null, {
         status: 303,
         headers: {
-          Location: url.pathname + url.search,
+          Location: onLoginPage ? "/lost-isles/" : url.pathname + url.search,
           "Set-Cookie": `${COOKIE}=${expected}; Path=/lost-isles/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
           "Cache-Control": "no-store",
         },
       });
     }
-    return loginPage(true);
+    return loginPage(context, true);
   }
 
   if (expected && sameString(readCookie(request, COOKIE), expected)) {
@@ -103,5 +93,5 @@ export async function onRequest(context) {
     out.headers.set("X-Robots-Tag", "noindex");
     return out;
   }
-  return loginPage(false);
+  return loginPage(context, false);
 }

@@ -1,6 +1,7 @@
 {
   "version": 1,
   "include": [
+    "/lost-isles/sealed/*",
     "/lost-isles/jaw/*", "/lost-isles/nazjar/*", "/lost-isles/lu-golu-shrine/*",
     "/lost-isles/sehir/*", "/lost-isles/azjhara/*", "/lost-isles/well/*"
   ],

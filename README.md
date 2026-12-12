@@ -45,7 +45,8 @@ Tips:
 Adventures the players have not reached yet are sealed with a password, checked on the server by a Cloudflare Pages Function:
 
 - `functions/lost-isles/_middleware.js` holds the list of sealed folders (`LOCKED`) and shows the password page.
-- `static/_routes.json` sends only those folders to the function, so the rest of the site never runs it. Keep both lists the same.
+- `static/lost-isles/sealed/index.html` is the password page, styled as an old sea chart ("Here be dragons", "Terra Incognita"). The function shows it in place of any sealed page. Edit it like any static page; keep the `<!--LOGIN-ERROR-->` mark, where the "wrong password" line goes.
+- `static/_routes.json` sends only those folders (and `/lost-isles/sealed/`) to the function, so the rest of the site never runs it. Keep both lists the same.
 - The password is a Cloudflare secret, never in git: **Workers & Pages → (this project) → Settings → Variables and Secrets → Add → Secret**, name `LOST_ISLES_PASSWORD`, for Production and Preview. If it is missing, the sealed pages stay sealed for everyone. Changing it signs everyone out.
 - After the party finishes an adventure, remove its folder name from both lists to open it.
 - On the contents page, sealed adventures have their chapter list removed (spoilers) and a "sealed" mark. A fresh zip does not have these marks, so after an update, remove the `<details>` list of each sealed entry again.
