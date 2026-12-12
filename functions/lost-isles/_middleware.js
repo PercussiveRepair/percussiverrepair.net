@@ -1,11 +1,12 @@
 // Cloudflare Pages middleware for /lost-isles/*.
-// Adventures the players have not reached yet need a password (spoilers).
-// Set the password in Cloudflare: Workers & Pages -> this project -> Settings ->
-// Variables and Secrets -> add a Secret named LOST_ISLES_PASSWORD (Production and Preview).
-// If the secret is missing, the locked pages stay locked for everyone.
+// Adventures the players have not reached yet need a password. This is for fun, not
+// security: the password is printed on the password page itself.
+// To change it, edit PASSWORD below (and the hint on static/lost-isles/sealed/index.html),
+// or set a Cloudflare variable LOST_ISLES_PASSWORD, which wins over PASSWORD.
 
 // Keep this list in step with static/_routes.json (which also lists /lost-isles/sealed/*) and the lock marks in static/lost-isles/index.html.
 const LOCKED = ["jaw", "nazjar", "lu-golu-shrine", "sehir", "azjhara", "well"];
+const PASSWORD = "pacifish";
 const COOKIE = "lost_isles_key";
 const MAX_AGE = 60 * 60 * 24 * 90; // 90 days
 
@@ -67,13 +68,13 @@ export async function onRequest(context) {
   if (onLoginPage && request.method !== "POST") return context.next();
   if (!onLoginPage && !lockedSlug(url.pathname)) return context.next();
 
-  const password = env.LOST_ISLES_PASSWORD || "";
-  const expected = password ? await tokenFor(password) : "";
+  const password = (env.LOST_ISLES_PASSWORD || PASSWORD).trim().toLowerCase();
+  const expected = await tokenFor(password);
 
   if (request.method === "POST") {
     const form = await request.formData().catch(() => null);
-    const given = form ? String(form.get("password") || "") : "";
-    if (expected && sameString(await tokenFor(given), expected)) {
+    const given = form ? String(form.get("password") || "").trim().toLowerCase() : "";
+    if (sameString(await tokenFor(given), expected)) {
       return new Response(null, {
         status: 303,
         headers: {
@@ -86,7 +87,7 @@ export async function onRequest(context) {
     return loginPage(context, true);
   }
 
-  if (expected && sameString(readCookie(request, COOKIE), expected)) {
+  if (sameString(readCookie(request, COOKIE), expected)) {
     const res = await context.next();
     const out = new Response(res.body, res);
     out.headers.set("Cache-Control", "private, no-store");

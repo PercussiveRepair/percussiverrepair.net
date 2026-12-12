@@ -24,6 +24,7 @@ svg.chart{position:absolute;inset:0;width:100%;height:100%}
 .cartouche .sub{font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.25em;color:var(--sea);margin:.2rem 0 0}
 .rule{height:3px;margin:.8rem auto 1rem;width:85%;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red) 82%,transparent)}
 .cartouche p{line-height:1.6;margin:0 0 .9rem;font-size:.92rem}
+.hint{font-size:.85rem;font-style:italic;color:#6b5a3e;margin:-.2rem 0 .9rem}.hint span{font-family:"Uncial Antiqua",serif;font-style:normal;font-size:1.05rem;color:var(--ink)}.hint b{color:var(--red);font-weight:400}
 .err{color:var(--red);font-weight:bold;font-style:italic}
 input{width:100%;padding:.6rem .7rem;font:inherit;border:1px solid var(--gold);background:#fffaf0;color:var(--ink)}
 input:focus{outline:2px solid var(--red);outline-offset:1px}
@@ -146,6 +147,7 @@ button:hover{filter:brightness(1.1)}
   <p class="sub">TERRA INCOGNITA</p>
   <div class="rule"></div>
   <p>Your Company has not sailed this far. The chart of these waters is sealed. Give the password, and the map will show the way.</p>
+  <p class="hint">Scrawled in the margin by an earlier sailor:<br><span>&ldquo;the word is <b>pacifish</b>&rdquo;</span></p>
   <!--LOGIN-ERROR-->
   <form method="post">
     <input type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="The password" required autofocus>
