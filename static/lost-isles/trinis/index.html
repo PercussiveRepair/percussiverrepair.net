@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King of an Empire Lost · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>King of an Empire Lost</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html" selected>King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../lambent/index.html" title="The Lambent Delirium">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../jaw/index.html" title="Prisoners of the Jaw"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>King of an Empire Lost</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 8th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#getting-to-trinis"><span>Getting to Trinis</span></a></li><li><a href="#the-city-of-trinis"><span>The City of Trinis</span></a></li><li><a href="#bawl-s-deep-and-the-resistance"><span>Bawl&#x27;s Deep and the Resistance</span></a></li><li><a href="#the-missions"><span>The Missions</span></a></li><li><a href="#the-tide-blessing"><span>The Tide Blessing</span></a></li><li><a href="#the-temple-of-drozev"><span>The Temple of Drozev</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li><li><a href="#appendix-c-mission-maps"><span>Appendix C: Mission Maps</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 8th level. It takes place in Trinis, the sea elf city under its dome on the bed of the Sea of Tricks. <strong>Ricven</strong>'s brother, <strong>King Leomaris</strong>, worships an idol of the Old Voice in the closed Temple of Drozev, and he and his Royal Guard slowly change into Merrow. The party joins the city's resistance, runs its missions, and leads a coup to put the true king, <strong>Nerrocen</strong>, back on the throne.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Plot</h3>
+<p>The Merrow now control <strong>Ricven</strong>'s empire. Their leader, <strong>Ricven</strong>'s brother and king, <strong>Leomaris</strong>, found an idol of the Old Voice in the depths of the ocean. He and his followers started to worship it and were driven mad by the insidious Old Voice. The real king, <strong>Nerrocen</strong>, was driven off so that <strong>Leomaris</strong> could take his place and raise the empire to fight for the Old Voice, side by side with the Lizardfolk, when the Old Voice's avatar is released from its watery prison.</p>
+<p class="keep"><strong>Ricven</strong> and his people are sea elves. Under <strong>Leomaris</strong>, Trinis is a brutal dictatorship.</p>
+<p class="keep"><strong>Leomaris</strong> is tightening his grip on the city. He and his ruling barons have banned worship of other gods and are holding vile rites in the closed Temple of Drozev (7). The rites slowly change them and their loyal Royal Guard into Merrow.</p>
+</div><div class="sub"><h3>The Idol</h3>
+<p>The deeper the party delves into the city's dark secrets, the more it learns that the true threat is not the king and his followers. It is the ancient idol itself. The idol called to the king, and it will not be satisfied until it claims him completely. It is turning him into a monstrous aboleth, and when the change is complete it will unleash destruction upon the city.</p>
+<p class="keep">The last of Drozev's power in her temple holds shut a portal behind the altar. Things from the deep claw at it. When the idol claims <strong>Leomaris</strong> completely, Drozev's power fails, and the portal opens onto the city.</p>
+</div><div class="sub"><h3>The Royal Family</h3>
+<p class="keep">Many years ago the king, <strong>Nerrocen</strong>, went missing, and the city fell into chaos. His only son, <strong>Leomaris</strong>, took the throne and, by tradition, married his mother, <strong>Queen Aerwyna</strong>.</p>
+<ul>
+<li><strong>Leomaris</strong> is both <strong>Ricven</strong>'s brother and his father. <strong>Ricven</strong> knows his lineage.</li>
+<li><strong>Ricven</strong> was the runt of <strong>Aerwyna</strong>'s litter and the only son. By custom such a child is thrown out to die. His mother hid him instead, in the hope that one day he could unseat his brother and father. When <strong>Ricven</strong> learned the truth, he ran away to find the true king.</li>
+<li><strong>Nerrocen</strong> is the true king, <strong>Ricven</strong>'s grandfather and stepfather. He fled the city with <strong>Rana</strong> and <strong>Ghul Indra</strong> and took refuge in the realm of the fey queen <strong>Illadria</strong>. Her protection became a prison: she kept him as a hostage to use against <strong>Leomaris</strong> if <strong>Leomaris</strong> ever invaded her lands. High Magister <strong>Vlimuqiohr</strong> of the Floating City gave the party the lead to Illadria's Refuge beyond the Sea of Tricks, and <strong>Leomaris</strong> sent Merrow to ambush them on the way. After the party freed <strong>Nerrocen</strong>, he chose to make his own way to Trinis. <strong>Rana</strong> stays at his side. <strong>Indra</strong> slipped back into the city long before, to lead the resistance cells from inside the Mako Guard.</li>
+<li><strong>Queen Aerwyna</strong> is the mother of <strong>Ricven</strong> and <strong>Leomaris</strong>. <strong>Captain Laekces</strong> holds her in the Royal Barracks. She asked <strong>Captain Kelde</strong> of the Mako Guard to keep the city at peace, and while she is a prisoner, <strong>Kelde</strong> will not move against the king.</li>
+</ul>
+</div><div class="sub"><h3>Drozev's Voice</h3>
+<p class="keep">Drozev, the Sea Queen, still speaks from her failing temple. She cannot act, but she can whisper. Through the adventure she speaks to one character in dreams and at key moments. She guides the party toward her altar, where the idol can be broken for good.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has four parts. The party can spend as long as it likes on the missions, but the Tide Blessing comes in 10 days.</p></div><div class="cols"><ol>
+<li><strong>The resistance.</strong> The party enters Trinis, makes contact through Bawl's Deep (17), and meets <strong>Ghul Indra</strong> and the cadre leaders.</li>
+<li><strong>The missions.</strong> The party runs missions for the resistance in any order: steal Royal Guard uniforms, rescue <strong>Queen Aerwyna</strong>, win over <strong>Captain Kelde</strong> and the Mako Guard, and more. Each success raises the Uprising track. Each loud failure raises the Crackdown track.</li>
+<li><strong>The Tide Blessing.</strong> <strong>Leomaris</strong> and his barons show themselves at a public rite in the palace grounds (6). The resistance makes its distraction. <strong>Nerrocen</strong> shows his face to the crowd.</li>
+<li><strong>The coup.</strong> The militia and the resistance take the palace. The party goes into the Temple of Drozev (7) in Royal Guard harness, crosses it, and faces <strong>Leomaris</strong> at the idol.</li>
+</ol>
+<p class="keep">The ending decides what becomes of <strong>Leomaris</strong>: he dies, he is captured, or he flees to the open sea with his Merrow.</p></div></section>
+<section id="getting-to-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Getting to Trinis</h2><div class="wide"><p class="dc">On the open sea above the Sea of Tricks, mutated Merfolk ambush the party. They hunt for <strong>Ricven</strong>, to stop him from finding his true king or from seeking the throne himself. Use 6 <strong>merrow</strong>. A captured Merrow tells the party what the Background describes.</p></div><div class="cols"><div class="sub"><h3>The Boat Market</h3>
+<p class="keep">Trade with Trinis passes through a floating market on the barren rocks above the city.</p>
+<blockquote class="read">
+<p>Moored to an outcrop of flat, barren, sea-damp rock plateaus in the middle of the ocean, a small flotilla of merchant ships of all shapes and sizes has congregated.  On one of the larger islands a small purple tent has been erected in defiance of the stinging spray and gusting wind. A flag depicting a silver seahorse flaps wildy on a pole above the tent.  Around the entrance several people are gathered seemingly in vigorous discussion with those inside the tent.</p>
+</blockquote>
+<h4>Cast at the Boat Market</h4>
+<ul>
+<li><strong>Anenon</strong>, one of the five Trinis trademasters (<strong>noble</strong>), and the reluctant servant of <strong>Baron Ligurian</strong>. Two tradesfolk and four porters from Trinis work under him.</li>
+<li><strong>Malon Erhana</strong>, elf captain of the <em>Azruzuor</em> out of Iszhal in Seshaan.</li>
+<li><strong>Durrir Seatamer</strong>, dwarf shipmaster of the <em>Ironclad</em> from the Fire Isles.</li>
+<li><strong>Elmore Reeve</strong>, who is not at all a pirate, out of Vrask near The Jaw.</li>
+<li><strong>Jurmala</strong>, a porter, a shady character, and a cadre leader of the resistance.</li>
+</ul>
+</div><div class="sub"><h3>Going Down</h3>
+<figure class="inl"><img src="img/undersea-city.jpg" alt="Trinis under its dome on the bed of the Sea of Tricks." loading="lazy"><figcaption>Trinis under its dome on the bed of the Sea of Tricks.</figcaption></figure>
+
+<p class="keep">The party can reach the dome in three ways:</p>
+<ul>
+<li><strong>A requested bubble.</strong> <strong>Anenon</strong> can request a trade bubble, if the party has a good disguise and a reason to visit.</li>
+<li><strong>Smuggled down.</strong> <strong>Jurmala</strong> can hide the party in the cargo of a trade bubble. A successful DC 15 Charisma (Deception) check gets them past the gatelocks (2).</li>
+<li><strong>Under their own power.</strong> With <em>water breathing</em> or potions, the party can swim down and enter through a gatelock, or through a crack that <strong>Jurmala</strong> knows.</li>
+</ul>
+<p class="keep"><strong>Jurmala</strong> steers the party to Bawl's Deep (17). If he does not, a cadre leader sees <strong>Ricven</strong>'s face in the street, which is half his brother's face, and makes contact.</p></div></div></section>
+<section id="the-city-of-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The City of Trinis</h2><div class="wide"><p class="keep">When the party first passes through the gatelocks into the dome, read:</p>
+<blockquote class="read">
+<p>Trinis is a pristine, symmetrical, ordered and regimented city. The buildings gleam in white marble (or white plaster in the common quarters), the polished street cobbles glitter and the dappled, sea-filtered sunlight through the dome overhead makes constant hypnotic patterns on every bright surface.</p>
+<p>Shops, temples, libraries and halls mark their wares and services with tall, narrow, bright coloured vertical cloth banners which hang the entire height of the building and the city folk - Sea Elves, Selachian, Triton, Merfolk and even an occasional Sahuagin or Kua-Toa throng the streets.</p>
+<p class="keep">But all is not well and the facade of perfection cracks. The closer to the centre of the city and the royal palace, the greyer the marble becomes. A corruption seeps through the very stones of the city and the source is in the palace itself.</p>
+</blockquote>
+</div><figure><img src="img/trinis-key.jpg" alt="Trinis. The numbers match the key below." loading="lazy"><figcaption>Trinis. The numbers match the key below.</figcaption></figure><div class="cols"><div class="sub"><h3>The Key to Trinis</h3>
+<p class="keep"><strong>1. Dome Wards.</strong> These enormous magical wards, hundreds of metres across, ensure Trinis’ dome remains intact</p>
+<p><strong>2. Gatelocks.</strong> Magical many-layered airlocks, garrisoned by the Mako Guard these portals admit very few outsiders. The only traffic under the new ruler is food from the kelp fields and fishing grounds outside the city, and limited, approved trade from the Boat Market.</p>
+<p><strong>3. Royal Barracks and Parade Ground.</strong> This used to be where the honoured Royal Guard trained and slept but now <strong>Laekces</strong>, the corrupted Captain of the Guard treats this walled compound like his personal fiefdom. Commoners and captured resistance members fight raging sea creatures for his amusement, dancing girls and alcohol are rife and his men have grown slovenly while they bask in his power and slowly mutate into the corrupted Merrow.</p>
+<p class="keep"><strong>4. Coral Market.</strong> The main trade and food market in the city</p>
+<p class="keep"><strong>5. Hall of Wardens.</strong> The Warden Magisters sit here. Both City Council and law court. This is also a combination jail, archive and administrarium, filled with busy clerks, librarians, researchers, magistrates and advocates.</p>
+<p><strong>6. Royal Palace Grounds.</strong> This complex of huge buildings dwarfs the city. Sitting in huge, circular grounds, paved with glittering, polished cobbles, it stands as a symbol of the stability of the city. But it is not inaccessible to the citizens. Small ad-hoc markets spring up here and there. Public performances are enacted on temporary stages to the delight of the crowds. Criers stand on their platforms to announce edicts, events, marriages, births and deaths. Funeral rights are held in the open before the bodies are returned to the sea. And patrols of Mako Guard and Royal Guard roam to keep the peace. But the marble of the palace buildings and the surrounding plaza has begun to tarnish and dim, making the ocean's reflection a dark menace, rather than a bright, playful thing.</p>
+<p><strong>7. Temple of Drozev.</strong> The temple of the Sea Queen, Drozev has now been twisted to worship the Old Voice. The Temple is now closed to the public and <strong>Leomaris</strong> conducts his vile rites here. The vaulted cellars house a deserted hospital.</p>
+<p class="keep"><strong>8. College of Arcanists.</strong> University for scholars, alchemists, mages and fine craftspeople</p>
+<p class="keep"><strong>9. College of War.</strong> University for warriors, tradesmen and heavy craftspeople</p>
+<p><strong>10. Common Quarters.</strong> Poor, but still well maintained, housing, shops, warehouses and taverns for the majority of the cityfolk. Streets are swept clean, houses and shops are painted bright white plaster and the colourful banners of shops and services are ever present.</p>
+<p class="keep"><strong>11. Residential and Mercantile.</strong> The middle and upper classes of Trinis live here. Merchants, craftspeople, clerks and Wardens, guildmasters and councilfolk.</p>
+<p class="keep"><strong>12. Trades and Crafts Quarter.</strong> Smithys, manufactories, masons, metalworkers, potters and other trades are centred here.</p>
+<p class="keep"><strong>13. Tradehalls and Guildhalls.</strong> An array of impressive, large, white marble buildings, decorated with finely carved friezes. They contain large meeting halls and smaller rooms, and are shared amongst local merchant and trade guilds.</p>
+<p class="keep"><strong>14. Merchants Quarter.</strong> 15. <strong>Alchemists and Arcanists Quarter</strong> - Noisome and perfumed vapours hang in the air in these quarters. Potion sellers, alchemical factories, soap makers, herbalists, enchanters and more ply their trade</p>
+<p><strong>16. The Tide Clock.</strong> A tall bronze water clock in a small round plaza. Sea water runs through its glass pipes, and its bells ring each turn of the tide across the city. The pump house under the plaza also feeds the city's fountains. <strong>Merrin</strong>, the old clockkeeper, is a quiet friend of the resistance, and the cells set their meetings by its bells.</p>
+<p class="keep"><strong>17. Bawl's Deep.</strong> A Tavern run by the Selachian, <strong>Bawl</strong>.</p>
+<p><strong>18. Fountains.</strong> The only source of freshwater in the city. Magically purified from the surrounding ocean. Several large and small circular fountains are situated around the city. Many wealthier houses and buildings have a private fountain inside.</p>
+<p><strong>19. The Shrine of Voices.</strong> An ornate two storey carved stone wall panel, hundreds of feet long, decorated with many holy symbols and representations of the gods and their avatars. All faiths were represented. A week or so after the players arrive however, many symbols have been profaned. Nobody is seen making the changes. They grow out of the stone as the temple's corruption grows. Eyes removed. Faces once lifted in song now deformed into screams of tortured agony. Holy symbols reversed. Arms lifted in rapture hacked into the semblance of tendrils and tentacles.</p>
+<p><strong>20. The Golem's Pottery.</strong> A neat potter's workshop, served by a single clay golem. The golem will accept commands from anyone, but only follows commands to craft goblets, bowls, and other simple thrown wares. It is powered by coins placed in a clay hopper by the door.</p>
+<p class="keep"><strong>21. Ingor's Armory.</strong> A cluttered armourer's workshop, decorated with a collection of shields from many kingdoms.</p>
+<p class="keep"><strong>22. Feaneli's Forge.</strong> The workshop of a blacksmith named <strong>Feaneli</strong>, who was once the best weaponsmith in Trinis. She’s since fallen to drink. Her cellar backs on to the cellars of the royal barracks.</p>
+<p class="keep"><strong>23. Militia Guardhouse.</strong> The main militia HQ comprising admin and training. Other guardhouses are dotted around the city at 23a, b, c, d and e</p>
+<p class="keep"><strong>24. Royal Guard Armoury.</strong> Storehouse and manufactory for Royal Guard uniform and weapons</p>
+<p class="keep"><strong>25. The House of Andromas.</strong> A two-storey stone-walled theatre, home of a female elf named <strong>Arwel</strong> and her troupe.</p>
+<p class="keep"><strong>26. The Minstrel's Retreat.</strong> An elegant tavern, often used by merchants for business meetings and dealings.</p>
+</div></div><figure><img src="img/trinis-quarters.jpg" alt="The quarters of Trinis." loading="lazy"><figcaption>The quarters of Trinis.</figcaption></figure></section>
+<section id="bawl-s-deep-and-the-resistance"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Bawl&#x27;s Deep and the Resistance</h2><div class="wide"><p class="dc">Bawl's Deep (17) is the tavern where the resistance is based. A large Selachian named <strong>Bawl</strong> runs it (<strong>gladiator</strong> with a swimming speed of 40 feet and a bite that deals 2d8 piercing damage). The resistance gathers, plans and rests here without fear of <strong>Leomaris</strong>'s followers. <strong>Bawl</strong> knows the pulse of the city and shares what he hears. He takes his role as protector of the resistance seriously, and he fights to defend his tavern or goes on a mission as backup if he is asked.</p>
+</div><figure><img src="img/bawls-deep.jpg" alt="Bawl's Deep: first floor, second floor and cellar." loading="lazy"><figcaption>Bawl's Deep: first floor, second floor and cellar.</figcaption></figure><div class="cols"><div class="sub"><h3>Making Contact</h3>
+<p class="keep"><strong>The test.</strong> <strong>Bawl</strong> serves the party and asks, "Is the tide high?" A wrong answer gets them thrown out, and a cell follows them for a day before it tries again. The right answer, "It turns tonight", opens the back room.</p>
+<p class="keep"><strong>The back room.</strong> <strong>Ghul Indra</strong> meets the party with two cadre leaders. <strong>Indra</strong> tells them:</p>
+<ul>
+<li><strong>Leomaris</strong> closed the Temple of Drozev (7). Bodies go in at night, and the Royal Guard come out changed.</li>
+<li><strong>Laekces</strong> holds <strong>Queen Aerwyna</strong> in the Royal Barracks (3). While she is a prisoner, <strong>Kelde</strong> and the Mako Guard will not move.</li>
+<li>The resistance has about 40 fighters in cells of 5 to 8. It needs Royal Guard uniforms to get into the temple, and it needs the militia on its side to hold the palace.</li>
+<li>When the temple closed, the last priests of Drozev hid among the scholars of the College of Arcanists (8). They still keep a few vials of Drozev's Tears, the temple's holy water, which hurts the things that serve the idol.</li>
+<li>The Tide Blessing is in 10 days. It is the one day each year that the king must appear in the palace grounds (6). <strong>Rana</strong> plans the coup for that day.</li>
+</ul>
+<h4 class="area tt">The Resistance</h4><div class="span">
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+<th>Stat block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rana</td>
+<td>Leader of the resistance. Fled with Nerrocen</td>
+<td><strong>assassin</strong></td>
+</tr>
+<tr>
+<td>Ghul Indra</td>
+<td>Kelde's second in the Mako Guard, and secretly a cadre leader. Dug the tunnel from guardhouse 23e to the armoury (24)</td>
+<td><strong>spy</strong> with 60 hit points</td>
+</tr>
+<tr>
+<td>Nereyda, Attina, Jurmala, Queseon, Paio, Filtys</td>
+<td>Cadre leaders</td>
+<td><strong>spy</strong> or <strong>scout</strong></td>
+</tr>
+<tr>
+<td>Bawl</td>
+<td>Owner of Bawl's Deep</td>
+<td>see above</td>
+</tr>
+<tr>
+<td>Merrin</td>
+<td>Keeper of the Tide Clock (16), a quiet friend</td>
+<td><strong>commoner</strong></td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>King Nerrocen</h3>
+<p><strong>Nerrocen</strong> (<strong>knight</strong> with 90 hit points) is not with the party. <strong>Rana</strong> gets word that he waits outside the dome, hiding in the kelp fields with a few loyal guards. The "Bring in the king" mission gets him through the gatelocks (2).</p>
+</div><div class="sub"><h3>Drozev's First Whisper</h3>
+<p class="keep">On the first night, Drozev speaks to one character in a dream. Pick a character with the Mark of the Deep, or <strong>Ricven</strong>. Give each whisper to the player on a card. The first whisper is:</p>
+<blockquote class="read">
+<p class="keep">My house is not empty. Bring my name back into it.</p>
+</blockquote>
+<p class="keep">If the character asks the resistance about the dream, <strong>Indra</strong> points them to the hidden priests at the College of Arcanists ("The scholars' tears" mission).</p></div></div></section>
+<section id="the-missions"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Missions</h2><div class="wide"><p class="keep">The party has 10 days before the Tide Blessing. Each mission takes about a day. Let the players pick the order.</p>
+<p>The <strong>Uprising</strong> track runs from 0 to 6. It goes up when a mission succeeds, as the table shows. At the coup, it decides how many allies fight beside the party. The <strong>Crackdown</strong> track is described in "<strong>Leomaris</strong>'s Response".</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Mission</th>
+<th>Where</th>
+<th>Reward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steal the uniforms</td>
+<td>Royal Guard Armoury (24)</td>
+<td>Black coral harnesses. Uprising +2</td>
+</tr>
+<tr>
+<td>Rescue the queen</td>
+<td>Royal Barracks (3)</td>
+<td>The queen is free. Kelde joins. Uprising +2</td>
+</tr>
+<tr>
+<td>Turn Captain Kelde</td>
+<td>Militia Guardhouse (23)</td>
+<td>The Mako Guard joins or stands aside. Uprising +1</td>
+</tr>
+<tr>
+<td>Arm the cells</td>
+<td>Ingor's Armory (21) and the Golem's Pottery (20)</td>
+<td>Uprising +1</td>
+</tr>
+<tr>
+<td>Take Baron Ligurian</td>
+<td>Tradehalls (13)</td>
+<td>A plan of the temple cellars. Uprising +1</td>
+</tr>
+<tr>
+<td>Search the palace</td>
+<td>Royal Palace (6)</td>
+<td>Proof of the temple rites, and a key to the Temple Passage. Uprising +1</td>
+</tr>
+<tr>
+<td>Bring in the king</td>
+<td>Gatelocks (2)</td>
+<td>Nerrocen is in the city</td>
+</tr>
+<tr>
+<td>The scholars' tears</td>
+<td>College of Arcanists (8)</td>
+<td>6 vials of Drozev's Tears, the only weapon against the idol's lair actions</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>The Royal Barracks</h3>
+<p class="keep">The armoury and the queen's prison both lie inside the walls of the Royal Barracks (3). Use the Royal Barracks map in Appendix C for both missions. Each square on that map is 10 feet.</p>
+<ul>
+<li><strong>B1. Gatehouse.</strong> The only gate, on the palace side. 4 Royal Guard (<strong>merrow</strong>) hold it day and night.</li>
+<li><strong>B2. Parade Ground.</strong> Open ground. At night 2 Royal Guard walk the walls with lanterns.</li>
+<li><strong>B3. Barracks Halls.</strong> About 30 Royal Guard sleep here. A loud fight anywhere in the yard wakes them in 1d4 rounds.</li>
+<li><strong>B4. Captain's Hall.</strong> <strong>Laekces</strong> holds court and sleeps here. <strong>Queen Aerwyna</strong> is kept in a locked side room.</li>
+<li><strong>B5. The Arena.</strong> A flooded pit ringed by stone seats, where captives fight sea creatures for <strong>Laekces</strong>'s amusement.</li>
+<li><strong>B6. Storehouse.</strong> Its cellar backs onto the cellar of Feaneli's Forge (22), outside the wall.</li>
+<li><strong>B7. Armoury (24).</strong> Indra's tunnel from the Militia Guardhouse at 23e comes up in its cellar.</li>
+</ul>
+</div><div class="sub"><h3>Steal the Uniforms</h3>
+<p>The armoury (24) stands inside the walls of the Royal Barracks (3). It is the storehouse and workshop for the Royal Guard's uniforms and weapons. <strong>Ghul Indra</strong> dug a tunnel to its cellar from the militia guardhouse at 23e (B7 on the Royal Barracks map).</p>
+<p class="keep">The uniform of the Royal Guard is a harness of black coral. The wards on the Temple of Drozev let a creature in black coral pass. Without one, nobody gets in unharmed.</p>
+<p><strong>The guard.</strong> <strong>Ghul Cyraenan</strong> (<strong>sahuagin baron</strong>) and 6 Royal Guard (<strong>merrow</strong>) hold the armoury at night. If Royal Guard blood falls on the armoury floor, two suits of black coral armour on stands wake as <strong>helmed horrors</strong> and join the fight.</p>
+<p class="keep"><strong>Treasure.</strong> A black coral harness for each character, and racks of weapons. Every weapon on the racks is a <em>+1 weapon</em>.</p>
+</div><div class="sub"><h3>Rescue the Queen</h3>
+<p><strong>Queen Aerwyna</strong> (<strong>priest</strong> of Drozev) is <strong>Laekces</strong>'s captive in the Royal Barracks (3). <strong>Laekces</strong> holds court in his arena there, where commoners and captured resistance members fight raging sea creatures for his amusement.</p>
+<p class="keep">The party can try any of these:</p>
+<ul>
+<li><strong>Get in quietly.</strong> Feaneli's forge (22) has a cellar that backs onto the storehouse cellar (B6). <strong>Feaneli</strong> (<strong>commoner</strong>), once the best weaponsmith in Trinis, has fallen to drink. Help with her debts or her pride wins her over.</li>
+<li><strong>Make a distraction.</strong> A fire, a fake attack or a rumour of an uprising draws guards away from the barracks.</li>
+<li><strong>Fight in the arena.</strong> The party enters the arena as fighters and turns on <strong>Laekces</strong> in front of his men.</li>
+<li><strong>Ask for help.</strong> The cells can lend fighters, and <strong>Bawl</strong> can come as backup.</li>
+</ul>
+<p class="keep"><strong>The fight.</strong> <strong>Captain Laekces</strong> (see Appendix A), 6 Royal Guard (<strong>merrow</strong>) and a <strong>giant shark</strong> in the arena pit.</p>
+<p><strong>One raid, two goals.</strong> Because the armoury stands inside the barracks, the party can run this mission and "Steal the uniforms" as one night's raid. An alarm in the arena draws <strong>Ghul Cyraenan</strong> and his guards out of the armoury, which makes the uniforms easier to take. If the party takes the armoury first, the harnesses let it walk through the barracks as Royal Guard to reach the queen.</p>
+<p class="keep"><strong>Reward.</strong> <strong>Captain Kelde</strong> joins the resistance as soon as the queen is free. He gives the party the Pearl of the Clear Tide (see Appendix B).</p>
+</div><div class="sub"><h3>Turn Captain Kelde</h3>
+<figure class="inl"><img src="img/mako-guard.jpg" alt="Warriors of the Mako Guard." loading="lazy"><figcaption>Warriors of the Mako Guard.</figcaption></figure>
+
+<p><strong>Captain Kelde</strong> (<strong>gladiator</strong>) leads the Mako Guard, the city militia of about 70 (<strong>guards</strong>, officers <strong>veterans</strong>). He is unhappy with the king, but the queen asked him to keep the peace. A successful DC 18 Charisma (Persuasion) check convinces him to keep the Mako Guard out of the coup. The check has advantage if the party brings proof of the temple rites or a word from the queen. Once the queen is free, he joins the coup.</p>
+</div><div class="sub"><h3>Arm the Cells</h3>
+<p class="keep">The cells need weapons. Ingor's Armory (21) is a cluttered armourer's workshop with shields from many kingdoms, and <strong>Ingor</strong> sells quietly to the resistance. The party must move the weapons past 2 street patrols at the current Crackdown level.</p>
+<p class="keep">The clay golem at the Golem's Pottery (20) obeys anyone, but it only makes goblets, bowls and other simple thrown wares. It runs on coins put in a clay hopper by the door. A clever party has it make sealed jars to hide the blades in.</p>
+</div><div class="sub"><h3>Take Baron Ligurian</h3>
+<p><strong>Anenon</strong> the trademaster serves <strong>Baron Ligurian</strong> against his will. He can tell the party when the baron is alone in the Tradehalls (13). <strong>Ligurian</strong> (<strong>noble</strong>) has 2 Royal Guard (<strong>merrow</strong>) and 4 Mako Guard (<strong>guards</strong>) with him. He is half changed and begs for a cure. If the party spares him, he draws a plan of the temple cellars and tells the party about the portal behind the altar.</p>
+</div><div class="sub"><h3>Search the Palace</h3>
+<p><strong>Captain Kelde</strong> will not break his word to the queen on rumours alone, and the Warden Magisters in the Hall of Wardens (5) cannot judge a king without proof. Somewhere in the Royal Palace (6) is the proof that <strong>Leomaris</strong> feeds his own people to the temple. Use the Royal Palace map in Appendix C.</p>
+<p><strong>Getting in.</strong> By day the palace is busy with clerks, servants, petitioners and Wardens' runners. The party can pass as any of them. The resistance can supply clerks' robes and a forged petition. <strong>Ghul Indra</strong> can put a character on the Mako Guard detail at the Wardens' Passage (P17).</p>
+<figure class="inl"><img src="img/throne-hall.jpg" alt="The Throne Hall (P9)." loading="lazy"><figcaption>The Throne Hall (P9).</figcaption></figure>
+
+<p><strong>Bluffing through.</strong> Track the party's <strong>Suspicion</strong> from 0. Each time the party enters a new area where staff or guards can see it, one character makes a DC 14 Charisma (Deception) check, or a DC 14 Charisma (Persuasion) check with a good cover story. A failure adds 1 Suspicion. A good forged paper gives advantage on one check.</p>
+<ul>
+<li><strong>Suspicion 2.</strong> A clerk sends for the steward, <strong>Caelor</strong> (<strong>noble</strong>). He asks hard questions and follows the party.</li>
+<li><strong>Suspicion 3.</strong> 4 Royal Guard (<strong>merrow</strong>) come to escort the party out. The party can talk its way out with a DC 16 check, or fight.</li>
+<li><strong>Suspicion 4.</strong> The alarm sounds. The off-duty guards in the Guard Quarters (P6) join in 2 rounds. Raise the Crackdown track by 1.</li>
+</ul>
+<p class="keep"><strong>Where the proof is.</strong></p>
+<ul>
+<li><strong>P1 Entrance Hall and P2 Grand Hall.</strong> Clerks' desks, petitioners and courtiers. Gossip here says that carts leave the Temple Passage (P18) every night.</li>
+<li><strong>P10 Council Hall.</strong> The minutes of the barons' meetings. They record the ban on the worship of other gods, signed by <strong>Baron Noelani</strong>.</li>
+<li><strong>P13 Royal Library.</strong> <strong>Baron Ecthelion</strong> (<strong>mage</strong>) works here by day with 2 Royal Guard (<strong>merrow</strong>). In a locked cabinet (DC 15 thieves' tools) is the palace ledger. It lists each prisoner sent to the temple, with the king's seal on every page. This is the proof.</li>
+<li><strong>P14 King's Chamber.</strong> Letters in Deep Speech, and a shard of black, greasy stone like the idol. A creature that touches the shard makes a DC 14 Wisdom saving throw or hears the Old Voice and gains 1 level of exhaustion.</li>
+<li><strong>P18 Temple Passage.</strong> The passage to the temple cellars. Its far door is locked and warded like the temple doors. <strong>Caelor</strong> carries the key.</li>
+</ul>
+<p><strong>The steward.</strong> <strong>Caelor</strong> served <strong>Nerrocen</strong> for forty years and hates what the palace has become, but he is afraid. A character who speaks for the true king and succeeds on a DC 15 Charisma (Persuasion) check turns him. He then hides the party, lowers its Suspicion by 1, and gives it the key to the Temple Passage.</p>
+<p><strong>Reward.</strong> The ledger gives advantage on the check to turn <strong>Captain Kelde</strong>, and it is proof for the crowd at the Tide Blessing. Uprising +1. With the key, the party can reach the temple cellars through the Temple Passage on the night of the coup. The wards on the far door still burn anyone without a black coral harness.</p>
+</div><div class="sub"><h3>Bring in the King</h3>
+<p class="keep"><strong>Nerrocen</strong> waits in the kelp fields outside the dome. The party must get him through the gatelocks (2) past the Mako Guard garrison, by disguise, by bribe, through <strong>Ghul Indra</strong>'s duty roster, or by force.</p>
+</div><div class="sub"><h3>The Scholars' Tears</h3>
+<figure class="inl"><img src="img/scholar.jpg" alt="A scholar of the College of Arcanists." loading="lazy"><figcaption>A scholar of the College of Arcanists.</figcaption></figure>
+
+<p>When <strong>Leomaris</strong> closed the temple, its last priests hid among the scholars of the College of Arcanists (8). Their leader is <strong>Sister Ilvara</strong> (<strong>priest</strong>), who now works as a copyist in the college library. She keeps the last vials of Drozev's Tears: water from the temple's font, blessed at the final high tide before the temple closed.</p>
+<p><strong>Finding her.</strong> <strong>Indra</strong> or <strong>Merrin</strong> can name the college, but not the priest. The party must ask around without alarming the scholars: a successful DC 14 Intelligence (Investigation) or Charisma (Persuasion) check finds her. A failure by 5 or more reaches the ears of a scholar who informs for the king. Raise the Crackdown track by 1.</p>
+<p><strong>Earning her trust.</strong> <strong>Ilvara</strong> fears a trap. A successful DC 16 Intelligence (Religion) check, or the right words, earns her trust. If the character who hears Drozev in dreams repeats the first whisper to her, she trusts the party at once.</p>
+<p><strong>Reward.</strong> <strong>Ilvara</strong> gives the party 6 vials of Drozev's Tears (see Appendix B). They are the only way to stop the idol's lair actions in the Temple of Drozev, and they halt the change in a half-changed prisoner. If <strong>Queen Aerwyna</strong> is free, she and <strong>Ilvara</strong> can bless 2 more vials before the Tide Blessing.</p>
+</div><div class="sub"><h3>Leomaris's Response</h3>
+<p>As the resistance and the party disrupt <strong>Leomaris</strong>'s rule, he responds with more and more force. He uses his barons and the changed Royal Guard to hunt down anyone who stands in his way. He spreads lies about the resistance and reminds the city of the power of the idol and its guard.</p>
+<p class="keep">The <strong>Crackdown</strong> track measures his grip. It runs from 0 to 6. It goes up by 1 for each loud failure, for each body the Royal Guard finds, and for every 2 days that pass. Use this table for the patrols that the party meets in the streets.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Crackdown</th>
+<th>Street patrols</th>
+<th>Other effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1</td>
+<td>6 Mako Guard (5 <strong>guards</strong> and 1 <strong>veteran</strong>)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>4 Royal Guard (<strong>merrow</strong>)</td>
+<td>Outsiders are stopped and searched</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>2 changed Royal Guard (<strong>sahuagin barons</strong>) and 4 <strong>merrow</strong></td>
+<td>The idol whispers through the city. Each character makes a DC 14 Wisdom saving throw at dawn or gains 1 level of exhaustion</td>
+</tr>
+<tr>
+<td>6</td>
+<td>As above, twice as often</td>
+<td>Laekces raids Bawl's Deep. Run the raid as a fight, then move the resistance to the House of Andromas (25)</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>The Shrine of Voices</h3>
+<p class="keep">Each time the Crackdown track goes up, the Shrine of Voices (19) shows the next stage. The changes appear overnight. Citizens gather at the wall each morning, and fear spreads.</p>
+<ol>
+<li>Grey stains creep into the marble, like the tarnish on the palace.</li>
+<li>The eyes of the carved gods go blank and smooth, as if worn away by water.</li>
+<li>Faces once lifted in song now scream. Holy symbols turn upside down.</li>
+<li>Raised arms bend and split into tendrils and tentacles. Only Drozev's figure stays whole, but cracks run through it.</li>
+</ol>
+<p class="keep">A character who studies the stone and succeeds on a DC 15 Intelligence (Arcana or Religion) check traces the corruption back toward the Temple of Drozev (7). When the idol breaks, the stone slowly heals.</p></div></div></section>
+<section id="the-tide-blessing"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Tide Blessing</h2><div class="wide"><p class="dc">Once a year the king blesses the turn of the tides from the palace balcony. Criers call the whole city into the palace grounds (6). The crowd is thick, and the open plaza counts as difficult terrain.</p></div><div class="cols"><p><strong>On the balcony.</strong> <strong>Leomaris</strong> comes out with <strong>Baron Noelani</strong> and the four lesser barons. To the crowd they look like proud sea elves. A character who looks through the Pearl of the Clear Tide sees the truth: the barons have Merrow faces, and <strong>Leomaris</strong> is a mass of tentacles under his robes.</p>
+<p><strong>The speech.</strong> <strong>Leomaris</strong> tells the city that the old gods have failed it, and that a new voice will keep Trinis safe. Mid-sentence, the resistance gives its signal. The Tide Clock (16) rings out of turn, and every fountain in the city (18) stops at once. <strong>Indra</strong>'s cells do this from the pump house under the Tide Clock, or the party does, if it took that job.</p>
+<p><strong>Nerrocen.</strong> The true king climbs a crier's platform and shows his face. If the queen is free, she stands beside him. The crowd turns. <strong>Leomaris</strong> looks at <strong>Nerrocen</strong>, says "The tide turns tonight", and leaves for the Temple of Drozev (7) with <strong>Noelani</strong> and his guard. <strong>Laekces</strong> stays to hold the palace.</p>
+<h4>Drozev's Second Whisper</h4>
+<blockquote class="read">
+<p class="keep">He goes to drown my name on my own altar. Follow him.</p>
+</blockquote>
+<p><strong>Through the crowd.</strong> The party must reach the temple doors. Run this as a skill challenge: 3 successes before 3 failures, DC 15. Useful skills are Persuasion, Intimidation, Athletics and Acrobatics. A character in a black coral harness has advantage on checks against the Royal Guard. Each failure brings a wave of 4 <strong>merrow</strong> onto the party.</p>
+<h4>What Uprising Buys</h4>
+<ul>
+<li><strong>Uprising 4 or more.</strong> The militia and the resistance hold the palace grounds without the party.</li>
+<li><strong>Uprising 2 or 3.</strong> <strong>Laekces</strong> breaks out and joins <strong>Leomaris</strong> in the temple.</li>
+<li><strong>Uprising 0 or 1.</strong> The coup fails in the streets. The party must reach the temple alone, with <strong>Laekces</strong> and <strong>Cyraenan</strong> behind it.</li>
+</ul></div></section>
+<section id="the-temple-of-drozev"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Temple of Drozev</h2><div class="wide"><p class="dc">The temple of the Sea Queen (7) is now closed to the public. <strong>Leomaris</strong> holds his vile rites here. The party goes down into the vaulted cellars first and then climbs to the altar. Use the Temple Cellars map in Appendix C for areas 1 and 2. The party can also reach the cellars from the palace, through the Temple Passage (P18).</p>
+<p class="keep"><strong>The doors.</strong> Wards of the Old Voice guard the doors. A creature that enters without a black coral harness takes 22 (4d10) psychic damage, or half as much on a successful DC 16 Wisdom saving throw.</p>
+</div><h4 class="area">1. The Drowned Hospital</h4><div class="cols">
+<p class="keep">The cellars hold the old temple hospital. It is now a pen for the people taken for the rites. Some are only half changed.</p>
+<p class="keep">Two <strong>sahuagin priestesses</strong> guard them. They open the cages when the party enters. Out come 2 <strong>chuuls</strong> and 4 <strong>merrow</strong>, all once citizens of Trinis.</p>
+<p class="keep">A vial of Drozev's Tears stops one prisoner's change. The prisoners are proof to the crowd that the king made monsters of his people.</p></div><h4 class="area">2. The Rite Room</h4><div class="cols">
+<p class="keep"><strong>Leomaris</strong>'s servants change the faithful here. Bones, chains and salt tanks fill the room.</p>
+<p class="keep">If <strong>Laekces</strong> broke out of the palace (Uprising 2 or 3), he waits here, hidden behind the tanks, with 4 <strong>merrow</strong>. Otherwise <strong>Ghul Cyraenan</strong> waits here with 2 <strong>merrow</strong>.</p></div><h4 class="area">3. The Nave</h4><div class="cols">
+<div class="split nave"><div>
+<p class="keep">Black mist fills the nave. Areas of thick mist are heavily obscured. When the first character is halfway across, <strong>Baron Noelani</strong> attacks out of the mist with 4 <strong>merrow</strong>.</p>
+<p class="keep">When the party climbs up into the nave, read:</p>
+<blockquote class="read">
+<p>Inside the temple is unrecognisable as the shrine to the goddess of the sea. Tendrils of thick black mist writhe around the fallen columns and the only thing seeming to keep the vast vaulted ceiling still aloft are the foul, glittering, oily seams of corruption that defile the cracked and fissured, sickly yellow walls of this once sacred space. The floor, once a gleaming white expanse of polished stone, is now cracked and buckled as if extreme forces are pushing up from the depths. Broken terraces of rock, streaked with black and surfaced with stained marble rise at the far end of the temple to a pinnacle upon which sits a crude altar made of jagged, coral-like rocks. Pulsing on the altar is a large, intricately carved statue made of black, greasy stone that seems to absorb the light around it. It depicts a monstrous, tentacled creature with glowing, azure eyes and a twisted, sneering mouth. The statue is surrounded by a circle of smaller, equally grotesque idols depicting nightmare creatures and bizarre, otherworldly landscapes. Waves of power and malevolence billow down the nave from the altar and the idol’s gaze seems to focus on you as you enter the temple, as if watching… and waiting.</p>
+<p>Leomaris stands by the altar, and is only recognisable as the brother of your friend and comrade, Ricven, by the crown on his head and the tattered royal vestments he wears. His now luminous skin crawls in folds down his face and where hands and feet may once have emerged from his clothes there is now only a mass of writhing tentacles.</p>
+<p>But it is the far wall that draws your eyes and chills your soul with fear. A huge portal gapes wide. The monstrous things within claw and squirm against the tenuous barrier, their grotesque limbs reaching out towards the ancient altar below. The yellow mist that surrounds the portal swirls and churns, almost as if it were alive and trying to keep the creatures at bay.</p>
+<p>Despite the barrier, the creatures continue to push forward, their hunger for whatever lies on this side causing them to thrash and moan. The temple shudders with their efforts, the onslaught sending tremors through the ancient stone walls. It is only a matter of time before the portal gives way, unleashing their horror upon the world.</p>
+</blockquote>
+</div><figure class="side"><img src="img/temple-nave.jpg" alt="The nave and the altar of the Temple of Drozev." loading="lazy"><figcaption>The nave and the altar of the Temple of Drozev.</figcaption></figure></div></div><h4 class="area">4. The Altar and the Portal</h4><div class="cols">
+<p><strong>Leomaris</strong> waits by the idol. With him are 4 <strong>sahuagin priestesses</strong>, and any of <strong>Baron Noelani</strong>, <strong>Captain Laekces</strong> or <strong>Ghul Cyraenan</strong> who still live. If the party is fresh, add 4 <strong>merrow</strong>. <strong>Leomaris</strong> and the idol are described in Appendix A.</p>
+<p class="keep">When a character first touches the idol, Drozev speaks for the last time:</p>
+<blockquote class="read">
+<p class="keep">Break it on my stone, and give it to the sea.</p>
+</blockquote>
+<p class="keep">The broken white altar stone under the coral altar is Drozev's own altar. Only there can the idol be broken for good.</p>
+<p class="keep"><strong>The idol.</strong> The idol sits on the coral altar. It has AC 17 and 60 hit points, and it is immune to poison and psychic damage. At 0 hit points it cracks, but it mends in 1 minute.</p>
+<p class="keep"><strong>Carrying the idol.</strong> A character must pull the idol off the coral altar and carry it down to Drozev's altar stone. This takes a successful DC 15 Strength (Athletics) check. Smashing it down on the stone takes an action.</p>
+<p class="keep"><strong>Grip of the Voice.</strong> A creature that holds the idol makes a DC 15 Wisdom saving throw at the start of each of its turns. On a failure, <strong>Leomaris</strong> chooses its action for that turn.</p>
+<p class="keep"><strong>Drozev's Tears.</strong> A creature can use an action to throw a vial of Drozev's Tears at the idol. The idol cannot use a lair action on the next round.</p>
+<p class="keep"><strong>Lair actions.</strong> On initiative count 20 (losing initiative ties), the idol takes one lair action. It cannot use the same one two rounds in a row.</p>
+<ul>
+<li><strong>Tentacles.</strong> Tentacles reach out of the portal. One creature within 30 feet of the portal must succeed on a DC 15 Strength saving throw or be pulled 20 feet toward the portal and restrained until the end of its next turn.</li>
+<li><strong>Pulse.</strong> Each creature that is not an aberration within 30 feet of the idol must make a DC 15 Wisdom saving throw, taking 10 (3d6) psychic damage on a failure, or half as much on a success.</li>
+<li><strong>Renewal.</strong> One Merrow or priestess in the temple regains 20 hit points.</li>
+</ul>
+<p><strong>When the idol breaks.</strong> The portal shuts, and the things behind it are dragged back into the dark. Drozev's light fills the temple. <strong>Leomaris</strong> loses his legendary actions and the idol's lair actions end. Every Merrow in the temple must succeed on a DC 15 Wisdom saving throw or flee.</p></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Aftermath</h2><div class="cols"><h4 class="area tt">Leomaris</h4><div class="span">
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Ending</th>
+<th>How it happens</th>
+<th>What follows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leomaris flees</td>
+<td>Below 40 hit points, with the idol broken, he dives out through the gatelocks with the surviving Merrow</td>
+<td>He leads the Merrow in the Sea of Tricks. If he fled, he can arrange an attack on The Jaw from afar. He keeps the <em>cloak of the Kraken</em></td>
+</tr>
+<tr>
+<td>Leomaris is taken alive</td>
+<td>The party drops him to 0 hit points and spares him after the idol breaks</td>
+<td>He is half changed and held in the palace. Ricven decides how he is treated. A redeemed Leomaris can still play a part at the end of the campaign</td>
+</tr>
+<tr>
+<td>Leomaris dies</td>
+<td>The party kills him</td>
+<td>He collapses into a dried husk, and his tentacles wither</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep">If the table does not choose, <strong>Leomaris</strong> flees.</p>
+<div class="sub"><h3>The Restored King</h3>
+<p><strong>Nerrocen</strong> takes the throne again, with <strong>Aerwyna</strong> beside him. The Temple of Drozev opens again, and the Shrine of Voices slowly heals. Trinis becomes an ally for the rest of the campaign. Its Mako Guard and Drozev's priests can join the fight to come.</p>
+<p class="keep"><strong>Reward.</strong> <strong>Nerrocen</strong> gives the party a royal pardon, a Trinis ship, and the friendship of the throne.</p></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The lesser barons use these blocks: <strong>Chalakon</strong> a <strong>gladiator</strong>, <strong>Nater</strong> a <strong>knight</strong>, <strong>Ecthelion</strong> a <strong>mage</strong>, and <strong>Ligurian</strong> a <strong>noble</strong> with 2 <strong>merrow</strong> guards. The temple priestesses are <strong>sahuagin priestesses</strong>.</p>
+</div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>King Leomaris</h4>
+<p class="t">Medium aberration (sea elf), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 165 (22d8 + 66)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>13 (+1)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>19 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +6, Cha +8</p>
+<p class="keep"><span class="k">Damage Immunities</span> psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Deep Speech</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Leomaris can breathe air and water.</p>
+<p class="keep"><b><i>Extendacle.</i></b> As a bonus action, Leomaris extends his tentacles. Until the end of his turn, his reach is 30 feet.</p>
+<p class="keep"><b><i>Innate Spellcasting (Psionics).</i></b> Leomaris's innate spellcasting ability is Charisma (spell save DC 16, +8 to hit with spell attacks). He can innately cast these spells, requiring no material components:</p>
+<p class="keep">At will: <i>bestow curse, dissonant whispers, shocking grasp</i><br>3/day each: <i>grasping vine, hunger of Hadar, vampiric touch</i><br>1/day each: <i>Evard's black tentacles, stone shape</i></p>
+<p><b><i>Whispers of Madness.</i></b> Any creature that is not an aberration and starts its turn within 30 feet of Leomaris must succeed on a DC 16 Wisdom saving throw or hear whispers in its head. It takes 14 (3d6 + 4) psychic damage and has disadvantage on its next attack roll, saving throw or ability check. If the save fails by 5 or more, the creature is instead subjected to the <i>confusion</i> spell for 1 minute (no concentration required). While confused this way, it is immune to Whispers of Madness.</p>
+<p class="keep"><b><i>The Idol Claims Him.</i></b> When Leomaris first drops below half his hit points, the idol begins to make him an aboleth. His speed becomes 10 ft., swim 40 ft., and his Whispers of Madness reach 60 feet.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Tentacle.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 7 (1d12 + 1) bludgeoning damage.</p>
+<h5>Legendary Actions</h5>
+<p>Leomaris can take 2 legendary actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. He regains spent legendary actions at the start of his turn. He loses his legendary actions when the idol breaks.</p>
+<p class="keep"><b><i>Whisper.</i></b> Leomaris casts <i>dissonant whispers</i>.</p>
+<p class="keep"><b><i>Reaching Grasp.</i></b> Leomaris casts <i>shocking grasp</i> with a reach of 30 feet.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Baron Noelani</h4>
+<p class="t">Medium undead, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 85 (9d8 + 45)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft., swim 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>9 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +1</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> the languages he knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Undead Fortitude.</i></b> If damage reduces Noelani to 0 hit points, he must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, he drops to 1 hit point instead.</p>
+<p class="keep"><b><i>Weakly Armored.</i></b> Whenever Noelani takes more than 15 damage in a single turn, a piece of his coral armour chips off, reducing his AC by 1. This reduction is cumulative, but cannot reduce his AC below 11.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Noelani makes two anchor attacks.</p>
+<p><b><i>Anchor.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 17 (2d12 + 4) bludgeoning damage, and the target must succeed on a DC 14 Strength saving throw or be knocked prone. If the creature was already prone, it is instead stunned until the end of its next turn on a failed save.</p>
+<p><b><i>Water Jet (Recharge 6).</i></b> Noelani releases a line of water in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw. On a failure, a target takes 14 (4d6) bludgeoning damage and, if it is Medium or smaller, is pushed up to 10 feet away from Noelani and knocked prone. On a success, a target takes half as much damage and is not pushed or knocked prone.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Captain Laekces</h4>
+<p class="t">Large humanoid (sea elf, changed), lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (breastplate)</p>
+<p class="keep"><span class="k">Hit Points</span> 120 (16d10 + 32)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 50 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>17 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +5, Con +6, Int +5, Wis +4</p>
+<p class="keep"><span class="k">Skills</span> Intimidation +6, Perception +7</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 17</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Sahuagin</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Blood Frenzy.</i></b> Laekces has advantage on melee attack rolls against any creature that does not have all its hit points.</p>
+<p class="keep"><b><i>Amphibious.</i></b> Laekces can breathe air and water.</p>
+<p class="keep"><b><i>Shark Master.</i></b> Laekces can command any shark within 120 feet of him, using a limited telepathy.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Laekces makes three attacks: one with his bite, one with his claws and one with his trident.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d4 + 4) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) slashing damage.</p>
+<p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack.</p>
+</div>
+
+<p class="keep"><strong>Ghul Cyraenan</strong>, <strong>Laekces</strong>'s second, and the most changed of the Royal Guard use the <strong>sahuagin baron</strong> stat block.</p></div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>The Idol of the Old Voice</h4>
+<p class="t">Tiny object</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17</p>
+<p class="keep"><span class="k">Hit Points</span> 60</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<div class="tr"></div>
+<p><b><i>Unbreakable Here.</i></b> At 0 hit points the idol cracks, but it mends in 1 minute. Only Drozev's altar stone, under the coral altar, can break it for good. A creature must carry the idol there (DC 15 Strength (Athletics) check) and smash it down as an action.</p>
+<p class="keep"><b><i>Grip of the Voice.</i></b> A creature that holds the idol makes a DC 15 Wisdom saving throw at the start of each of its turns. On a failure, Leomaris chooses its action for that turn.</p>
+<p class="keep"><b><i>Drozev's Tears.</i></b> A creature can use an action to throw a vial of Drozev's Tears at the idol. The idol cannot use a lair action on the next round.</p>
+<h5>Lair Actions</h5>
+<p class="keep">On initiative count 20 (losing initiative ties), the idol takes one lair action. It cannot use the same one two rounds in a row.</p>
+<p class="keep"><b><i>Tentacles.</i></b> Tentacles reach out of the portal. One creature within 30 feet of the portal must succeed on a DC 15 Strength saving throw or be pulled 20 feet toward the portal and restrained until the end of its next turn.</p>
+<p class="keep"><b><i>Pulse.</i></b> Each creature that is not an aberration within 30 feet of the idol must make a DC 15 Wisdom saving throw, taking 10 (3d6) psychic damage on a failure, or half as much on a success.</p>
+<p class="keep"><b><i>Renewal.</i></b> One Merrow or priestess in the temple regains 20 hit points.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix B: Magic Items</h2><div class="wide"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p></div><div class="cols"><div class="card">
+<p class="kick">Royal Guard Armoury</p>
+<div class="hk"><h4>Black Coral Harness</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<div class="tr"></div>
+<ul>
+<li>This harness of black coral plates is the uniform of the Royal Guard.</li>
+<li>While you wear it, the wards of the Temple of Drozev let you pass unharmed.</li>
+<li>You have advantage on checks to pass as one of the Royal Guard.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">College of Arcanists</p>
+<div class="hk"><h4>Drozev's Tears</h4>
+<p class="t">Potion, uncommon</p></div>
+<div class="tr"></div>
+<ul>
+<li>This vial holds holy water that the old priests of Drozev blessed.</li>
+<li>As an action, you throw it at the Idol of the Old Voice. The idol cannot use a lair action on the next round.</li>
+<li>If you drink it, you have advantage on saving throws against Whispers of Madness for 1 minute.</li>
+<li>Poured on a creature that is part way through the change into a Merrow, it stops the change.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Gift of Captain Kelde</p>
+<div class="hk"><h4>Pearl of the Clear Tide</h4>
+<p class="t">Wondrous item, rare</p></div>
+<div class="tr"></div>
+<ul>
+<li>As an action, you hold this pearl to your eye. For 10 minutes, you see through illusions and shape changes within 60 feet of you, and you see the true form of each creature there.</li>
+<li>Once used, the pearl cannot be used again until the next dawn.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Captain Laekces</p>
+<div class="hk"><h4>Amphibious Armor</h4>
+<p class="t">Armor (light, medium, or heavy), rare (requires attunement)</p></div>
+<img class="art clear" src="img/items/armor.jpg" alt="Amphibious Armor" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>You have a +1 bonus to AC while wearing this armor and you have a swimming speed of 40 feet. While wearing this armor underwater, it will automatically create a magical air pocket around your head, allowing you to breathe normally. The air pocket exists until the armor is removed or you are no longer underwater.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Baron Ligurian</p>
+<div class="hk"><h4>Compass of Seeking</h4>
+<p class="t">Wondrous item, rare</p></div>
+<img class="art clear" src="img/items/compass.jpg" alt="Compass of Seeking" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This compass has 5 charges. While holding it, you can use an action and expend 1 charge to cast the <i>locate object</i> spell from it. The compass regains 1d4+1 expended charges daily at dawn.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Temple Cellars</p>
+<div class="hk"><h4>Anchor of Transference</h4>
+<p class="t">Wondrous item, very rare</p></div>
+<img class="art clear" src="img/items/anchor.jpg" alt="Anchor of Transference" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This metal anchor measures about 3 feet tall and 2 feet wide. While touching the anchor, you can use an action to speak its command word and change its weight. The anchor can be transformed to weight as little as 1 pound, as much as 10,000 pounds, or any weight in between. A creature may use an action to move the anchor if it weighs 1,000 pounds or more, with a successful DC 23 Strength check moving the anchor 10 feet. The DC of the Strength check increases by one for each additional 1,000 of weight, up to a DC of 32 to move a 10,000 pound anchor. The weight of the anchor can be modified in this way twice a day, with the charges restored daily at dawn.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">King Leomaris</p>
+<div class="hk"><h4>Cloak of the Kraken</h4>
+<p class="t">Wondrous item, legendary (requires attunement)</p></div>
+<img class="art clear" src="img/items/cloak.jpg" alt="Cloak of the Kraken" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>While wearing this cloak, you may use an action to make a Tentacle Attack. A tentacle sprouts from the cloak, does damage, and has a chance to grapple the target if you choose to. Tentacle Attack can only be used once per long rest.</li>
+<li><b>Tentacle Attack.</b> <i>Melee Weapon Attack:</i> +6 to hit, reach 30 ft., one target. <i>Hit:</i> 3d6 bludgeoning damage.</li>
+<li><b>Grapple.</b> Target makes a DC 13 Strength (Athletics) or Dexterity (Acrobatics) check. If the target fails, it becomes grappled and restrained.</li>
+</ul>
+</div></div></section>
+<section id="appendix-c-mission-maps"><div class="rule" aria-hidden="true"></div><h2><span class="num">12</span> Appendix C: Mission Maps</h2><div class="wide"><p class="dc">These maps cover the missions that take the party into the king's buildings. Each map uses the area codes in the mission text. On the palace and cellar maps each square is 5 feet. On the barracks map each square is 10 feet.</p></div><div class="cols"><h4 class="area tt">The Royal Palace</h4><div class="span">
+</div></div><figure><img src="img/map-palace.jpg" alt="The Royal Palace, ground floor. Areas P1 to P18, for &quot;Search the Palace&quot;." loading="lazy"><figcaption>The Royal Palace, ground floor. Areas P1 to P18, for &quot;Search the Palace&quot;.</figcaption></figure><div class="cols">
+<h4 class="area tt">The Royal Barracks</h4><div class="span">
+</div></div><figure><img src="img/map-barracks.jpg" alt="The Royal Barracks (3) and the Armoury (24). Areas B1 to B7, for &quot;Steal the Uniforms&quot; and &quot;Rescue the Queen&quot;." loading="lazy"><figcaption>The Royal Barracks (3) and the Armoury (24). Areas B1 to B7, for &quot;Steal the Uniforms&quot; and &quot;Rescue the Queen&quot;.</figcaption></figure><div class="cols">
+<h4 class="area tt">The Temple Cellars</h4><div class="span">
+</div></div><figure><img src="img/map-cellars.jpg" alt="The cellars of the Temple of Drozev (7). Areas 1 and 2, for the coup." loading="lazy"><figcaption>The cellars of the Temple of Drozev (7). Areas 1 and 2, for the coup.</figcaption></figure></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../lambent/index.html"><small>‹ Previous</small><span>The Lambent Delirium</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../jaw/index.html"><small>Next ›</small><span>Prisoners of the Jaw</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

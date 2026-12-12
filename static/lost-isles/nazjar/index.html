@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Of Thieves and Undead · The Lost Isles</title><meta name="claude:search" content="A D&amp;D 5e adventure for six 9th-level characters, set in the city of Nazjar during the Festival of Souls. Thieves, undead rituals in graveyards, a sewer black market and a vault under the palace. Styled like a parchment sourcebook with maps, portraits, stat blocks and item cards.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>Of Thieves and Undead</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html" selected>Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../jaw/index.html" title="Prisoners of the Jaw">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../lu-golu-shrine/index.html" title="Hidden Shrine of Lu&#x27;Golu"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Of Thieves and Undead</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 9th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#nazjar"><span>Nazjar</span></a></li><li><a href="#people-of-the-plot"><span>People of the Plot</span></a></li><li><a href="#thieves-and-knights"><span>Thieves and Knights</span></a></li><li><a href="#rituals-at-the-graveyards"><span>Rituals at the Graveyards</span></a></li><li><a href="#the-festival-of-souls"><span>The Festival of Souls</span></a></li><li><a href="#mhogdd-dhri-s-husk"><span>Mhogdd&#x27;dhri&#x27;s Husk</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 9th level, and they reach 10th level at its end. It follows <em>Prisoners of the Jaw</em>. The characters come to Nazjar, the largest city in the Lost Isles, a few days before the Festival of Souls. There the past of one of them catches up with him. <strong>Vesh Maganti</strong>, the thief who led <strong>Pascual</strong> into a failed necromantic ritual years ago, is in the city. He has a necromancer, an army of the dead, and a plan for the festival weekend. He also carries a piece of the Soul of Mhogdd'dhri inside him, and under the old Imperial Palace a huge body of bone waits for that Soul, strung with the blue Chain of Maedhrosaer.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Raven Consorts</h3>
+<p><strong>Vesh Maganti</strong>, leader of the Ravens Consorts, a thieves guild blessed with minor magic from their deity the Raven Queen, has a new source of power and intends to bring it down upon Nazjar to enslave the populace and make easy pickings for his gang.</p>
+<p>The Raven Queen is Ileand, Goddess of Dance, Death and Desire. Years ago, in a far city, the leaders of the Raven Consorts tried a necromantic summoning. They talked a young member with a gift for minor magic into helping them. That young member was <strong>Pascual</strong>. The ritual failed and the abomination they summoned was let loose. It killed everyone who had a part in the ritual, except <strong>Pascual</strong>, who hid, and <strong>Vesh</strong>, who ran. Then the Knights of Ileand came and destroyed the thing. <strong>Pascual</strong> was banished from the guild and fled. The Knights told him that the essence of undeath lingered on him.</p>
+<p><strong>Vesh</strong> escaped the purge by the Knights of Ileand, in which <strong>Pascual</strong> was involved, before fleeing. He came to Nazjar with what was left of his gang. The Knights of Ileand have tracked <strong>Vesh</strong> and his gang here but have lost the trail.</p>
+</div><div class="sub"><h3>What Vesh Tells His Gang</h3>
+<p><strong>Vesh</strong> intends to unleash an undead plague on the City during the weekend of the Festival of Souls. He finds it suitably apt. He has hired a necromancer, <strong>Chanoth Naxxremis</strong>. She has been smuggling ambulant corpses into the cellars of the palace, to supplement the corpses raised from the plague pits and cemeteries within the walls, ready to unleash them on an unsuspecting populace.</p>
+<p class="keep">He is ostensibly doing this to allow his gang to raid the trade houses and merchants guild plus a few other choice locations for wealth. However, <strong>Vesh</strong> has a secret weapon, which he tells to nobody.</p>
+</div><div class="sub"><h3>The Soul in Vesh</h3>
+<p class="keep">When the Soul of Mhogdd'dhri broke free of the God Egg at Khuragzir, it fled north and broke apart. Pieces of it slipped into the minds of powerful people across the isles. One piece found <strong>Vesh</strong>.</p>
+<p>He's been possessed by a fragment of the Soul of Mhogdd'dhri, that escaped from Khuragzir, and is using the power of the Soul to bring down the mist that causes the Shrivelling Plague. The Shrivelled created by the plague worship the Old Voice, Mhogdd'dhri, and seek to bring about his resurrection. Sending it out to infect the townsfolk during the Festival will sow further chaos and terror.</p>
+<p class="keep">The Soul also gave <strong>Vesh</strong> a gift. His rapier is a second Fragment of the Old Voice: a thin glass bottle that holds a sliver of the Soul, which pours out and takes the shape of a blade.</p>
+</div><div class="sub"><h3>The Vault and the Husk</h3>
+<p>The last emperors of Seshaan were the secret wardens of a Chain of Maedhrosaer. In a vault deep under the Imperial Palace, they laid the blue Chain inside a warding circle cut into the rock. No creature that the Old Voice has touched can cross the circle while its four seal stones stand. This duty is why the emperors hid from their people. When the last of the line died out in secrecy, the secret of the vault died with him.</p>
+<p>The Soul led <strong>Vesh</strong> to the vault. He cannot cross the circle, so he hired a necromancer who could. <strong>Chanoth Naxxremis</strong> has built a Husk of the Abyss inside the circle: a huge frame of bone, sewn from a hundred bodies and bound in an arcane circle of her own, with the blue Chain strung through its ribs. <strong>Chanoth</strong> thinks that the rituals in the city's graveyards will raise the dead for <strong>Vesh</strong>'s raids and also give the Husk its power. She does not know that the Husk is meant for the Soul.</p>
+<p class="keep">On the last night of the festival, <strong>Vesh</strong> means to have the seal stones broken. Then the fragment of the Soul will leave his body and take the Husk. The Soul will have a body that can fight, and a Chain to carry away.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="dc">Upcoming is Nazjar's Festival of Souls, a holiday for the dead. <strong>Pascual</strong>'s first few days in Nazjar, he is tracked down by the guild leader he fled from. He gets a choice: join the Knights to stop the leader, or aid the leader to start his necromantic crusade again.</p>
+<div class="sub"><h3>Running the Adventure</h3>
+<p class="keep">The adventure runs over about a week of game time. It has five parts.</p>
+<ol>
+<li><strong>Arrival.</strong> The characters reach Nazjar. They can sell their loot, look for the city's artifact scholars, and hear about the festival.</li>
+<li><strong>The hook and the counter offer.</strong> <strong>Katia Creighton</strong> finds <strong>Pascual</strong> and gives him a guiding coin from <strong>Vesh</strong>. The next day, the Knights of Ileand find him too. The meeting with <strong>Vesh</strong> at the River Palace follows.</li>
+<li><strong>Rituals at the graveyards.</strong> Over two nights, <strong>Chanoth</strong> works her rituals in four graveyards and at the plague pits. The characters protect her or help the Knights stop her.</li>
+<li><strong>The Festival of Souls.</strong> During the parade, the gang places five foci that bring down the Shrivelling mist. On the second night, the dead rise and the gang raids the rich. The characters place the foci or help the Knights destroy them.</li>
+<li><strong>Mhogdd'dhri's Husk.</strong> The characters chase <strong>Vesh</strong> through the catacombs under the Imperial Palace and confront him in the vault. They must keep the Husk from being freed. If they fail, they must defeat it when the fragment of the Soul that infected <strong>Vesh</strong> violently departs his body and inhabits the Husk.</li>
+</ol>
+<p class="keep"><strong>Levels.</strong> The characters are 9th level for most of the adventure. They reach 10th level before they go down into the catacombs.</p>
+</div><div class="sub"><h3>Two Paths</h3>
+<p>Parts 3 and 4 each have two versions: one for a party that helps <strong>Vesh</strong> and one for a party that helps the Knights. A party can also change sides partway through. Both paths end in the vault, and both end on the same side. A party that helps <strong>Vesh</strong> learns on the second night that he has made them his scapegoats. To clear their names, they must join the Knights and stop the Husk from waking.</p>
+</div></div><div class="tw"><table class="stack">
+<thead><tr><th>Part</th><th>With Vesh</th><th>With the Knights</th></tr></thead>
+<tbody>
+<tr><td>Rituals at the graveyards</td><td>Protect the Necromancer while she prepares the rituals at the cemeteries within Nazjar</td><td>Help the Knights disable the rituals</td></tr>
+<tr><td>Festival foci</td><td>Place the foci around the city to release the shrivelling plague</td><td>Help the Knights destroy the foci</td></tr>
+<tr><td>The second night</td><td>Join the raids. <b>Vesh</b> sets the party up as scapegoats.</td><td>Hold the streets against the risen dead and the gang</td></tr>
+<tr><td>The vault</td><td><b>Vesh</b> takes the party down to break the seals, then turns on them</td><td>The Knights hold the palace; the party chases <b>Vesh</b> into the catacombs</td></tr>
+</tbody></table></div><div class="cols">
+
+<p><strong>Vesh's real plan for Pascual.</strong> <strong>Vesh</strong> has had an agent watching <strong>Pascual</strong> since he was given the coin, so he knows about his meeting with the Knights and can imagine that they tried to recruit him. However, he will not say anything and will actively try to recruit <strong>Pascual</strong> into his scheme, intending to set him up as a scapegoat. Through the Soul, <strong>Vesh</strong> also knows that <strong>Pascual</strong> carries the purple Chain of Maedhrosaer. He wants it.</p>
+<p class="keep"><strong>If Pascual is not in the party.</strong> <strong>Katia</strong> brings the coin to whichever character wears a Chain. <strong>Vesh</strong> says he is an old friend of someone the character knew, and he makes the same offer.</p>
+<div class="sub"><h3>The Festival Tracker</h3>
+<p class="keep">Keep two counts as the adventure runs. They set how bad the second night of the festival is.</p>
+<ul>
+<li><strong>Rituals.</strong> Count the rituals that <strong>Chanoth</strong> completes (0 to 5). Each one brews the Shrivelling miasma under that graveyard, and raises a horde of the dead in that part of the city on the second night.</li>
+<li><strong>Foci.</strong> Count the foci still active when the parade ends (0 to 5). Each one draws the miasma up from the graveyards and fills a district with it. With no completed rituals, the foci have nothing to draw, and no miasma falls.</li>
+</ul>
+<div class="side"><h5>Chains Taken at the Jaw</h5><p class="keep">If <b>Skarrga</b> escaped from the Pirate Kings Spire with any of the party's Chains, the Merrow brought them to <b>Vesh</b>. They lie in a locked chest on the sloop in his hideout. The Soul means to carry them to the Well of the Abyss once it has a body.</p></div></div></div></section>
+<section id="nazjar"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Nazjar</h2><div class="wide"><p class="dc">A bustling trade city of ninety-six thousand souls, Nazjar is the largest city in the Lost Isles and is the Capital City State of the Isles of Seshaan. Seshaan used to be run by a reclusive emperor. When the last of his line died out in secrecy, his bureaucracy continued running his empire and eventually quietly transitioned to a Hegemony run by a Council of Elder Statesmen, elected from within the bureaucracy. Since there is now no Imperial imperative to expand the empire, the Nazjar military and navy have become largely ceremonial and are a fraction of their previous numbers. Its people are mainly Humans, Dwarves and Elves.</p>
+<div class="split"><div>
+<p class="st">Arriving in Nazjar</p>
+<p class="keep">Most ships from the Lusting Sea come in past the lighthouse of the Dock Watch and tie up along the long curve of the Docks. Newcomers from the rest of the island come in by road to Travellers Square.</p>
+<blockquote class="read"><p>The river runs wide and brown into the bay, and the city climbs both its banks. Walls ring it like the growth rings of a tree, one inside the next, and every ring is crowded with roofs. On a hill above the docks the Imperial Palace stands clean and shuttered, its flags flying for an emperor nobody has seen in living memory. Upriver, on a crag over the water, a second palace stands black and broken against the sky.</p>
+<p class="keep">Everywhere, people are hanging lanterns. Paper skulls and painted crows swing from every eave, and the smell of baking bread and burning sweet-herbs drifts across the water. Someone on the quay is already singing.</p></blockquote>
+<p class="keep"><b>The festival is coming.</b> Everyone in the city talks about the Festival of Souls at the weekend. Inns are full and prices are high. A room costs twice the usual price.</p>
+<p class="keep"><b>Selling loot.</b> The Dock Market (24), the Betoces Market (9) and the Trade Hall (16) buy almost anything. The Betoces Market sells common and uncommon magic items, and spell components up to 500 gp.</p>
+</div>
+<figure class="side"><img src="img/night-city.jpg" alt="Nazjar by night" loading="lazy"><figcaption>Nazjar by night</figcaption></figure>
+</div>
+
+</div><figure><img src="img/nazjar.jpg" alt="Nazjar points of interest" loading="lazy"><figcaption>Nazjar points of interest</figcaption></figure><div class="cols"><div class="sub"><h3>Nazjar Key</h3>
+<p class="keep">The numbers match the map above. The full key, the districts and the city's temples are in the Gazetteer: <a href="../nazjar-city/index.html">Nazjar, Capital of Seshaan</a>.</p>
+<ol>
+<li>Temple of Moskev</li>
+<li>Square of Circles</li>
+<li>Temple of Syval</li>
+<li>River Guard</li>
+<li>Cattle and Horse Market</li>
+<li>Military Parade Ground</li>
+<li>River Palace</li>
+<li>Merchant Guildhall</li>
+<li>Betoces Market</li>
+<li>Temple of Betoces</li>
+<li>Manufactories</li>
+<li>Craftsmens Market</li>
+<li>Temple of Orairoal</li>
+<li>Civic Hall</li>
+<li>Grand Theatre</li>
+<li>Trade Hall</li>
+<li>Courts</li>
+<li>Imperial Stables</li>
+<li>Hippodrome</li>
+<li>Travellers Square and Market</li>
+<li>Farm Market</li>
+<li>Gaol</li>
+<li>Imperial Palace</li>
+<li>Dock Market</li>
+<li>Dock Watch and Harbour Master</li>
+</ol>
+</div><div class="sub"><h3>Law and Order</h3>
+<p class="keep">The Council of Elder Statesmen meets in the Civic Hall (14). It is slow, careful and proud. It does not like trouble, and it likes trouble in festival week least of all.</p>
+<p>The city watch walks the streets in pairs (<strong>veterans</strong>). The army and the River Guard are small and mostly for show, but they can turn out a few hundred soldiers in an emergency. Temple guards (<strong>janissaries</strong>) keep the great temples, and the masked janissaries of the Temple of Moskev are the best fighters in the city.</p>
+<p class="keep">The Knights of Ileand, the Raven Queen's order of clerics and peacekeepers, have no authority in Nazjar. The Council lets them stay as guests of the Temple of Betoces, as long as they keep the peace.</p>
+</div><div class="sub"><h3>The Artifact Scholars</h3>
+<p><strong>Magister Orsolan Vey</strong> keeps the Imperial Archive in the cellars of the Civic Hall (14). He is a thin, grey, careful man, the best reader of old scripts in Seshaan. If the characters show him shards of the God Egg, he reads them for 250 gp and a week's study, or in one night for 500 gp.</p>
+<p>He confirms what the characters may already know: whoever holds the Heart and the six Chains of Maedhrosaer controls the titan. Then he stops and looks again. One rune on the shards also appears on the oldest imperial seals in his archive, a chain in a circle. "The emperors' own mark. I never knew what it meant." The old records say the emperors kept "the Warden's trust" in "the deep room under the hill". <strong>Vey</strong> does not know where that room is.</p>
+<h4 class="area tt">Rumours</h4><div class="span">
+<p class="keep">Roll on the table, or pick one, when the characters ask around.</p>
+</div></div></div><div class="tw"><div class="tw"><table class="stack">
+<thead><tr><th>d8</th><th>Rumour</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>"Graves have been dug up in the plague pits. Not robbed. Emptied." (True. Chanoth took the bodies.)</td></tr>
+<tr><td>2</td><td>"There are knights in black and white at the Temple of Betoces, asking about a half-elf with a rapier." (True.)</td></tr>
+<tr><td>3</td><td>"The emperor is not dead. He walks the catacombs under the palace." (False, but the catacombs are real.)</td></tr>
+<tr><td>4</td><td>"Lights in the River Palace at night. Ghosts, or smugglers." (Smugglers. It is Vesh's hideout.)</td></tr>
+<tr><td>5</td><td>"A fog came down on a farm village up the coast last spring. Nobody goes there now." (True. Vesh tested the mist there.)</td></tr>
+<tr><td>6</td><td>"The Council has paid for the biggest parade in fifty years." (True.)</td></tr>
+<tr><td>7</td><td>"The thieves of the Shanty have new money. Somebody is hiring." (True. Vesh is.)</td></tr>
+<tr><td>8</td><td>"There is a market in the sewers under the Docks where you can buy anything." (True. See the Sewer Pipe Black Market.)</td></tr>
+</tbody></table></div><div class="cols"></div></div></section>
+<section id="people-of-the-plot"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> People of the Plot</h2><div class="cols"><div class="span"><p class="dc">Two bands of about two dozen each fight over Nazjar this week: a guild of thieves and an order of knights. Both serve Ileand, the Raven Queen, and each thinks the other a disgrace to her. Their stat blocks are in Appendix A.</p></div>
+
+<div class="npcgrid"><div class="gt">The Raven Consorts</div>
+<div class="npc"><img src="img/p-vesh.jpg" alt="Vesh Maganti" loading="lazy"><div><div class="hk"><h4>Vesh Maganti</h4><p class="keep">Half Elf Rogue/Warlock. He is the archetypal dashing rogue. A blond tousled half elf armed with a glib remark and a needle sharp rapier. But his eyes mark him as haunted. Deep sunk and dark his humour never reaches them. Something burdens him terribly.</p></div></div></div>
+<div class="npc"><img src="img/p-katia.jpg" alt="Katia Creighton" loading="lazy"><div><div class="hk"><h4>Katia Creighton</h4><p>Human Rogue. <b>Vesh</b>’s right hand woman and co-conspirator, she is an excellent sneak thief. She is vicious and mocking and seductive. Her scarred face and uncaring demeanour are signs of a hard life and she is very willing to kill and steal her way to what she wants.</p></div></div></div>
+<div class="npc"><img src="img/p-rumlar.jpg" alt="Rumlar Sharpe" loading="lazy"><div><div class="hk"><h4>Rumlar Sharpe</h4><p class="keep">A Tiefling rogue, assassin and knife man. He has a casual disregard for life and a sharp eye for coin.</p></div></div></div>
+<div class="npc"><img src="img/p-chanoth.jpg" alt="Chanoth Naxxremis" loading="lazy"><div><div class="hk"><h4>Chanoth Naxxremis</h4><p class="keep">The Necromancer. She is so young for a Necromancer. But looks are deceiving. Bathing in virgin’s blood does wonders for the skin.</p></div></div></div>
+<div class="npc noimg full"><div><div class="hk"><h4>The Gang</h4><p class="keep">About twenty thieves (<b>Raven Consorts</b>) and some hired help from the Shanty. They are loyal to <b>Vesh</b>'s money, not to <b>Vesh</b>. None of them knows about the Soul or the Husk.</p></div></div></div>
+</div>
+
+<div class="npcgrid"><div class="gt">The Knights of Ileand</div>
+<div class="npc"><img src="img/p-ymanya.jpg" alt="Ymanya the Crow" loading="lazy"><div><div class="hk"><h4>Ymanya the Crow</h4><p class="keep">Knight Commander, and impossibly tall. She led the purge of the Raven Consorts years ago and remembers <b>Pascual</b> as the one that got away. She is hard, dry and fair. She wants <b>Vesh</b>, and she will use <b>Pascual</b> to get him.</p></div></div></div>
+<div class="npc"><img src="img/p-idemay.jpg" alt="Idemay the Hawk" loading="lazy"><div><div class="hk"><h4>Idemay the Hawk</h4><p class="keep">Hooded, masked and silent. The order's scout and tracker. Idemay found the gang's trail as far as Nazjar and lost it in the Shanty, and takes that as a personal insult.</p></div></div></div>
+<div class="npc"><img src="img/p-lambard.jpg" alt="Lambard the Hound" loading="lazy"><div><div class="hk"><h4>Lambard the Hound</h4><p class="keep">A big, cheerful knight with a raven on his shoulder and a skull on his pauldron. He likes a drink and a fight and does not trust <b>Pascual</b> at all.</p></div></div></div>
+<div class="npc"><img src="img/p-hernais.jpg" alt="Hernais the Bear" loading="lazy"><div><div class="hk"><h4>Hernais the Bear</h4><p class="keep">The oldest of the knights, in a fur collar and a tattered red cloak. Hernais says little and is the order's best hand at laying the dead to rest.</p></div></div></div>
+<div class="npc"><img src="img/p-knight.jpg" alt="Knight of Ileand" loading="lazy"><div><div class="hk"><h4>The Knights</h4><p>The Knights of Ileand are the Raven Queen's religious order: her clerics and her peacekeepers. They bury the dead, guard the graves, and hunt those who raise them. Twenty more knights in black mail and winged helms (<b>Knights of Ileand</b>) serve under <b>Ymanya</b>. They lodge at the Temple of Betoces (10).</p></div></div></div>
+</div></div></section>
+<section id="thieves-and-knights"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Thieves and Knights</h2><div class="cols"><p class="keep">This part starts on the characters' third night in Nazjar and ends with the meeting at the River Palace the next evening.</p>
+<div class="sub"><h3>The Hook</h3>
+<blockquote class="read">
+<p class="keep">You’ve had an itch between your shoulderblades for the best part of two days.</p>
+<p class="keep">Someone is watching you.</p>
+<p class="keep">A day later, at a dive bar in the shabby part of town, a stranger sits down across from you at your small table without invitation.</p>
+<p>“Pascual!” she says jovially, the savage scar down her right cheek crinkling when she smiles, “Been a long time! Nice to see you on the right side of the iron, after that little incident with the Knights!” She leans a little closer. “Vesh wants to see you. He’s got a proposition. A way for you to… redeem yourself.” She slides a shiny blank coin across the table to you. “You know the way.” And then she is gone. Her dark cloaked form vanishing into the late night crowd.</p>
+</blockquote>
+<p class="keep">The stranger is <strong>Katia Creighton</strong>. The coin is a magical guidance device. It will darken when the character is heading towards the meeting (see the Raven Coin in Appendix B).</p>
+<p><strong>Following Katia.</strong> A character who follows her must succeed on a DC 18 Wisdom (Perception) check to keep her in sight in the crowd. If the character keeps up, <strong>Katia</strong> turns into a dark alley, raises her hood, and is gone in a flutter of black wings. Only a few crow feathers are left on the cobbles.</p>
+<p><strong>The watcher.</strong> A thief of the gang (<strong>Raven Consort</strong>) has watched the characters since they landed. A character who succeeds on a DC 16 Wisdom (Perception) check spots a hooded figure on the rooftops. If caught, the thief says only that "the boss wants to know who his old friend runs with".</p>
+</div><div class="sub"><h3>The Counter Offer</h3>
+<blockquote class="read">
+<p class="keep">Strolling down a main thoroughfare the following day, a heavy hand falls on your shoulder.</p>
+<p class="keep">“Well, well, well. If it isn't my favourite ‘one that got away’. Little far from our last get together, aren’t you? Got family in the area?”</p>
+<p class="keep">Turning to give them a piece of your mind, you come face to face with the burnished ebony emblem on the breastplate of the impossibly tall Ymanya the Crow - Knight Commander of the Knights of Ileand.</p>
+</blockquote>
+<p><strong>Ymanya</strong> has three knights with her: <strong>Idemay</strong>, <strong>Lambard</strong> and <strong>Hernais</strong>. The Knights of Ileand have tracked <strong>Vesh</strong> and his gang here but have lost the trail. They will initially think <strong>Pascual</strong> is here with <strong>Vesh</strong> and will lean on him heavily. If they find out he has the guiding coin, they will seek to recruit him as a double agent. They will tell him to go to the meeting with <strong>Vesh</strong> as he has been asked, to find out what the gang is planning and to report back.</p>
+<p><strong>What the Knights offer.</strong> <strong>Ymanya</strong> offers what <strong>Pascual</strong> wanted when he fled: a clean name with the Raven Queen's own order. If he helps them take <strong>Vesh</strong>, she will say before Ileand's altar that the debt from the old ritual is paid. To the rest of the party she offers 1,000 gp from the order's purse, and the thanks of the Temple of Betoces.</p>
+<p><strong>What the Knights know.</strong> <strong>Vesh</strong> has a necromancer with him. Somebody has emptied graves in the plague pits. The gang hides somewhere in the city, but <strong>Idemay</strong> lost the trail in the Shanty. They do not know about the Soul, the Husk or the vault.</p>
+<p><strong>If the characters refuse.</strong> <strong>Ymanya</strong> does not force them. She tells <strong>Pascual</strong> that the knights lodge at the Temple of Betoces, and that the door is open until the festival ends. After that, she says, "I will treat you as one of his."</p>
+</div><div class="sub"><h3>The Meeting with Vesh</h3>
+<blockquote class="read">
+<p class="keep">The coin continues to darken, the closer you get to the River Palace. High on a promontory, overlooking the city on both sides of the river, the abandoned mansion broods in dilapidated magnificence in the twilight.</p>
+<p>Passing through the rusted iron gates, you see a twisted thorny waste of a garden, long neglected, through which the rutted, muddy drive winds toward a grey cliff of crumbling stonework pocked with the eyeless sockets of smashed windows and a yawning maw of a doorway.</p>
+<p class="keep">As you near the entrance a shadow separates from the darkness inside the door and a hand pushes the hood of a dark cloak back to reveal the woman with the scarred face.</p>
+<p class="keep">“Welcome to the palace” she says with a sarcastic bow, before turning and heading into the dark interior</p>
+</blockquote>
+</div></div><figure><img src="img/river-palace.jpg" alt="The River Palace" loading="lazy"><figcaption>The River Palace</figcaption></figure><div class="cols">
+<p class="keep"><strong>Vesh</strong> expects the whole party, not only <strong>Pascual</strong>. Assuming they follow <strong>Katia</strong>:</p>
+<blockquote class="read">
+<p class="keep">Leading you through decaying halls and derelict rooms, once alive with finery and wealth, she moves further into the depths of the mansion. Through to the servants passages, down narrow stairs and finally to a large door in a vaulted cellar corridor.</p>
+<p class="keep">Through the door, a huge buttressed cellar spreads out before you. At the far end, light glimmers on a large pool of water facing a huge double door. A small single masted sloop bobs gently on the swell.</p>
+<p>You count 15 other folk in the room besides your guide. A few recline on bedrolls lined up along one wall, two stand warming their hands by a small stove that smokes fitfully, some work at a small forge or train at a straw archery target at the far end of the room. One hunched figure in black robes levitates 4 feet off the floor above a magic circle inscribed on the stone, studying a skull tome. And the last few cluster round a number of tables laden with kit and papers.</p>
+<p class="keep">A fair haired half elf lounges with his feet up on one of the tables, smoking a pipe. He seems to be lecturing the rest gathered round him. At your entrance, his face lights up in a smile and he bounds to his feet.</p>
+</blockquote>
+<p class="keep">This was the old covered river dock for the palace. <strong>Vesh</strong> has adopted it as his hideout. He greets <strong>Pascual</strong> like a lost brother and the rest of the party like honoured guests. He offers wine, and he does not mention the Knights.</p>
+<p><strong>What Vesh offers.</strong> <strong>Vesh</strong> tells <strong>Pascual</strong> that the old ritual was a mistake by greedy men, now dead. Now he has a better plan and a necromancer who knows her work. He offers <strong>Pascual</strong> a full share and a place at his right hand, and the party a fifth of everything the gang takes on the festival's second night. He says that will be tens of thousands of gold pieces.</p>
+<p class="keep">He also asks, lightly, about "that pretty belt" that <strong>Pascual</strong> wears. A character who succeeds on a DC 17 Wisdom (Insight) check sees that the question is not light at all.</p>
+<p class="keep"><strong>The gifts.</strong> Then <strong>Vesh</strong> shows off.</p>
+<blockquote class="read">
+<p class="keep">“Come and look at my party gifts for the populace! Come Chanoth! Let’s show our friends the gang!”</p>
+<p>Snatching a lantern, Vesh, trailed by the sullen girl in black, leads you out of the dock and deeper under the palace to a long abandoned vaulted store. In the gloom, shuffling and swaying in long, long rows that are lost in the darkness beyond the lantern’s reach, stand hundreds of undead creatures.</p>
+<p class="keep">“Aren’t they beautiful! All ready to join the party at the Festival of Souls this weekend! A glorious distraction from our raids on some of the wealthiest nobles, temples, trade houses and merchant’s guilds.”</p>
+<p class="keep">“These are just the imports. You will help Chanoth with her rituals at the temple graveyards and the plague pits to raise more of their ilk! What a Festival to remember this shall be!”</p>
+</blockquote>
+<p><strong>What Vesh does not say.</strong> <strong>Vesh</strong> says nothing about the plague, the foci, the Husk or the vault. If asked why he chose Nazjar, he says, "The richest city in the isles, and the worst guarded. Why not?" A character who succeeds on a DC 20 Wisdom (Insight) check sees that something else drives him. For a moment his eyes go black from edge to edge, like a deep-sea fish.</p>
+<div class="side"><h5>The Mark of the Deep</h5><p class="keep">A character with the Mark of the Deep hears the Old Voice clearly in <b>Vesh</b>'s presence: a slow, wet whisper under his bright talk. It says, "Bring me the Chain." The character also feels the same pull, faint and far below the city, toward the south bank.</p></div>
+
+<h4 class="area tt">The River Palace Dock</h4><div class="span">
+</div></div><figure><img src="img/hideout.jpg" alt="The River Palace Dock" loading="lazy"><figcaption>The River Palace Dock</figcaption></figure><div class="cols">
+<div class="span"><p class="keep">The covered dock under the River Palace is 185 feet long and 65 feet wide, under a vaulted roof 30 feet high. A passage at its east end runs north to the servants' stair and south, down a long ramp, to the Old Cisterns.</p></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">D1. River Pool</h4>
+<p>The west end of the dock is a pool 50 feet across, open to the river through huge double doors. Behind the doors, a short water tunnel runs out under the crag. <strong>Vesh</strong>'s sloop, the <em>Black Feather</em>, is moored here. Its cabin holds the gang's maps of the city and <strong>Vesh</strong>'s locked chest (DC 20 Dexterity check with thieves' tools; <strong>Vesh</strong> has the key).</p>
+</div><div class="sub"><h4 class="area">D2. Landing</h4>
+<p class="keep">A wooden landing stage with five stone steps up to the dock floor. Two of the gang always sit here with crossbows by night.</p>
+</div><div class="sub"><h4 class="area">D3. Chanoth's Circle</h4>
+<p><strong>Chanoth</strong>'s magic circle is cut into the floor, 35 feet across, with a pale crystal at its heart. A <em>detect magic</em> spell shows strong necromancy. A creature other than <strong>Chanoth</strong> that enters the circle takes 10 (3d6) necrotic damage.</p>
+</div><div class="sub"><h4 class="area">D4. The Camp</h4>
+<p class="keep">A stove, a small forge, a weapon rack, two archery targets at the far end, and tables of kit and papers. The papers are lists of houses to rob, written in thieves' cant.</p>
+</div><div class="sub"><h4 class="area">D5. Sleeping Alcoves</h4>
+<p class="keep">Seven alcoves in the north wall, each with a bedroll. These are for the gang's officers. The rest sleep in the cisterns below.</p>
+<p><strong>Who is here.</strong> By day, 1d6 + 4 <strong>Raven Consorts</strong>. At night, <strong>Vesh</strong>, <strong>Katia</strong>, <strong>Rumlar</strong>, <strong>Chanoth</strong> and 15 <strong>Raven Consorts</strong>. A fight here at night is deadly. If the party attacks, <strong>Vesh</strong> and <strong>Chanoth</strong> escape by the sloop or into the cisterns, and the gang fights to cover them.</p>
+</div></div></div><div class="cols"><h4 class="area tt">The Old Cisterns</h4><div class="span">
+</div></div><figure><img src="img/cisterns.jpg" alt="The Old Cisterns" loading="lazy"><figcaption>The Old Cisterns</figcaption></figure><div class="cols">
+<div class="span"><p class="keep">Below the River Palace lie the emperors' old cisterns, where river water was once settled and cleaned for the palace. The gang lives here, and <b>Vesh</b> keeps his gifts for the festival here. The ceilings are 15 feet high, and the walkways are wet brick.</p></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">H1. Canal Landing</h4>
+<p class="keep">A brick walkway beside a slow canal of river water that runs west to the river. A short stair climbs to the upper passage.</p>
+</div><div class="sub"><h4 class="area">H2. Upper Passage</h4>
+<p class="keep">The ramp from the dock comes down here. A <strong>Raven Consort</strong> sits at the door to the inflow cistern with a whistle.</p>
+</div><div class="sub"><h4 class="area">H3. Inflow Cistern</h4>
+<p class="keep">River water pours from a rusted pipe into a deep tank, then runs south in a channel to the Great Cistern. A raised stone walkway runs round the north and east walls, reached by a ladder.</p>
+</div><div class="sub"><h4 class="area">H4. Counting Room</h4>
+<p class="keep">A round table, six chairs, and the gang's tally books. <strong>Rumlar</strong> counts the takings here. A locked box under the table (DC 15 to open) holds 340 gp in mixed coin.</p>
+</div><div class="sub"><h4 class="area">H5. Store Cave</h4>
+<p class="keep">A natural cave stacked with crates and barrels: stolen silks, wine, tools, and forty barrels of lamp oil for the festival.</p>
+</div><div class="sub"><h4 class="area">H6. Bunks</h4>
+<p class="keep">A long cave with bedrolls for the gang. At night, 2d4 <strong>Raven Consorts</strong> sleep here.</p>
+</div><div class="sub"><h4 class="area">H7. Vesh's Room</h4>
+<p>A bed with red silk sheets, a chest of fine clothes, and a writing desk. In the desk is a letter in <strong>Vesh</strong>'s hand that ends: "The old ones built a door that only the clean may open. Then we shall have to bring someone clean." A secret door in the south wall (DC 16 Wisdom (Perception) to find) opens into H8.</p>
+</div><div class="sub"><h4 class="area">H8. Strongroom</h4>
+<p class="keep">The gang's best loot: 2,200 gp in coin and plate, a <em>cloak of elvenkind</em>, and 3 <em>potions of healing</em>.</p>
+</div><div class="sub"><h4 class="area">H9. Great Cistern</h4>
+<p>A hall 60 feet square with nine open tanks of black water. This is the vaulted store that <strong>Vesh</strong> shows the characters. About 300 <strong>zombies</strong> stand in long rows on the walkways between the tanks. <strong>Chanoth</strong>'s magic keeps them still and silent. They do not move until she or <strong>Vesh</strong> gives the word. Raised walkways in the north-west and south-east corners are reached by ladders. A channel runs out through the south door toward the catacombs and the Hall of the Emperors.</p>
+<p><strong>Burning the dead.</strong> A party that sides with the Knights can try to destroy the dead before the festival. The lamp oil in H5 is the key. Oil poured along the walkways and lit burns through the hall in 10 minutes. The zombies wake when the fire reaches them and stagger toward the doors. Each round, 2d6 burning <strong>zombies</strong> reach a door. They take 5 fire damage at the start of each of their turns. If the dead are burned, the second night has 300 fewer dead in the streets, and <strong>Vesh</strong> knows that he has a traitor.</p>
+</div><div class="sub"><h4 class="area">H10. Guard Room</h4>
+<p class="keep">Two <strong>Raven Consorts</strong> watch the west passages by day. A stair runs down the long passage to H11.</p>
+</div><div class="sub"><h4 class="area">H11. Pump Room</h4>
+<p class="keep">Old pump wheels and pipes, long dead. A drain grate in the floor opens into the Hall of the Emperors' outflow far below. Only <strong>Katia</strong> knows that it can be lifted.</p>
+</div></div></div><h4 class="area">After the Meeting</h4><div class="cols">
+<p class="keep">Back in the city, the characters choose a side. <strong>Vesh</strong> gives them a day to think. <strong>Katia</strong> finds them the next evening for their answer, and the first of the graveyard rituals is that night.</p>
+<p class="keep"><strong>With Vesh.</strong> The characters go with <strong>Chanoth</strong> to the graveyards as her guards.</p>
+<p><strong>With the Knights.</strong> The Knights want to know the hideout, the gang's numbers and the ritual sites. <strong>Ymanya</strong> will not storm the cisterns. She has seen too many knights die in cellars. She wants to catch <strong>Chanoth</strong> in the open, at the graveyards, and she wants <strong>Pascual</strong> inside the gang as long as he can stay there.</p>
+<p><strong>Double agents.</strong> A character can stay with the gang and pass word to the Knights. Each night that a character does this, roll a d20. On a 1 to 5, <strong>Rumlar</strong> sees the character meet the Knights and tells <strong>Vesh</strong>. <strong>Vesh</strong> does not let on, but he changes his plans and makes the party his scapegoats on the second night of the festival (see "The Night of Souls").</p></div></section>
+<section id="rituals-at-the-graveyards"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Rituals at the Graveyards</h2><div class="cols"><p class="dc">Four cemeteries and the plague pits must be ritually treated. Each ritual takes 1 hour. <strong>Chanoth</strong> works two nights before the festival: the graveyards of Orairoal, Syval and Moskev on the first night, and the graveyard of Betoces and the plague pits on the second.</p>
+<div class="sub"><h3>How a Ritual Works</h3>
+<p><strong>Chanoth</strong> chalks a circle of names round the oldest graves, sets a black candle at each point of the compass, and reads from her skull tome. As the hour passes, the ground grows cold and the candles burn green. When the hour ends, the circle sinks into the soil and is gone. Nothing rises yet. The dead in that ground will rise on the second night of the festival, at midnight, when the bells ring for the souls.</p>
+<p><strong>The miasma.</strong> The ritual also wakes a sickness in the old graves. From then on, a grey, sweet-smelling vapour seeps up from the soil between the stones, thin as breath. This is the Shrivelling miasma. It stays low in the graveyard and does no harm until the foci draw it out into the streets during the festival (see "The Shrivelling"). A character who succeeds on a DC 14 Intelligence (Religion) check knows it for grave-rot made by magic, and knows that holy ground will not hold it for long.</p>
+<p class="keep"><strong>Escort.</strong> <strong>Chanoth</strong> always has 4 <strong>Raven Consorts</strong> and 8 <strong>zombies</strong> from the store with her. <strong>Rumlar Sharpe</strong> comes to the graveyards of Moskev and Betoces.</p>
+<p><strong>Stopping a ritual.</strong> A ritual fails if <strong>Chanoth</strong> stops reading for 1 full round, if she drops below half her hit points (she flees by <em>dimension door</em>), or if a character breaks the circle. To break the circle, a character must use an action and succeed on a DC 17 Intelligence (Arcana) check three times before the hour ends. A <em>dispel magic</em> (DC 16) also breaks it. <strong>Hernais the Bear</strong> can break a circle by an hour of prayer.</p>
+<p><strong>Undoing a completed ritual.</strong> A completed ritual can still be undone before the festival. A cleric or paladin, or <strong>Hernais</strong>, must spend 1 hour in prayer over the graveyard and succeed on a DC 15 Wisdom (Religion) check. A <em>hallow</em> spell cast there also undoes it.</p>
+<p class="keep"><strong>The tracker.</strong> Each ritual completed adds 1 to the Rituals count.</p>
+</div><div class="sub"><h3>Graveyard of Orairoal</h3>
+<p class="keep">The Temple of Orairoal (13) buries the rich. Its graveyard is a garden of marble tombs, each with a merchant's name and his wealth carved over the door.</p>
+<p><strong>What waits here.</strong> A pack of <strong>ghouls</strong> (8) and their leaders (2 <strong>ghasts</strong>) have eaten their way through the old tombs for years. The ritual wakes them. Halfway through the hour, they burst from three tombs and attack whatever is living.</p>
+<p class="keep"><strong>With Vesh.</strong> The characters must hold the ghouls off <strong>Chanoth</strong> while she reads. If <strong>Chanoth</strong> must stop to defend herself, the ritual fails.</p>
+<p class="keep"><strong>With the Knights.</strong> The ghouls attack the gang and the characters alike. <strong>Idemay</strong> and 4 <strong>Knights of Ileand</strong> arrive at the start of the second round.</p>
+</div><div class="sub"><h3>Graveyard of Syval</h3>
+<p><strong>Ritual Revellers.</strong> Some festival goers are holding a party in a graveyard and must be scared off. Twenty young people from the wealthy houses have climbed the wall of the Temple of Syval (3) with wine and masks for a dare. They are unarmed <strong>nobles</strong>.</p>
+<p><strong>With Vesh.</strong> The characters must get rid of the revellers without bringing the watch. A good plan, such as a ghost story with a little magic, needs a DC 15 Charisma (Deception or Intimidation) check. <strong>Chanoth</strong>'s way is to let the zombies loose. If she does, 1d4 of the revellers die before they reach the wall, and the city hears of it in the morning.</p>
+<p class="keep"><strong>With the Knights.</strong> The characters must get the revellers out before the fight starts, or protect them during it.</p>
+</div><div class="sub"><h3>Graveyard of Moskev</h3>
+<p><strong>Temple Vigil.</strong> Sneak round the temple graveyard, avoid the temple guards (Janissary) and set up and complete the ritual in secret. The Temple of Moskev (1) stands on its raised platform, and its graveyard runs down the slope below. Six <strong>janissaries</strong> walk the graveyard in pairs all night. Each pair passes a given place once every 10 minutes.</p>
+<p><strong>With Vesh.</strong> For the whole hour, the party must keep the janissaries from noticing the ritual. Make a group Dexterity (Stealth) check every 20 minutes, three in all, against DC 14. The candles count against the party: a character who shields them adds 2 to the result. On a failed check, a pair of janissaries comes to look. If a janissary escapes to raise the alarm, the other four come at once and the temple bell rings. Then 20 city watch (<strong>veterans</strong>) arrive 10 minutes later.</p>
+<p class="keep"><strong>With the Knights.</strong> The knights cannot tell the janissaries without telling the whole city. The janissaries attack anyone they find in the graveyard, the characters included.</p>
+</div><div class="sub"><h3>Graveyard of Betoces</h3>
+<p class="keep"><strong>Knight Raid.</strong> Knights of Ileand raid the ritual at its midpoint. Escape! The Knights lodge in the Temple of Betoces (10). <strong>Vesh</strong> chose this graveyard because it is under their noses.</p>
+<p><strong>With Vesh.</strong> <strong>Ymanya</strong>, <strong>Lambard</strong> and 6 <strong>Knights of Ileand</strong> attack at the midpoint of the hour. They come over the wall on two sides. The ritual fails unless the characters hold the knights off <strong>Chanoth</strong> for 3 more rounds. The gang's plan is to escape over the roofs. If the characters are caught, the knights try to take them alive. A captured character faces <strong>Ymanya</strong>, who makes her offer one last time.</p>
+<p><strong>With the Knights.</strong> This is the trap. The characters and the knights wait for <strong>Chanoth</strong> in the graveyard. If <strong>Rumlar</strong> has learned that a character talks to the knights, <strong>Chanoth</strong> does not come. Instead, <strong>Rumlar</strong> and 6 <strong>Raven Consorts</strong> try to kill that character in the street on the way.</p>
+</div><div class="sub"><h3>The Plague Pits</h3>
+<p><strong>Ritual gone wrong.</strong> A rampaging undead horde breaks free of the ground prematurely and must be inhumed. Outside the old north wall, past the Shanty, lie the pits where the city buried its dead in the plague years. Thousands of bodies lie together there, and <strong>Chanoth</strong> has dug many of them up already.</p>
+<p>Two thirds of the way through the hour, the ground heaves. The bones in the pits do not rise as separate dead. They rise as one thing: a <strong>pit behemoth</strong>, a gargantuan mass of bone, hair and limbs from a thousand corpses. It rises from the middle of <strong>Chanoth</strong>'s circle and attacks every living thing in sight. <strong>Chanoth</strong> flees at once.</p>
+<p><strong>With Vesh or with the Knights.</strong> Either way, the characters must put the behemoth down before it reaches the Shanty, 300 feet away. It moves at its full speed toward the nearest houses. If it reaches them, it kills a dozen people each round, and the dead join it. Increase its hit points by 10 each round it spends in the Shanty.</p>
+<p class="keep">When the behemoth dies, it collapses into a hill of bone. The ritual counts as completed if the characters were helping <strong>Chanoth</strong> and the bones are left alone. A character who buries or burns the bones undoes it.</p>
+<div class="side"><h5>A Hard Night</h5><p class="keep">The pit behemoth is a hard fight for six 9th-level characters. If the party is badly hurt from the Betoces raid, let <b>Hernais</b> and 4 <b>Knights of Ileand</b> join them, whichever side they are on. The knights know what a ritual gone wrong looks like.</p></div></div></div></section>
+<section id="the-festival-of-souls"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Festival of Souls</h2><div class="cols"><p class="dc">The turn of the seasons from autumn into winter prompts a weekend long party like no other. A celebration of ancestor worship, harvest, darkness and undead.</p>
+<div class="sub"><h3>Rituals</h3>
+<p class="keep">Every temple has a two day vigil for the religious to venerate their ancestors and their gods. Many worshippers spend the entire weekend at their chosen temple.</p>
+</div><div class="sub"><h3>Events</h3>
+<p><strong>Main Events.</strong> Main Parade through the whole town. Hundreds of floats, dance troupes, minstrels, bards, actors, neighbourhood groups and businesses all walk in the parade. Starting at Travellers Square, passing the Imperial Palace, down along the back of the Docks, over the bridge to the Square of Circles, over the north bridge, down past the Betoces Market, through the Craftsmens Market, through the Arts District and ending at the Hippodrome.</p>
+</div>
+
+<p class="keep"><strong>Small Events.</strong> Street Parties and Local Ward Parades all weekend. Races at the Hippodrome. Plays at the Grand Theatre and local venues.</p>
+<p><strong>Special Guests.</strong> The Council of Elder Statesmen rides at the head of the parade in black robes. Envoys come from the lesser cities of Seshaan, and a trade mission from Vrask sails in under the banners of the Lu families. At the Hippodrome, the Council opens the races at sunset on the first day. On the second night, at midnight, every bell in the city rings for the souls of the dead, and the people put out their lanterns for one minute of darkness.</p>
+<h4 class="area tt">The Weekend</h4><div class="span">
+</div></div><div class="tw"><table class="stack">
+<thead><tr><th>Time</th><th>The city</th><th>The gang</th></tr></thead>
+<tbody>
+<tr><td>Day 1, noon</td><td>The parade leaves Travellers Square</td><td>The gang places the five foci along the route</td></tr>
+<tr><td>Day 1, sunset</td><td>The parade ends at the Hippodrome; races begin</td><td>The foci wake; the mist starts to fall</td></tr>
+<tr><td>Day 1, night</td><td>Street parties in the mist</td><td>The gang lies low</td></tr>
+<tr><td>Day 2, day</td><td>The mist thickens; people grow quiet and slow</td><td>The gang gets ready</td></tr>
+<tr><td>Day 2, midnight</td><td>The bells ring; the lanterns go out</td><td>The dead rise; the raids begin; <b>Vesh</b> goes to the vault</td></tr>
+</tbody></table></div><div class="cols"><div class="sub"><h3>The Festival Foci</h3>
+<p class="keep"><strong>Place the foci around the city to release the shrivelling plague OR Help the Knights destroy the foci.</strong></p>
+<p>Each focus is a black iron lantern shaped like a raven's skull, as tall as a man, on a pole. Festival lanterns like it hang all over the city, so nobody looks twice. Inside each one, behind smoked glass, a thumb-sized drop of the Old Voice's ichor turns slowly. <strong>Vesh</strong> bled each drop from his own Fragment.</p>
+<p class="keep">The five foci go up along the parade route:</p>
+<ul>
+<li>Travellers Square (20), on a float of dancing skeletons</li>
+<li>The Square of Circles (2), on the speakers' stone</li>
+<li>The Betoces Market (9), over the fortune tellers' stalls</li>
+<li>The Craftsmens Market (12), on the great ironwork arch</li>
+<li>The Hippodrome (19), over the judges' box</li>
+</ul>
+<p><strong>A focus.</strong> Each focus is an object with AC 15, 30 hit points and vulnerability to radiant damage. A <em>dispel magic</em> (DC 17) puts it out for 1 hour. When a focus is destroyed, the drop inside bursts. Each creature within 10 feet of it must succeed on a DC 15 Intelligence saving throw or take 18 (4d8) psychic damage.</p>
+<p><strong>What the gang is told.</strong> <strong>Vesh</strong> tells the gang and the characters that the foci are only lanterns: signals to time the raids on the second night, one for each district. He says nothing of what is inside them or what they do. A character who handles a focus and succeeds on a DC 17 Intelligence (Arcana) check knows it for a necromantic vessel, not a lamp.</p>
+<p><strong>With Vesh.</strong> The gang places four foci. <strong>Vesh</strong> gives the characters the fifth, at the Hippodrome, because "the Knights will never look at Pascual twice in a crowd". (They will. <strong>Vesh</strong> knows it.) The characters must get the focus onto the pole over the judges' box. Two <strong>Knights of Ileand</strong> and 6 city watch (<strong>veterans</strong>) guard the box. A good plan and a DC 16 group Dexterity (Stealth) or Charisma (Deception) check gets the focus up unseen.</p>
+<p><strong>With the Knights.</strong> The knights know the foci only as "something the gang carries in the parade". If the characters were at the meeting in the hideout, a DC 14 Intelligence (Investigation) check on the gang's maps shows the five places. Otherwise a character with the Mark of the Deep can feel each focus once it wakes, from up to a mile away. Each focus has a guard: 3 <strong>Raven Consorts</strong> in the crowd, and <strong>Katia Creighton</strong> at the Square of Circles. The knights take two of the foci. The characters must take the other three before sunset, through a crowd of thousands.</p>
+<p class="keep"><strong>The tracker.</strong> Count the foci still whole at sunset on day 1. That is the Foci count.</p>
+</div><div class="sub"><h3>The Shrivelling</h3>
+<p>When the foci wake at sunset, they draw the miasma up out of the ritual graveyards. It pours along the drains and gutters and rises as a dark mist over the districts round the foci. It is not moved by wind, and it does not go past the city walls. The people inside it are strangely unconcerned. If asked, they act as if they only just noticed it.</p>
+<p class="keep"><strong>Day 1, night.</strong> The mist is light. The area is lightly obscured, and all light reaches only half as far as normal.</p>
+<p><strong>Day 2.</strong> The mist thickens. The area is heavily obscured, and even the brightest light gives bright light in only a 5-foot radius and dim light for another 5 feet. People in the mist grow numb. They stop eating, stop washing, and sit staring at nothing.</p>
+<p><strong>The danger to the characters.</strong> A creature that is not undead and spends 1 hour in the thick mist must succeed on a DC 15 Constitution saving throw or gain one level of exhaustion. A creature that fails this save three times is turning: it gains no benefit from a long rest until a <em>lesser restoration</em> or <em>remove curse</em> ends the effect, and it rises as a zombie if it dies before that. A creature that finishes a long rest in the mist does not lose exhaustion that the mist caused.</p>
+<p><strong>The Shrivelled.</strong> Every third person the miasma touches turns. Over the night they grow cold and grey, and by dawn they are dead on their feet: zombies that still walk their own streets. Most use the <strong>zombie</strong> stat block. The old and the sick become <strong>wizened</strong>. Children and small folk become <strong>shrunken</strong>. One in twenty becomes a <strong>gaunt</strong>. The other two in three are untouched, and wake up to find a neighbour, a husband or a child gone wrong beside them. A humanoid that dies in the mist also rises as one of the Shrivelled 1 hour later. A <em>lesser restoration</em> or <em>remove curse</em> cures a person who is turning before dawn, and a <em>gentle repose</em> on a body stops it rising. On the second night, the priests who kept their vigil in the mist rise as <strong>sacrilegious</strong>, and lead the other Shrivelled to worship the Old Voice. The Shrivelled lay traps, wait in ambush, and take captives for their rituals.</p>
+<p class="keep"><strong>What the Shrivelled look like.</strong> All of them have ashen or greenish skin stretched over bone, claws for hands, and new teeth as sharp as a carnivore's. They go on with their old lives as a mockery of them.</p>
+<ul>
+<li><strong>Wizened.</strong> Thin, ragged townsfolk with long limbs. A cook serves up human flesh, and a smith makes twisted blades. They fight with whatever tool is in their hands, and they howl to call others.</li>
+<li><strong>Gaunt.</strong> Their limbs stretch to twice their old height, so they scuttle on all fours like spiders. Their teeth are jagged, like a shark's. They wait in high or hidden places to strike from above.</li>
+<li><strong>Shrunken.</strong> Children and small folk who look like children in big, floppy hats. Under the hat is an adult's face. They run in groups of up to three, strike once, and run.</li>
+<li><strong>Sacrilegious.</strong> Priests who turned their faith inside out: a healer becomes a torturer, and a priest of life eats the living. They wear the finest robes and jewels they can find, and they preach mad sermons to the other Shrivelled.</li>
+</ul>
+<p><strong>Lifting the mist.</strong> If every focus is destroyed, the mist thins and lifts by the next dawn. When the fragment of the Soul leaves <strong>Vesh</strong>, the foci go dark and the mist lifts at dawn too. The Shrivelled already made stay as they are. Once the mist lifts, those it exhausted slowly recover on their own: each removes one level of exhaustion that the mist caused at the end of each long rest.</p>
+<p><strong>How much of the city.</strong> Each active focus covers about a fifth of the city round it. With all five, the mist covers everything inside the walls except the Imperial Palace's hill, which stays clear and cold. A character who notices this (DC 15 Wisdom (Perception)) may guess that something on that hill keeps the Old Voice out.</p>
+</div><div class="sub"><h3>The Night of Souls</h3>
+<p class="keep">At midnight on the second night, the bells ring, the lanterns go out, and the dead rise.</p>
+<p><strong>The risen dead.</strong> For each completed ritual, a horde rises from that graveyard: about 60 <strong>zombies</strong> and <strong>skeletons</strong> and 6 <strong>ghouls</strong>. The 300 <strong>zombies</strong> in the vaulted store under the River Palace, if they still stand, march out across the river bridges. The hordes spread into the streets and attack anyone they meet.</p>
+<p class="keep"><strong>The raids.</strong> While the city fights its dead, the gang raids the Merchant Guildhall (8), the Trade Hall (16), the treasury of the Temple of Orairoal (13), and six rich houses in the Mercantile district.</p>
+<p class="keep"><strong>The Shrivelled.</strong> In the mist, those who died on the first night are already rising. Each sacrilegious gathers 20 to 40 Shrivelled and leads them to the nearest temple.</p></div></div><h4 class="area">With Vesh: The Scapegoat</h4><div class="cols">
+<p class="keep"><strong>Vesh</strong> sends the characters, with <strong>Rumlar</strong> and 6 <strong>Raven Consorts</strong>, to raid the Merchant Guildhall (8). The vault there holds 12,000 gp in coin and trade bars, and the guild's seals.</p>
+<p>While the characters are inside, <strong>Rumlar</strong> slips away. He has told the Knights of Ileand where to find "the necromancer <strong>Pascual</strong> and his crew". <strong>Ymanya</strong> and 8 <strong>Knights of Ileand</strong> arrive as the characters leave the vault. <strong>Ymanya</strong> saw <strong>Pascual</strong> with <strong>Chanoth</strong> when the Knights raided the ritual at the Betoces graveyard, and <strong>Rumlar</strong>'s word is all she needs.</p>
+<p>The characters can fight, run, or talk. A character who tells <strong>Ymanya</strong> what they know about the vault and the Husk, and succeeds on a DC 18 Charisma (Persuasion) check, makes her stop and listen. If <strong>Pascual</strong> offers her his Chain as a pledge, the check succeeds at once. Then <strong>Ymanya</strong> turns her knights toward the Imperial Palace.</p>
+<p>Meanwhile, <strong>Katia</strong> comes to find the characters. <strong>Vesh</strong> wants <strong>Pascual</strong> at the vault, she says, "for the last part of the job". <strong>Vesh</strong> needs someone who is not Soul-touched to break the seal stones, and a Chain-bearer to carry away. He will kill the rest.</p></div><h4 class="area">With the Knights: The Streets</h4><div class="cols">
+<p class="keep">The characters fight in the streets. Run one or two short fights, then move on to the vault.</p>
+<ul>
+<li><strong>The Bridge.</strong> The dead from the River Palace store march across the river. Twenty <strong>zombies</strong> at a time reach the bridge, which is 15 feet wide. <strong>Lambard</strong> and 4 <strong>Knights of Ileand</strong> hold it with the characters.</li>
+<li><strong>The Temple.</strong> A <strong>sacrilegious</strong> and 30 <strong>wizened</strong> surround the Temple of Syval, where 200 people have barred the doors. Its doors will hold for 10 minutes.</li>
+<li><strong>The Guildhall.</strong> <strong>Rumlar Sharpe</strong> and 6 <strong>Raven Consorts</strong> loot the Merchant Guildhall.</li>
+</ul>
+<p>Then <strong>Idemay</strong> brings word: <strong>Vesh</strong> and <strong>Chanoth</strong> were seen going into the Imperial Palace, with <strong>Katia</strong> and a dozen of the gang. <strong>Ymanya</strong> asks the characters to follow them below. "Whatever he wants down there, he has wanted it all along."</p></div><h4 class="area">Advancement</h4><div class="cols">
+<p class="keep">When the characters go down into the catacombs, they reach 10th level. If you prefer to track experience, they have earned it by now.</p></div></section>
+<section id="mhogdd-dhri-s-husk"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Mhogdd&#x27;dhri&#x27;s Husk</h2><div class="cols"><p class="dc">Chase <strong>Vesh</strong> through the imperial palace catacombs and confront him in the vault. Prevent the Husk of the Abyss from being freed, and if not, defeat it when the fragment of the Soul of Mhogdd'dhri that infected <strong>Vesh</strong> violently departs his body and inhabits the Husk.</p>
+<div class="sub"><h3>The Catacombs</h3>
+<p class="keep">Under the Imperial Palace (23), old tunnels run in every direction: cellars, cisterns, drains and tombs, some of them older than the city. The rumours are true. They lead to many parts of the city.</p>
+<p class="keep"><strong>Ways in.</strong> The characters can go down three ways.</p>
+<ul>
+<li><strong>The palace.</strong> A stair in the palace wine cellars goes down to the Eastern Gallery (E5) of the Hall of the Emperors. The palace servants know of it but never use it. <strong>Vesh</strong> came this way.</li>
+<li><strong>The Docks.</strong> From Chumwater Street, behind the Dock Market (24), a ladder goes down to the Sewer Pipe Black Market, and from there an old drain climbs to the south end of the Hall of the Emperors (E2). The gang uses this way.</li>
+<li><strong>The Emperor's Way.</strong> From the Great Cistern (H9), the south channel leads into a passage that the emperors built between their two palaces. It runs for more than a mile under the city, and it comes up in the drain at the south end of the Hall of the Emperors (E2). It was well kept once. Now its lamps are gone and its walls weep, but it has no branches, and it is easy to follow.</li>
+<li><strong>With Vesh.</strong> On that path, <strong>Katia</strong> leads the characters in through the Black Market.</li>
+</ul>
+<p class="keep"><strong>Common features.</strong> The tunnels are dark, wet and cold. The ceilings are 10 feet high in the drains and 20 feet high in the halls. The mist does not come down here. The air smells of the river.</p>
+<p class="keep"><strong>The pull.</strong> A character with the Mark of the Deep feels the vault as a cold weight, and always knows which way it lies.</p>
+</div></div><figure><img src="img/sewer-market.jpg" alt="The Sewer Pipe Black Market" loading="lazy"><figcaption>The Sewer Pipe Black Market</figcaption></figure><div class="cols"><div class="sub"><h3>The Sewer Pipe Black Market</h3>
+<p class="keep">A great brick drain runs under the Docks, with walkways on both banks of the black water. Traders of stolen and forbidden goods keep stalls in the side rooms. On festival night, most of them are shut, and the few traders left keep their heads down.</p>
+<ul>
+<li><strong>The Pirate Ship.</strong> A rotten river barge, moored in the drain. Its captain sells passage out of the city, no questions asked, for 50 gp a head.</li>
+<li><strong>Up to the Mermaid's Garters.</strong> A ladder up to the cellar of the Mermaid's Garters, a dockside tavern.</li>
+<li><strong>The Undershop.</strong> Stolen goods. Its owner, a gnome called <strong>Peddick Rue</strong>, knows <strong>Vesh</strong> and fears him.</li>
+<li><strong>Doc's Mat.</strong> A back-street healer. <strong>Doc</strong> sells <em>potions of healing</em> for 75 gp, and does not ask about wounds.</li>
+<li><strong>Potions and Powders.</strong> Poisons and drugs. On festival night it has 2 <em>potions of greater healing</em> (250 gp each) and one dose of <em>purple worm poison</em> (2,000 gp).</li>
+<li><strong>Floating crates.</strong> Smugglers' crates bob in the water, tied to the walkways.</li>
+<li><strong>Emporium Exotica.</strong> Rare and strange things: monster parts, old maps, a stuffed baby kraken.</li>
+<li><strong>Warehouse.</strong> The gang's store. A rope ladder at its back goes down to an old drain that climbs to the Hall of the Emperors.</li>
+<li><strong>Ladder to Chumwater Street.</strong> The way in from the Docks.</li>
+</ul>
+<p class="keep"><strong>Encounter.</strong> Six <strong>shrunken</strong> came down the ladder from the mist and hide among the floating crates, under their wide hats. They attack the first group that passes, and run along the crates to strike and flee.</p>
+<h4 class="area tt">The Hall of the Emperors</h4><div class="span">
+</div></div></div><figure><img src="img/sewer1.jpg" alt="The Hall of the Emperors" loading="lazy"><figcaption>The Hall of the Emperors</figcaption></figure><div class="cols">
+<div class="span"><p class="keep">Directly under the palace hill lies the oldest part of the catacombs: a long hall cut in the rock, with a channel of clear water down its middle. The water flows south from a round cistern at the north end.</p></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">E1. Round Cistern</h4>
+<p>The north end of the hall opens into a round cistern, 50 feet across, its water 10 feet deep and very cold. A dark ring on the cistern floor, near the west wall, marks a shaft. It drops 30 feet, full of water, to the pump works of the Deep Way (V1). A character who swims down must hold their breath. A rope is fixed to the shaft's rim by someone who went down before.</p>
+</div><div class="sub"><h4 class="area">E2. Hall of the Emperors</h4>
+<blockquote class="read">
+<p>A long hall runs away into the dark, its floor split by a thin bright stream. Along both walls, in deep niches, stand eight stone figures in crowns and heavy robes. Their faces are worn smooth, but every one of them holds the same thing in its stone hands: a loop of carved chain.</p>
+</blockquote>
+<p><strong>The statues.</strong> These are the emperors of Seshaan. A character who succeeds on a DC 15 Intelligence (History) check knows the crowns from old coins. The carved chains are the emperors' secret mark, the one <strong>Magister Vey</strong> found on the God Egg's shards.</p>
+<p class="keep">The drain from the Black Market, and the Emperor's Way from the Great Cistern (H9), come in at the south end of the hall.</p>
+</div><div class="sub"><h4 class="area">E3. Old Tombs</h4>
+<p class="keep">A loop of tunnel on the west side of the hall leads to old tombs, long empty. Their lids are broken and their bones are gone.</p>
+</div><div class="sub"><h4 class="area">E4. Square Tunnel</h4>
+<p class="keep">On the east side of the hall, a passage runs to a square tunnel round a solid block of rock. It is a good place for an ambush.</p>
+</div><div class="sub"><h4 class="area">E5. Eastern Gallery</h4>
+<p class="keep">The square tunnel leads on to a long gallery that runs north and south. The stair from the palace wine cellars comes down at its far end.</p>
+</div></div></div><h4 class="area">Encounters in the Hall</h4><div class="cols">
+<p><strong>Encounter, with the Knights.</strong> <strong>Katia Creighton</strong> and 6 <strong>Raven Consorts</strong> guard the hall as <strong>Vesh</strong>'s rear guard. They hide in the statues' niches in E2 and in the side passages (E3 and E4), and they try to hold the characters for as long as they can. If the fight goes badly, <strong>Katia</strong> dives into the Round Cistern (E1) to warn <strong>Vesh</strong>.</p>
+<p class="keep"><strong>Encounter, with Vesh.</strong> <strong>Katia</strong> leads the characters past the statues and down the shaft in E1. She stays close to <strong>Pascual</strong>. Her orders are to stab him in the back the moment the seals break.</p>
+<h4 class="area tt">The Deep Way</h4><div class="span">
+</div></div><figure><img src="img/sewer-end.jpg" alt="The Deep Way and the Vault" loading="lazy"><figcaption>The Deep Way and the Vault</figcaption></figure><div class="cols">
+<div class="span"><p class="keep">Below the Round Cistern (E1), the oldest tunnels of all lead to the vault. The shaft comes out at the north end of the pump works, on the east side of the map.</p></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">V1. Pump Works</h4>
+<p>North of the great pipe, the old emperors' pump works fill a set of square rooms and channels. The shaft from E1 comes up in a small chamber. Two channels run south from it, with a narrow walkway between them, to the pump tank. Old channels run east from the tank into the dark. In the machine room to the south, pipes once lifted water up to the palace. The machinery is long dead.</p>
+<p><strong>Chanoth</strong> left 4 <strong>wights</strong> here as guards. They have orders to let <strong>Vesh</strong>, <strong>Chanoth</strong> and anyone who walks with them pass, and to kill anyone else. If <strong>Vesh</strong> has brought <strong>Pascual</strong> to break the seals, the wights stand aside for the whole party. If the party comes with the Knights, or the gang has turned on them, the wights fight.</p>
+</div><div class="sub"><h4 class="area">V2. The Great Pipe</h4>
+<p>A great pipe, 35 feet wide and 230 feet long, runs west from the pump works to the caves. A thin stream runs down its middle. Mounds of grey sludge lie along it. Three of them are <strong>black puddings</strong>. At its east end, the pipe is choked with rubble. Past the rubble, a crawlway leads to the river. This is the way the Husk will walk out if the Soul takes it.</p>
+</div><div class="sub"><h4 class="area">V3. Pool Cave</h4>
+<p class="keep">At the west end of the pipe, a pool of water opens into natural caves. Fallen rock lies on the floor. A passage climbs north to the Ward Cave.</p>
+</div><div class="sub"><h4 class="area">V4. Ward Cave</h4>
+<p class="keep">In this cave, veins of pale blue light run through the rock floor like cracks in ice. These are the edges of the emperors' warding circle. A short passage climbs north to the vault.</p>
+<p><strong>The ward.</strong> A creature that the Old Voice has touched takes 11 (2d10) psychic damage each time it starts its turn on the glowing veins. This includes <strong>Vesh</strong> and any character with the Mark of the Deep. <strong>Vesh</strong> grits his teeth and walks through.</p>
+</div></div></div><h4 class="area">V5. The Vault</h4><div class="cols">
+<blockquote class="read">
+<p>The cave ends in a square room cut from the living rock, its walls smooth as glass. The whole floor is a web of blue light: cracks that run out from the middle of the room in a great star. At the four corners stand four squat stones, each carved with a chain in a circle. Over the middle of the star, propped on a framework of iron and bone, sits a giant.</p>
+<p>It is made of the dead. A hundred bodies, sewn and bound and wired, make a seated shape three times the height of a man, with a skull the size of a cart for a head. A pale blue chain runs in and out of its ribs like a lace through a boot. It does not move. Black candles burn round it in a second, smaller circle, and the smell is terrible.</p>
+</blockquote>
+<p><strong>The warding circle.</strong> The whole room is the emperors' warding circle. Its edge runs round the walls. While at least one of the four seal stones stands, no creature that the Old Voice has touched can enter the room. Such a creature that tries takes 22 (4d10) psychic damage and is pushed back 10 feet. A character with the Mark of the Deep is barred like the rest.</p>
+<p class="keep"><strong>Chanoth's circle.</strong> The inner circle of black candles holds the Husk asleep. While it burns, the Husk cannot act.</p>
+<p><strong>The seal stones.</strong> Each seal stone is 3 feet high and stands in a corner of the room. A creature that is not Soul-touched can break one with an action and the right words. <strong>Chanoth</strong> knows them. Anyone else must succeed on a DC 18 Intelligence (Arcana) check, or deal 30 damage to the stone (AC 17). When a stone breaks, the blue light in the floor dims.</p></div><h4 class="area">The Confrontation</h4><div class="cols">
+<p>When the characters arrive, <strong>Vesh</strong> stands in the passage just outside the vault, his eyes black. <strong>Chanoth</strong> is inside the room with 4 <strong>Raven Consorts</strong>, at the first seal stone. <strong>Katia</strong> is with <strong>Vesh</strong> if she still lives and is not with the characters.</p>
+<p><strong>With Vesh.</strong> <strong>Vesh</strong> asks <strong>Pascual</strong> to break the seals. "You were always the one with the gift." Each seal that <strong>Pascual</strong> breaks, <strong>Vesh</strong> smiles wider. When <strong>Pascual</strong> refuses, or when the third seal falls, <strong>Vesh</strong> gives the word. <strong>Katia</strong>, <strong>Chanoth</strong> and the gang attack, and <strong>Vesh</strong> goes for <strong>Pascual</strong>'s Chain.</p>
+<p><strong>With the Knights.</strong> <strong>Vesh</strong> turns with a bright smile. "Pascual! You came to the party after all." Then he attacks. On her turns, <strong>Chanoth</strong> goes from stone to stone and breaks one each round. She thinks she is waking the Husk to save <strong>Vesh</strong>.</p>
+<p class="keep"><strong>The Soul departs.</strong> The Soul leaves <strong>Vesh</strong> at the start of the round after the fourth stone breaks. It also leaves if <strong>Vesh</strong> drops to 0 hit points while at least two stones are broken.</p>
+<blockquote class="read">
+<p>Vesh stops in mid-word. His back arches, his mouth opens wider than a mouth should, and something pours out of him: a rope of black, wet shadow with a single blue eye in it. It crosses the dark floor in a heartbeat and slides into the giant's open mouth. Every candle goes out at once. Then, slowly, with a sound like a thousand bones settling, a thousand muscles tearing, a thousand joints cracking, the Husk arises.</p>
+</blockquote>
+<p class="keep">The <strong>Husk of the Abyss</strong> acts on initiative count 20 from the next round. <strong>Vesh</strong> falls unconscious and stable at 0 hit points. His hair is white, and the Soul's mark is gone from him.</p>
+<p><strong>If the seals hold.</strong> If <strong>Vesh</strong> drops to 0 hit points while fewer than two stones are broken, the Soul still tears out of him, but it cannot cross the ward. It beats against the light for a moment, shrieking in every character's head, and then it sinks into the rock and is gone. The Husk stays dead.</p>
+<p><strong>Chanoth learns the truth.</strong> When the Soul enters the Husk, <strong>Chanoth</strong> sees what she has made. A character who succeeds on a DC 15 Charisma (Persuasion) check turns her against it. She then casts her spells at the Husk, and tells the characters that the Husk has no Undead Fortitude while her inner circle is relit. She can relight it with an action.</p></div><h4 class="area">Fighting the Husk</h4><div class="cols">
+<p>The Husk is a deadly fight for six 10th-level characters, and it is meant to be. The party should use everything the vault gives them: the Chain in its ribs, <strong>Chanoth</strong>'s inner circle, and any allies who came down with them. Its stat block is in Appendix A.</p>
+<p><strong>Taking the Chain.</strong> A creature next to the Husk can use an action to try to pull the blue Chain out of its ribs. It must succeed on a DC 20 Strength (Athletics) or Dexterity (Sleight of Hand) check. On a success, the creature holds the Chain, and the Husk loses the powers the Chain gives it (see its stat block).</p>
+<p><strong>If the characters lose.</strong> When the Husk drops below 50 hit points, or when every character is down, the Husk walks out. It goes east along the Great Pipe (V2), smashes the rubble, and wades into the river and out to sea. It takes the blue Chain with it if it still has it. The Soul will ride the Husk at the head of its army at the end of the campaign.</p>
+<p class="keep"><strong>If the characters win.</strong> The Husk falls apart into a heap of bone. The Soul pours out of the skull and sinks into the rock, wailing, and is gone. The blue Chain lies in the bones.</p></div><h4 class="area">Treasure in the Vault</h4><div class="cols">
+<p>Behind a sealed door in the vault's west wall, a passage 10 feet long leads to the last emperor's tomb, a room 25 feet square. The door opens when a Chain of Maedhrosaer touches the chain carved on it. Otherwise it needs a DC 22 Strength check to force. The last emperor lies there alone. The writing on his tomb says that he died "keeping the Warden's trust". On his finger is the gold seal ring of the emperors (a <em>ring of protection</em>), and at his feet is a chest of the emperors' gold: 4,000 gp in old coin and a crown worth 2,500 gp.</p>
+<p><strong>Vesh</strong> carries his Fragment of the Old Voice and the key to his chest on the <em>Black Feather</em>. <strong>Chanoth</strong> carries her skull tome, a spellbook with all her spells, and a <em>wand of paralysis</em>. <strong>Katia</strong> wears a <em>cloak of elvenkind</em>. <strong>Rumlar</strong> carries a <em>dagger of venom</em>.</p></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Aftermath</h2><div class="cols"><div class="sub"><h3>What Happens Next</h3>
+<ul>
+<li><strong>The Husk destroyed.</strong> The Soul of Mhogdd'dhri has lost its best body. At the end of the campaign, it must ride <strong>Leomaris</strong> into battle instead, and the city it attacks is easier to hold.</li>
+<li><strong>The Husk escaped.</strong> The Soul has a body that can fight. It waits in the deep for the war to begin.</li>
+<li><strong>The blue Chain.</strong> If the characters have it, they now hold another key to Maedhrosaer. See Appendix B.</li>
+<li><strong>Vesh Maganti.</strong> Free of the Soul, <strong>Vesh</strong> is a broken, frightened man. He remembers everything the Soul made him do. The Knights want him for trial at their order's house. <strong>Pascual</strong> can speak for him or against him.</li>
+<li><strong>Chanoth Naxxremis.</strong> If she turned on the Husk, she asks the characters to let her go. She swears she did not know. If she is taken, the Knights burn her tome.</li>
+<li><strong>The Shrivelled.</strong> When the mist lifts, the Shrivelled are left in the streets and temples. They hide in cellars and drains. The Knights and the city spend a month hunting them.</li>
+</ul>
+</div><div class="sub"><h3>Pascual's Debt</h3>
+<p>If <strong>Pascual</strong> helped the Knights, <strong>Ymanya</strong> keeps her word. At dawn after the festival, before the altar in the Temple of Betoces, she says aloud that the debt of the old ritual is paid. A character who has the Knights' trust can ask to join the order.</p>
+<p class="keep">If <strong>Pascual</strong> helped <strong>Vesh</strong> but turned in the vault, <strong>Ymanya</strong> is harder to win. The debt is paid only if the Husk was destroyed or the Chain kept from it.</p>
+</div><div class="sub"><h3>Rewards</h3>
+<p class="keep">The Council of Elder Statesmen pays 6,000 gp to the party for the city's thanks, if the characters fought the dead. The Knights of Ileand pay the 1,000 gp that <strong>Ymanya</strong> promised.</p>
+</div><div class="sub"><h3>Allies for the Finale</h3>
+<p class="keep">The Soul's army will attack Nazjar on the second front. The characters' deeds here decide who holds the city.</p>
+<ul>
+<li><strong>The Knights of Ileand</strong> join the defence of Nazjar if the characters helped them, or if <strong>Pascual</strong> won <strong>Ymanya</strong>'s trust in the end.</li>
+<li><strong>The Council of Elder Statesmen</strong> calls out the army and the River Guard, if the characters saved the city on the Night of Souls.</li>
+<li><strong>The temples</strong> stand with the city if the characters saved the priests of Syval, or stopped the rituals in the temple graveyards.</li>
+<li><strong>Magister Vey</strong> can read the runes in the vault, and finds that the emperors kept records of the other Chains as well. He can tell the characters that a Chain lies in a hidden shrine outside Lu'Golu.</li>
+</ul></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><div class="cols"><div class="span"><p class="dc">The named characters come first, then the other creatures in alphabetical order. Other creatures in this adventure (<strong>zombies</strong>, <strong>skeletons</strong>, <strong>ghouls</strong>, <strong>ghasts</strong>, <strong>wights</strong>, <strong>black puddings</strong>, <strong>veterans</strong> and <strong>nobles</strong>) use their usual stat blocks.</p></div></div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Chanoth Naxxremis</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (15 with <i>mage armor</i>)</p>
+<p class="keep"><span class="k">Hit Points</span> 99 (18d8 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., fly 20 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>9 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>20 (+5)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +9, Wis +6</p>
+<p class="keep"><span class="k">Skills</span> Arcana +9, History +9, Religion +9</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common, Abyssal, Draconic, Infernal</p>
+<p class="keep"><span class="k">Challenge</span> 9 (5,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Grim Harvest (1/Turn).</i></b> When Chanoth kills a creature that is neither a construct nor undead with a spell of 1st level or higher, she regains hit points equal to twice the spell's level, or three times if it is a necromancy spell.</p>
+<p class="keep"><b><i>Levitation.</i></b> Chanoth floats a few feet above the ground whenever she wishes. She cannot be knocked prone while she floats.</p>
+<p class="keep"><b><i>Mistress of the Dead.</i></b> Undead that Chanoth created and that are within 60 feet of her have advantage on saving throws against effects that turn undead.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Chanoth is a 12th-level spellcaster. Her spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). She has the following wizard spells prepared:</p>
+<p>Cantrips (at will): <i>chill touch, mage hand, minor illusion, toll the dead</i><br>1st level (4 slots): <i>false life, mage armor, ray of sickness</i><br>2nd level (3 slots): <i>blindness/deafness, misty step, ray of enfeeblement</i><br>3rd level (3 slots): <i>animate dead, counterspell, vampiric touch</i><br>4th level (3 slots): <i>blight, dimension door</i><br>5th level (2 slots): <i>cloudkill, danse macabre</i><br>6th level (1 slot): <i>circle of death</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Withering Touch.</i></b> <i>Melee Spell Attack:</i> +9 to hit, reach 5 ft., one creature. <i>Hit:</i> 14 (4d6) necrotic damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Katia Creighton</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 97 (15d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 35 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>11 (+0)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>15 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +7, Int +4</p>
+<p class="keep"><span class="k">Skills</span> Acrobatics +7, Deception +5, Perception +4, Sleight of Hand +7, Stealth +10</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Common, Thieves' Cant</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Evasion.</i></b> If Katia is subjected to an effect that allows her to make a Dexterity saving throw to take only half damage, she instead takes no damage if she succeeds on the saving throw, and only half damage if she fails.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> Katia deals an extra 14 (4d6) damage when she hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Katia that isn't incapacitated and Katia doesn't have disadvantage on the attack roll.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Katia makes two attacks with her shortswords or her hand crossbow.</p>
+<p class="keep"><b><i>Shortsword.</i></b> <i><i>Melee Weapon Attack</i>:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage plus 7 (2d6) poison damage.</p>
+<p class="keep"><b><i>Hand Crossbow.</i></b> <i>Ranged Weapon Attack:</i> +7 to hit, range 30/120 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage plus 7 (2d6) poison damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Cunning Action.</i></b> Katia takes the Dash, Disengage or Hide action.</p>
+<p class="keep"><b><i>Raven's Blessing (Recharges after a Short or Long Rest).</i></b> Katia bursts into a flock of crows and reappears in an unoccupied space she can see within 60 feet.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Uncanny Dodge.</i></b> Katia halves the damage that she takes from an attack that hits her. She must be able to see the attacker.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Rumlar Sharpe</h4>
+<p class="t">Medium humanoid (tiefling), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 110 (17d8 + 34)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>11 (+0)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +7, Int +4</p>
+<p class="keep"><span class="k">Skills</span> Acrobatics +7, Deception +4, Perception +3, Stealth +10</p>
+<p class="keep"><span class="k">Damage Resistances</span> fire</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Infernal, Thieves' Cant</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Assassinate.</i></b> During his first turn, Rumlar has advantage on attack rolls against any creature that hasn't taken a turn. Any hit he scores against a surprised creature is a critical hit.</p>
+<p class="keep"><b><i>Evasion.</i></b> If Rumlar is subjected to an effect that allows him to make a Dexterity saving throw to take only half damage, he instead takes no damage if he succeeds on the saving throw, and only half damage if he fails.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> Rumlar deals an extra 14 (4d6) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Rumlar that isn't incapacitated and Rumlar doesn't have disadvantage on the attack roll.</p>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> Rumlar's spellcasting ability is Charisma (spell save DC 12). He can innately cast the following spells: at will: <i>thaumaturgy</i>; 1/day each: <i>darkness, hellish rebuke</i> (as a 2nd-level spell).</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Rumlar makes three dagger attacks.</p>
+<p class="keep"><b><i>Dagger.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d4 + 4) piercing damage plus 7 (2d6) poison damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Cunning Action.</i></b> Rumlar takes the Dash, Disengage or Hide action.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Vesh Maganti</h4>
+<p class="t">Medium humanoid (half-elf), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 150 (20d8 + 60)</p>
+<p class="keep"><span class="k">Speed</span> 35 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +9, Int +6, Wis +5</p>
+<p class="keep"><span class="k">Skills</span> Acrobatics +9, Deception +12, Insight +5, Persuasion +8, Sleight of Hand +9, Stealth +13</p>
+<p class="keep"><span class="k">Damage Resistances</span> psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common, Deep Speech, Elvish, Thieves' Cant</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Evasion.</i></b> If Vesh is subjected to an effect that allows him to make a Dexterity saving throw to take only half damage, he instead takes no damage if he succeeds on the saving throw, and only half damage if he fails.</p>
+<p class="keep"><b><i>Legendary Resistance (1/Day).</i></b> If Vesh fails a saving throw, he can choose to succeed instead.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> Vesh deals an extra 21 (6d6) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Vesh that isn't incapacitated and Vesh doesn't have disadvantage on the attack roll.</p>
+<p class="keep"><b><i>Soul-Touched.</i></b> A fragment of the Soul of Mhogdd'dhri lives in Vesh. He knows the distance and direction to every Chain of Maedhrosaer within 1 mile of him.</p>
+<p><b><i>Innate Spellcasting.</i></b> Vesh's spellcasting ability is Charisma (spell save DC 16, +8 to hit with spell attacks). He can innately cast the following spells: at will: <i>eldritch blast, mage hand, minor illusion</i>; 2/day each: <i>darkness, hold person, misty step</i>; 1/day each: <i>dimension door, hypnotic pattern</i>.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Vesh makes two attacks with his Fragment rapier.</p>
+<p><b><i>Fragment Rapier.</i></b> <i><i>Melee Weapon Attack</i>:</i> +12 to hit, reach 5 ft., one target. <i>Hit:</i> 12 (1d8 + 8) psychic damage. If this attack reduces a creature to 0 hit points, the creature must succeed on a DC 12 Constitution saving throw or fall into a catatonic state (see the Fragment of the Old Voice in Appendix B).</p>
+<p class="keep"><b><i>Eldritch Blast.</i></b> <i>Ranged Spell Attack:</i> +8 to hit, range 120 ft., one target per beam. <i>Hit:</i> 9 (1d10 + 4) force damage. Vesh casts three beams, at one target or several.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Cunning Action.</i></b> Vesh takes the Dash, Disengage or Hide action.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Uncanny Dodge.</i></b> Vesh halves the damage that he takes from an attack that hits him. He must be able to see the attacker.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Ymanya the Crow</h4>
+<p class="t">Medium humanoid (human), lawful neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 20 (plate, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 153 (18d8 + 72)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +9, Con +8, Wis +7</p>
+<p class="keep"><span class="k">Skills</span> Athletics +9, Insight +7, Intimidation +7, Religion +5</p>
+<p class="keep"><span class="k">Condition Immunities</span> frightened</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Bane of the Restless.</i></b> Ymanya's weapon attacks deal an extra 9 (2d8) radiant damage to undead (included in the attack).</p>
+<p class="keep"><b><i>Indomitable (2/Day).</i></b> Ymanya rerolls a failed saving throw. She must use the new roll.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Ymanya makes three war pick attacks.</p>
+<p class="keep"><b><i>War Pick.</i></b> <i><i>Melee Weapon Attack</i>:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (1d8 + 5) piercing damage, plus 9 (2d8) radiant damage if the target is undead.</p>
+<p><b><i>Turn the Dead (Recharges after a Short or Long Rest).</i></b> Each undead within 30 feet of Ymanya that can see or hear her must succeed on a DC 16 Wisdom saving throw or be turned for 1 minute or until it takes damage. An undead of challenge rating 2 or lower that fails the save is destroyed.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Crow's Call (1/Day).</i></b> For 1 minute, each Knight of Ileand within 30 feet of Ymanya that can hear her adds a d4 to its attack rolls and saving throws.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Parry.</i></b> Ymanya adds 3 to her AC against one melee attack that would hit her. She must see the attacker and be wielding a melee weapon.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<p class="keep">The Shrivelled are the dead of the Shrivelling plague. Their four stat blocks have the word "Shrivelled" before the name. They do not need air, food, drink or sleep.</p>
+<div class="stat">
+<div class="hk"><h4>Husk of the Abyss</h4>
+<p class="t">Gargantuan undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 19 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 370 (20d20 + 160)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>28 (+9)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>26 (+8)</div><div><span>INT</span>18 (+4)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>20 (+5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +15, Con +14, Wis +9</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic; bludgeoning, piercing and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison; psychic while it carries the Chain</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, poisoned</p>
+<p class="keep"><span class="k">Senses</span> truesight 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Deep Speech, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 18 (20,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Empty Frame.</i></b> Without the Soul inside it, the Husk cannot act, and its Intelligence, Wisdom and Charisma are 3. These statistics are for the Husk with the Soul of Mhogdd'dhri inside it.</p>
+<p class="keep"><b><i>Aura of the Abyss.</i></b> A creature that starts its turn within 10 feet of the Husk takes 10 (3d6) necrotic damage. A humanoid killed by this damage rises as a <b>zombie</b> at the start of the Husk's next turn, under the Husk's control.</p>
+<p class="keep"><b><i>Legendary Resistance (3/Day).</i></b> If the Husk fails a saving throw, it can choose to succeed instead.</p>
+<p class="keep"><b><i>Siege Monster.</i></b> The Husk deals double damage to objects and structures.</p>
+<p><b><i>Strung with the Chain.</i></b> While the blue Chain of Maedhrosaer runs through its ribs, the Husk is immune to psychic damage, its greatsword attacks deal extra psychic damage, and it can use Voice of the Deep. It loses all three when the Chain is taken.</p>
+<p class="keep"><b><i>Undead Fortitude.</i></b> If damage reduces the Husk to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the Husk drops to 1 hit point instead.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Husk makes three greatsword attacks. It can replace one of them with Hurl Zombie.</p>
+<p class="keep"><b><i>Greatsword.</i></b> <i><i>Melee Weapon Attack</i>:</i> +15 to hit, reach 15 ft., one target. <i>Hit:</i> 30 (6d6 + 9) slashing damage, plus 13 (3d8) psychic damage while it carries the Chain.</p>
+<p><b><i>Hurl Zombie.</i></b> <i>Ranged Weapon Attack:</i> +15 to hit, range 60/240 ft., one target. <i>Hit:</i> 31 (4d10 + 9) bludgeoning damage. Hit or miss, the Husk tears a body from its own frame to throw, and 1d4 + 1 <b>zombies</b> rise in unoccupied spaces next to the target.</p>
+<p><b><i>Voice of the Deep (Recharge 5–6).</i></b> The Old Voice speaks through the Chain. Each creature of the Husk's choice within 30 feet of it must make a DC 19 Intelligence saving throw. On a failed save, a creature takes 45 (10d8) psychic damage and is stunned until the end of its next turn. On a successful save, it takes half as much damage and is not stunned.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">The Husk can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The Husk regains spent legendary actions at the start of its turn.</p>
+<p class="keep"><b><i>Step.</i></b> The Husk moves up to half its speed without provoking opportunity attacks.</p>
+<p class="keep"><b><i>Sweep (Costs 2 Actions).</i></b> The Husk makes one greatsword attack.</p>
+<p class="keep"><b><i>Gather the Dead (Costs 2 Actions).</i></b> Every zombie within 60 feet of the Husk moves up to its speed toward it and is drawn into its frame. The Husk regains 10 hit points for each zombie it takes in this way.</p>
+<p class="keep"><b><i>Whisper (Costs 2 Actions).</i></b> One creature the Husk can see within 60 feet of it must succeed on a DC 19 Wisdom saving throw or use its reaction to make one weapon attack against a creature of the Husk's choice.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Janissary</h4>
+<p class="t">Medium humanoid (any race), any alignment</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (leather, scimitar)</p>
+<p class="keep"><span class="k">Hit Points</span> 65 (10d8 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>15 (+2)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Acrobatics +8, Athletics +4, Intimidation +3</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> any three languages</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Blade Mastery.</i></b> When the janissary hits with its scimitar, it rolls one additional damage die and adds it to the damage of the attack (included in the attack).</p>
+<p class="keep"><b><i>Blade Ward.</i></b> The janissary gains the same benefits from its scimitar as it would from a shield.</p>
+<p class="keep"><b><i>Dervish.</i></b> During the janissary's turn, if it makes a melee attack against a creature, that creature cannot make opportunity attacks against it until the end of the janissary's turn.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The janissary makes three attacks, one with its clawed gauntlet and two with its scimitar.</p>
+<p class="keep"><b><i>Scimitar.</i></b> <i><i>Melee Weapon Attack</i>:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) slashing damage.</p>
+<p><b><i>Clawed Gauntlet.</i></b> <i><i>Melee Weapon Attack</i>:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage. If the target is a creature other than an undead or a construct, it must succeed on a DC 15 Constitution saving throw or lose 2 (1d4) hit points at the end of each of its turns until it or a creature within 5 feet of it uses its action to staunch the wound. The wound also closes if the target receives magical healing. Each time the janissary hits the wounded target with a weapon attack, the damage dealt by the wound increases by 2 (1d4).</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Deflection Attack.</i></b> When a hostile creature misses the janissary with a melee weapon attack, the janissary can cause that attack to hit one creature of its choice, other than the attacker, that it can see within 5 feet of it.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Knight of Ileand</h4>
+<p class="t">Medium humanoid (any race), lawful neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (chain mail, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 75 (10d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +4, Cha +4</p>
+<p class="keep"><span class="k">Skills</span> Athletics +6, Religion +3</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Bane of the Restless.</i></b> The knight's weapon attacks deal an extra 9 (2d8) radiant damage to undead (included in the attack).</p>
+<p class="keep"><b><i>Brave.</i></b> The knight has advantage on saving throws against being frightened.</p>
+<p><b><i>Spellcasting.</i></b> The knight is a 5th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 13, +5 to hit with spell attacks). It has the following cleric spells prepared:<br>Cantrips (at will): <i>sacred flame, spare the dying, thaumaturgy</i><br>1st level (4 slots): <i>bless, cure wounds, sanctuary</i><br>2nd level (3 slots): <i>hold person, lesser restoration</i><br>3rd level (2 slots): <i>remove curse, spirit guardians</i></p>
+<p class="keep"><b><i>Named Knights.</i></b> <b>Idemay the Hawk</b>, <b>Lambard the Hound</b> and <b>Hernais the Bear</b> have 110 hit points and a challenge rating of 6 (2,300 XP).</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The knight makes two longsword attacks.</p>
+<p class="keep"><b><i>Longsword.</i></b> <i><i>Melee Weapon Attack</i>:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) slashing damage, plus 9 (2d8) radiant damage if the target is undead.</p>
+<p class="keep"><b><i>Heavy Crossbow.</i></b> <i>Ranged Weapon Attack:</i> +3 to hit, range 100/400 ft., one target. <i>Hit:</i> 5 (1d10) piercing damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Raven's Wing.</i></b> When a creature the knight can see attacks a target other than the knight that is within 5 feet of it, the knight imposes disadvantage on the attack roll.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Pit Behemoth</h4>
+<p class="t">Gargantuan undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 262 (15d20 + 105)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>23 (+6)</div><div><span>DEX</span>6 (−2)</div><div><span>CON</span>24 (+7)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>6 (−2)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +11, Con +12</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> understands the languages of its dead but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 15 (13,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Turn Resistance.</i></b> The behemoth has advantage on saving throws against any effect that turns undead.</p>
+<p><b><i>Undead Fortitude.</i></b> If damage reduces the behemoth to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the behemoth drops to 1 hit point instead.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The behemoth makes two attacks with its stomp and three with its tendrils. Alternatively, it can make two bite attacks.</p>
+<p><b><i>Bite.</i></b> <i><i>Melee Weapon Attack</i>:</i> +11 to hit, reach 5 ft., one Medium or smaller creature grappled by the behemoth. <i>Hit:</i> 19 (3d8 + 6) piercing damage, and the creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the behemoth, and it takes 28 (8d6) acid damage at the start of each of the behemoth's turns. If the behemoth takes 40 damage or more on a single turn from a creature inside it, the behemoth must succeed on a DC 20 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the behemoth. If the behemoth dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.</p>
+<p class="keep"><b><i>Stomp.</i></b> <i><i>Melee Weapon Attack</i>:</i> +11 to hit, reach 5 ft., one target. <i>Hit:</i> 17 (2d10 + 6) bludgeoning damage.</p>
+<p class="keep"><b><i>Tendril.</i></b> <i><i>Melee Weapon Attack</i>:</i> +11 to hit, reach 10 ft., one target. <i>Hit:</i> 13 (2d6 + 6) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 19).</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Raven Consort</h4>
+<p class="t">Medium humanoid (any race), any non-good alignment</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 39 (6d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Acrobatics +5, Sleight of Hand +5, Stealth +7</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common, Thieves' Cant</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p><b><i>Sneak Attack (1/Turn).</i></b> The thief deals an extra 7 (2d6) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the thief that isn't incapacitated and the thief doesn't have disadvantage on the attack roll.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The thief makes two shortsword attacks.</p>
+<p class="keep"><b><i>Shortsword.</i></b> <i><i>Melee Weapon Attack</i>:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Hand Crossbow.</i></b> <i>Ranged Weapon Attack:</i> +5 to hit, range 30/120 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Cunning Action.</i></b> The thief takes the Dash, Disengage or Hide action.</p>
+<p class="keep"><b><i>Raven's Blessing (1/Day).</i></b> The thief bursts into a flock of crows and reappears in an unoccupied space it can see within 30 feet.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Shrivelled: Gaunt</h4>
+<p class="t">Large undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 55 (10d10)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>6 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Folding Limbs.</i></b> The gaunt can fold its thin limbs to fit into any space that a Medium or Small creature can.</p>
+<p class="keep"><b><i>Long Limbs.</i></b> The gaunt can occupy the same space as a Medium or smaller creature by standing over it. While it does so, it counts as being in an adjacent space for spells, attacks and other effects.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The gaunt makes two claw attacks and one bite attack.</p>
+<p class="keep"><b><i>Claw.</i></b> <i><i>Melee Weapon Attack</i>:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 8 (2d4 + 3) slashing damage.</p>
+<p class="keep"><b><i>Bite.</i></b> <i><i>Melee Weapon Attack</i>:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage.</p>
+<p><b><i>Claw Sweep (Recharge 5–6).</i></b> The gaunt sweeps its claws through a line 15 feet long and 5 feet wide within its reach. Each creature in the line must make a DC 13 Dexterity saving throw, taking 8 (2d4 + 3) slashing damage on a failed save, or half as much damage on a successful one.</p>
+<p class="keep"><b><i>Heavy Crossbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 100/400 ft., one target. <i>Hit:</i> 7 (1d10 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Shrivelled: Sacrilegious</h4>
+<p class="t">Large undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 150 (20d10 + 40)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>18 (+4)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Spellcasting.</i></b> The sacrilegious is a 10th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 15, +7 to hit with spell attacks). It has the following spells prepared:</p>
+<p>Cantrips (at will): <i>guidance, resistance, sacred flame, toll the dead</i><br>1st level (4 slots): <i>bless, guiding bolt, inflict wounds, shield of faith</i><br>2nd level (3 slots): <i>enhance ability, hold person, spiritual weapon</i><br>3rd level (3 slots): <i>bestow curse, glyph of warding, spirit guardians</i><br>4th level (3 slots): <i>banishment, blight</i><br>5th level (2 slots): <i>contagion, insect plague</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The sacrilegious makes two greatclub attacks, or uses Dark Bolt twice.</p>
+<p class="keep"><b><i>Greatclub.</i></b> <i><i>Melee Weapon Attack</i>:</i> +6 to hit, reach 10 ft., one target. <i>Hit:</i> 12 (2d8 + 3) bludgeoning damage.</p>
+<p class="keep"><b><i>Dark Bolt.</i></b> <i>Ranged Spell Attack:</i> +7 to hit, range 120 ft., one target. <i>Hit:</i> 11 (2d10) necrotic damage. Just before the bolt hits, the target sees a screaming face in it.</p>
+<h5>Bonus Actions</h5>
+<p><b><i>Maniacal Cackle (Recharge 5–6).</i></b> Each creature that can hear the sacrilegious, except other Shrivelled, must succeed on a DC 15 Wisdom saving throw or be frightened of it for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns. A creature that succeeds is immune to any sacrilegious's cackle for 24 hours.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Shrivelled: Shrunken</h4>
+<p class="t">Small undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 14 (4d6)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>13 (+1)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>6 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Stealth +6</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Shrivelled Frenzy.</i></b> When the shrunken makes a sickle attack and moves no more than 5 feet on its turn, it can use a bonus action to make three more sickle attacks, each at +0 to hit. It can't do so again for 1d4 rounds.</p>
+<p class="keep"><b><i>Shrunken Footing.</i></b> The shrunken has no disadvantage on attack rolls with heavy weapons, and has advantage on Strength (Athletics) checks to climb.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Sickle.</i></b> <i><i>Melee Weapon Attack</i>:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 2) slashing damage.</p>
+<p><b><i>Shrivelled Blowgun.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 25/100 ft., one target. <i>Hit:</i> 1 piercing damage, and the target must make a DC 14 Constitution saving throw. On a failed save, the target takes 10 (3d6) poison damage, gains one level of exhaustion, and is poisoned until it finishes a long rest. On a successful save, it takes half as much damage only.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Shrivelled: Wizened</h4>
+<p class="t">Medium undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 19 (3d8 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>6 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Howl.</i></b> When the wizened attacks a living creature for the first time, it lets out an inhuman howl that every Shrivelled within 300 feet can hear.</p>
+<p class="keep"><b><i>Shrivelled Frenzy.</i></b> When the wizened makes a pitchfork attack and moves no more than 5 feet on its turn, it can use a bonus action to make three more pitchfork attacks, each at +0 to hit. It can't do so again for 1d4 rounds.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Claw.</i></b> <i><i>Melee Weapon Attack</i>:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (2d4 + 1) slashing damage.</p>
+<p class="keep"><b><i>Bite.</i></b> <i><i>Melee Weapon Attack</i>:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d4 + 1) piercing damage.</p>
+<p class="keep"><b><i>Pitchfork (or Other Tool).</i></b> <i><i>Melee Weapon Attack</i>:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 1) piercing damage.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Vault under the Imperial Palace · Fifth of Six</p>
+<div class="hk"><h4>Chain of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (requires attunement)</p></div>
+<img class="art" src="img/items/chain-blue.jpg" alt="Chain of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This is a thick metal rope around 5ft long, with an elaborate catch at each end, and can be worn like a belt or a bandolier. The metal has a pale blue sheen</li>
+<li>Attunement happens over the course of several days while the chain is worn close to the body.</li>
+<li>When wearing the attuned chain you gain <b>+1 INT</b> (to a max of 20) and resistance to psychic damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-chain5" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-chain5" hidden>
+<p class="keep">The emperors of Seshaan kept this Chain in a warded vault under their palace, and hid from their own people to keep the secret. When the last of them died, the secret died with him.</p>
+<p class="keep">Vesh Maganti had a necromancer string it through the ribs of the Husk of the Abyss, so that the Soul could carry it away.</p>
+<p class="keep">Whoever holds the Heart and all six Chains controls the titan Maedhrosaer.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">Vesh Maganti</p>
+<div class="hk"><h4>Fragment of the Old Voice</h4>
+<p class="t">Weapon (any), legendary (requires attunement)</p></div>
+<img class="art" src="img/items/fragment.jpg" alt="Fragment of the Old Voice" loading="lazy">
+<div class="tr"></div>
+<p>This blade is a thin clear bottle, with a cork attached by string and winged crossguards made of glass. Inside the bottle is a swirling, black and purple mass not bound to any surface, in the center of the mass is a single, unblinking, pure blue eye. The bottle is essentially unbreakable unless intended to be broken.</p>
+<p><b>Take Form.</b> As a Bonus Action, you can uncork the bottle and speak the name of any weapon. The ichor within the bottle will pour forth and take on the form of the named weapon. Once the swirling mass has taken form, it must take a minute to recharge inside the bottle before it can take a new form.</p>
+<p class="keep"><b>Dark Power.</b> While you are attuned to this item, damage and attack rolls with it have a +3 bonus. Additionally, all damage dealt by this weapon is psychic rather than the damage of the regular form.</p>
+<p><b>Mental Strike.</b> When you reduce an enemy to 0 Hit Points with this weapon, they must make a DC 12 Constitution saving throw. On a failure, it has its Intelligence score reduced to 0 and falls into a catatonic state that it can only recover from through a Restoration spell or a long rest. Once this feature has been used, it can not be used again until after the next dawn.</p>
+<p><b>Brilliant Sacrifice.</b> You can use an action to break the bottle on a solid surface. The bottle is destroyed and releases the entity in an explosion that expands to fill a 15 foot radius sphere centered on it. The entity inside, now free, possesses the body of the sacrificer or closest humanoid. Whoever is possessed must make a DC 20 Constitution saving throw. On a failure, they are possessed and their soul is devoured. On a success, they are reduced to 0 Hit Points and knocked unconscious. Every other creature in this radius must make a DC 15 Intelligence saving throw or take 12d6 psychic damage. The possession feature of this action does not affect creatures with Legendary Resistances.</p>
+<p><b>The Essence of Nightmares.</b> If you fail 3 death saving throws, or die from damage while the Fragment of the Old Voice is in your possession. The swirling mass will pour out of its container and into your body, allowing you to fight for an additional minute, after this time has passed your soul is devoured and the essence retreats back into the bottle.</p>
+<button class="seal" type="button" data-lore="lore-frag2" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-frag2" hidden>
+<p class="keep">This is the second Fragment the party has met. The first was bottled by the dwarves of Khuragzir. This one came to Vesh with the piece of the Soul that took him. Vesh bled the drops for the festival foci from it.</p>
+<p class="keep">The Soul wants all its pieces back. A character with the Mark of the Deep hears this Fragment whisper.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">Katia Creighton · The Hook</p>
+<div class="hk"><h4>Raven Coin</h4>
+<p class="t">Wondrous item, common</p></div>
+<div class="tr"></div>
+<p class="keep">This shiny blank coin is a magical guidance device. One face of it is linked to a single place, chosen by the creature that made it. The coin darkens when its holder is heading towards that place, and grows brighter as the holder turns away.</p>
+<button class="seal" type="button" data-lore="lore-coin" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-coin" hidden>
+<p class="keep">The Raven Consorts use these coins to call members to a meeting. The one that Katia gives Pascual leads to the hideout under the River Palace. After the festival, Vesh's chest on the <i>Black Feather</i> holds nine more, all blank.</p>
+</div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../jaw/index.html"><small>‹ Previous</small><span>Prisoners of the Jaw</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../lu-golu-shrine/index.html"><small>Next ›</small><span>Hidden Shrine of Lu&#x27;Golu</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

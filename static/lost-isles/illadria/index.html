@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illadria&#x27;s Refuge · The Lost Isles</title>
+<meta name="claude:search" content="A tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: a voyage to a fey queen's floating isles inside a ring of cloud, a captive sea elf king, a bargain, and a storm raid by sea monsters. It has read-aloud boxes, a keyed list of places, a court map, stat blocks and magic item cards.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>Illadria&#x27;s Refuge</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html" selected>Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../fire-isles/index.html" title="Fire Isles: Hall of the Fire Giant King">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../lambent/index.html" title="The Lambent Delirium"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Illadria&#x27;s Refuge</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 7th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-sea-of-tricks"><span>The Sea of Tricks</span></a></li><li><a href="#the-refuge"><span>The Refuge</span></a></li><li><a href="#places-of-the-refuge"><span>Places of the Refuge</span></a></li><li><a href="#the-court-of-the-stump"><span>The Court of the Stump</span></a></li><li><a href="#the-storm"><span>The Storm</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 7th level. High Magister <strong>Vlimuqiohr</strong> of the Floating City told the party that the true king of the sea elves, <strong>Nerrocen</strong>, hides at Illadria's Refuge beyond the Sea of Tricks. The party sails to find him. The Refuge is the court of the fey queen <strong>Illadria</strong>, and she will not give up her royal guest. She also wears one of the Chains of Maedhrosaer, and the Old Voice wants it.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>Illadria's Refuge</h3>
+<p>Beyond the Sea of Tricks, a great ring of cloud stands on the open sea. Inside the ring, the water turns slowly round a deep whirlpool, and above it a crown of green isles floats in the air. A white spire rises from the largest isle. Its root hangs down like a spike, and its point touches the water at the centre of the whirlpool.</p>
+<p>This is the court of the fey queen <strong>Illadria</strong>. Long ago she left the courts of the Feywild after a quarrel with greater fey, and she made this place her refuge in the mortal world. Her court is small: sprites, sidhe knights, a few wild fey of the wind and water, and the mortal guests whom she finds amusing. A mirror of living water in her throne room still opens onto her old lands in the Feywild.</p>
+</div><div class="sub"><h3>Court of the Fey Queen</h3>
+<p class="keep">Court of the Fey Queen <strong>Illadria</strong>. She holds <strong>Ricven</strong>'s stepfather.</p>
+<p class="keep">Fey stronghold. <strong>Ricven</strong>'s stepfather, <strong>Nerrocen</strong>, is being held, kept and honored here as a hostage, prisoner and guest.</p>
+<p><strong>Illadria</strong> is keeping him to use against <strong>Ricven</strong>'s brother and father, <strong>Leomaris</strong>, should he attempt to invade her lands. She can threaten to release him and support his battle for the throne. But she refuses to release him because he's "safe where he is" and she's "supporting him", although in truth he is more of a hostage.</p>
+<p><strong>Nerrocen</strong> came here years ago, when he fled Trinis with <strong>Rana</strong>, his most loyal captain, and <strong>Ghul Indra</strong>. <strong>Indra</strong> went back to the city long before the party arrives, to build the resistance from inside. <strong>Rana</strong> stayed at her king's side.</p>
+</div><div class="sub"><h3>The Red Chain</h3>
+<p class="keep">She wears a Chain of Maedhrosaer.</p>
+<p><strong>Illadria</strong> found the red Chain in the deep water under her isles when she first came to the mortal world, and she wears it as a girdle. To a fey queen it is a pretty trinket and no more. She hears the Old Voice only as a far-off whisper, and she laughs at it. But the Voice wants its Chains, and it wants her Refuge broken.</p>
+</div><div class="sub"><h3>The Voice's Servants</h3>
+<p>The Old Voice speaks through <strong>Leomaris</strong>, the usurper king of Trinis. <strong>Leomaris</strong>'s Merrow watch the Sea of Tricks for <strong>Ricven</strong>. His changed sea elf, <strong>Ghul Teshar</strong>, hired the pirates who raided the Floating City, and now he waits near the cloud ring.</p>
+<p><strong>Teshar</strong> has a friend inside the Refuge. <strong>Eolwen of the Gale</strong>, a wild wind-sidhe of <strong>Illadria</strong>'s court, has begun to hear the Voice in the storms. It promises her the Refuge when <strong>Illadria</strong> falls. <strong>Eolwen</strong> will open the cloud ring to the Merrow when the time is right.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has four parts:</p></div><div class="cols"><ol>
+<li><strong>The Sea of Tricks.</strong> Merrow ambush the party's ship on the way to the Refuge.</li>
+<li><strong>The Refuge.</strong> The party passes the cloud ring, lands at the dock, climbs to the court, and finds <strong>Nerrocen</strong>.</li>
+<li><strong>The Queen's Bargain.</strong> <strong>Illadria</strong> will not let <strong>Nerrocen</strong> go for nothing. A silver tongue can win him and the red Chain with promises and a fey price. If the party presses her or attacks her, she sends it to the Feywild, where the adventure <em><a href="../lambent/index.html">The Lambent Delirium</a></em> begins.</li>
+<li><strong>The Storm.</strong> On the night the bargain is sealed, <strong>Eolwen</strong> opens the cloud ring, and <strong>Ghul Teshar</strong> and his Merrow attack the Refuge to take the red Chain and kill <strong>Nerrocen</strong>.</li>
+</ol>
+<p class="keep">The party reaches 8th level at the end of the adventure.</p>
+<div class="hk"><h4>Ricven at the Refuge</h4>
+<p><strong>Ricven</strong> is the reason the party is here. <strong>Nerrocen</strong> is <strong>Ricven</strong>'s grandfather and stepfather, and the true king. Give <strong>Ricven</strong>'s player the first meeting with <strong>Nerrocen</strong> (see "The Guest Isle"), and let <strong>Ricven</strong> speak for the sea elves at court.</p></div></div></section>
+<section id="the-sea-of-tricks"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Sea of Tricks</h2><div class="wide"><p class="dc">The Sea of Tricks looks like empty water. Currents turn ships in circles, fogs come and go in an hour, and the sun sets in the wrong place. <strong>Vlimuqiohr</strong> gave the party a heading and a warning: "Sail toward the cloud that never moves."</p></div><div class="cols"><div class="sub"><h3>The Merrow Ambush</h3>
+<p class="keep">On the third day out, the ship sails into a calm. The Merrow strike from below.</p>
+<blockquote class="read">
+<p>The wind dies all at once. The sails hang slack and the sea goes flat and grey, like hammered lead. In the quiet you hear something knock against the hull, far below the waterline. Then again, closer. A long shadow slides under the keel, and another, and another.</p>
+</blockquote>
+<p class="keep">Six <strong>merrow</strong> attack. Two of them climb the sides of the ship. The others tear at the rudder and try to drag sailors over the side. They want <strong>Ricven</strong> above all, and they call his name in Aquan.</p>
+<p class="keep">If the merrow lose half their number, the rest dive and flee. A captured merrow says that a sea elf with grey skin and black eyes, <strong>Ghul Teshar</strong>, sent them, and that he waits "at the cloud that never moves".</p>
+</div><div class="sub"><h3>The Cloud Ring</h3>
+<blockquote class="read">
+<p class="keep">Ahead, a wall of white cloud stands on the sea from horizon to horizon, still as a cliff. The wind blows toward it and dies before it reaches it. No bird flies near it.</p>
+</blockquote>
+<p class="keep">A ship that sails into the cloud without leave is lost in it. It sails in white silence for 1d4 hours and comes out where it went in.</p>
+<p>The cloud ring has a gate. Two <strong>noviere</strong>, sea fey who swim in the shape of dolphins, keep it. They come to look at every ship that waits at the cloud. They love new things, and they let a ship through for a gift that they have never seen before: a song, a strange coin, a story, a toy. A character who offers a good gift makes a DC 13 Charisma (Persuasion or Performance) check. On a success, the noviere swim ahead and guide the ship through. On a failure, they take the gift and ask for another.</p>
+<p class="keep">The noviere also tell the queen at once that a ship has come, and who is on it.</p></div></div></section>
+<section id="the-refuge"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Refuge</h2><div class="wide"><p class="keep">When the ship comes out of the cloud, read:</p></div><div class="cols"><blockquote class="read">
+<p>The cloud opens like a curtain. Inside it, the sea turns slowly round a great whirlpool, and the air is warm and smells of flowers. High above the water, a crown of green isles hangs in the sky, linked by bridges that glitter in the sun. A white spire stands on the largest isle, and its root hangs down below it like a spike of stone, until its point touches the water at the heart of the whirlpool.</p>
+</blockquote>
+<div class="sub"><h3>General Features</h3>
+<p class="keep"><strong>The isles.</strong> The isles float a few hundred feet above the sea. They do not move unless <strong>Illadria</strong> wills it. A creature that falls from an isle drifts down like a leaf and lands in the sea unharmed, far outside the cloud ring.</p>
+<p class="keep"><strong>Bridges.</strong> Bridges of white root and woven light join the isles. A bridge appears when a fey of the court asks it to, and fades when the fey leaves it. Without a fey guide, a bridge fades under a guest's feet at the queen's word.</p>
+<p class="keep"><strong>Light.</strong> It is always a warm summer afternoon at the Refuge, until the queen is angry. Then the sky darkens and a cold wind blows.</p>
+<p class="keep"><strong>Food and drink.</strong> Fey food is safe at this court, because <strong>Illadria</strong> wants her guests to stay. A guest who eats it does not want to leave for a day.</p>
+<p class="keep"><strong>Hospitality.</strong> A guest who harms another guest or a fey of the court breaks the laws of hospitality. Every fey of the court turns on that guest.</p></div></div></section>
+<section id="places-of-the-refuge"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Places of the Refuge</h2><figure><img src="img/refuge-map.jpg" alt="Map of Illadria's Refuge with numbered places" loading="lazy"></figure><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">R1. The Dock</h4>
+<p class="keep">The noviere lead the ship to a stone dock at the foot of the spire, where its point meets the whirlpool.</p>
+<figure class="inl"><img src="img/dock.jpg" alt="The dock of the Refuge" loading="lazy"><figcaption>The dock of the Refuge</figcaption></figure>
+
+<blockquote class="read">
+<p class="keep">A long stone quay stands on arches above the turning water, with a green-roofed dock house at its end. Wide stairs lead down to the water. On the carved posts of the fence, a dolphin of white stone leaps, and a real one leaps beside it, laughing.</p>
+</blockquote>
+<p>A <strong>coure</strong>, a tiny fey of light, waits at the dock house. It is <strong>Pipwhistle</strong>, the queen's herald. It asks each guest's name, and it remembers the answer for ever. A character who gives a false name has disadvantage on Charisma checks against fey of the court until the queen learns the truth.</p>
+</div><div class="sub"><h4 class="area">R2. The Spire Stair</h4>
+<p>A door in the dock house opens on a stair that winds up inside the stone spike. The stair is a thousand feet long, but for a guest who follows <strong>Pipwhistle</strong> it takes only a hundred steps. A guest who climbs without a guide climbs all thousand feet.</p>
+</div><div class="sub"><h4 class="area">R3. The Garden Isle</h4>
+<p class="keep">The stair comes out on the largest isle, among lawns, fountains and old trees. Sprites play in the branches, and sidhe of the court walk and talk. Six <strong>shiere knights</strong>, the queen's guard, keep watch here in pairs.</p>
+<p><strong>Eolwen of the Gale</strong> is often here. She is a short, wild sidhe with storm-grey hair, and she talks to guests of the sea and the wind. She asks many questions about the Chains and about <strong>Leomaris</strong>. A character who succeeds on a DC 16 Wisdom (Insight) check notices that she flinches at loud thunder, and that she listens to the wind as if it speaks to her.</p>
+</div><div class="sub"><h4 class="area">R4. The Court of the Stump</h4>
+<p class="keep">A bridge leads from the Garden Isle to the court. See chapter 6, "The Court of the Stump".</p>
+</div><div class="sub"><h4 class="area">R5. The Guest Isle</h4>
+<p class="keep">A small isle hangs apart from the others, with a house of white stone and a deep, clear pool. <strong>Nerrocen</strong> and <strong>Rana</strong> live here. The bridge to it appears only at the queen's word, and two <strong>shiere knights</strong> keep it.</p>
+<p class="keep">The house is comfortable, and the pool is deep enough for a sea elf to swim. But <strong>Nerrocen</strong> has not seen the sea except from above for many years.</p>
+</div><div class="sub"><h4 class="area">R6. The White Spire</h4>
+<p class="keep">The spire holds <strong>Illadria</strong>'s own rooms. No guest goes up without an invitation. Her blue panther, <strong>Moonclaw</strong>, sleeps across the door.</p>
+</div><div class="sub"><h4 class="area">R7. The Revel Isles</h4>
+<p class="keep">Small isles drift around the court, each one a garden, a dancing floor or a pool. The fey of the court hold revels here most nights. A guest who joins a revel and fails a DC 13 Constitution saving throw dances until dawn and gains one level of exhaustion.</p>
+</div></div></div></section>
+<section id="the-court-of-the-stump"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Court of the Stump</h2><figure><img src="img/court-map.jpg" alt="The Court of the Stump" loading="lazy"></figure><div class="cols">
+
+<p>The court stands on the cut stump of a tree so great that its rings are terraces. A water garden of lilies and silver fish surrounds it. At the top terrace, a throne of golden light stands under a canopy of glowing vines. At the foot of the stump, a tall mirror of living water stands in a carved frame.</p>
+<p class="keep">When the party first enters the court, read:</p>
+<blockquote class="read">
+<p>Terrace after terrace of pale wood rises before you, each ring of the great tree as wide as a road. Fey of every shape fill them: tiny folk of light, knights in green, a laughing woman of wind and storm. At the top, on a throne woven of golden light, sits a queen with hair like spun gold and a crown of gold. A raven sits on the back of her throne. A great blue panther lies at her feet and watches you with eyes like moons.</p>
+</blockquote>
+<figure class="inl"><img src="img/p-illadria.jpg" alt="Illadria, the Fey Queen" loading="lazy"><figcaption>Illadria, the Fey Queen</figcaption></figure>
+
+<div class="sub"><h3>The Audience</h3>
+<p class="keep"><strong>Illadria</strong> is gracious, curious and very hard to move. She welcomes the party as guests, asks for news of the world and of the Chains, and enjoys any song or story. She already knows from the noviere why the party has come.</p>
+<p class="keep"><strong>What she says about Nerrocen.</strong> He is her honoured guest. He is "safe where he is", and she is "supporting him" in his claim to the throne. She will not let him go: he is safe here, and <strong>Leomaris</strong> would kill him the day he left.</p>
+<p><strong>What she wants.</strong> In truth she keeps <strong>Nerrocen</strong> as a hostage. If <strong>Leomaris</strong> ever tries to invade her lands, she can threaten to release <strong>Nerrocen</strong> and support his battle for the throne. A character who succeeds on a DC 15 Wisdom (Insight) check sees this. She will not say it aloud.</p>
+<p class="keep"><strong>The red Chain.</strong> She wears the Chain as a girdle over her golden gown. If the party asks about it, she says that it was a gift from the sea, and she shrugs. It is pretty, and it is hers, and that is all.</p>
+</div><div class="sub"><h3>The Guest Isle</h3>
+<p class="keep">After the audience, <strong>Illadria</strong> lets the party visit <strong>Nerrocen</strong> on the Guest Isle (R5).</p>
+<figure class="inl"><img src="img/p-nerrocen.jpg" alt="Nerrocen, the true king" loading="lazy"><figcaption>Nerrocen, the true king</figcaption></figure>
+
+<blockquote class="read">
+<p class="keep">An old sea elf stands at the edge of the pool, leaning on a staff with a crystal of pale blue fire. His beard is white, and his robes are green under a red cloak. He looks up as you come over the bridge, and for a long moment he stares at one face among you.</p>
+</blockquote>
+<p><strong>Nerrocen</strong> knows <strong>Ricven</strong> at once, though he has never seen him. He is kind, proud and tired. He wants to go home and save his people, and he hates his golden cage. He tells the party what he knows of <strong>Leomaris</strong> and the idol in the temple (see <em>King of an Empire Lost</em>), and he gives <strong>Ricven</strong> his blessing.</p>
+<p class="keep"><strong>Rana</strong> is lean, quiet and watchful. She has guarded her king for years, and she has tried to escape with him three times. She tells the party what she has learned:</p>
+<ul>
+<li>The bridges fade at the queen's word. Nobody leaves an isle without her leave.</li>
+<li>The cloud ring will not let a ship out without the noviere.</li>
+<li>The queen is never angry for long, but when she is, "the sky goes dark and people vanish".</li>
+</ul>
+</div><div class="sub"><h3>The Queen's Bargain</h3>
+<p class="keep"><strong>Illadria</strong> refuses every plea, every argument and every bribe with a smile. She is a fey queen, and she does not change her mind for mortals. But she loves a bargain, and she loves to be flattered.</p>
+<p><strong>Sweet words.</strong> The way to her is to offer her what she fears to lose. Her true fear is <strong>Leomaris</strong>. One day he will unlock the true power of the idol that he found in the deep, and she knows that her fey magic will then no longer be enough to protect her domain from the twisted evil that it will unleash. A character who promises to restore <strong>Nerrocen</strong> to his throne, and to keep Trinis and <strong>Leomaris</strong> away from her lands, makes a DC 18 Charisma (Persuasion) check. <strong>Ricven</strong> has advantage on the check, because she likes him and because he speaks for the sea elves. Flattery, gifts and good songs during the audience can each give another character advantage instead.</p>
+<p>On a success, <strong>Illadria</strong> laughs and agrees to a bargain. She will give up <strong>Nerrocen</strong>, and the red Chain as well, "since you want it so badly, and it is only a trinket". On a failure, she enjoys the talk and asks the party to try again tomorrow. After three failures, she is bored, and any further pressing counts as pressing her (see below).</p>
+<h4 class="area tt">The Fey Price</h4><div class="span">
+<p>A fey never gives anything for nothing. When <strong>Illadria</strong> agrees, she names her price. Choose one of the prices below, or roll a d4. The bargain is sealed with a kiss on the brow. A creature that breaks a bargain with <strong>Illadria</strong> is cursed: it has disadvantage on all saving throws until it makes amends, or until a <em>remove curse</em> is cast at 7th level or higher.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d4</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>A name.</strong> The character who made the promise tells her their true name. While she knows it, she can cast <em>dominate person</em> on that character once, at any distance, with no saving throw. She swears to use it only if the promise is broken.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>A memory.</strong> The character who takes the Chain gives her one happy memory, chosen by the DM: the face of a parent, a first love, the taste of home. It is gone for ever.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>A year and a day.</strong> If <strong>Leomaris</strong> or his people ever set foot in her lands, the character who made the promise must serve at her court for a year and a day.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A favour.</strong> The party owes her one favour, to be asked later. She will ask it at the worst possible time.</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Pressing the Queen</h3>
+<p class="keep">If pressed or attacked, she will teleport the players to the Feywild and they will run through the Lambent Delirium adventure.</p>
+<p class="keep">When <strong>Illadria</strong> sends the party, read:</p>
+<blockquote class="read">
+<p>The queen rises from her throne. The light in the court turns cold and blue, and the mirror at the foot of the stump ripples like a pool struck by a stone. "You want so much," she says, "and you know so little. Go, then, and learn." The mirror reaches out for you, and the world turns to water.</p>
+</blockquote>
+<p>The party arrives in the Feywild. Run <em><a href="../lambent/index.html">The Lambent Delirium</a></em>. The party comes back through the Well of Many Worlds and steps out of the mirror at the foot of the stump. <strong>Illadria</strong> is impressed that it came back at all. She offers the bargain again, and the party has advantage on the Charisma (Persuasion) check.</p>
+<p class="keep"><strong>Theft.</strong> A party that tries to steal <strong>Nerrocen</strong> away has to cross a bridge that the queen controls, pass the shiere knights, and get a ship through the cloud ring. The queen learns of it within minutes. Treat it as pressing her.</p>
+<div class="hk"><h4>Running the Queen in a Fight</h4>
+<p class="keep"><strong>Illadria</strong> does not fight the party to kill. She uses Send to the Feywild on her first turn. Her knights and <strong>Moonclaw</strong> fight only to protect her.</p></div></div></div></section>
+<section id="the-storm"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Storm</h2><div class="wide"><p class="dc">When the bargain is sealed, <strong>Illadria</strong> unclasps the red Chain from her waist and gives it to the party. She releases <strong>Nerrocen</strong>, and she holds a feast that night to honour the bargain.</p></div><div class="cols"><p class="keep">During the feast, <strong>Eolwen of the Gale</strong> slips away to the cloud ring and opens it to the Voice's servants. When the storm breaks, read:</p>
+<blockquote class="read">
+<p>The music stops. Far below, a howl of wind tears through the white wall of the cloud ring, and for the first time you see the dark sea beyond it. Black clouds roll in through the gap. Lightning strikes the spire, and in its flash you see shapes climbing the stone quay below: great grey bodies, dripping, with tridents in their claws.</p>
+</blockquote>
+<div class="sub"><h3>The Attack</h3>
+<p><strong>Ghul Teshar</strong>, a changed sea elf, leads the attack. He wants the red Chain, and <strong>Nerrocen</strong>'s head if he can take it. He does not know that the queen has given the Chain away. The attack comes in three waves. The party can meet them in any order, but each wave that the party does not stop reaches its goal.</p>
+<div class="hk"><h4>The Dock (R1)</h4>
+<p class="keep"><strong>Ghul Teshar</strong> (<strong>sahuagin baron</strong>) and four <strong>merrow</strong> come up the quay and into the spire stair. If no one stops them, they reach the Garden Isle in 3 rounds and go for <strong>Illadria</strong>'s throne.</p></div>
+<div class="hk"><h4>The Guest Isle (R5)</h4>
+<p>Two <strong>merrow</strong> and <strong>Eolwen of the Gale</strong> go for <strong>Nerrocen</strong>. <strong>Eolwen</strong> fades the bridge behind her, so that no help can cross. A character can leap the 20-foot gap with a running long jump, or fly. <strong>Rana</strong> and <strong>Nerrocen</strong> hold the house for 4 rounds before they fall.</p></div>
+<div class="hk"><h4>The Throne</h4>
+<p><strong>Eolwen</strong> sends a whirlwind of storm-sprites at <strong>Illadria</strong>'s court to keep her busy: four <strong>coure</strong>, maddened by the storm. <strong>Illadria</strong> and her knights fight them, and she cannot leave her throne while the cloud ring is open, because she must hold the isles in the sky.</p></div>
+</div><div class="sub"><h3>Closing the Ring</h3>
+<p><strong>Eolwen</strong> opened the cloud ring with a wind-charm, a knot of storm-grey hair that she wears at her throat. While she lives and wears it, the ring stays open, and the storm gets worse each round. When <strong>Eolwen</strong> dies or loses the charm, the cloud ring closes, the storm dies, and the merrow that are left flee.</p>
+<p class="keep">If <strong>Ghul Teshar</strong> falls, any merrow with him flee at once. A captured <strong>Teshar</strong> laughs and says that the Voice has many hands, and that the king in Trinis is only one of them.</p>
+</div><div class="sub"><h3>If the Party Fails</h3>
+<p>If <strong>Teshar</strong> reaches the Garden Isle, he goes for whoever carries the red Chain. If he gets it, he dives from the isle into the sea. The party must chase him through the storm, and his trail leads to Trinis. If he cannot find the Chain, he goes for <strong>Illadria</strong>'s throne, and the queen sends him to the Feywild with a flick of her hand.</p></div></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Aftermath</h2><div class="wide"><p class="keep">The storm passes, and the summer light comes back to the Refuge. <strong>Illadria</strong> sits on her throne in silence for a long time.</p></div><div class="cols"><p><strong>The red Chain.</strong> The Voice's servants came for the Chain, and they will come again wherever it goes. "It brought them to my door," <strong>Illadria</strong> says. "Take it far away from my door, and remember your promise." If the party failed to stop <strong>Teshar</strong>, she gave him nothing: the Chain was already the party's.</p>
+<p><strong>Nerrocen.</strong> <strong>Nerrocen</strong> is free. He thanks the party, and he gives <strong>Ricven</strong> his staff to hold while he bathes in the open sea for the first time in years. He will not sail with the party. He chooses to make his own way to Trinis, quietly, with <strong>Rana</strong>, and to wait outside the dome until the time is right. He tells the party to find the resistance at the Deep in Trinis, and to ask for <strong>Ghul Indra</strong>.</p>
+<p><strong>The queen's gift.</strong> Before the party leaves, <strong>Illadria</strong> gives it a conch shell, pink and white, that hums with fey music: a <em>conch of fey calling</em> (Appendix B). "If you need my people, blow it," she says. "Some of them may even come."</p>
+<p class="keep"><strong>Eolwen.</strong> If <strong>Eolwen</strong> lives, <strong>Illadria</strong> strips her of her name and casts her out into the storm. She becomes a wandering, bitter wind-spirit, and the Voice may use her again.</p>
+<p class="keep">The party reaches 8th level.</p>
+<p class="keep"><strong>What next.</strong> The party sails for Trinis and the adventure <em>King of an Empire Lost</em>.</p></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The named characters in this table use the standard blocks given.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nerrocen, the true king</td>
+<td><strong>knight</strong>, with 90 hit points</td>
+</tr>
+<tr>
+<td>Rana, Nerrocen's captain</td>
+<td><strong>assassin</strong></td>
+</tr>
+<tr>
+<td>Ghul Teshar, Leomaris's changed sea elf</td>
+<td><strong>sahuagin baron</strong></td>
+</tr>
+<tr>
+<td>Moonclaw, Illadria's blue panther</td>
+<td><strong>displacer beast</strong></td>
+</tr>
+<tr>
+<td>Pipwhistle, the queen's herald</td>
+<td><strong>coure</strong> (this appendix)</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Illadria, the Fey Queen</h4>
+<p class="t">Medium fey, chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (unearthly grace)</p>
+<p class="keep"><span class="k">Hit Points</span> 190 (20d8 + 100)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., fly 60 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>18 (+4)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>24 (+7)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +9, Wis +8, Cha +12</p>
+<p class="keep"><span class="k">Skills</span> Arcana +9, Deception +12, Insight +8, Perception +8, Persuasion +12</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, force, lightning; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> truesight 120 ft., passive Perception 18</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Sylvan, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 15 (13,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Legendary Resistance (3/Day).</i></b> If Illadria fails a saving throw, she can choose to succeed instead.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> Illadria has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Mind of the Fey.</i></b> The Old Voice cannot touch Illadria's mind, and she cannot be possessed.</p>
+<p class="keep"><b><i>Queen of the Refuge.</i></b> While she is at the Refuge, Illadria knows the location of every creature on the isles, and she can make any bridge appear or fade (no action required).</p>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> Illadria's spellcasting ability is Charisma (spell save DC 20, +12 to hit with spell attacks). She can innately cast the following spells, requiring no material components:</p>
+<p class="keep">At will: <i>charm person</i>, <i>dancing lights</i>, <i>detect thoughts</i>, <i>misty step</i><br>3/day each: <i>dispel magic</i>, <i>hypnotic pattern</i>, <i>dominate person</i><br>1/day each: <i>mass suggestion</i>, <i>mislead</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Illadria makes two Golden Rod attacks, or uses Beguiling Glance and makes one Golden Rod attack.</p>
+<p class="keep"><b><i>Golden Rod.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) bludgeoning damage plus 13 (3d8) radiant damage.</p>
+<p><b><i>Beguiling Glance.</i></b> One creature that Illadria can see within 60 feet of her must succeed on a DC 20 Wisdom saving throw or be charmed by her for 1 minute. The charmed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+<p><b><i>Send to the Feywild (3/Day).</i></b> Each creature of Illadria's choice that she can see within 120 feet of her must succeed on a DC 20 Charisma saving throw or be sent to a place in the Feywild that she chooses. A creature can choose to fail this saving throw.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">Illadria can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Illadria regains spent legendary actions at the start of her turn.</p>
+<p class="keep"><b><i>Step.</i></b> Illadria casts <i>misty step</i>.</p>
+<p class="keep"><b><i>Glance (Costs 2 Actions).</i></b> Illadria uses Beguiling Glance.</p>
+<p class="keep"><b><i>Command the Court.</i></b> One fey ally within 60 feet of Illadria can use its reaction to make one weapon attack.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Eolwen of the Gale</h4>
+<p class="t">Medium fey (sidhe), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15</p>
+<p class="keep"><span class="k">Hit Points</span> 95 (10d8 + 50)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., fly 40 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +7, Dex +8</p>
+<p class="keep"><span class="k">Skills</span> Acrobatics +8, Athletics +7, Deception +6</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, fire, thunder; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, petrified</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Primordial, Sylvan</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Soul-Touched.</i></b> The Old Voice speaks to Eolwen in the storm wind. A creature that casts <i>detect thoughts</i> on her hears the Voice under her own thoughts, and must succeed on a DC 13 Wisdom saving throw or be frightened of her for 1 minute.</p>
+<p><b><i>Wind-Charm.</i></b> Eolwen wears a knot of storm-grey hair at her throat. While she lives and wears it, the cloud ring round the Refuge stays open. A creature within 5 feet of her can snatch it with an action and a successful DC 15 Dexterity (Sleight of Hand) check.</p>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> Eolwen's spellcasting ability is Charisma (spell save DC 14, +6 to hit with spell attacks). She can innately cast the following spells, requiring no material components:</p>
+<p class="keep">At will: <i>blur</i>, <i>gust of wind</i>, <i>witch bolt</i><br>3/day each: <i>fly</i>, <i>phantasmal force</i><br>1/day each: <i>charm person</i>, <i>mirror image</i></p>
+<p class="keep"><b><i>Magic Resistance.</i></b> Eolwen has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Reckless.</i></b> At the start of her turn, Eolwen can gain advantage on all melee weapon attack rolls during that turn, but attack rolls against her have advantage until the start of her next turn.</p>
+<p><b><i>Whirlwind Shape.</i></b> As a bonus action, Eolwen magically turns into a whirlwind, or back into her true form. In whirlwind form, she has the statistics of an <b>air elemental</b>, but keeps her hit points, alignment, Intelligence, Wisdom, Charisma, and damage resistances and immunities.</p>
+<p class="keep"><b><i>Storm Scimitars.</i></b> As a free action on her turn, Eolwen can create a scimitar of wind in each empty hand, or dismiss them. The scimitars are magical.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Eolwen makes two scimitar attacks.</p>
+<p class="keep"><b><i>Scimitar.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d6 + 5) slashing damage plus 3 (1d6) lightning damage.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Coure</h4>
+<p class="t">Tiny fey (sidhe), neutral good</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 19 (unearthly grace)</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (10d4 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., fly 50 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>2 (−4)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, fire</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, petrified</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Sylvan</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> The coure's spellcasting ability is Charisma (spell save DC 14, +6 to hit with spell attacks). It can innately cast the following spells, requiring no material components:</p>
+<p class="keep">At will: <i>dancing lights</i>, <i>detect evil and good</i>, <i>detect magic</i>, <i>faerie fire</i>, <i>greater invisibility</i> (self only)<br>1/day each: <i>magic missile</i>, <i>polymorph</i>, <i>sleep</i>, <i>Tasha's hideous laughter</i></p>
+<p><b><i>Starlight Shape.</i></b> As a bonus action, the coure can turn into a Tiny ball of starlight or back into its true form. As starlight, it is immune to bludgeoning, piercing, and slashing damage from nonmagical attacks, sheds bright light in a 10-foot radius and dim light for an additional 10 feet, and can pass through solid objects, taking 5 (1d10) force damage if it ends its turn inside one. It can't be grappled, knocked prone or restrained.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Wand (True Form Only).</i></b> <i>Melee or Ranged Weapon Attack:</i> +6 to hit, reach 5 ft. or range 20/60 ft., one creature. <i>Hit:</i> 6 (1d4 + 4) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Noviere</h4>
+<p class="t">Small fey (sidhe), chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 58 (9d6 + 27)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 60 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Sleight of Hand +3</p>
+<p class="keep"><span class="k">Damage Resistances</span> fire; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold, lightning</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, petrified</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Elvish, Primordial, Sylvan</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> The noviere can breathe air and water.</p>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> The noviere's spellcasting ability is Charisma (spell save DC 13, +5 to hit with spell attacks). It can innately cast the following spells, requiring no material components:</p>
+<p class="keep">At will: <i>alter self</i>, <i>phantasmal force</i><br>3/day each: <i>charm person</i>, <i>control water</i><br>1/day each: <i>mirror image</i>, <i>slow</i></p>
+<p class="keep"><b><i>Magic Resistance.</i></b> The noviere has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Dolphin Shape.</i></b> As a bonus action, the noviere can turn into a dolphin or back into its true form. Its statistics are the same in each form, except that it is Medium and has a walking speed of 0 feet as a dolphin.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The noviere makes two slam attacks, or one net attack and one slam attack.</p>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one creature. <i>Hit:</i> 7 (1d8 + 3) bludgeoning damage.</p>
+<p><b><i>Net.</i></b> <i>Ranged Weapon Attack:</i> +6 to hit, range 5/15 ft., one creature. <i>Hit:</i> A Large or smaller creature is restrained until it is freed. A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 13) also frees the creature and destroys the net.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Shiere Knight</h4>
+<p class="t">Medium fey (sidhe), any alignment</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (breastplate, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 71 (11d8 + 22)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>15 (+2)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +6, Dex +7</p>
+<p class="keep"><span class="k">Skills</span> Perception +6, Stealth +6, Survival +6</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 16</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Sylvan</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Fey Ancestry.</i></b> The knight has advantage on saving throws against being charmed, and magic can't put it to sleep.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> The knight's spellcasting ability is Wisdom (spell save DC 15, +7 to hit with spell attacks). It has the following spells prepared:</p>
+<p>At will: <i>fire bolt</i><br>1/day: <i>misty step</i><br>1st level (4 slots): <i>fog cloud</i>, <i>goodberry</i>, <i>hunter's mark</i><br>2nd level (3 slots): <i>animal messenger</i>, <i>spike growth</i><br>3rd level (3 slots): <i>nondetection</i>, <i>wind wall</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The knight makes two melee attacks.</p>
+<p class="keep"><b><i>Shortsword.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one creature. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Shield Bash.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one creature. <i>Hit:</i> 6 (1d4 + 3) bludgeoning damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">Illadria's Court · Third of Six</p>
+<h4>Chain of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (requires attunement)</p>
+<img class="art" src="img/items/chain-red.jpg" alt="Chain of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This is a thick metal rope around 5ft long, with an elaborate catch at each end, and can be worn like a belt or a bandolier. The metal has a pale red sheen</li>
+<li>Attunement happens over the course of several days while the chain is worn close to the body.</li>
+<li>When wearing the attuned chain you gain <b>+1 STR</b> (to a max of 20) and resistance to force damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-chain" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-chain" hidden>
+<p class="keep">The gods sank this Chain in the deep water under the place where Illadria's isles now float. The fey queen found it and wore it as a girdle, and while she wore it the Old Voice could not touch her mind.</p>
+<p class="keep">Whoever holds the Heart and all six Chains controls the titan Maedhrosaer.</p>
+<p class="keep">A creature that lifts it feels the pull of the sea, and for a moment hears a great, slow heartbeat far below the waves.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Queen's Gift</p>
+<h4>Conch of Fey Calling</h4>
+<p class="t">Wondrous item, uncommon</p>
+<div class="tr"></div>
+<ul>
+<li>When blown, roll a d20 to determine its effect. The conch then disintegrates.</li>
+<li><b>1–12.</b> Every friendly creature within 40ft of the user gains the benefit of the Shield spell until the next attack that hits them</li>
+<li><b>13.</b> Roll on the Wild Magic Surge table</li>
+<li><b>14–15.</b> Summon 3 Fossegrim as allies for 1 day</li>
+<li><b>16–17.</b> Every friendly creature within 40ft of the user gains the benefit of the Shield, Flame Blade and Fly spells until the next attack that hits them</li>
+<li><b>18–19.</b> Summon 3 Mishipeshu as allies for 1 day</li>
+<li><b>20.</b> Summon a Dragon Turtle as an ally for 6 hours</li>
+</ul>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../fire-isles/index.html"><small>‹ Previous</small><span>Fire Isles: Hall of the Fire Giant King</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../lambent/index.html"><small>Next ›</small><span>The Lambent Delirium</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

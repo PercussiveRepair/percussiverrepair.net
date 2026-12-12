@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Floating City · The Lost Isles</title>
+<meta name="claude:search" content="A tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: a city of wizards on a rock above the sea, an audience with its High Magister, and a night raid by pirates. It has read-aloud boxes, numbered places, stat blocks and a magic item card.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>The Floating City</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html" selected>The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../khuragzir/index.html" title="Khuragzir">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../fire-isles/index.html" title="Fire Isles: Hall of the Fire Giant King"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>The Floating City</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 5th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-slumber"><span>The Slumber</span></a></li><li><a href="#the-city"><span>The City</span></a></li><li><a href="#places-in-the-city"><span>Places in the City</span></a></li><li><a href="#the-audience"><span>The Audience</span></a></li><li><a href="#the-raid"><span>The Raid</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 5th level. After Khuragzir, the party sails out of the Misty Isles. On the open sea, the wizards of the Floating City put everyone on the ship to sleep and draw the ship in to their hidden quay. High Magister <strong>Vlimuqiohr</strong> wants to meet the people who woke the Soul of Mhogdd'dhri. He tells the party of the Chains and the Heart of Maedhrosaer, and he gives them two leads: the dwarf scholars of the Fire Isles, who can read the egg shards, and Illadria's Refuge beyond the Sea of Tricks, where <strong>Ricven</strong>'s true king hides. While the party is his guest, pirates from the Jaw raid the city. The Old Voice paid them.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Floating City</h3>
+<p>Mostly a magical enclave of research and knowledge, the Floating City doesn't actually float on the sea but is called that because it seems to. It is built on a flat rock plateau that juts from the Lusting Sea around which many wide waterfalls cascade, presenting the appearance of a column of water suspending the city.</p>
+<p>It is often attacked by desperate pirate clans from the Jaw eager for the power and riches housed there. They are usually utterly destroyed by the magical might of the <strong>Corprisium</strong> ("the group of people who name things"), the college of wizards on the isle who keep a vigilant watch over their surrounding seas.</p>
+<p class="keep">The Floating City is a Magocracy, ruled by a High Magister and his Collegiate of Elders. It is also a center of magical learning in the Lost Isles. About 1,500 people live on the plateau.</p>
+</div><div class="sub"><h3>The Corprisium</h3>
+<p>The Corprisium ("the group of people who name things") believes that every thing has a true name, and that whoever knows a true name has power over its owner. Its wizards spend their lives in the search for true names. They write each name that they find in the Books of Names, which are kept in the Archives of the Corprisium.</p>
+<p class="keep">The Corprisium seldom leaves the plateau. Its power is greatest at home, where the waterfalls, the spring and the rock are all named and bound to the High Magister. That is why it needs others to act for it out in the isles.</p>
+</div><div class="sub"><h3>The Raid</h3>
+<p>The Old Voice hears of the party's visit through <strong>Leomaris</strong>, whose Merrow watch the seas. <strong>Leomaris</strong> sends one of his changed sea elves, <strong>Ghul Teshar</strong>, to the Jaw with a bag of black pearls. <strong>Ghul Teshar</strong> hires <strong>Captain Rook Harrigan</strong> of the <em>Saltjack</em> to raid the Floating City while the party is there. The pearls hold a little of the Old Voice's power: they hide the raiders from the High Magister's watch. <strong>Harrigan</strong> has two orders: kill the sea elf <strong>Ricven</strong>, and bring back the purple Chain.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has four parts:</p></div><div class="cols"><ol>
+<li><strong>The Slumber.</strong> The city's magic puts the party to sleep and draws its ship in to the quay under the plateau. <strong>Vlimuqiohr</strong> meets the party there.</li>
+<li><strong>The City.</strong> The party walks up into the gardens and meets the people of the Corprisium.</li>
+<li><strong>The Audience.</strong> <strong>Vlimuqiohr</strong> tells the party what he knows and asks for its help.</li>
+<li><strong>The Raid.</strong> On the party's last night in the city, pirates from the Jaw come in under the waterfalls.</li>
+</ol>
+<p class="keep">The party reaches 6th level when it leaves the Floating City.</p>
+<figure class="inl"><img src="img/floating-city.jpg" alt="The Floating City" loading="lazy"><figcaption>The Floating City</figcaption></figure>
+
+<div class="hk"><h4>Where Next</h4>
+<p class="keep">The party can follow the two leads in either order. This book follows the shards first, to the Fire Isles (<em>Fire Isles: Hall of the Fire Giant King</em>), and then the king, to the Sea of Tricks (<em>Illadria's Refuge</em>).</p></div></div></section>
+<section id="the-slumber"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Slumber</h2><div class="wide"><p class="dc">The party's ship is a day out of the Misty Isles, in the Lusting Sea. <strong>Vlimuqiohr</strong> casts the city's slumber on it from his tower, five miles away. Each creature aboard must succeed on a DC 18 Wisdom saving throw or fall asleep for 1 hour. Elves and other creatures that cannot be put to sleep by magic stay awake.</p></div><div class="cols"><p class="keep">A creature that stays awake sees the sails fill with a wind that touches no other ship, and feels the wheel turn under unseen hands. It can do nothing to stop the ship. If it tries to wake the others, they wake in time to see the end of the box below.</p>
+<blockquote class="read">
+<p>A strange lethargy creeps over everyone on the boat and you sleeeeep…You awaken to the sight of a waterfall passing overhead as your ship sails itself into a chasm in the cliffside ahead. Above, you briefly glimpse white walls and lush greenery high above you before you are swallowed by the darkness. You coast to a gentle halt against a white marble quay built against the wall of the cavern upon which an old man, in elaborate cream robes and holding a staff of office, stands waiting.</p>
+</blockquote>
+<div class="sub"><h3>The High Magister</h3>
+<figure class="inl" style="max-width:240px;margin-left:auto;margin-right:auto"><img src="img/p-vlimuqiohr.jpg" alt="High Magister Vlimuqiohr" loading="lazy"><figcaption>High Magister Vlimuqiohr</figcaption></figure>
+
+<p>The old man is High Magister <strong>Vlimuqiohr</strong> (<em>vlim-uk-ure</em>) himself. He bows and welcomes the party by name, one by one, as if he knows them all. He does not explain how he knows them. He says that the party is his guest, that no harm will come to it here, and that he wants to talk with the people "who were there when the egg broke". He asks the party to walk with him.</p>
+<p><strong>Vlimuqiohr</strong> is polite, patient and very sure of himself. He never raises his voice. If a character threatens him, he smiles and says the character's true name, softly. The character feels it like a cold hand on the back of the neck. Then he asks again, kindly.</p>
+<p class="keep">The party's ship and crew stay at the quay. Two apprentices of the Corprisium bring food and water to the crew.</p>
+</div><div class="sub"><h3>The Quay Cavern</h3>
+<p>The cavern is a sea cave under the plateau. One wide waterfall falls across its mouth. Ships pass under the water's edge, where the fall thins to a mist. The marble quay runs along the north wall, with room for four ships. A flight of worn marble stairs climbs from the quay up through the rock to the gardens, 200 feet above.</p>
+<p class="keep">Two glowing runes are cut in the quay at the foot of the stairs. They are named, and they know the name of every creature that has passed them. <strong>Vlimuqiohr</strong> and the Elders know who comes and goes.</p></div></div></section>
+<section id="the-city"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The City</h2><div class="cols"><blockquote class="read">
+<p>He takes you up a passage on a flight of worn marble stairs, emerging into a marble cupola in a lush garden. To your left on a lower terrace the verdigris'd copper roofs of a large building stretch out to the edge of the plateau. To your right a number of smaller buildings, also in marble, stand in amongst the well tended gardens and groves of trees. Before you is a large pool fed by a natural spring from which many tributaries run, cascading over waterfalls. Beyond that, marble bridges, walkways and plazas separate the greenery. And in the distance a pinnacle of rock climbs in mossy green shelves to a few hundred feet above.</p>
+<p>Men and women of all races wander among the vegetation and between the buildings on paths of crushed limestone. Some tend to the plants and trees, some talk in small groups and others sit studying tomes and scrolls. This is obviously a seat of culture and learning.</p>
+</blockquote>
+<p class="keep"><strong>Vlimuqiohr</strong> gives the party rooms in the guest house and asks them to rest. He will see the party in his tower at sunset. Until then, an apprentice, <strong>Wenna Dask</strong>, shows the party round.</p></div></section>
+<section id="places-in-the-city"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Places in the City</h2><div class="wide"><p class="keep">The paths of crushed limestone link six places that the party is likely to visit.</p></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">1. The Cupola</h4>
+<p>The marble cupola stands over the head of the quay stairs. Its dome is carved inside with a thousand names, too small to read without a lens. The newest names are at the top. A character who climbs up and looks finds the names of every member of the party, cut fresh.</p>
+</div><div class="sub"><h4 class="area">2. The Archives of the Corprisium</h4>
+<p>The large building to the left, on a lower terrace, is the Archives of the Corprisium, its college and library. Its verdigris'd copper roofs reach the very edge of the plateau. Inside are lecture halls, studies, and a round library at the cliff edge with windows over the falls.</p>
+<p>The Books of Names fill the shelves of the library. They are huge books of white vellum, and new pages grow in them as the Corprisium finds new names. <strong>Elder Maelis Tarrow</strong>, Keeper of the Archives, guards them. She lets the party read them, under her eye, but she does not let anyone copy from them.</p>
+<p class="keep">A character who reads the Books for an hour and succeeds on a DC 15 Intelligence (Arcana) check finds the entry for "Maedhrosaer": <em>the Watcher, the Arms of the Deep, made by the gods to hold what must not wake</em>.</p>
+</div><div class="sub"><h4 class="area">3. The Scholars' Houses</h4>
+<p>The smaller marble buildings to the right, among the gardens and groves, are the homes and workshops of the Elders and their students. Most stand open. Scholars here buy, sell and swap books, spell scrolls and components. A character can buy common spell scrolls of 1st to 3rd level at the usual price, and can copy spells into a spellbook here at half the usual cost.</p>
+</div><div class="sub"><h4 class="area">4. The Guest House</h4>
+<p class="keep">The party's rooms are in a long, low house among the trees, with a courtyard and a fountain. The food is very good. There is no wine: the Corprisium says that wine blurs names.</p>
+</div><div class="sub"><h4 class="area">5. The Spring Pool</h4>
+<p>A natural spring feeds a large pool in front of the cupola. Many streams run from it to the cliff edge and fall into the sea. That is the column of water that makes the city seem to float. Marble bridges, walkways and plazas cross the streams between the gardens. Students swim in the pool, and an old <strong>water weird</strong> guards the spring at its heart. It knows its name, and it obeys the Elders. It does not trouble guests who stay out of the deep water.</p>
+</div><div class="sub"><h4 class="area">6. The Pinnacle</h4>
+<p class="keep">Beyond the pool and the plazas, a pinnacle of rock climbs in mossy green shelves to a few hundred feet above the plateau. <strong>Vlimuqiohr</strong>'s tower stands at its top. Only the High Magister and his Elders may climb the stair without an invitation.</p>
+</div></div></div><h4 class="area">People of the City</h4><div class="cols">
+<div class="hk"><h4>Wenna Dask</h4>
+<p class="keep">A young human apprentice with ink on her fingers and many questions. She asks the party about Khuragzir, the dragon and the egg, and writes down every answer. She knows the city well, and she likes to show off the Books of Names.</p></div>
+<p>Wenna has an older sister, <strong>Tamsin Dask</strong>, also an apprentice. Three years ago Tamsin went with two magisters on a journey to the Feywild, and none of them came back. Once Wenna trusts the party, she asks them to look for her sister if they ever go into the Feywild. (Tamsin is found in <em><a href="../lambent/index.html">The Lambent Delirium</a></em>.)</p>
+<div class="hk"><h4>Elder Maelis Tarrow</h4>
+<p class="keep">A tall, grey-haired half-elf, Keeper of the Archives of the Corprisium. She is stern and exact. She does not like outsiders near the Books, but she likes good manners. She uses the <strong>mage</strong> stat block.</p></div>
+<div class="hk"><h4>Elder Corvin Ashe</h4>
+<p>A heavy, cheerful dwarf, Warden of the Quay. He is in charge of the city's defence when <strong>Vlimuqiohr</strong> is busy. He uses the <strong>mage</strong> stat block. He is curious about the egg shards, but he cannot read the old dwarf runes on them. He tells the party that the scholars of Dhem Tarum can.</p></div></div></section>
+<section id="the-audience"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Audience</h2><div class="wide"><p class="keep">At sunset, an apprentice leads the party up the stair to <strong>Vlimuqiohr</strong>'s tower on the Pinnacle.</p></div><div class="cols"><blockquote class="read">
+<p>The stair winds up the pinnacle past moss and fern until the gardens are a green map below you. At the top stands a slim white tower with no door. The wall opens as you reach it. Inside, a round room is lit by globes of soft light. Star charts and sea charts cover every wall. In the middle of the floor, a wide, shallow bowl of black water reflects a sky that is not the one outside. The High Magister sits beside it, and waves you to the cushions round it.</p>
+</blockquote>
+<p><strong>Vlimuqiohr</strong> asks the party to tell him everything about Khuragzir. He listens well. He is most interested in the egg, the shards and the purple Chain. When the party has told its tale, he tells the party what he knows. He shows it in the black water as he speaks: the gods, the egg, the golem in the dark with a vast shape held in its arms.</p>
+<div class="sub"><h3>What Vlimuqiohr Knows</h3>
+<p>Some weeks ago, every scrying pool in the Floating City went black for one night. <strong>Vlimuqiohr</strong> read the old records, and he learned what had happened: the Soul of Mhogdd'dhri, the Old Voice, broke out of its God Egg under Khuragzir. He also learned who was there when it broke out. He watched the seas for the party's ship.</p>
+<p class="keep"><strong>Vlimuqiohr</strong> knows these things:</p>
+<ul>
+<li>Before the world was made, the gods split Mhogdd'dhri in two. They locked its soul in the God Egg. Its body lies at the bottom of the ocean in the Well of the Abyss, held in the arms of Maedhrosaer, a giant runed golem.</li>
+<li>The gods took the golem's Heart and its six Chains and hid them across the isles, so that nobody could wake it.</li>
+<li>The Soul is free now. It will hunt for the Chains and the Heart, to wake the golem and free its body.</li>
+<li>He does not know where the Chains lie. The dwarves who made Khuragzir came from the Fire Isles, and the dwarf scholars of Dhem Tarum read the old runes better than anyone. They can read the shards of the egg.</li>
+<li>The sea elf empire under the Sea of Tricks grows unstable under its new king, <strong>Leomaris</strong>. <strong>Vlimuqiohr</strong> has a lead on its true king, <strong>Nerrocen</strong>: he hides at Illadria's Refuge beyond the Sea of Tricks.</li>
+</ul>
+</div><div class="sub colbreak"><h3>What Vlimuqiohr Asks</h3>
+<p class="keep"><strong>Vlimuqiohr</strong> asks the party to do three things:</p>
+<ul>
+<li><strong>Find the Chains and the Heart</strong> before the Soul's servants do. Keep them out of the Soul's reach.</li>
+<li><strong>Take the egg shards to Dhem Tarum</strong> in the Fire Isles, so that the dwarf scholars can read them.</li>
+<li><strong>Seek King Nerrocen</strong> at Illadria's Refuge. <strong>Vlimuqiohr</strong> fears what <strong>Leomaris</strong> will do with the sea elf empire. He tells <strong>Ricven</strong> this in private, if <strong>Ricven</strong> wants.</li>
+</ul>
+<p class="keep">He cannot go himself. He says: "The Corprisium is strong here and weak elsewhere. A name is a long rope, and I am tied to this rock."</p>
+</div><div class="sub"><h3>What Vlimuqiohr Gives</h3>
+<ul>
+<li><strong>Sea charts</strong> of the Lusting Sea, the Fire Isles and the Sea of Tricks. With them, the party's ship cannot get lost on those seas.</li>
+<li><strong>A letter of introduction</strong> to <strong>Lotumir Woldsword</strong>, chief of the clan chiefs of Dhem Tarum.</li>
+<li><strong>A ring of mind shielding</strong> (see Appendix B) for the character who carries the purple Chain. He says the Soul will try to listen to that character's thoughts.</li>
+</ul></div></div></section>
+<section id="the-raid"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Raid</h2><div class="wide"><p class="keep">The raid comes on the party's last night in the city, at about two hours after midnight.</p></div><div class="cols"><p><strong>Captain Rook Harrigan</strong>'s <em>Saltjack</em> waits outside the waterfall. Two longboats carry the raiders in under the fall, to the quay. The black pearls hide them from <strong>Vlimuqiohr</strong>'s watch, so the city has no warning. The raiders kill the two apprentices on the quay, and then they go up the stairs to the guest house.</p>
+<div class="sub"><h3>The Alarm</h3>
+<p class="keep">Give the party a chance to wake before the raiders reach the guest house:</p>
+<ul>
+<li>A character on watch, or a character who succeeds on a DC 13 Wisdom (Perception) check, hears a short scream from the cupola.</li>
+<li><strong>Wenna Dask</strong> runs to the guest house in her nightgown, to warn the party. She saw the boats from the library window.</li>
+</ul>
+<p class="keep">If nobody wakes, the raiders reach the courtyard and the party is surprised.</p>
+</div><div class="sub"><h3>The Fight in the Courtyard</h3>
+<p>The raiders are <strong>Captain Rook Harrigan</strong> (<strong>bandit captain</strong>), 2 <strong>pirate chain swingers</strong> and 3 <strong>pirate axe throwers</strong> (see Appendix A). They know what <strong>Ricven</strong> and the purple Chain look like. They try to kill <strong>Ricven</strong> first, and then to grab the character with the Chain and drag that character to the boats.</p>
+<p class="keep">The courtyard has a fountain in the middle (half cover) and trees round its edge. The guest house has two doors onto the courtyard.</p>
+<p><strong>Help from the Corprisium.</strong> At the start of the third round, <strong>Elder Corvin Ashe</strong> arrives on the roof of the Archives of the Corprisium and casts <em>ice storm</em> on the pirates, where he can miss the party. On the fifth round, <strong>Vlimuqiohr</strong> wakes and casts <em>wall of force</em> across the top of the quay stairs, so that no raider can get back to the boats.</p>
+<p class="keep"><strong>Morale.</strong> When <strong>Harrigan</strong> falls, or when half the raiders fall, the rest run for the boats. If the wall of force is up, they surrender. The Corprisium holds the prisoners for judgment.</p>
+</div><div class="sub"><h3>Harrigan's Story</h3>
+<p class="keep">If the party takes <strong>Harrigan</strong> or another raider alive, or questions the prisoners, the prisoner talks to save his life:</p>
+<ul>
+<li>A sea elf with grey, scaly skin and black eyes came to the Jaw a month ago. He called himself <strong>Ghul Teshar</strong>. He paid in black pearls and paid well.</li>
+<li>He wanted the sea elf <strong>Ricven</strong> dead, and he wanted "the purple chain".</li>
+<li>He gave the captain a black pearl for each raider, to wear in the mouth. He said that the pearls would hide them from the old wizard.</li>
+</ul>
+<p>The pearls are true black pearls, each worth 100 gp. A character who holds one and succeeds on a DC 14 Intelligence (Arcana) check feels a faint, cold pull toward the sea, and hears a whisper too soft to understand. <strong>Vlimuqiohr</strong> takes the pearls to study, if the party lets him. He says that the Old Voice is already looking for the party.</p>
+</div><div class="sub"><h3>Treasure</h3>
+<p class="keep"><strong>Harrigan</strong> carries 6 black pearls (100 gp each), 85 gp in mixed coins, and a fine cutlass. The other raiders carry 2d10 gp each.</p></div></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Aftermath</h2><div class="wide"><p class="dc">The party leaves the Floating City the next morning. <strong>Vlimuqiohr</strong> sees it off at the quay. He tells <strong>Ricven</strong> that the raid proves his fears: someone in the Sea of Tricks wants <strong>Ricven</strong> dead.</p></div><div class="cols"><p class="keep">The party reaches 6th level.</p>
+<p class="keep"><strong>Vlimuqiohr</strong> is now an ally of the party. The party can send a message to him by speaking his name into any still water. He answers within a day, if he wants to. He cannot leave the plateau to help.</p>
+<p class="keep"><strong>The Soul's servants.</strong> <strong>Ghul Teshar</strong> goes back to <strong>Leomaris</strong> in Trinis. His report sends Merrow to watch the Sea of Tricks for <strong>Ricven</strong> (see <em>Illadria's Refuge</em>).</p></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The pirates of the Jaw use the blocks below, which also appear in <em>Prisoners of the Jaw</em>.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Captain Rook Harrigan</td>
+<td><strong>bandit captain</strong></td>
+</tr>
+<tr>
+<td>Elder Maelis Tarrow</td>
+<td><strong>mage</strong></td>
+</tr>
+<tr>
+<td>Elder Corvin Ashe</td>
+<td><strong>mage</strong></td>
+</tr>
+<tr>
+<td>The guardian of the Spring Pool</td>
+<td><strong>water weird</strong></td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>High Magister Vlimuqiohr</h4>
+<p class="t">Medium humanoid (human), lawful neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (15 with <i>mage armor</i>)</p>
+<p class="keep"><span class="k">Hit Points</span> 104 (19d8 + 19)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>9 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>21 (+5)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +10, Wis +8</p>
+<p class="keep"><span class="k">Skills</span> Arcana +15, History +15, Insight +8, Investigation +10, Nature +10, Perception +8</p>
+<p class="keep"><span class="k">Damage Resistances</span> damage from spells</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 18</p>
+<p class="keep"><span class="k">Languages</span> Common, Draconic, Dwarvish, Elvish, Primordial, Sylvan and three others</p>
+<p class="keep"><span class="k">Challenge</span> 13 (10,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Magic Resistance.</i></b> Vlimuqiohr has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Portent (3/Day).</i></b> When Vlimuqiohr or a creature he can see makes an attack roll, a saving throw or an ability check, he can roll a d20 and use that roll in place of the creature's roll. He must choose to do so before the creature rolls.</p>
+<p class="keep"><b><i>The Power of Names.</i></b> As the head of the Corprisium, Vlimuqiohr studies the true names of things. A creature whose true name he knows has disadvantage on saving throws against his spells.</p>
+<p><b><i>Warden of the City.</i></b> While he is on the Floating City's plateau, Vlimuqiohr knows the location of every ship within 5 miles of it. As an action, he can cast the city's slumber on one of those ships. Each creature aboard must succeed on a DC 18 Wisdom saving throw or fall asleep for 1 hour. The ship then sails itself to the marble quay in the cavern below the city.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Vlimuqiohr is an 18th-level spellcaster. His spellcasting ability is Intelligence (spell save DC 18, +10 to hit with spell attacks). He has the following wizard spells prepared:</p>
+<p>Cantrips (at will): <i>fire bolt, light, mage hand, message, prestidigitation</i><br>
+1st level (4 slots): <i>detect magic, identify, mage armor,* shield</i><br>
+2nd level (3 slots): <i>detect thoughts, mirror image, misty step</i><br>
+3rd level (3 slots): <i>counterspell, fly, lightning bolt</i><br>
+4th level (3 slots): <i>arcane eye, banishment, greater invisibility</i><br>
+5th level (3 slots): <i>legend lore, scrying, wall of force</i><br>
+6th level (1 slot): <i>true seeing</i><br>
+7th level (1 slot): <i>teleport</i><br>
+8th level (1 slot): <i>mind blank*</i><br>
+9th level (1 slot): <i>foresight</i></p>
+<p class="keep">*Vlimuqiohr casts these spells on himself each day before he meets visitors.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Staff of Office.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d6 − 1) bludgeoning damage plus 14 (4d6) force damage.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Pirate Chain Swinger</h4>
+<p class="t">Medium humanoid (any race), any non-lawful alignment</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 66 (12d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Acrobatics +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> any two languages</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The pirate makes three attacks: two with its chain and one with its hook.</p>
+<p><b><i>Chain.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage. Instead of dealing damage, the pirate can try to trip the target. The target must succeed on a DC 13 Strength saving throw or be knocked prone.</p>
+<p><b><i>Hook.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage. Instead of dealing damage, the pirate can try to disarm the target. The target must succeed on a DC 13 Strength saving throw or drop one item of the pirate's choice that it is holding. The item lands at its feet.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Pirate Axe Thrower</h4>
+<p class="t">Medium humanoid (any race), any non-lawful alignment</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 55 (10d8 + 10)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Acrobatics +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> any two languages</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Nimble Action.</i></b> On each of its turns, the pirate can use a bonus action to take the Dash or Disengage action.</p>
+<p class="keep"><b><i>Weapon Juggler.</i></b> The pirate can draw and wield up to three one-handed weapons.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The pirate makes two melee attacks or three ranged attacks with thrown weapons.</p>
+<p class="keep"><b><i>Handaxe.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d6 + 3) slashing damage.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The High Magister's Gift</p>
+<h4>Ring of Mind Shielding</h4>
+<p class="t">Ring, uncommon (requires attunement)</p>
+<div class="tr"></div>
+<ul>
+<li>While wearing this ring, you are immune to magic that allows other creatures to read your thoughts, determine whether you are lying, know your alignment, or know your creature type. Creatures can telepathically communicate with you only if you allow it.</li>
+<li>You can use an action to cause the ring to become Invisible until you use another action to make it visible, until you remove the ring, or until you die.</li>
+<li>If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can't prevent this telepathic communication.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-ring" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-ring" hidden>
+<p class="keep">The ring is a plain band of white gold. Inside it, the Corprisium has cut the wearer's true name, very small.</p>
+<p class="keep">The Old Voice whispers to the minds of the weak willed. It cannot hear the thoughts of a creature that wears this ring.</p>
+</div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../khuragzir/index.html"><small>‹ Previous</small><span>Khuragzir</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../fire-isles/index.html"><small>Next ›</small><span>Fire Isles: Hall of the Fire Giant King</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

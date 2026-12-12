@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Temple of Azjhara · The Lost Isles</title>
+<meta name="claude:search" content="A tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: heroes sail through a magic arch to a frozen fortress-temple on an ice cliff, fight undead with molten metal helms, fiends and monsters, save a dying dwarf, and take a giant glowing heart from a necromancer's orrery before a rift touches it. It has read-aloud boxes, a keyed map, stat blocks and a magic item card.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 3 · <b>The Temple of Azjhara</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html" selected>The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../sehir/index.html" title="Sehir and the City of Blood">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../well/index.html" title="The Well of the Abyss"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>The Temple of Azjhara</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 12th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#finding-azjhara"><span>Finding Azjhara</span></a></li><li><a href="#the-ice-and-the-walls"><span>The Ice and the Walls</span></a></li><li><a href="#the-halls-under-the-ice"><span>The Halls Under the Ice</span></a></li><li><a href="#the-heart-orrery"><span>The Heart Orrery</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 12th level, and it is the last step before the Well of the Abyss. Far beyond the edge of every chart, on an ice-bound cliff at the top of the world, stands the Temple of Azjhara. There the undead necromancer <strong>Malachi</strong> has hung the Heart of Maedhrosaer in a great orrery, and he drains it to tear open a rift to the realm of the Old Voice. The party must cross the ice, break into the frozen fortress, save the dwarf <strong>Belarum Ironblood</strong> from <strong>Malachi</strong>'s cages, and take the Heart before the rift touches it.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Temple of Azjhara</h3>
+<p>Azjhara is older than any kingdom of the isles. When the gods bound the Old Voice, they took the Heart out of the war titan Maedhrosaer and set it in a small domed shrine on a cliff in the frozen north, far from any sea that mortals sailed. They cut golden glyphs into the rock round it, the same runes that cover the God Egg, and they left it to sleep.</p>
+<p>Ages later, a people of horned folk found the shrine. They saw its many-coloured light flicker on the snow and believed that a star had fallen there. They built a fortress round it: three walls and three courtyards on the clifftop, and halls and tombs cut down into the rock under the ice. Their priest-kings worshipped a blood-red star in the shrine below the walls, and they let no blood fall on their holy ground. When a noble of Azjhara was condemned, the priests poured molten metal over the noble's head. The horned folk are long gone. The glacier crept over their lower halls, and their dead lie in the tombs with metal on their skulls.</p>
+</div><div class="sub"><h3>Malachi</h3>
+<p>Some thirty years ago, a necromancer called <strong>Malachi</strong> came to Azjhara to study the metal-headed dead. He found the Heart of Maedhrosaer in the shrine on the hill. Through the Heart he heard something vast, far away in the deep: the Body of the Old Voice, held in the arms of the titan. <strong>Malachi</strong> listened, and he began to worship it.</p>
+<p>He moved the Heart down into an old chamber under the ice and hung it in a great orrery of his own design. In the old shrine he built a false orrery round a painted stone, to lure intruders to their deaths. He bargained with fiends for guards, raised the metal-headed dead as soldiers, and made monsters in his butcher's halls. Then he began to drain the Heart. Each turn of his orrery pulls a little power out of the Heart and pours it through a rift into the realm of <strong>Mhogdd'dhri</strong>.</p>
+<p>When the party broke the hatching rite in Khuragzir, the Soul of <strong>Mhogdd'dhri</strong> fled north and touched the minds of powerful people on its way. It found <strong>Malachi</strong> already on his knees. The touch killed him in the middle of a ritual, and he rose again as an undead thing, with eyestalks in his eye sockets and the Old Voice in his mind. He sent his favoured servants out into the isles to search for the Chains of Maedhrosaer. Few of them came back.</p>
+<p><strong>Malachi</strong> has now finished his hideous ritual. The rift above his orrery is open, and it sinks a little each day toward the Heart. When it touches the Heart, the Heart will crack, and the way to the Well of the Abyss will open from the wrong side.</p>
+</div><div class="sub"><h3>Belarum Ironblood</h3>
+<p>The Ironblood clan of the dwarves helped the gods bind the Old Voice and swore to guard what the gods hid. The clan still keeps the words of that oath, the words that wake the titan. <strong>Belarum Ironblood</strong>, Korrick's father, went to find the Heart and see that it was safe. Azjhara was his last known destination.</p>
+<p class="keep"><strong>Malachi</strong> caught him in the courtyards. He has kept <strong>Belarum</strong> in a cage for months, and his demons have tortured the dwarf for the words of the oath. <strong>Belarum</strong> has not spoken them. He is on the brink of death.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has four parts.</p></div><div class="cols"><ol>
+<li><strong>Finding Azjhara.</strong> The party reads the map and the key from Khuragzir. It sails to the Rime Arch, a ring of black rock in the open sea, and opens the portal into the frozen north.</li>
+<li><strong>The Ice and the Walls.</strong> The party lands on the floating ice below the cliff. It fights <strong>Malachi</strong>'s metal-headed dead on the ice and on the ruined bridge, and it enters the fortress through the courtyards or through the mist vents in the cliff.</li>
+<li><strong>The Halls Under the Ice.</strong> The party explores the halls under the glacier. It finds <strong>Belarum</strong> in the prison, <strong>Malachi</strong>'s chambers and drawings, his fiends, his monsters and his treasure.</li>
+<li><strong>The Heart Orrery.</strong> The party faces <strong>Malachi</strong> at his orrery. It must stop the orrery and take the Heart before the rift touches it, while the servants of the Old Voice pour out of the rift.</li>
+</ol>
+<div class="sub"><h3>Running the Adventure</h3>
+<p><strong>Level.</strong> The fights in this adventure are set for six characters of 12th level. A party that went to Sehir and the City of Blood first is already 13th level: use the changes in "A Stronger Temple". The party reaches 13th level when it takes the Heart (if it is not 13th level already), and it is ready for the Well of the Abyss.</p>
+<p><strong>The order of the last adventures.</strong> Run this adventure last, after every other adventure that the party wants to finish. When the party takes the Heart from the orrery, the Body of the Old Voice begins to stir. The Rising starts at 0, and the party has only a few days to reach the Well (see "The Rising" in <em>The Well of the Abyss</em>).</p>
+<p class="keep"><strong>The rift.</strong> The rift sinks toward the Heart in the final fight. If it touches the Heart, the Heart is hurt, and the rift becomes a door into the Well. See the chapter "The Heart Orrery".</p>
+<p class="keep"><strong>Cold.</strong> The clifftop and the courtyards are open to the sky and bitterly cold. See "Fortress Features".</p>
+<h4 class="area tt">A Stronger Temple</h4><div class="span">
+<p class="keep">If the party is 13th level, make these changes.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Area</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Bone Dogs</td>
+<td>Add 2 <strong>metal-head bone hounds</strong></td>
+</tr>
+<tr>
+<td>4. Icy Welcome</td>
+<td>The <strong>ice elemental</strong> has 220 hit points</td>
+</tr>
+<tr>
+<td>6. Inner Courtyard</td>
+<td>Add 1 <strong>snow spider</strong></td>
+</tr>
+<tr>
+<td>9. Training Pit</td>
+<td>The <strong>chain demon</strong> has 200 hit points</td>
+</tr>
+<tr>
+<td>16. Butcher's Lair</td>
+<td>Add 1 <strong>tentaghoul</strong></td>
+</tr>
+<tr>
+<td>19. Cold Shadows</td>
+<td>Add 2 <strong>hook horrors</strong></td>
+</tr>
+<tr>
+<td>23. Heart Orrery</td>
+<td><strong>Malachi</strong> has 240 hit points. The rift starts 15 feet above the Heart</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="finding-azjhara"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Finding Azjhara</h2><div class="wide"><p class="dc">No one in the isles knows where the Temple of Azjhara stands. The party already holds the way there: the map and the key from the secret compartment of the chest in Khuragzir.</p></div><div class="cols"><div class="sub"><h3>Hooks</h3>
+<p class="keep">Use one or more of these to send the party to Azjhara.</p>
+<ul>
+<li><strong>The last Chain is won.</strong> The scholars and the dwarves say that the Chains and the Heart of Maedhrosaer are needed to seal the Old Voice away. When the party holds the Chains it can win, the Heart is all that is left. No one knows where the Heart is.</li>
+<li><strong>The Ironblood clan.</strong> In Dhem Tarum, the elders of the Ironblood clan tell the party that <strong>Belarum Ironblood</strong> went in search of what the gods hid, and that the Temple of Azjhara was his last known destination. They have heard nothing from him for many months. If <strong>Korrick</strong> is in the party, this is his own father.</li>
+<li><strong>Paquil.</strong> If the party shows the map and the key to <strong>Paquil</strong> in the Library of Asran, he finds an old record of the scholar who took them to Khuragzir. She believed that the runes of the God Egg were copied from the carvings of a temple in the frozen north, and that the temple kept "the heart of the sleeper".</li>
+<li><strong>The Speaker's papers.</strong> If the party took the council papers in the undercroft of the City of Blood, one letter from <strong>Leomaris</strong> reads: "The necromancer in the ice says that the Heart is nearly drained. When the door opens, the Father will not need the Chains."</li>
+</ul>
+</div><div class="sub"><h3>The Map and the Key</h3>
+<p>The map is drawn on a sheet of thin white leather that never gets wet. It shows the Misty Isles and the sea to the north of them, and, a day's sail beyond the last rock on any chart, a ring drawn in black ink. Beside the ring, a line of runes reads in Dwarvish, "Turn the key at the heart of the ring." On the back is a picture of a cliff with a domed shrine on its top, and three walls below it.</p>
+<p>The key is a rod of blue-black iron as long as a forearm, cold to the touch, with a head like a many-pointed star. Runes like those of the God Egg run along its shaft. A <em>detect magic</em> spell shows strong conjuration magic. A character who succeeds on a DC 15 Intelligence (Arcana) check knows that the key opens a portal, and that the portal is far from where they stand.</p>
+</div><div class="sub"><h3>The Rime Arch</h3>
+<p>The ring on the map is the Rime Arch, a ring of black rock that stands out of the open sea. It is about 100 feet across, and it is old enough that the waves have worn it smooth. Sailors who pass it by chance say that snow falls inside it on summer days. The party needs a ship to reach it. From the Misty Isles, the voyage takes two days.</p>
+<p class="keep">When a creature at the prow of a ship turns the key in the air at the centre of the ring, read:</p>
+<blockquote class="read">
+<p>The key turns in your hand as if it fits into a lock that you cannot see. Frost runs over the black rock of the arch, and inside the ring, the sea goes still and white. Snow begins to fall out of a clear sky. Through the arch you see no sea, only grey water under a low sky, and ice as far as you can see. The cold reaches you before the ship moves.</p>
+</blockquote>
+<p class="keep">The portal stays open for 1 hour. A ship that sails through comes out of a twin arch of black rock on a calm, grey sea, half a mile south of the floating ice below the Temple of Azjhara. Then read the box at area 1.</p>
+</div><div class="sub"><h3>The Way Home</h3>
+<p>The twin arch on the far side opens the same way. A creature that turns the key at its centre opens the portal back to the Rime Arch for 1 hour. Without the key, there is no way home that the party knows. If the party loses the key in the temple, a <em>plane shift</em> or <em>teleport</em> spell can still take it home, because Azjhara is in the same world as the isles, only very far away.</p>
+<p class="keep">The return from the Rime Arch to the Misty Isles takes two more days. Count these days on the Rising if the party has the Heart (see <em>The Well of the Abyss</em>).</p></div></div></section>
+<section id="the-ice-and-the-walls"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Ice and the Walls</h2><div class="wide"><p class="dc">The fortress of Azjhara stands on a clifftop above a frozen sea. The cliff rises 60 feet out of the water, and the floating ice below it is the only place to land. The broken bridge of area 2 juts from the cliff's top, and four mist vents (area 3) open in the cliff's face. Above the cliff, three walls guard three courtyards, and a stepped hill climbs to the old shrine at the back. The halls of the dungeon are cut down under the courtyards and the ice.</p></div><div class="cols"><div class="sub"><h3>Monster Features</h3>
+<p>All the undead in the Temple were put to death by having molten metal poured over their heads. The priest-kings of Azjhara killed their condemned nobles in this way, so that no blood was spilt on the ground. The metal changed how the dead rise. A metal-head undead wears a cap or helm of old, melted metal fused to its skull, and lightning heals it instead of hurting it (see the metal-head blocks in Appendix A).</p>
+</div><div class="sub"><h3>Fortress Features</h3>
+<p><strong>Exterior and areas 2, 4, 5, 6 open to sky:</strong> Extreme cold. Whenever the temperature is at or below 0 degrees Fahrenheit, a creature exposed to the cold must succeed on a DC 10 Constitution saving throw at the end of each hour or gain one level of exhaustion. Creatures with resistance or immunity to cold damage automatically succeed on the saving throw, as do creatures wearing cold weather gear (thick coats, gloves, and the like) and creatures naturally adapted to cold climates.</p>
+<p class="keep"><strong>Walls</strong>: Three walls (Athletics DC 25 to climb) encircle the inner courtyard. The outer walls are 60 feet tall.</p>
+<p><strong>Doors</strong>: Massive stone doors block access to the inner courtyards. The hinges are nested, so they can't be damaged easily. A sheet of ice covers the doors (Athletics DC 35 to break open), all of which are locked (DC 30 Dexterity check with thieves' tools to open). The gates of areas 4 and 5 are the exception: <strong>Malachi</strong>'s servants left them ajar.</p>
+<p class="keep"><strong>Shrine Hill</strong>: A false hill built of steps rises against a cliff behind the fortress. Atop it is a single, large building from which shimmering, multicolored light issues. See area 7 for more information.</p>
+</div></div><figure><img src="img/temple.jpg" alt="The Temple of Azjhara"></figure><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">1. Bone Dogs</h4>
+<p class="keep">When the characters arrive on the floating ice, read this:</p>
+<blockquote class="read">
+<p class="keep">You step from the ship and terrible cold suddenly blasts you. Snow spills down to the ice on which you stand. That ice floats on a calm sea that meets the horizon in every direction you can see.</p>
+<p class="keep">A cliff bearded with ice looms to the north, rising out of the water into the white haze of the falling snow. Somewhere upon that precipice, beyond your sight, something creates eerie lights that flicker on the falling snowflakes.</p>
+</blockquote>
+<p class="keep"><strong><em>Arcana DC 15:</em></strong> The eerie light is from a source of great magical energy.</p>
+<p class="keep"><strong><em>Perception DC 18:</em></strong> A broken structure like a ruined bridge stabs out from the cliff's top.</p>
+<p class="keep"><strong><em>Perception DC 15:</em></strong> Lower on the cliff are a few dark openings from which white mist issues.</p>
+<p class="keep">Once the characters find their bearings, read:</p>
+<blockquote class="read">
+<p class="keep">Snarling and yowling attracts your attention. An undead creature wearing what looks like a polished metal helmet guides skeletal dogs wearing similar headgear toward you, across the ice from the west.</p>
+</blockquote>
+<p class="keep"><strong>Encounter:</strong> 1 <strong>metal-head wight master</strong> and 6 <strong>metal-head bone hounds</strong>.</p>
+<p><strong>Slippery Ice</strong>: The battlefield is 3-foot-thick ice covered in snow. Those who dash or move more than half their speed in a turn risk falling prone on a failed DC 10 Dexterity (Acrobatics) check. Any effect that pushes or pulls a creature moves it 5 feet farther, and the creature must make the same check or fall prone. Accumulated snow reveals the location of invisible creatures. Such creatures can't hide by being invisible, and attacks against them do not have disadvantage.</p>
+<p class="keep"><strong>Thin Ice</strong>: Squares containing or adjacent to cracks or water shown on the battle map are thin ice. A creature that ends a turn or any movement in such a square is subject to the effect below.</p>
+<p class="keep"><strong><em>Nature DC 11:</em></strong> A PC recognizes the danger of the thin ice while initially observing the battlefield.</p>
+<p class="keep"><strong><em>Passive Perception 15 or higher:</em></strong> A character about to enter a square of thin ice can choose to avoid that square by altering his or her movement.</p>
+<p class="keep"><strong>Thin Ice.</strong> <strong><em>DC 14 Dex save</em></strong> or the target falls into the water.</p>
+<ul>
+<li><em>Fail</em>: DC 15 Con save or 1d8 cold damage, and the target's only action is to try to return to the ice (see below).</li>
+<li><em>Success</em>: The target immediately slides 10 feet into the nearest safe square (one with no cracked ice), determined by the DM.</li>
+</ul>
+<p class="keep"><strong>Back to the Ice.</strong> <strong><em>DC 17 Dex or Str save</em></strong> to get back on the floating ice.</p>
+<ul>
+<li><em>Fail</em>: another 1d8 cold damage and one level of exhaustion.</li>
+<li><em>Success</em>: returns to the ice. Disadvantage on attack rolls for one turn due to the cold.</li>
+</ul>
+<p><strong>Conclusion.</strong> The battle here alerts the metal-head undead in area 2. They do not join this battle, instead waiting to attack any PCs who ascend the cliff. One of the undead moves to get a better look. He continues to watch after the battle, which one or more PCs might notice (<strong><em>Perception DC 21</em></strong>).</p>
+<p class="keep">If a PC spots the watcher, read:</p>
+<blockquote class="read">
+<p class="keep">A metal-capped skull peers over the edge of the bridgelike structure at the battle.</p>
+</blockquote>
+</div><div class="sub"><h4 class="area">2. Dark Watchers</h4>
+<p class="keep">This shattered structure was once a bridge. Metalhead undead soldiers patrol mindlessly here. The archers will attack anyone attempting to scale the cliff.</p>
+<p class="keep"><strong>Encounter</strong>: 10 <strong>metal-head skeletons</strong> (archers), 5 <strong>armed skeletons</strong> and 1 <strong>metal-head flameskull</strong>, which leads them.</p>
+<p><strong>Cliff</strong>: This precipice is 60 feet high (Athletics DC 20 to climb). PCs on the cliff have half cover against ranged attacks from the archers. The archers shoot at climbers first. The flameskull drops a <em>fireball</em> on the first group of three or more climbers.</p>
+<p class="keep">From the top of the bridge, a stair runs up to the gate of area 4.</p>
+</div><div class="sub"><h4 class="area">3. Mist Vents</h4>
+<p>About 50 feet above the water are four vents leading into the dungeon. Mist flows from each entrance and down a short way before dispersing. Those close enough to see a vent despite the swirling snow can do so with a <strong>DC 16 Perception</strong> check. A creature can reach a vent with a DC 20 Strength (Athletics) check, as for the cliff.</p>
+<p class="keep">If the PCs enter here, read:</p>
+<blockquote class="read">
+<p class="keep">A wide tunnel cut from the ice stretches into the darkness, unmarred by door arch or window. Behind the glass-like walls stone carvings leer from their chill stations. Weird whorls and unusual patterns cover this stone.</p>
+</blockquote>
+<p class="keep">The mist is irritating but harmless outside the dungeon. Within the entire length of each north-south corridor is a dangerous hazard.</p>
+<p class="keep"><strong>Doom Mist.</strong> A creature that enters the mist for the first time on a turn or starts its turn there makes a <strong><em>DC 15 Con save</em></strong>.</p>
+<ul>
+<li><em>Fail</em>: 3d12 necrotic damage and slowed. A slowed creature's speed is halved, it can't take reactions, and it can take either an action or a bonus action on its turn, not both. If the target is already slowed, it is instead paralysed. A successful save at the start of the creature's next turn removes the slowed or paralysed condition.</li>
+<li><em>Success</em>: Half damage.</li>
+</ul>
+<p class="keep">Fire or radiant damage dealt in the mist, such as a fire spell or a radiant attack, dispels the mist in a 5-foot square (or the spell's whole area, if larger) until the end of the attacker's next turn.</p>
+</div><div class="sub"><h4 class="area">4. Icy Welcome</h4>
+<p class="keep">Great stone gates here stand slightly ajar, leading to a courtyard. This area contains two entry points into the lower level, and evil roams this area.</p>
+<p class="keep">When the PCs enter the area, read:</p>
+<blockquote class="read">
+<p>This is a wide, empty courtyard between two walls of the fortress. Towers flank two gateways—one to the north and the other to the south—and steep stairs climb to the one in the north, which is slightly open. Large towers stand on this courtyard's corners. Similar smaller towers mark the corners of the inner wall to the north. None of the towers have doors on the ground level. On the inside of the southernmost wall are walkways on the battlements, extremely steep stairs leading up to them at certain points.</p>
+<p class="keep">Snow covers everything, except for stray stones, a rough pathway, and a large lump of dark ice just east of the gate.</p>
+</blockquote>
+<p class="keep"><strong><em>Perception DC 11:</em></strong> Doors lead from the battlements to the towers.</p>
+<p><strong><em>Perception DC 18:</em></strong> Two of the "stones" are actually nearly buried skulls attached to snow-covered corpses. As you spot them, though, the corpses stir. Snow falls away from the forms, revealing Metalhead undead warriors with glowing blue eyes.</p>
+<p class="keep"><strong>Encounter</strong>: 2 <strong>wight walkers</strong> and 1 <strong>ice elemental</strong>. The elemental is the lump of dark ice by the gate. It wakes and attacks when the wight walkers do.</p>
+<p><strong>Trapdoor (T on the map)</strong>: An iron trapdoor lies under the snow by the west stair of the south wall. A creature that searches there finds it with a DC 15 Wisdom (Perception) check. It is locked (DC 20 Dexterity check with thieves' tools). Below it, a ladder drops 20 feet into the passage that leads south to areas 21 and 23.</p>
+<p><strong>Concealed Door (C on the map)</strong>: In the base of the east gate tower, a slab of stone swings open on a hidden pivot (DC 18 Wisdom (Perception) to find). A stair behind it leads down to the old guard hall east of the gate, and from there by secret doors toward areas 13 and 16.</p>
+</div><div class="sub"><h4 class="area">5. Second Courtyard</h4>
+<p class="keep">The gate here is unlocked and slightly open.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">Beyond the stone gates is another long courtyard. The rough path continues to another set of steep stairs, leading to another gate. Unlike the other fortress walls, this gate and its wall have no towers.</p>
+</blockquote>
+</div><div class="sub"><h4 class="area">6. Inner Courtyard</h4>
+<p class="keep">Metalhead undead lurk in this courtyard, attracted to the energy of the false shrine but repelled by its dangerous close range emanations.</p>
+<p class="keep">When the PCs enter the area, read:</p>
+<blockquote class="read">
+<p>Much like the other courtyards, except for the lack of towers, this area's most prominent feature is a hill of steps leading to a squat, domed building. Eerie multicolored light flashes and swirls through openings in the dome and play against the cliff that rises behind the dome into the mist above.</p>
+<p>Standing at the foot of the stepped hill is a humanoid figure in black, frost-covered hide armor and bearing a battleaxe. Blue fire dances in its eyes and two huge white-furred spiders stand either side. Turning from their hungry contemplation of the light, they charge to attack.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: 1 <strong>wight walker</strong> and 3 <strong>snow spiders</strong>.</p>
+<p><strong>Doors to False Shrine (Area 7)</strong>: These stone doors are locked. They are meant to be opened, however, because nobody who belongs in Malachi's fortress would do so. If they are opened during the battle, the false shrine might come into play against all in the area. See the next encounter.</p>
+</div><div class="sub"><h4 class="area">7. False Shrine</h4>
+<p>A stepped hill rises from the north end of the courtyard. On the top of the raised area stands an ancient shrine. This is a false shrine built inside the building to lure unwanted visitors to their doom. The shrine itself is old: golden glyphs, half hidden under frost, run round the inside of its dome. Here the gods once set the Heart of Maedhrosaer. The heart-shaped stone in the orrery is a painted fake.</p>
+<p class="keep">When the PCs open the door, read:</p>
+<blockquote class="read">
+<p>Spinning atop a great platform on the far side of this building is a large orrery. Upon metallic arms, orbs rotate around a central sphere. That central sphere contains a heart-shaped stone from which disturbing multicolored light pulses. A panel of levers on the front of the device must be a control panel. As you take all this in, the machine starts to vibrate and your skin starts to crawl.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: The <strong>false orrery</strong> (Appendix A). It rolls initiative when the doors open, and it attacks every creature that it can see in the shrine or within 30 feet of its doors.</p>
+<p class="keep"><strong>Deactivating the device.</strong> Track both destruction and deactivation damage. If more than half the hit point reduction is destruction damage, it explodes anyway.</p>
+<p><strong>Destroying the orrery.</strong> Characters can attack the false orrery. Destroying the orrery disables the trap, but the orrery explodes when this happens. Each creature within 40 feet of it makes a DC 15 Dexterity saving throw, taking 11 (2d10) force damage on a failure or half as much on a success. Each creature in the area also makes a DC 15 Intelligence saving throw, taking 11 (2d10) psychic damage on a failure or half as much on a success. A creature that fails either save is pushed 15 feet away from the orrery and knocked prone.</p>
+<p class="keep"><strong>Deactivating the orrery.</strong> A creature next to the orrery can use its action to make one of the checks below. The characters must get 5 successes before 3 failures.</p>
+<ul>
+<li><em>5 successes</em>: The orrery deactivates without further harm or explosion.</li>
+<li><em>3 failures</em>: The orrery explodes as above.</li>
+</ul>
+<p class="keep"><strong><em>Arcana DC 18</em></strong> (proficient and able to cast spells only): You siphon energy from the eldritch machine, slowing it.</p>
+<p class="keep"><strong><em>Strength DC 23</em></strong>: You use brute strength to stop the orrery's mad spinning, causing it to damage itself, or to break parts of it off—such as the dark stone in the center.</p>
+<p class="keep"><strong><em>Perception DC 11:</em></strong> You watch the movements of the orrery and its lances of energy closely, granting +2 to the next Arcana or Intelligence check, or +2 to one character's AC against the trap's attacks. This does not count as a success.</p>
+<p class="keep"><strong><em>Intelligence DC 23:</em></strong> You work the controls to quickly shut down the eldritch machine.</p>
+<p><strong>The fake heart.</strong> A character who handles the heart-shaped stone, or who succeeds on a DC 15 Intelligence (Arcana) check while it still glows, knows that it is painted glass lit by the orrery's power. A character who reads the glyphs in the dome (DC 18 Intelligence (Religion) check, or <em>comprehend languages</em>) learns that they say: "Here sleeps the Heart of the one who holds. Let no hand wake it."</p>
+</div></div></div></section>
+<section id="the-halls-under-the-ice"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Halls Under the Ice</h2><div class="wide"><p class="dc">The horned folk cut their halls into the rock under the courtyards. The glacier has since flowed over them and filled every passage with a skin of ice, so that the old carvings stare out from behind it like faces under water. <strong>Malachi</strong> and his last servants live here.</p></div><div class="cols"><div class="sub"><h3>Dungeon Features</h3>
+<p class="keep"><strong>Ceilings</strong>: The ceilings are 15 feet high, although specific chambers might have differing ceiling heights.</p>
+<p class="keep"><strong>Doors</strong>: The doors are fashioned from hewn ice slabs fitted on ice hinges.</p>
+<p class="keep"><strong>Entrances</strong>: The characters can enter through the areas marked with the number 3 on the map, through the concealed door in area 4, or through the trapdoor also in area 4. See the specific descriptions of those areas.</p>
+<p class="keep"><strong>Floors</strong>: Although many of the floors are hewn ice, gravel covers enough of the surface to allow normal movement. Unless otherwise noted, creatures can move across the floors normally.</p>
+<p class="keep"><strong>Illumination</strong>: All rooms, passages, and other locations are dark, unless otherwise noted.</p>
+<p class="keep"><strong>Sounds</strong>: The whole complex creaks and groans, cracks and shudders as if inside a glacier. These noises sometimes cover other sounds.</p>
+<p class="keep"><strong>Temperature</strong>: Inside the dungeon, it is chilly but not dangerously cold.</p>
+<p class="keep"><strong>Walls</strong>: The walls throughout the dungeon are fashioned from hewn magical ice and stone (Athletics DC 23 to climb).</p>
+<p class="keep"><strong>Secret doors</strong>: The secret doors marked S on the map can be found with a DC 18 Wisdom (Perception) check unless an area says otherwise.</p></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">8. Barracks</h4>
+<p class="keep">Before so many left his service, Malachi's agents used these sleeping quarters.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">This room contains empty beds that look like they haven't seen use in a long while.</p>
+</blockquote>
+<p class="keep">The PCs can rest here safely, unless they do something to attract the attention of the demon in area 9.</p>
+</div><div class="sub"><h4 class="area">9. Training Pit and Armoury</h4>
+<p>Malachi consorted with fiends to provide himself with guards and knowledge. One remains here to revel in the chaos its master might unleash: the armoury master, a demon wrapped in chains, who once drilled <strong>Malachi</strong>'s agents in the sunken pit. The pit is 10 feet deep. Racks of old weapons and armour line the walls.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p>Racks of rusted swords, spears and axes line the walls of this long room, and chains hang from hooks in the ceiling. A pit, ten feet deep and floored with bloody sand, takes up the middle of the room. Something huge stands in the pit, wrapped from head to foot in chains that clink and slide over each other like living things.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: 1 <strong>chain demon</strong>. It fights to the death, and it laughs as it fights.</p>
+<p class="keep"><strong>Treasure</strong>: Among the old weapons is one worth taking: a <em>+2 warhammer</em> of dwarven make, with the Ironblood clan mark on its head. <strong>Malachi</strong> took it from <strong>Belarum</strong>.</p>
+</div><div class="sub"><h4 class="area">10. Recreation Hall</h4>
+<p class="keep">Malachi's favored servants sometimes spent time here until he dispatched them to search for the Chains of Maedhrosaer.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">Cushions, blankets, and pillows litter the room's floor. Three ornate hookah pipes filled with murky water stand about the chamber.</p>
+</blockquote>
+<p>A character who searches the cushions finds a crumpled note (DC 12 Wisdom (Perception)). It reads: "The Sons of the Yellow City will not sell. The Fire Isles Chain is lost to the dwarves. We go next to the pirate queen. The master says to bring the Chains or come back as bones."</p>
+</div><div class="sub"><h4 class="area">11. Reflection Room</h4>
+<p class="keep">This is a private chamber for dreaming.</p>
+<p class="keep">When the PCs see the area, read:</p>
+<blockquote class="read">
+<p class="keep">A single chair sits near the wall of this short hall. It looks like a guard post.</p>
+</blockquote>
+<p class="keep">The chair is real, but the wall behind it is an illusion (<strong><em>Arcana DC 20</em></strong> or <strong><em>Investigation DC 25</em></strong> to detect and identify). Interacting with the wall allows a character to see the illusion for what it is.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">Mirrors cover each wall of this small room. The mirrors bear a thin brown film, likely left from smoke. A blue prayer mat lies on the floor in the center of the room next to a tall hookah pipe partly filled with dark water.</p>
+</blockquote>
+<p class="keep">This room is safe: None of Malachi's soldiers dare to enter unless they know something is amiss, and Malachi is too busy to come here anytime soon. A creature that finishes a long rest here dreams of black water and of a tired titan's arms.</p>
+</div><div class="sub"><h4 class="area">12. Prison</h4>
+<p class="keep">Here, Malachi discards those who displease him. The demons and Metalhead undead sometimes "harvest" such prisoners.</p>
+<p class="keep">When the characters round the corner, read:</p>
+<blockquote class="read">
+<p class="keep">Chains set in the ceiling suspend six human-sized cages above the floor. Most of the cages are empty, although stains on the floor suggest an unhappy end for past residents.</p>
+<p class="keep">In one, a mutilated, bleeding dwarf lies curled in a fetal ball.</p>
+</blockquote>
+<p><strong>Belarum Ironblood</strong>, Korrick's father. He is on the brink of death and will tell the party of the Heart with what may be his dying breaths. He has 1 hit point and three levels of exhaustion. The cage hangs 10 feet up. Its lock opens with a DC 15 Dexterity check with thieves' tools, or the cage can be lowered with the winch on the wall.</p>
+<p class="keep"><strong>What Belarum knows.</strong> In a hoarse whisper, <strong>Belarum</strong> tells the party:</p>
+<ul>
+<li>"The Heart. The necromancer has the Heart of the titan. He moved it from the shrine on the hill. That one is a lie. The true one is in the west, past the tombs."</li>
+<li>"He bleeds it. Into a hole in the air, over his machine. Every day the hole comes lower. If it touches the Heart... I don't know. Nothing good."</li>
+<li>"He wanted the words. My clan's words. The words that wake the titan. I gave him nothing." He tries to laugh.</li>
+</ul>
+<p><strong>Saving Belarum.</strong> Any magical healing brings <strong>Belarum</strong> back from the brink. After a long rest with the party, he can walk. He has no strength left for this fight, and he begs the party not to leave him behind. If the party takes him home, he lives, and he can go down with the party to the Well (see <em>The Well of the Abyss</em>). If the party leaves him in the cage, the butchers of area 16 come for him within a day.</p>
+</div><div class="sub"><h4 class="area">13. Rest Hall</h4>
+<p class="keep">Malachi's few remaining soldiers while away the time here, awaiting their master's success. Each one of the secret doors that approaches this area can be located with <strong><em>DC 18 Perception</em></strong> check.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">Two figures in grey robes stained with old blood kneel before a crude altar of bones. Six figures in rusted metal caps stand against the walls, still as statues.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: 2 <strong>priests of blight</strong> and 6 <strong>metal-head zombies</strong>. The priests pray to the Old Voice. They fight to protect their master's work, and they shout for the others when they see intruders.</p>
+</div><div class="sub"><h4 class="area">14. Treasure Room</h4>
+<p class="keep">Malachi uses these chambers to store his collected wealth, a considerable hoard of treasure he has slowly liquidated to support himself and his mission. He has left guardians to ensure the treasure remains his.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">This pair of rooms consists of a larger chamber with a smaller one attached to the west. In the smaller chamber's center is a weird statue of a tentacled humanoid with a featureless face. It pains you to look at it.</p>
+</blockquote>
+<p class="keep"><strong><em>Perception DC 18:</em></strong> The statue has a presence that makes you think it's a creature.</p>
+<p class="keep">The golems ignore the PCs until they are attacked, or until the characters enter the treasure room.</p>
+<p class="keep">When the PCs open the secret door, read:</p>
+<blockquote class="read">
+<p class="keep">Six wide, square pillars support the ceiling of this large room. Against the far wall, valuables are piled around a statue similar to the one in the outer room.</p>
+</blockquote>
+<p class="keep">When a golem acts, read:</p>
+<blockquote class="read">
+<p class="keep">A hideous rune appears on the humanoid statue's face. The rune begins to ooze crimson fluid as the creature lunges toward you.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: 2 <strong>rune statues</strong>.</p>
+<p><strong>Treasure</strong>: What is left of <strong>Malachi</strong>'s hoard: 4,200 gp and 11,000 sp in rotting chests; ten gems of blue ice-quartz worth 500 gp each; a silver diadem of the horned kings worth 2,500 gp; a <em>mantle of spell resistance</em>; a <em>ring of warmth</em>; and a <em>staff of frost</em>.</p>
+</div><div class="sub"><h4 class="area">15. Guard Station</h4>
+<p class="keep">Malachi's sentries once kept watch on the vents.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p class="keep">This small room contains a round table and four chairs. On the table are a few playing cards.</p>
+</blockquote>
+</div><div class="sub"><h4 class="area">16. Butcher's Lair</h4>
+<p>Malachi's experiments with the realm of the Old Voice have borne strange necromantic fruit in his creation of the monstrosities that live and work here. The butchers take care of Malachi's prisoners and enemies to feed Malachi's pets in area 19 with entertaining animate lumps of flesh. <strong>There are 5 of them in this area.</strong></p>
+<p class="keep">When the PCs enter the area, read:</p>
+<blockquote class="read">
+<p class="keep">This frigid area smells coppery, and the frozen blood in and on the floors and walls makes it clear why.</p>
+</blockquote>
+<p class="keep">When the PCs see a butcher, read:</p>
+<blockquote class="read">
+<p class="keep">Lumbering into view is an obese tentacled monstrosity. As it sees you, it starts to wheeze and gag, wildly flailing it's slimy limbs which reach and grasp for you as it lumbers into a charge.</p>
+</blockquote>
+<p class="keep"><strong>Encounter</strong>: 5 <strong>tentaghouls</strong>.</p>
+</div><div class="sub"><h4 class="area">17. Hall of Tentacles</h4>
+<p class="keep">This chamber is an obstacle placed to prevent unauthorized access to the pool of frozen spirits.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p>A doorway opens in the center of each wall—a single door to the north and south, and double doors to the east and west. Every inch of the stone walls, floor, and ceiling bear odd carvings of laughing fiendish faces, their mouths dark and hollow. Curling mist covers the floor.</p>
+</blockquote>
+<p class="keep"><strong><em>Perception DC 15:</em></strong> Something writhes in the mist, like a tendril or serpentine creature.</p>
+<p class="keep">When the PCs see this, read:</p>
+<blockquote class="read">
+<p>The western double doors open, revealing a cross-shaped room of hewn ice, its floor covered in gravel. In the room's center is a roughly carved pillar of stone. It opens a monstrous crystalline eye and a maw full of crystal fangs. Tentacles sprout from its side.</p>
+</blockquote>
+<p class="keep"><strong>Encounter:</strong> 1 <strong>roper</strong> and 1 <strong>mulaz battlespider</strong>. The battlespider is the thing in the mist. It strikes from the mist while the roper's tendrils hold its prey.</p>
+<p class="keep"><strong>Locked door.</strong> The western double doors to area 18 are locked. The key hangs on a hook inside the roper's mouth. Without it, the doors open with a DC 20 Dexterity check with thieves' tools or a DC 22 Strength (Athletics) check.</p>
+</div><div class="sub"><h4 class="area">18. Pool of the Frozen Spirits</h4>
+<p class="keep">Another ancient part of the complex, this room holds a magical device. The door to the room is locked, as described in the Hall of Tentacles.</p>
+<p class="keep">When the PCs enter, read:</p>
+<blockquote class="read">
+<p>Golden glyphs shine, glowing beneath the ice covering the room's walls. At the center of the chamber, there stands a great font, about five feet in diameter. A blue radiance emanates from within. An uncommon chill hangs here, far colder than anything you have thus far experienced.</p>
+</blockquote>
+<p class="keep"><strong>Lore.</strong> A character can use <em>detect magic</em> with <strong><em>Arcana</em></strong> to discern important details about the pool.</p>
+<ul>
+<li><strong><em>DC 15:</em></strong> This font is in fact a magical pool. By its look, it harnesses the forces of elemental cold.</li>
+<li><strong><em>DC 18:</em></strong> Those who withstand the pool's chill can gain significant resistance to cold by drawing a portion of its magic into themselves.</li>
+<li><strong><em>DC 25:</em></strong> This pool is tainted with death energy. This could affect those who use the pool.</li>
+</ul>
+<p><strong>Activation.</strong> The pool deals 2d10 cold damage to a creature each round that creature maintains contact with the water. To gain the benefit of the pool, a creature must stand unprotected within its confines for at least 3 rounds. The pool works on up to five creatures a day, and up to ten creatures a month.</p>
+<p class="keep"><strong>Effect.</strong> The creature gains resistance to cold and necrotic damage for 30 days. If a creature dies while it has these resistances, it rises as a <strong>wight walker</strong> 1 hour later.</p>
+</div><div class="sub"><h4 class="area">19. Cold Shadows</h4>
+<p class="keep">Malachi keeps a few special creatures here, nurturing them to be truly mighty followers once he brings the children of the Old Voice into the world.</p>
+<p class="keep">When the PCs enter the room, read:</p>
+<blockquote class="read">
+<p>Clouds of darkness roil in this cold chamber like dark smoke, defying your light. The floor is stained with blood, and bits of bone and flesh are scattered on it. Three corridors and a pair of double doors lead out to the north, while another corridor leads south.</p>
+</blockquote>
+<p class="keep"><strong><em>Perception DC 11:</em></strong> Some of the bits on the ground twitch as if alive.</p>
+<p><strong><em>Perception DC 18:</em></strong> Crouching in one of the larger areas of darkness is a 12-foot-tall insectile monster with obsidian carapace. It has massive arms, claws, and mandibles. Its weird, multieyed face draws your attention, making your head swim.</p>
+<p class="keep"><strong><em>Perception DC 21:</em></strong> Clinging to the walls on arms that end in outsized hooks is a creature like a cross between a vulture and a giant cockroach. Its body is glossy black, its eyes hollow pools of darkness.</p>
+<p class="keep"><strong>Encounter</strong>: 1 <strong>humbug</strong> and 4 <strong>hook horrors</strong>.</p>
+<p class="keep"><strong>Darkness.</strong> The clouds of darkness fill the room. They are magical darkness, as the <em>darkness</em> spell, but light from a spell of 4th level or higher dispels them for 1 minute. The hook horrors hunt by sound and do not need to see.</p>
+<p class="keep">The bits are harmless insects, which feed and entertain the monsters.</p>
+</div><div class="sub"><h4 class="area">20. Malachi's Chambers</h4>
+<p class="keep">When not working or reflecting, Malachi spends his time here, studying and relaxing.</p>
+<p class="keep">When the characters enter this room, read:</p>
+<blockquote class="read">
+<p class="keep">This room holds a four-post bed, a wardrobe, chest of drawers, a large desk, a pair of chairs, and a blue rug on the floor.</p>
+</blockquote>
+<p class="keep"><strong>Bed</strong>: Pale white worms infest the sheets, pillows, and down mattress.</p>
+<p class="keep"><strong>Wardrobe</strong>: The wardrobe holds a collection of feminine clothing, including dresses, smallclothes, and shifts, all of which are spotted with blood and have suspicious holes.</p>
+<p><strong>Desk</strong>: This is a roll-top writing desk, and to either side of the chair is a column of drawers. Beneath the roll top lay stacks of papers, each page holding sketches of mad images, disturbing monsters, demons and summoning diagrams, and orrery designs, most of which are scratched through. In the raving writing, the word "Mhogdd'dhri" shows up repeatedly.</p>
+<p class="keep"><strong>Valuable Drawings</strong>: If a PC succeeds on a <strong><em>DC 15 Perception</em></strong> check, he or she uncovers a valuable drawing. One minute of searching is required to uncover each one, and the characters can split up the work.</p>
+<ul>
+<li>One is a drawing of a butcher in area 16.</li>
+<li>Among sketches of demons and summoning diagrams is a map of area 9 (the training pit) that shows the secret door. Malachi also lists the demon still dwelling there.</li>
+<li>With drawings of the stone golems is the map of area 14, also showing the secret door. The PCs also learn from the drawings that the statues in the area are dangerous creatures.</li>
+<li>A diagram details the false orrery in area 7. Those who find this diagram gain +2 to checks when dealing with that trap.</li>
+<li>Another diagram details the true orrery in area 23, also granting +2 to checks when dealing with that trap. It's clear this is different from the false one. It runs completely on the eldritch energy from the Heart. However, some of the tactics useful against the false orrery are useful against the true orrery. Malachi has also rendered the Heart accurately on the schematic. A note on the paper reads, "Do not allow the portal to touch the stone."</li>
+</ul>
+<p class="keep"><strong>Secret Doors:</strong> A secret door (<strong><em>Perception DC 24</em></strong> to locate from this side) opens into the library (area 22).</p>
+<p class="keep">A similar door opens back into area 19 (<strong><em>Perception DC 18</em></strong> to locate from this side). Both doors are locked (DC 25 Dexterity check with thieves' tools to open; DC 25 Strength (Athletics) check to break).</p>
+<p><strong>Treasure</strong>: In a locked drawer: a <em>spell scroll</em> of <em>greater restoration</em>, a <em>spell scroll</em> of <em>raise dead</em>, and three vials of powdered diamond worth 300 gp each. Under the rug: a pouch of twelve black pearls worth 100 gp each.</p>
+</div><div class="sub"><h4 class="area">21. Nessus Shrine</h4>
+<p class="keep">This shrine stood here long before Malachi came to the fortress, and many of the fortress's builders are interred here. Malachi's twisted rituals have stirred malevolent spirits to wakefulness.</p>
+<p class="keep">When the PCs enter the northern tomb, read:</p>
+<blockquote class="read">
+<p>Arranged against every wall here are sarcophagi. Their lids are carved to resemble tieflings, each with his or her tail wrapped around his or her body. In some cases, the carving features stone hands reaching up from the lid. A sensation of unnatural pressure pervades the room.</p>
+</blockquote>
+<p class="keep">When the PCs enter the southern shrine, read:</p>
+<blockquote class="read">
+<p>It's clear this room is an unholy place—against the eastern wall is an altar on which stand two statues of nude succubi holding up human infants toward a many-pointed star wrought from a blood-red metal and embedded in the ceiling. Along the north and south walls is a row of concave depressions stained with a tarry substance.</p>
+</blockquote>
+<p><strong>Encounter</strong>: 3 <strong>metal-head revenants</strong>, 10 <strong>metal-head skeletons</strong> and 10 <strong>metal-head zombies</strong>. They rise from the sarcophagi when a living creature crosses the middle of the northern tomb. The revenants were the last priest-kings of Azjhara, and they have sworn vengeance on <strong>Malachi</strong>, who woke them. They hate all the living, but if a character shows them <strong>Malachi</strong>'s head, they stop and go back to their sarcophagi.</p>
+<p><strong>The red star.</strong> The many-pointed star in the ceiling is the same shape as the head of the key from Khuragzir. A creature that touches the key to the star feels the whole temple shudder. This does nothing else, but <strong>Malachi</strong> feels it, and he knows that someone with the key is in his halls.</p>
+</div><div class="sub"><h4 class="area">22. Library</h4>
+<p class="keep">The door to this room is locked (DC 25 Dexterity check with thieves' tools to open; DC 25 Strength (Athletics) check to break).</p>
+<p class="keep">When the characters open the door, read:</p>
+<blockquote class="read">
+<p class="keep">A long narrow hall opens onto a small rectangular room. Shelves filled with books cover the walls, and racks hold scroll cases. A thick pink rug covers the floor.</p>
+</blockquote>
+<p class="keep">This room is Malachi's library and it's here that he keeps his books related to his study.</p>
+<p><strong>Secret Door:</strong> A secret door (Perception DC 18 to locate from this side) opens in one of the shelves, allowing Malachi back into his chambers. It's locked (DC 30 Dexterity check with thieves' tools to open; DC 32 Strength (Athletics) check to break).</p>
+<p class="keep"><strong>The books.</strong> A character who spends an hour with <strong>Malachi</strong>'s journals learns:</p>
+<ul>
+<li>The Heart was set in the shrine on the hill by the gods themselves. It is linked to the titan Maedhrosaer wherever it is, and through the titan to the Body that the titan holds.</li>
+<li><strong>Malachi</strong> drained the Heart to make a door from the realm of the Old Voice into this world. When the door touches the Heart, "the Heart will open the way to the Well, and the Father need not wait for the Chains."</li>
+<li>The last pages are written in a hand that grows worse and worse. The last line reads: "He touched me. I died and I am glad."</li>
+</ul>
+<p><strong>Treasure</strong>: Two <em>spell scrolls</em> (<em>cone of cold</em> and <em>wall of fire</em>), a <em>manual of golems</em> (stone), and a scroll case that holds the <em>Lay of the Horned Kings</em>, a history of Azjhara worth 1,500 gp to the Library of Asran.</p>
+</div></div></div></section>
+<section id="the-heart-orrery"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Heart Orrery</h2><div class="cols"><div class="sub"><h3>23. Heart Orrery</h3>
+<p class="keep">This room holds the true source of power in the temple, the Heart of the Maedhrosaer, and the evil necromancer trying to drain it. Characters pausing to listen at the door hear unspeakable sounds coming from beyond—shrieks, moans, and the crackling of energy.</p>
+<p class="keep"><strong>Encounter</strong>: <strong>Malachi</strong>, the <strong>true orrery</strong>, and what comes out of the rift.</p>
+<p class="keep">Regardless of when the PCs arrive, Malachi has just completed the hideous ritual and opened the rift above the orrery.</p>
+<p class="keep">When the PCs open the door, read:</p>
+<blockquote class="read">
+<p>A massive, spinning orrery dominates this chamber, a mess of arms, orbs, and other odd protrusions. Suspended in the center of the machine is a glowing metal heart about the size of a cartwheel. It pulses with amber light that spills out from fractures marring its surface and the metal shrieks with the stress as if in pain.</p>
+<p>Above the entire apparatus, you see a black rip in reality—a portal that writhes with darkness and motes of painful light. In front of the device is a black-robed man with wispy hair. He turns to you, revealing a hideously distorted face, two eyestalks emerging from his eye sockets. He opens his mouth to loose a scream of outrage as his fingers start to twitch with the casting of a dire spell.</p>
+</blockquote>
+<p class="keep"><strong><em>Arcana DC 18:</em></strong> The portal leads to Mhogdd'dhri's Realm!</p>
+<p class="keep"><strong><em>Perception DC 15:</em></strong> Energy is coursing from the portal into the Heart and the surrounding room.</p>
+</div><div class="sub"><h3>Features of the Area</h3>
+<p class="keep"><strong>Illumination</strong>: The Heart fills the room with bright light.</p>
+<p class="keep"><strong>Ceiling</strong>: The ceiling is 30 feet high.</p>
+<p class="keep"><strong>Platform</strong>: A ladder leads up to this raised floor. It takes 15 feet of movement to reach the top. The orrery stands on the platform.</p>
+<p class="keep"><strong>Shelves</strong>: An assortment of mundane tools and parts litter the shelves, which are 10 feet high (Athletics DC 15 to climb).</p>
+<p class="keep"><strong>The Heart</strong>: The Heart is invulnerable to damage while it hangs in the orrery, and you should let the players know this when they see it unharmed by attacks that include it.</p>
+<h4 class="area tt">Waves from the Rift</h4><div class="span">
+<p class="keep">At the start, the PCs must contend only with Malachi. Each round the portal remains open, more enemies emerge from the rift to attack the PCs. They come out at the end of the round, drop to the floor beside the platform, and act from the next round.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Round</th>
+<th>What comes through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nothing yet. <strong>Malachi</strong> fights alone</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2 <strong>spawn of the deep</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The <strong>Appendage of Mhogdd'dhri</strong></td>
+</tr>
+<tr>
+<td>4 and later</td>
+<td>2 <strong>spawn of the deep</strong> each round</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep">When the Appendage arrives, read:</p>
+<blockquote class="read">
+<p>A massive violet tendril with weird musculature rips through the portal. Its end contorts into a fanged maw wrapped in glistening sheets of dark resin. Violet skin wriggling with tendrils is exposed here and there. Two further tentacles snake through the rift, each tipped with a glistening black eye weeping thick oil. "Well you have done, Malachi. Kill these wretches so I may complete my emergence," it says in a rough hiss.</p>
+<p class="keep">"Mhogdd'dhri!" Malachi howls with adoration</p>
+</blockquote>
+<div class="sub"><h3>The Sinking Rift</h3>
+<p>The rift starts 20 feet above the Heart. At the end of each even-numbered round (2, 4, 6, and so on), it sinks 5 feet. Each failed check to stop the orrery also makes it sink 5 feet at once. If nothing stops it, it touches the Heart at the end of round 8 (round 6 if it starts 15 feet above the Heart).</p>
+<p class="keep"><strong>Stopping the rift.</strong> The party has three ways to stop the rift. Each one also stops the waves.</p>
+<ul>
+<li><strong>Stop the orrery.</strong> A creature on the platform can use its action to make one of the checks below. The characters need 6 successes. Each failure makes the rift sink 5 feet, and the orrery lashes the creature with an Arcing Bolt. When the sixth success is made, the orrery grinds to a halt, and the rift closes at the end of the round. Anything still half through it is cut in two.</li>
+<li><strong>Tear out the Heart.</strong> A creature on the platform can use its action to try to pull the Heart out of the spinning machine with a DC 22 Strength (Athletics) check. On a success, the Heart comes free and the rift collapses at once, but the orrery shakes itself apart and explodes (as the false orrery in area 7, but the damage is 4d10 force and 4d10 psychic). On a failure, the creature takes 11 (2d10) force damage and 11 (2d10) psychic damage.</li>
+<li><strong>Destroy the orrery.</strong> The true orrery can be attacked (Appendix A). When it drops to 0 hit points, it explodes as above and the rift collapses. The Heart falls to the platform, unharmed.</li>
+</ul>
+<p class="keep"><strong>Checks to stop the orrery.</strong> A character who found <strong>Malachi</strong>'s diagram of the true orrery in area 20 gains a +2 bonus to these checks.</p>
+<ul>
+<li><strong><em>Arcana DC 18</em></strong> (proficient and able to cast spells only): You siphon energy from the eldritch machine, slowing it.</li>
+<li><strong><em>Strength DC 23</em></strong>: You hold one of the great arms still, so that the orrery's power turns back on itself.</li>
+<li><strong><em>Perception DC 11</em></strong>: You watch the movements of the orrery and its lances of energy closely, granting +2 to the next Arcana or Strength check, or +2 to one character's AC against the trap's attacks. This does not count as a success or a failure.</li>
+<li><strong><em>Thieves' tools DC 20</em></strong>: You pry open the cage of rods that holds the Heart in place.</li>
+</ul>
+</div><div class="sub"><h3>If the Rift Touches the Heart</h3>
+<p class="keep">When the rift touches the Heart, read:</p>
+<blockquote class="read">
+<p>The black rip touches the Heart, and the Heart screams. A crack opens across its face. Light pours out of it, and then the light goes the wrong way: up, into the dark. For a moment, through the rift, you see black water and something enormous lying far below, in arms of stone. The rift swells into a whirl of black water that does not fall.</p>
+</blockquote>
+<p>The Heart drops to 10 hit points (it has 20 when whole), and it can be harmed from now on. The orrery burns out and stops, and the Heart can be lifted out with no check. Everything that came through the rift has advantage on attack rolls until the end of the next round. No more waves come through.</p>
+<p>The rift does not close. It is now a door into the Well of the Abyss, and it stays open until the party goes through it or until the Body is sealed again. The Soul of <strong>Mhogdd'dhri</strong> knows at once. See "By the rift, from Azjhara" in <em>The Well of the Abyss</em>.</p>
+</div><div class="sub"><h3>Malachi's Tactics</h3>
+<p><strong>Malachi</strong> wants the rift to touch the Heart, so he fights to keep the party off the platform. He opens with <em>eyebite</em> or <em>cloudkill</em> on the ladder, uses <em>ice storm</em> and <em>cone of cold</em> on groups, and uses his legendary actions to summon metal-head undead between the party and the orrery. He keeps one 4th-level slot for <em>dimension door</em> if he is cornered. When the Appendage comes, he stays behind its bulk. He does not flee. If the rift closes, he screams, and he fights to the end.</p>
+</div><div class="sub"><h3>Treasure</h3>
+<p>Parts of the orrery and items Malachi has here are worth taking: six orbs of star-metal from the orrery's arms, worth 750 gp each (each weighs 20 pounds); a <em>ring of free action</em> and a <em>wand of fear</em> on <strong>Malachi</strong>'s body; and on the shelves, among the tools, a <em>bag of holding</em> full of orrery parts that a gnome or dwarf artisan would pay 1,000 gp for.</p>
+<p class="keep">The Heart of Maedhrosaer weighs 250 pounds. See Appendix B.</p></div></div></section>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Conclusion</h2><div class="cols"><div class="sub"><h3>The Heart Is Taken</h3>
+<p>When the party takes the Heart out of the orrery, the Body of the Old Voice begins to stir in the Well. The Rising starts at 0. On the first night after the party takes the Heart, the Heart wakes and pulls toward the Well. Go on to <em>The Well of the Abyss</em>, chapter "The Call of the Heart".</p>
+<p class="keep">The party reaches 13th level when it takes the Heart, if it is not 13th level already.</p>
+<p class="keep"><a class="go" href="../well/index.html">Adventure: The Well of the Abyss</a></p>
+
+</div><div class="sub"><h3>Belarum Ironblood</h3>
+<p>If the party saved <strong>Belarum</strong>, he weeps when he sees the Heart, and he puts his hand on it like a man touching an old friend. He tells the party that his clan keeps the words that wake the titan, and that he will speak them at the Well himself. He goes down with the party if it lets him (see <em>The Well of the Abyss</em>).</p>
+<p class="keep">If <strong>Belarum</strong> died, the party can find the words of the oath in his clan's records in Dhem Tarum, but the clan elders will not give them to strangers unless an Ironblood vouches for the party.</p>
+</div><div class="sub"><h3>If the Party Fails</h3>
+<p>If the party flees without the Heart, the rift touches the Heart at the end of round 8 as above, and <strong>Malachi</strong> keeps it. Within ten days, a servant of the Soul carries the Heart through the rift to the Well, with any Chains that the Soul's agents hold. The Body begins to wake without the party. Run "Defeat" in the chapter "A Price to Reseal" in <em>The Well of the Abyss</em> when the Rising would reach 6, unless the party comes back for the Heart first.</p></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The metal-head undead are the dead of Azjhara, killed with molten metal poured over their heads. The named characters in this table use the standard blocks given.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belarum Ironblood, of the Ironblood clan</td>
+<td><strong>veteran</strong>, with 90 hit points (1 hit point and three levels of exhaustion when the party finds him)</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
+<figure class="inl"><img src="img/p-malachi.jpg" alt="Malachi" loading="lazy"><figcaption>Malachi</figcaption></figure>
+
+<div class="stat">
+<div class="hk"><h4>Malachi</h4>
+<p class="t">Medium undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 209 (22d8 + 110)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>16 (+3)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>21 (+5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +7, History +8, Perception +12, Stealth +8</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, necrotic; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, poisoned, stunned, unconscious</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 22</p>
+<p class="keep"><span class="k">Languages</span> Common, Abyssal</p>
+<p class="keep"><span class="k">Challenge</span> 13 (10,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Legendary Resistance (3/Day).</i></b> If Malachi fails a saving throw, he can choose to succeed instead.</p>
+<p class="keep"><b><i>Master of the Grave.</i></b> While within 30 feet of Malachi, any undead ally of Malachi makes saving throws with advantage, and that ally regains 1d6 hit points whenever it starts its turn there.</p>
+<p class="keep"><b><i>Evasion.</i></b> If Malachi is subjected to an effect that allows him to make a Dexterity saving throw to take only half the damage, he instead takes no damage if he succeeds on the saving throw, and only half damage if he fails.</p>
+<p class="keep"><b><i>Soul-Touched.</i></b> The Soul of Mhogdd'dhri sees through Malachi's eyestalks. He hears the Old Voice in his mind at all times.</p>
+<p><b><i>Spellcasting.</i></b> Malachi is a 13th-level spellcaster. His spellcasting ability is Charisma (spell save DC 18, +10 to hit with spell attacks). Malachi knows the following sorcerer spells:<br>Cantrips (at will): <i>chill touch, fire bolt, mage hand, poison spray, ray of frost, shocking grasp</i><br>1st level (4 slots): <i>magic missile, expeditious retreat, thunderwave</i><br>2nd level (3 slots): <i>mirror image, scorching ray</i><br>3rd level (3 slots): <i>fear, haste</i><br>4th level (3 slots): <i>dimension door, ice storm</i><br>5th level (2 slots): <i>cloudkill, cone of cold</i><br>6th level (1 slot): <i>eyebite</i><br>7th level (1 slot): <i>finger of death</i></p>
+<p class="keep"><b><i>Turn Resistance.</i></b> Malachi has advantage on saving throws against any effect that turns undead.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Malachi makes three bone staff attacks.</p>
+<p class="keep"><b><i>Bone Staff.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) bludgeoning damage plus 14 (4d6) necrotic damage.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">Malachi can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Malachi regains spent legendary actions at the start of his turn.</p>
+<p class="keep"><b><i>Bone Staff (Costs 2 Actions).</i></b> Malachi makes a bone staff attack.</p>
+<p class="keep"><b><i>Cantrip.</i></b> Malachi casts a cantrip.</p>
+<p class="keep"><b><i>Move.</i></b> Malachi moves up to his speed without provoking opportunity attacks.</p>
+<p><b><i>Summon Undead (Costs 3 Actions).</i></b> Up to five <b>metal-head skeletons</b> or <b>metal-head zombies</b> appear in unoccupied spaces within 30 feet of Malachi and remain until destroyed. Undead summoned in this way roll initiative and act in the next available turn. Malachi can have up to five undead summoned by this ability at a time.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Appendage of Mhogdd'dhri</h4>
+<p class="t">Huge aberration, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 250 (20d12 + 120)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft. (see Anchored)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>23 (+6)</div><div><span>DEX</span>8 (-1)</div><div><span>CON</span>22 (+6)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +11, Wis +7</p>
+<p class="keep"><span class="k">Skills</span> Perception +12</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, necrotic; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, frightened, prone</p>
+<p class="keep"><span class="k">Senses</span> blindsight 120 ft., truesight 60 ft., passive Perception 22</p>
+<p class="keep"><span class="k">Languages</span> Common (a rough hiss), telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p><b><i>Anchored.</i></b> The Appendage is a limb of the Body of Mhogdd'dhri thrust through the rift. It cannot leave the rift, and it can't be moved against its will. It can reach any point within 30 feet of the rift, and it sinks with the rift. When the rift closes, the Appendage is cut off and dies.</p>
+<p class="keep"><b><i>Legendary Resistance (2/Day).</i></b> If the Appendage fails a saving throw, it can choose to succeed instead.</p>
+<p class="keep"><b><i>The Voice Below.</i></b> A creature that starts its turn within 30 feet of the Appendage and can hear it must succeed on a DC 16 Wisdom saving throw or use all its movement on that turn to move toward the Appendage by the shortest way.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Appendage makes one bite attack and two eye-tentacle attacks.</p>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +11 to hit, reach 30 ft. from the rift, one target. <i>Hit:</i> 25 (3d12 + 6) piercing damage. If the target is Large or smaller, it is grappled (escape DC 19). Until this grapple ends, the target is restrained, and the Appendage can't bite another target.</p>
+<p class="keep"><b><i>Eye-Tentacle.</i></b> <i>Melee Weapon Attack:</i> +11 to hit, reach 30 ft. from the rift, one target. <i>Hit:</i> 13 (2d6 + 6) bludgeoning damage plus 9 (2d8) psychic damage.</p>
+<p><b><i>Weeping Oil (Recharge 5–6).</i></b> Thick black oil pours from the Appendage's eyes onto the floor in a 20-foot radius under the rift. Each creature in that area must make a DC 17 Dexterity saving throw, taking 27 (6d8) acid damage on a failed save, or half as much damage on a successful one. The area is difficult terrain for creatures other than the Appendage until the end of the fight.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">The Appendage can take 2 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The Appendage regains spent legendary actions at the start of its turn.</p>
+<p class="keep"><b><i>Eye-Tentacle.</i></b> The Appendage makes one eye-tentacle attack.</p>
+<p><b><i>Pull (Costs 2 Actions).</i></b> The creature grappled by the Appendage is pulled up into the dark of the rift. It takes 22 (4d10) cold damage and is blinded until the end of its next turn. Then it hangs, restrained, at the rift's edge until the grapple ends.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Armed Skeleton</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 26 (4d8 + 8)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>6 (-2)</div><div><span>WIS</span>8 (-1)</div><div><span>CHA</span>6 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +3</p>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> bludgeoning</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> understands all languages it knew in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Armed Advantage.</i></b> The skeleton has advantage on Strength (Athletics) checks made to grapple.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The skeleton makes four melee attacks.</p>
+<p class="keep"><b><i>Claw.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d4 + 1) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Chain Demon</h4>
+<p class="t">Large fiend (demon), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 178 (17d10 + 85)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>22 (+6)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +11, Con +10, Wis +7</p>
+<p class="keep"><span class="k">Skills</span> Athletics +11, Intimidation +8, Perception +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 17</p>
+<p class="keep"><span class="k">Languages</span> Abyssal, Common, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Magic Resistance.</i></b> The demon has advantage on saving throws against spells and other magical effects.</p>
+<p><b><i>Living Armoury.</i></b> On initiative count 20 (losing initiative ties), up to three weapons fly from the racks in its armoury and attack creatures that the demon chooses within 60 feet of it. Each makes one attack: +8 to hit, 9 (1d10 + 4) slashing or piercing damage. This trait works only while the demon is in area 9.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The demon makes three chain attacks. It can replace one of them with Crush.</p>
+<p><b><i>Chain.</i></b> <i>Melee Weapon Attack:</i> +11 to hit, reach 15 ft., one target. <i>Hit:</i> 15 (2d8 + 6) slashing damage. The target is grappled (escape DC 18) if the demon isn't already grappling two creatures. Until this grapple ends, the target is restrained.</p>
+<p class="keep"><b><i>Crush.</i></b> Each creature grappled by the demon takes 19 (3d8 + 6) bludgeoning damage.</p>
+<p><b><i>Weapon Storm (Recharge 5–6).</i></b> Every weapon in the room whirls round the demon. Each creature of its choice within 30 feet of it must make a DC 18 Dexterity saving throw, taking 36 (8d8) slashing damage on a failed save, or half as much damage on a successful one.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>False Orrery</h4>
+<p class="t">Large construct (trap), unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 200</p>
+<p class="keep"><span class="k">Speed</span> 0 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>1 (-5)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>1 (-5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, prone, stunned</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft. (blind beyond this radius), passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Trap.</i></b> The orrery stands still on its platform. It attacks any creature that it can sense, except <b>Malachi</b> and his undead. See area 7 for ways to stop it, and for its explosion.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The orrery can make up to 4 attacks per turn, 2 Arcing Bolt and 2 Wildly Swinging Appendage.</p>
+<p class="keep"><b><i>Arcing Bolt.</i></b> <i>Ranged Weapon Attack:</i> +8 to hit, range 30 ft., one target. <i>Hit:</i> 10 (1d10 + 5) psychic damage, and the target must succeed on a DC 15 Constitution saving throw or be stunned until the end of its next turn.</p>
+<p class="keep"><b><i>Wildly Swinging Appendage.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 10 ft., one target. <i>Hit:</i> 19 (2d10 + 8) bludgeoning damage. If the attack hits, the target can make a DC 15 Dexterity saving throw to take only half the damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Hook Horror</h4>
+<p class="t">Large monstrosity, neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 75 (10d10 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., climb 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>6 (-2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>7 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft., darkvision 120 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Hook Horror</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Echolocation.</i></b> The hook horror can't use its blindsight while deafened.</p>
+<p class="keep"><b><i>Keen Hearing.</i></b> The hook horror has advantage on Wisdom (Perception) checks that rely on hearing.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The hook horror makes two hook attacks.</p>
+<p class="keep"><b><i>Hook.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 10 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Humbug</h4>
+<p class="t">Huge monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 199 (21d12 + 63)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., burrow 15 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>21 (+5)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>2 (-4)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>5 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> piercing and slashing from nonmagical weapons that aren't adamantine</p>
+<p class="keep"><span class="k">Damage Immunities</span> thunder</p>
+<p class="keep"><span class="k">Senses</span> tremorsense 120 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 9 (5,000 XP)</p>
+<div class="tr"></div>
+<p><b><i>Hum.</i></b> Any creature that isn't a humbug that starts its turn within 30 feet of the humbug must succeed on a DC 15 Constitution saving throw or be poisoned until the start of its next turn. A creature that can't hear the humbug automatically succeeds on the save.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The humbug makes three slam attacks.</p>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 16 (2d10 + 5) bludgeoning damage plus 7 (2d6) thunder damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Ice Elemental</h4>
+<p class="t">Large elemental, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 187 (22d10 + 66)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>21 (+5)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>6 (-2)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>6 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> fire</p>
+<p class="keep"><span class="k">Damage Resistances</span> acid, lightning; bludgeoning, piercing, and slashing from nonmagical weapons</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, paralyzed, petrified, poisoned, unconscious</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Auran</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Arctic Camouflage.</i></b> The elemental has advantage on Dexterity (Stealth) checks made to hide in snowy terrain.</p>
+<p class="keep"><b><i>Body of Ice.</i></b> A creature that touches the elemental or hits it with a melee attack while within 5 feet of it must succeed on a DC 14 Constitution saving throw or become restrained until the end of its next turn.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The elemental makes two slam attacks.</p>
+<p><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 16 (2d10 + 5) bludgeoning damage plus 11 (2d10) cold damage, and the target must succeed on a DC 14 Constitution saving throw or become restrained until the end of its next turn.</p>
+<p><b><i>Sleetstorm (Recharge 5–6).</i></b> Freezing rain and sleet fall on the elemental and the area around it. Each creature within the elemental's space or 30 feet of it must make a DC 14 Dexterity saving throw, taking 18 (4d8) bludgeoning damage and 21 (6d6) cold damage on a failed save, or half as much damage on a successful one. The ground in the area is covered with slick ice, making it difficult terrain. When a creature enters the area for the first time on a turn or starts its turn there, it must make a DC 14 Dexterity saving throw. On a failed save, it falls prone. If a creature is concentrating in the area, the creature must make a DC 14 Constitution saving throw. On a failed save, it loses concentration.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Bone Hound</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (metal helm)</p>
+<p class="keep"><span class="k">Hit Points</span> 39 (6d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 50 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>15 (+2)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>3 (-4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>4 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3</p>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> bludgeoning</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Smell.</i></b> The hound has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Pack Tactics.</i></b> The hound has advantage on an attack roll against a creature if at least one of the hound's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the hound is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d6 + 2) piercing damage. If the target is a creature, it must succeed on a DC 12 Strength saving throw or be knocked prone.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Flameskull</h4>
+<p class="t">Tiny undead, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14</p>
+<p class="keep"><span class="k">Hit Points</span> 90 (20d4 + 40)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft., fly 40 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>1 (-5)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>16 (+3)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>11 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Arcana +5, Perception +2</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic, piercing</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold, fire, lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, paralyzed, poisoned, prone</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Illumination.</i></b> The flameskull sheds either dim light in a 15-foot radius, or bright light in a 15-foot radius and dim light for an additional 15 feet. It can switch between the options as an action.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> The flameskull has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Rejuvenation.</i></b> If the flameskull is destroyed, it regains all its hit points in 1 hour unless holy water is sprinkled on its remains, or a <i>dispel magic</i> or <i>remove curse</i> spell is cast on them.</p>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the flameskull is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<p class="keep"><b><i>Sleep Now in the Fire.</i></b> Once per turn, when the flameskull deals fire damage to a creature, the creature falls unconscious for 1 minute, until it takes damage, or someone uses an action to shake or slap it awake.</p>
+<p><b><i>Spellcasting.</i></b> The flameskull is a 6th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 13, +5 to hit with spell attacks). It requires no somatic or material components to cast its spells. The flameskull has the following wizard spells prepared:<br>Cantrips (at will): <i>mage hand</i><br>1st level (4 slots): <i>magic missile, shield</i><br>2nd level (3 slots): <i>Aganazzar's scorcher, blur, flaming sphere</i><br>3rd level (3 slots): <i>fireball, Melf's minute meteors</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The flameskull makes three fire ray attacks.</p>
+<p class="keep"><b><i>Fire Ray.</i></b> <i>Ranged Spell Attack:</i> +5 to hit, range 30 ft., one target. <i>Hit:</i> 10 (3d6) fire damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Revenant</h4>
+<p class="t">Medium undead, neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 153 (18d8 + 72)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +7, Con +7, Wis +6, Cha +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic, psychic</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, paralyzed, poisoned, stunned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p><b><i>Regeneration.</i></b> The revenant regains 10 hit points at the start of its turn. If the revenant takes fire or radiant damage, this trait doesn't function at the start of the revenant's next turn. The revenant's body is destroyed only if it starts its turn with 0 hit points and doesn't regenerate.</p>
+<p><b><i>Rejuvenation.</i></b> When the revenant's body is destroyed, its soul lingers. After 24 hours, the soul inhabits and animates another corpse on the same plane of existence and regains all its hit points. While the soul is bodiless, a <i>wish</i> spell can be used to force the soul to go to the afterlife and not return.</p>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the revenant is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<p class="keep"><b><i>Turn Immunity.</i></b> The revenant is immune to effects that turn undead.</p>
+<p><b><i>Vengeful Tracker.</i></b> The revenant knows the distance to and direction of any creature against which it seeks revenge, even if the creature and the revenant are on different planes of existence. If the creature being tracked by the revenant dies, the revenant knows.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The revenant makes two fist attacks.</p>
+<p><b><i>Fist.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) bludgeoning damage. If the target is a creature against which the revenant has sworn vengeance, the target takes an extra 14 (4d6) bludgeoning damage. Instead of dealing damage, the revenant can grapple the target (escape DC 14) provided the target is Large or smaller.</p>
+<p><b><i>Screaming for Revenge (Recharge 5–6).</i></b> The revenant emits a howling scream. All creatures within 30 feet must make a DC 15 Constitution saving throw, taking 36 (8d8) thunder damage and becoming permanently deafened on a failure. On a success, the creature takes half damage and isn't deafened. A creature against which the revenant has sworn vengeance makes the saving throw with disadvantage.</p>
+<p><b><i>Vengeful Glare.</i></b> The revenant targets one creature it can see within 30 feet of it and against which it has sworn vengeance. The target must make a DC 15 Wisdom saving throw. On a failure, the target is paralyzed until the revenant deals damage to it, or until the end of the revenant's next turn. When the paralysis ends, the target is frightened of the revenant for 1 minute. The frightened target can repeat the saving throw at the end of each of its turns, with disadvantage if it can see the revenant, ending the frightened condition on itself on a success.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Skeleton</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (armor scraps)</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (3d8 + 9)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>6 (-2)</div><div><span>WIS</span>8 (-1)</div><div><span>CHA</span>5 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> bludgeoning</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> understands all languages it spoke in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the skeleton is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Headbutt.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d8 + 2) bludgeoning damage.</p>
+<p class="keep"><b><i>Shortbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 80/320 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Wight Master</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (plate scraps, metal helm)</p>
+<p class="keep"><span class="k">Hit Points</span> 152 (16d8 + 80)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +9, Wis +6</p>
+<p class="keep"><span class="k">Skills</span> Animal Handling +6, Perception +6</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 16</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 9 (5,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Pack Leader.</i></b> Metal-head bone hounds within 30 feet of the wight master deal an extra 3 (1d6) necrotic damage when they hit with a bite.</p>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the wight master is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The wight master makes three longsword or longbow attacks. It can replace one longsword attack with Life Drain.</p>
+<p class="keep"><b><i>Longsword.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 7 (2d6) necrotic damage.</p>
+<p><b><i>Life Drain.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one creature. <i>Hit:</i> 13 (2d8 + 4) necrotic damage. The target must succeed on a DC 17 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.</p>
+<p class="keep"><b><i>Longbow.</i></b> <i>Ranged Weapon Attack:</i> +6 to hit, range 150/600 ft., one target. <i>Hit:</i> 6 (1d8 + 2) piercing damage plus 7 (2d6) necrotic damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Whip Crack.</i></b> One metal-head bone hound within 60 feet of the wight master that can hear it uses its reaction to move up to its speed and make one bite attack.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Metal-Head Zombie</h4>
+<p class="t">Medium undead, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 8</p>
+<p class="keep"><span class="k">Hit Points</span> 26 (4d8 + 8)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>6 (-2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>3 (-4)</div><div><span>WIS</span>6 (-2)</div><div><span>CHA</span>5 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +0</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> understands all languages it spoke in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the zombie is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<p><b><i>Undead Fortitude.</i></b> If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Headbutt.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d8 + 2) bludgeoning damage.</p>
+<p class="keep"><b><i>Metal Claw.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) bludgeoning damage. If the target is Medium or smaller, it is grappled (escape DC 12).</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Mulaz Battlespider</h4>
+<p class="t">Large monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 133 (14d10 + 56)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>4 (-3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>6 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +5, Stealth +7</p>
+<p class="keep"><span class="k">Senses</span> blindsight 30 ft., darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Mist Stalker.</i></b> The battlespider has advantage on Dexterity (Stealth) checks made in mist or fog. While it is in the mist of area 17, attack rolls against it have disadvantage unless the attacker has blindsight or truesight.</p>
+<p class="keep"><b><i>Spider Climb.</i></b> The battlespider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The battlespider makes two blade leg attacks and one bite attack.</p>
+<p class="keep"><b><i>Blade Leg.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one target. <i>Hit:</i> 14 (2d8 + 5) slashing damage.</p>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 12 (2d6 + 5) piercing damage plus 14 (4d6) poison damage, and the target must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Priest of Blight</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (bone mail)</p>
+<p class="keep"><span class="k">Hit Points</span> 110 (17d8 + 34)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>18 (+4)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +6, Wis +8</p>
+<p class="keep"><span class="k">Skills</span> Medicine +8, Religion +5</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Common, Abyssal</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Withering Presence.</i></b> A creature within 10 feet of the priest that regains hit points regains only half the normal amount.</p>
+<p><b><i>Spellcasting.</i></b> The priest is an 11th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 16, +8 to hit with spell attacks). It has the following cleric spells prepared:<br>Cantrips (at will): <i>spare the dying, thaumaturgy, toll the dead</i><br>1st level (4 slots): <i>bane, command, inflict wounds</i><br>2nd level (3 slots): <i>blindness/deafness, hold person, spiritual weapon</i><br>3rd level (3 slots): <i>animate dead, bestow curse, spirit guardians</i><br>4th level (3 slots): <i>banishment, blight</i><br>5th level (2 slots): <i>contagion, insect plague</i><br>6th level (1 slot): <i>harm</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The priest makes two rotting touch attacks.</p>
+<p class="keep"><b><i>Rotting Touch.</i></b> <i>Melee Spell Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 18 (4d8) necrotic damage, and the target must succeed on a DC 16 Constitution saving throw or be poisoned until the end of its next turn.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Roper</h4>
+<p class="t">Large monstrosity, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 20 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 93 (11d10 + 33)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., climb 10 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>8 (-1)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>7 (-2)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>6 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +6, Stealth +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 16</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>False Appearance.</i></b> While the roper remains motionless, it is indistinguishable from a normal cave formation, such as a stalagmite.</p>
+<p><b><i>Grasping Tendrils.</i></b> The roper can have up to six tendrils at a time. Each tendril can be attacked (AC 20; 10 hit points; immunity to poison and psychic damage). Destroying a tendril deals no damage to the roper, which can extrude a replacement tendril on its next turn. A tendril can also be broken if a creature takes an action and succeeds on a DC 15 Strength check against it.</p>
+<p class="keep"><b><i>Spider Climb.</i></b> The roper can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The roper makes four attacks with its tendrils, uses Reel, and makes one attack with its bite.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 22 (4d8 + 4) piercing damage.</p>
+<p><b><i>Tendril.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 50 ft., one creature. <i>Hit:</i> The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can't use the same tendril on another target.</p>
+<p class="keep"><b><i>Reel.</i></b> The roper pulls each creature grappled by it up to 25 feet straight toward it.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Rune Statue</h4>
+<p class="t">Large construct, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 178 (17d10 + 85)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>22 (+6)</div><div><span>DEX</span>9 (-1)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>3 (-4)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>1 (-5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, paralyzed, petrified, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> understands the languages of its creator but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Immutable Form.</i></b> The statue is immune to any spell or effect that would alter its form.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> The statue has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Magic Weapons.</i></b> The statue's weapon attacks are magical.</p>
+<p class="keep"><b><i>Painful to Behold.</i></b> A creature that looks at the statue's featureless face feels a dull ache behind the eyes. This does no harm, but it makes the statue hard to mistake for an ordinary carving.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The statue makes two slam attacks.</p>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +10 to hit, reach 5 ft., one target. <i>Hit:</i> 19 (3d8 + 6) bludgeoning damage.</p>
+<p><b><i>Slow (Recharge 5–6).</i></b> The statue targets one or more creatures it can see within 10 feet of it. Each target must make a DC 17 Wisdom saving throw against this magic. On a failed save, a target can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the target can take either an action or a bonus action on its turn, not both. These effects last for 1 minute. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Snow Spider</h4>
+<p class="t">Large monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 102 (12d10 + 36)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>3 (-4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>4 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +6</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold</p>
+<p class="keep"><span class="k">Senses</span> blindsight 10 ft., darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Snow Camouflage.</i></b> The spider has advantage on Dexterity (Stealth) checks made to hide in snowy terrain.</p>
+<p class="keep"><b><i>Spider Climb.</i></b> The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.</p>
+<p class="keep"><b><i>Web Walker.</i></b> The spider ignores movement restrictions caused by webbing, ice and snow.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The spider makes two bite attacks.</p>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 13 (2d8 + 4) piercing damage plus 9 (2d8) cold damage, and the target must succeed on a DC 14 Constitution saving throw or its speed becomes 0 until the end of its next turn.</p>
+<p><b><i>Frost Web (Recharge 5–6).</i></b> <i>Ranged Weapon Attack:</i> +6 to hit, range 30/60 ft., one creature. <i>Hit:</i> The target is restrained by frozen webbing. As an action, the restrained target can make a DC 14 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 15; vulnerability to fire damage; immunity to bludgeoning, cold, poison, and psychic damage).</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Spawn of the Deep</h4>
+<p class="t">Medium aberration, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (6d8 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., climb 20 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>6 (-2)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>6 (-2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> cold</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> understands the Old Voice but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> The spawn can breathe air and water.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The spawn makes one bite attack and one tentacle attack.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage.</p>
+<p class="keep"><b><i>Tentacle.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 6 (1d6 + 3) bludgeoning damage, and the target is grappled (escape DC 13).</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Tentaghoul</h4>
+<p class="t">Large undead, chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 110 (13d10 + 39)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>5 (-3)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>5 (-3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p><b><i>Stench.</i></b> Any creature that starts its turn within 5 feet of the tentaghoul must succeed on a DC 14 Constitution saving throw or be poisoned until the start of its next turn. On a successful saving throw, the creature is immune to the stench of all tentaghouls for 24 hours.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The tentaghoul makes two tentacle attacks and one bite attack.</p>
+<p class="keep"><b><i>Tentacle.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 10 ft., one target. <i>Hit:</i> 9 (1d10 + 4) bludgeoning damage, and the target is grappled (escape DC 15). The tentaghoul has two tentacles, each of which can grapple one target.</p>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one creature. <i>Hit:</i> 15 (2d10 + 4) piercing damage plus 7 (2d6) necrotic damage. If the target is a creature other than an undead, it must succeed on a DC 14 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+<p><b><i>Retch (Recharge 5–6).</i></b> The tentaghoul vomits a stream of black bile in a 15-foot cone. Each creature in that area must make a DC 14 Constitution saving throw, taking 21 (6d6) acid damage on a failed save, or half as much damage on a successful one.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>True Orrery</h4>
+<p class="t">Huge construct (trap), unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15</p>
+<p class="keep"><span class="k">Hit Points</span> 200</p>
+<p class="keep"><span class="k">Speed</span> 0 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>22 (+6)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>22 (+6)</div><div><span>INT</span>1 (-5)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>1 (-5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, prone, stunned</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft. (blind beyond this radius), passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Heart-Driven.</i></b> The orrery runs on the power of the Heart of Maedhrosaer. It has no controls. It acts on initiative count 20 (losing initiative ties). See the chapter "The Heart Orrery" for ways to stop it, and for its explosion.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The orrery makes two Arcing Bolt attacks against random creatures within range, other than <b>Malachi</b> and the creatures from the rift.</p>
+<p class="keep"><b><i>Arcing Bolt.</i></b> <i>Ranged Weapon Attack:</i> +8 to hit, range 30 ft., one target. <i>Hit:</i> 10 (1d10 + 5) psychic damage, and the target must succeed on a DC 15 Constitution saving throw or be stunned until the end of its next turn.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Wight Walker</h4>
+<p class="t">Medium undead, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (frozen hide armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 136 (16d8 + 64)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +8, Wis +5</p>
+<p class="keep"><span class="k">Skills</span> Perception +5, Stealth +5</p>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> fire</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold, lightning, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> the languages it knew in life</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Aura of Frost.</i></b> A creature that starts its turn within 10 feet of the wight walker takes 7 (2d6) cold damage.</p>
+<p class="keep"><b><i>Ride the Lightning.</i></b> Whenever the wight walker is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.</p>
+<p class="keep"><b><i>Snow Walk.</i></b> The wight walker ignores difficult terrain caused by ice or snow, and it has advantage on Dexterity (Stealth) checks made to hide in snow.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The wight walker makes three battleaxe attacks. It can replace one of them with Life Drain.</p>
+<p class="keep"><b><i>Battleaxe.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (1d10 + 4) slashing damage plus 7 (2d6) cold damage.</p>
+<p><b><i>Life Drain.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one creature. <i>Hit:</i> 13 (2d8 + 4) necrotic damage. The target must succeed on a DC 16 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. A humanoid slain by this attack rises 24 hours later as a <b>wight walker</b> under the control of the wight walker that slew it.</p>
+<p><b><i>Frozen Gaze (Recharge 5–6).</i></b> The wight walker fixes its blue-fire eyes on one creature it can see within 30 feet of it. The target must make a DC 16 Constitution saving throw. On a failure, ice covers it and it is restrained until the end of its next turn. If it fails by 5 or more, it is paralyzed instead.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Temple of Azjhara</p>
+<h4>Heart of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (sentient)</p>
+<img class="art" src="img/items/heart.jpg" alt="Heart of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A metal heart about the size of a cartwheel, with six hollows in it that seem made for the Chains of Maedhrosaer. Amber light pulses in the cracks of its surface. It weighs 250 pounds. It has AC 15 and 20 hit points. It is invulnerable while it hangs in Malachi's orrery.</li>
+<li><b>Sentience.</b> The Heart is a chaotic neutral artifact. Its will is to be joined with Maedhrosaer again, and to hold the Old Voice shut. This urge grows like a deep desire in the minds of all who stay near it, until it becomes plain suggestions and bold acts.</li>
+<li><b>The Pull.</b> A creature that holds the Heart knows the way to the Well of the Abyss.</li>
+<li><b>Regenerative Heart.</b> If a Chain of Maedhrosaer is within 10 feet of it, the Heart regains 1 hit point each day. If it drops to 0 hit points or is shattered, all its pieces must be brought together, and it must regain all its hit points before it works again.</li>
+<li>Set on its pedestal in the titan's cockpit, the Heart wakes Maedhrosaer (see <i>The Well of the Abyss</i>).</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-heart" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-heart" hidden>
+<p>The gods took the Heart out of the titan when they bound the Old Voice, so that no one could wake it. They set it in a domed shrine on a cliff at Azjhara, in the frozen north, and cut their runes round it. Ages later the necromancer Malachi found it there, hung it in his orrery and drained it to open a rift to the Old Voice's realm.</p>
+<p class="keep">The Heart remembers everything, but it speaks only in pictures. It is very old, and it is afraid of being alone.</p>
+</div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../sehir/index.html"><small>‹ Previous</small><span>Sehir and the City of Blood</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../well/index.html"><small>Next ›</small><span>The Well of the Abyss</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

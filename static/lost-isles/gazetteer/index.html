@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gazetteer of the Lost Isles · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+
+/* gazetteer: fact boxes, DM boxes and brass-rimmed adventure links */
+.stat.fact{break-inside:avoid}
+.lead-in h3{margin-top:26px}
+.dm{clear:both;break-inside:avoid;margin:18px 0 22px;padding:14px 18px 12px;background:rgba(43,29,18,.07);border:1px solid rgba(122,28,28,.45);border-left:6px solid var(--red);border-radius:2px;box-shadow:inset 0 0 18px rgba(90,55,20,.12)}
+.dm::before{content:"For the DM";display:block;font:700 13.5px/1 Cinzel,serif;color:var(--red);letter-spacing:.03em;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(122,28,28,.3)}
+.dm p{margin:0 0 .6em;font-size:14px}
+.dmonly{display:inline-block;font:700 14px/1 Cinzel,serif;color:#fff6e0;background:var(--red);padding:8px 14px;border:2px solid var(--gold);border-radius:3px;margin:0 0 12px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+.go.off{background:none;border:2px dashed rgba(197,155,39,.8);box-shadow:none;color:var(--ink);opacity:.85}
+.go.off::before{background:none;border:2px solid rgba(197,155,39,.8);box-shadow:none}
+
+figure img{max-height:82vh;width:auto;height:auto;cursor:zoom-in;object-fit:contain}
+.cols.intro{column-count:1!important;column-rule:none}
+figure img.zoom{max-height:none;cursor:zoom-out}
+.scene{display:block;width:100%;height:auto;margin:6px 0 16px;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(50,25,5,.4);break-inside:avoid}
+figure.por{column-span:none;break-inside:avoid;page-break-inside:avoid;display:block;float:right;width:min(42%,220px);margin:4px 0 12px 16px;text-align:center}
+figure.por img{max-height:none;cursor:default;box-shadow:0 4px 10px rgba(50,25,5,.35)}
+figure.por figcaption{font-size:12.5px;line-height:1.25}
+.dm figure.por{width:min(38%,180px)}
+.cols>.stat.fact,.cols>h4.area+*{clear:both}
+.cols>h4:not(.area),.cols>.sub>h4,.dm>h4{font:700 15.5px/1.25 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:16px 0 6px;break-after:avoid}
+@media(max-width:600px){figure.por{width:40%}}
+.pair{display:flex;gap:16px;justify-content:center;align-items:flex-end;break-inside:avoid;margin:0 0 6px}.pair figure.por{float:none;flex:1 1 0;width:auto;max-width:220px;margin:4px 0 8px}
+#the-gods .cols:not(.intro){column-count:1;column-rule:none;display:grid;grid-template-columns:200px 1fr;column-gap:26px;align-items:start}
+#the-gods .cols:not(.intro)>figure.por{float:none;width:auto;margin:2px 0 0;grid-column:1;grid-row:1/span 9}
+#the-gods .cols:not(.intro)>p{grid-column:2;margin-top:0}
+@media(max-width:700px){#the-gods .cols:not(.intro){grid-template-columns:120px 1fr;column-gap:16px}}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">World Lore · <b>Gazetteer of the Lost Isles</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html" selected>Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" aria-disabled="true">Previous</a><a class="li-btn" href="../farport-city/index.html" title="Farport, Gateway to the Isles"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Gazetteer of the Lost Isles</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">World Lore · the regions, cities and hidden places of the isles</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#using-this-gazetteer"><span>Using This Gazetteer</span></a></li><li><a href="#the-gods"><span>The Gods</span></a></li><li><a href="#the-misty-isles"><span>The Misty Isles</span></a></li><li><a href="#the-lusting-sea"><span>The Lusting Sea</span></a></li><li><a href="#the-serpent-sea"><span>The Serpent Sea</span></a></li><li><a href="#the-fire-isles"><span>The Fire Isles</span></a></li><li><a href="#the-isles-of-seshaan"><span>The Isles of Seshaan</span></a></li><li><a href="#the-vashj-ari-isles"><span>The Vashj&#x27;ari Isles</span></a></li><li><a href="#the-fanged-isles"><span>The Fanged Isles</span></a></li><li><a href="#the-sea-of-tricks"><span>The Sea of Tricks</span></a></li><li><a href="#the-secret-of-the-isles"><span>The Secret of the Isles</span></a></li></ol></nav>
+<p class="dc lead">The Lost Isles lie beyond the Mist Sea, far from the quiet lands where most adventurers are born. They are a scatter of island chains, each with its own people, its own gods and its own trouble. Dwarves dig under the volcanoes of the Fire Isles. Pirates rule a drowned crater at the Jaw. Slug-men grow fat on the trade of the Yellow City. Under the Sea of Tricks, the sea elves of Trinis live beneath a dome of air. This gazetteer describes each region and its chief places, as they stand when the campaign begins.</p>
+<section id="using-this-gazetteer"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Using This Gazetteer</h2><div class="cols intro"><p class="keep">Each chapter covers one region of the isles. Each place in it has three parts:</p>
+<ol>
+<li><strong>A fact box</strong> with what any traveller can learn: who rules, who lives there, and which gods they keep.</li>
+<li><strong>Player information.</strong> The read-aloud boxes and the plain text are safe to share. Read the boxes aloud when the party first arrives. Tell the players the rest when their characters ask around, or let them read it.</li>
+<li><strong>For the DM.</strong> The dark-edged boxes hold secrets, spoilers and the adventure set in that place. Keep these from the players. The seal button in each box opens the adventure.</li>
+</ol>
+<p class="keep">The larger cities each have their own book, with a full map, key, people and secrets: Farport, Asran, Dhem Tarum, Nazjar, Lu'Golu and Trinis. Their entries here are short, and each one links to its book.</p>
+<p class="keep">The last chapter, The Secret of the Isles, is for the DM only. It explains the Old Voice, the Chains of Maedhrosaer, and where each Chain lies.</p>
+<p class="keep">The world map of the Lost Isles is kept with the campaign papers: <a href="https://drive.google.com/file/d/0BzmPMf_IWTigMkdXNFNkLWg5V0E/view?resourcekey=0-nBIkeDtF2J93p-UDqplKnw">open the map of the Lost Isles</a>.</p>
+<div class="sub"><h3>The Seas</h3>
+<ul>
+<li><strong>The Mist Sea</strong> lies between the old lands and the isles. Ships such as the <em>Rose Marie</em> carry passengers across it to Farport.</li>
+<li><strong>The Lusting Sea</strong> is choppy and haunted by pirates. The Jaw and the Floating City both stand in it.</li>
+<li><strong>The Serpent Sea</strong> runs past the Serpent's Teeth to Valustra and the Mistway Gate.</li>
+<li><strong>The Sea of Tricks</strong> looks like empty water. The sea elf city of Trinis lies on its bed, and Illadria's Refuge lies beyond it.</li>
+<li><strong>The Lost Seas</strong> and <strong>the Malantis Sea</strong> are the wide, open waters between the island chains.</li>
+</ul>
+</div></div><div class="lead-in"><h3>The Peoples</h3>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Region</th>
+<th>People</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Misty Isles</td>
+<td>Humans, with dwarves in Asran</td>
+<td>Barons and trade houses</td>
+</tr>
+<tr>
+<td>The Fire Isles</td>
+<td>Dwarves</td>
+<td>The clan chiefs of Dhem Tarum</td>
+</tr>
+<tr>
+<td>The Isles of Seshaan</td>
+<td>Humans, dwarves and elves</td>
+<td>City states; Nazjar leads</td>
+</tr>
+<tr>
+<td>The Vashj'ari Isles</td>
+<td>Slug-men over humans and crab-men</td>
+<td>The Seven Sons of the Lu families</td>
+</tr>
+<tr>
+<td>The Fanged Isles</td>
+<td>Lizardfolk</td>
+<td>The ruler in Sehir and the priests of the City of Blood</td>
+</tr>
+<tr>
+<td>Valustra</td>
+<td>Elves</td>
+<td>The Serpentspire and Loshan</td>
+</tr>
+<tr>
+<td>The Sea of Tricks</td>
+<td>Sea elves</td>
+<td>The throne of Trinis</td>
+</tr>
+<tr>
+<td>The Jaw</td>
+<td>Pirates of every race</td>
+<td>Three Pirate Lords</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="the-gods"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> The Gods</h2><div class="cols intro"><p class="keep">Humans across the isles worship eight gods. Each town has its favourites. There are shrines to Drozev in most coastal villages.</p>
+</div><h4 class="area">Freaur</h4><div class="cols">
+<figure class="por"><img src="img/god-freaur.jpg" width="500" height="750" alt="Freaur"><figcaption>Freaur</figcaption></figure>
+
+<p class="keep"><em>Lawful Good</em></p>
+<p class="keep">Freaur is the God of Joy. His human avatar is tall, lithe and handsome, with glowing skin, long, straight russet hair, eyes the color of shimmering crystals and wearing red-orange rags and tatters.</p>
+<p>Freaur laughs easily and often, and his smile is wide and kind. He walks among the dead and the grieving and brings them warmth. Temple art shows him with a plain gold circle on a cord at his chest, a white funeral lily in his rags and a faded tournament ribbon at his wrist.</p>
+<p>He is also associated with graves and funerals, tournaments and good. His followers wear circular symbols to denote their affiliation. The tales of his vast travels with Drozev vary from island to island but share a common thread of strong friendship. He is the brother of Froam. He is known to give aid to peasants who ask for it.</p>
+</div><h4 class="area">Drozev</h4><div class="cols">
+<figure class="por"><img src="img/god-drozev.jpg" width="500" height="750" alt="Drozev"><figcaption>Drozev</figcaption></figure>
+
+<p class="keep"><em>Chaotic Neutral</em></p>
+<p>Drozev is the Goddess of the Sea. She appears in many forms, including an ancient dolphin and a wise talking clam, but to humans she usually appears as tall and slender woman, with grey-tinged skin, long, wavy dark hair, and eyes the color of sapphires. She seldom laughs and seems melancholy. She wears a flowing robe, coloured the blue of storms.</p>
+<p>Her hair moves as if under water, and silver-white foam gathers at the hem of her robe. Painters show her with an open clam shell and a glowing pearl inside it, in memory of her clam form. Sailors say her eyes are sad because the sea remembers every ship it has taken.</p>
+<p>She is also associated with fishing and piracy and is often worshipped by sailors. Her surprisingly numerous followers pray to her daily, in a simple ritual intended to bring luck while on the sea. There are shrines to her in most coastal villages. She is known to challenge epic mortal heroes to defeat her underwater labyrinths.</p>
+</div><h4 class="area">Froam</h4><div class="cols">
+<figure class="por"><img src="img/god-froam.jpg" width="500" height="750" alt="Froam"><figcaption>Froam</figcaption></figure>
+
+<p class="keep"><em>Neutral</em></p>
+<p class="keep">Froam is the God of Dawn, Sorrow and Wisdom. His human form is plain looking, with pale skin, long, rippling black hair, and eyes the color of jade. He usually appears wearing grey ragged robes and has a very placid demeanor.</p>
+<p class="keep">Pale rose and gold light rises behind him, like the first light of morning. His face is gentle, patient and a little sad, the face of one who keeps many secrets. In temple art he raises one open hand in the ritual greeting that his followers use.</p>
+<p>His other domains are secrets and neutrality. He is often worshipped by men who use ritual greetings when meeting in the street and at his temples. There are many myths involving his many misadventures with his brother Freaur during the youth of the world. He is known to be drawn to charismatic mortals.</p>
+</div><h4 class="area">Syval</h4><div class="cols">
+<figure class="por"><img src="img/god-syval.jpg" width="500" height="750" alt="Syval"><figcaption>Syval</figcaption></figure>
+
+<p class="keep"><em>Chaotic Good</em></p>
+<p class="keep">Syval is the Goddess of Wrath, Marriage and Fate. Her human form is extremely beautiful, with tanned skin, flowing red-brown hair, and eyes the color of polished oak. She usually wears elegant clothing of dark turquoise.</p>
+<p>Her manner is calm and wise, but there is fire under it, and her anger at a broken vow is terrible. Temple art shows a fine red thread of fate between her fingers and two linked gold rings for marriage. Scholars and poets who honour her add a quill or a small brass astrolabe.</p>
+<p class="keep">She is also associated with science and poetry. She is often worshipped by commoners seeking stable and fruitful marriages. She is known to give advice to virtuous mortals.</p>
+</div><h4 class="area">Betoces</h4><div class="cols">
+<figure class="por"><img src="img/god-betoces.jpg" width="500" height="750" alt="Betoces"><figcaption>Betoces</figcaption></figure>
+
+<p class="keep"><em>Neutral</em></p>
+<p class="keep">Betoces, the Goddess of Prophecy, has dark skin, long, curly dark brown hair, and eyes the color of purple flames. She is very beautiful, but short and willowy. She usually wears a tattered cloak that sparkles like a clear night sky.</p>
+<p class="keep">Her face is enigmatic and quietly powerful: she knows things that mortals cannot understand. Tiny stars and faint constellations glitter in her cloak. She is shown with a small gold hourglass of glowing sand, and an old tome of prophecy under one arm.</p>
+<p>She is also associated with fear of the unknown and knowledge. Many monasteries are devoted to deciphering the tomes of her forecasts. Her followers can be primarily distinguished by the hourglass symbols they carry or wear. There are a small number of shrines to her in most cities. She is known to give some help to mortals seeking knowledge.</p>
+</div><h4 class="area">Orairoal</h4><div class="cols">
+<figure class="por"><img src="img/god-orairoal.jpg" width="500" height="750" alt="Orairoal"><figcaption>Orairoal</figcaption></figure>
+
+<p class="keep"><em>Lawful Good</em></p>
+<p class="keep">Orairoal, the God of Peace and Business, is plain looking, with fair skin, shoulder length, flowing brown hair, and eyes the color of fire opals. He is very tall and slightly plump, and seems agreeable but sly.</p>
+<p>His smile is warm and friendly, but his eyes are knowing, and he always gets a good deal. He wears comfortable robes of spring green and cream, like a rich merchant who began as a farmer. House shrines show him with a small pair of gold scales, a sprig of spring blossom and a few ears of wheat at his belt.</p>
+<p class="keep">He is also associated with spring. He is often worshipped by merchants and farmers. His followers can be primarily distinguished by their prosperous ways and house shrines.</p>
+</div><h4 class="area">Moskev</h4><div class="cols">
+<figure class="por"><img src="img/god-moskev.jpg" width="500" height="750" alt="Moskev"><figcaption>Moskev</figcaption></figure>
+
+<p class="keep"><em>Neutral Good</em></p>
+<p class="keep">Moskev, the Goddess of the Hearth and the Earth, is very plain, with very pale skin, long, curly cinnamon hair, and eyes the color of the blue ocean. She is tall and solidly built, and is usually smiling. She usually wears robes dyed medium dark green.</p>
+<p>She is broad-shouldered and sturdy like a farm woman, with freckles and a warm, motherly smile. Her sleeves are always rolled up for work. Meadow altars show her with a round loaf of bread or a small hearth flame in her cupped hands, and wildflowers in her hair. Her followers carry small carved wooden tokens marked with signs of their secret language.</p>
+<p class="keep">She is often worshipped by commoners. Her surprisingly numerous followers can be primarily distinguished by their secret language. There are a large number of altars dedicated to her in meadows.</p>
+</div><h4 class="area">Ileand</h4><div class="cols">
+<figure class="por"><img src="img/god-ileand.jpg" width="500" height="750" alt="Ileand"><figcaption>Ileand</figcaption></figure>
+
+<p class="keep"><em>Neutral</em></p>
+<p class="keep">Ileand, the Goddess of Dance, Death and Desire, is an exotic beauty, with sallow skin, long, rippling white hair, and eyes the color of cold iron. She is tall and very slender, and is always smiling. She usually wears a cloak dyed dark violet.</p>
+<p class="keep">Her smile is beautiful and a little unsettling, warm and cold at the same time. Her statues show her in the middle of a slow dance with her violet cloak swirling, a black crow on her raised hand and autumn leaves at her feet.</p>
+<p class="keep">She is also associated with autumn and crows and she is sometimes called the Raven Queen. There are numerous statues of her in graveyards and at crossroads. She is known to sometimes hinder great mortal heroes.</p></div></section>
+<section id="the-misty-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Misty Isles</h2><div class="cols intro"><p class="dc">The Misty Isles are where most travellers from the old lands first set foot. The towns are human, the harbours are busy, and the Asren Mountains rise grey behind them. A century ago a Lizardfolk horde swept through these isles on its way to the dwarf fortress of Khuragzir. Nobody has seen the fortress since, and people here still tell stories of a lost dwarven stronghold in the mountains.</p>
+</div><figure><img src="img/misty-isles.jpg" width="1464" height="1600" alt="The Misty Isles" loading="lazy"><figcaption>The Misty Isles</figcaption></figure><h4 class="area">Farport</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Port city, the Misty Isles</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Baron Wansall and the trade houses</p>
+<p class="keep"><span class="k">People</span> Humans, with dwarves and elves</p>
+<p class="keep"><span class="k">Temples</span> Orairoal, Moskev</p>
+<p class="keep"><span class="k">Known for</span> Trade, the Rose Tower, the Devil's Tusks</p>
+</div>
+
+<blockquote class="read">
+<p class="keep">The long curving spurs of the Devil’s Tusks pass you by on either side as your ship draws into the harbour of Farport. </p>
+<p class="keep">The mountains loom in the background, shading to misty grey far above. Rumours of a lost Dwarven stronghold abound in this part of the world.</p>
+</blockquote>
+<p>Farport is the gateway to the Lost Isles, a busy human port of trade houses, temples and taverns under the red granite of the Rose Tower. <strong>Baron Ewdwin Wansall</strong> governs it, and three trade houses run its business. The shattered Tower of the Fallen still stands, to remind the city of the pirate invasion some years ago.</p>
+<div class="dm">
+<p class="keep"><strong>Adventures here.</strong> The voyage of the <em>Rose Marie</em> ends in Farport. The Fiery Grog Tavern and the Madness of the Rat King follow. The city's map, key, people and secrets are in its own book.</p>
+<p class="keep"><a class="go" href="../farport-city/index.html">City: Farport, Gateway to the Isles</a></p>
+<p class="keep"><a class="go" href="../prologue/index.html">Adventure: Prologue</a></p>
+</div>
+</div><h4 class="area">Stormkirk Manor</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Country manor, south of Farport</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Lady Stormkirk</p>
+<p class="keep"><span class="k">Distance</span> About two days' travel south of Farport</p>
+</div>
+
+<p class="keep">The Stormkirk family's manor stands in the farmland south of Farport. <strong>Lady Stormkirk</strong> keeps a good table, and her guests come from all over the Misty Isles.</p>
+<div class="dm">
+<p><strong>Stormkirk's Blight.</strong> A blight and a mystery fall on the manor. One of <strong>Lady Stormkirk</strong>'s guests is a dwarf who knows more about Khuragzir than he first says. When the party solves the mystery, he points it to the library at Asran.</p>
+</div>
+</div><h4 class="area">Asran</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Small port town, the Misty Isles</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">People</span> Dwarves and humans</p>
+<p class="keep"><span class="k">Temple</span> Froam</p>
+<p class="keep"><span class="k">Known for</span> The Library of Asran, the dwarven consulate</p>
+</div>
+
+<blockquote class="read">
+<p>Upon first glimpse, Asran is quite obviously a Dwarven town. Scrupulously maintained walls surround it and geometric buildings march down either side of the well drained, thoroughly cobbled streets. However, homely touches to the architecture - whorls and gargoyles in stone, and carefully carved scenes in the woodwork - suggest a human influence too.</p>
+</blockquote>
+<p>Asran was the main trade town for Khuragzir, and it grew rich on dwarven gold. When Khuragzir fell, the flow of wealth from the mountains ceased and the town fell on hard times. Now it relies on local trade, the reputation of its great Library, and the dwarven consulate. <strong>Paquil</strong> the Librarian knows more about Khuragzir than anyone alive.</p>
+<div class="dm">
+<p class="keep"><strong>Adventures here.</strong> <strong>Paquil</strong> asks the party to clear the Library's Sealed Archive, and sends them up the old road to Khuragzir. The town's map, key and people are in its own book.</p>
+<p class="keep"><a class="go" href="../asran-city/index.html">City: Asran, Town of the Library</a></p>
+<p class="keep"><a class="go" href="../path-of-ink-and-ice/index.html">Adventure: The Path of Ink and Ice</a></p>
+</div>
+</div><h4 class="area">The Asren Mountains</h4><div class="cols">
+<p class="keep">The Asren Mountains rise behind Farport and Asran. The way to Khuragzir takes a week through high, cold passes. Travellers who go that way speak of an old tomb sealed in the ice.</p>
+<div class="dm">
+<p class="keep"><strong>The Frozen Tomb</strong> lies on the road to Khuragzir. The party meets it on the way.</p>
+</div>
+</div><h4 class="area">Khuragzir</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Lost dwarf fortress, the Asren Mountains</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Once the Ironblood clan</p>
+<p class="keep"><span class="k">Fell</span> 100 years ago, to the Lizardfolk</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/khuragzir.jpg" width="800" height="500" alt="Khuragzir in the mountains"></p>
+<p>Khuragzir was a great dwarf fortress, with mines and forges deep under the mountains. It made Asran rich. A hundred years ago the Lizardfolk took it, and no dwarf has come back from it since. The dwarves of Asran still speak of the Ironblood lords, and of treasure that waits in their vaults.</p>
+<div class="dm">
+<p><strong>The God Egg.</strong> The dwarves dug too deep and found a God Egg, the prison of the Soul of <strong>Mhogdd'dhri</strong>. The Soul called the Lizardfolk of the Fanged Isles. They took the fortress and have spent a hundred years on the rite to hatch the egg. A young white dragon, <strong>Vorlianth</strong>, helps them for a share of what comes. The party arrives as the rite reaches its end.</p>
+<p><strong>The first Chain.</strong> The purple Chain of Maedhrosaer lies in the hatching chamber. The Soul escapes the egg weakened, and it flees toward the Fanged Isles, touching the minds of powerful people on the way. The party can keep the egg's shards. A secret compartment in a chest holds a map and a key to a portal to the Temple of Azjhara.</p>
+<p class="keep"><a class="go" href="../khuragzir/index.html">Adventure: Khuragzir</a></p>
+</div>
+</div><h4 class="area">Other Places in the Misty Isles</h4><div class="cols">
+<ul>
+<li><strong>Wyrmcove.</strong> Small fishing town.</li>
+<li><strong>Ulbinar.</strong> Small fishing town.</li>
+<li><strong>The Sentinel City of Gadun.</strong> Stone Golem Army. Guards against incursions from the Mistway Gate. Ships occasionally see the golem boats patrolling the open sea.</li>
+</ul></div></section>
+<section id="the-lusting-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Lusting Sea</h2><div class="cols intro"><p class="dc">The Lusting Sea is choppy, misty and full of pirates. Two powers face each other across it: the wizards of the Floating City, and the pirate haven at the Jaw. The pirates raid the wizards often. They seldom come home.</p>
+</div><h4 class="area">The Floating City</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Magocracy, the Lusting Sea</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> High Magister Vlimuqiohr and the Collegiate of Elders</p>
+<p class="keep"><span class="k">Population</span> 1,500</p>
+<p class="keep"><span class="k">Known for</span> Magical learning; the Corprisium</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/floating-city.jpg" width="1000" height="625" alt="The Floating City"></p>
+<p>Mostly a magical enclave of research and knowledge, the Floating City doesn't actually float on the sea but is called that because it seems to. It is built on a flat rock plateau that juts from the Lusting Sea around which many wide waterfalls cascade, presenting the appearance of a column of water suspending the city.</p>
+<p>It is often attacked by desperate pirate clans from the Jaw eager for the power and riches housed there. They are usually utterly destroyed by the magical might of the <strong>Corprisium</strong> ("the group of people who name things"), the college of wizards on the isle who keep a vigilant watch over their surrounding seas.</p>
+<p class="keep">The Floating City is a Magocracy, ruled by a High Magister and his Collegiate of Elders. It is also a center of magical learning in the Lost Isles.</p>
+<p class="keep">Visitors do not choose to arrive. The city chooses them.</p>
+<blockquote class="read">
+<p>A strange lethargy creeps over everyone on the boat and you sleeeeep…You awaken to the sight of a waterfall passing overhead as your ship sails itself into a chasm in the cliffside ahead. Above, you briefly glimpse white walls and lush greenery high above you before you are swallowed by the darkness. You coast to a gentle halt against a white marble quay built against the wall of the cavern upon which an old man, in elaborate cream robes and holding a staff of office, stands waiting. </p>
+<p>He takes you up a passage on a flight of worn marble stairs. Emerging into a marble cupola in a lush garden. To your left the roofs of a large building stretch out to the edge of the plateau. To your right a number of smaller buildings, also in marble, stand in amongst the well tended gardens and copses of trees. In front is a large large from which many tributaries run, cascading over waterfalls, and beyond that, a pinnacle of rock climbs in mossy green shelves to a few hundred feet above.Men and women of all races wander among the vegetation and between the buildings on paths of crushed limestone. Some tend to the plants and trees, some talk in small groups and others sit studying tomes and scrolls. This is obviously a seat of culture and learning. </p>
+</blockquote>
+<div class="dm">
+<figure class="por"><img src="img/p-vlimuqiohr.jpg" width="520" height="813" alt="High Magister Vlimuqiohr"><figcaption>High Magister Vlimuqiohr</figcaption></figure>
+<p><strong>The summons.</strong> After Khuragzir, <strong>High Magister Vlimuqiohr</strong> (<em>vlim-uk-ure</em>) draws the party's ship in on its way out of the Misty Isles. He tells the party of the Chains and the Heart of Maedhrosaer. He fears that the sea elf empire under the Sea of Tricks grows unstable under its new king, and he knows where its true king hides. He sends the party to Illadria's Refuge to find him.</p>
+<p class="keep">His stat block is in the Floating City adventure.</p>
+<p class="keep"><a class="go" href="../floating-city/index.html">Adventure: The Floating City</a></p>
+</div>
+</div><h4 class="area">The Jaw</h4><figure><img src="img/jaw-map.jpg" width="1600" height="1046" alt="The Jaw" loading="lazy"><figcaption>The Jaw</figcaption></figure><div class="cols">
+<div class="stat fact">
+<p class="t">Pirate haven, the Lusting Sea</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Three Pirate Lords</p>
+<p class="keep"><span class="k">People</span> Pirates of every race</p>
+<p class="keep"><span class="k">Known for</span> The Pirate Kings' Spire, the arena at Greger's Grotto</p>
+</div>
+
+<blockquote class="read">
+<p>Sailing out of the choppy Lusting Sea and through the islands ringing the smoother waters of the lagoon, you see a tall spire loom from the mist. Elaborate and fey in it’s construction, it reaches for the sky in swooping arches of seemingly impossible stone. Bright terracotta steeples rise from every turret and slender bridges span gaps in the heights. Lurking around the base, at complete antithesis, like an overgrown graveyard around a newly built church, is an agglomeration of piers, jetties, tethered rafts, permanently moored ships and disused barges is a shanty town of astonishing proportions. This, then, must be the Port of the Black Sand, the haven of the Pirate Lords.</p>
+</blockquote>
+<p class="keep"><img class="scene" src="img/jaw-spire.jpg" width="1000" height="739" alt="The Pirate Kings' Spire"></p>
+<p>The Jaw is a sunken volcano forming an atoll ring of islands, in the centre of which is the floating pirate haven: Port of the Black Sand surrounding the Tower of the Jaw, now called the Pirate Kings Spire. The tower was found abandoned by the three Pirate Lords: <strong>Ulrich "Whitemane" Smythe</strong>, <strong>Gertie "Devil's Grin" Gartside</strong> and <strong>Simpson "Dog" Thorpe</strong>.</p>
+<div class="pair">
+<figure class="por"><img src="img/p-ulrich.jpg" width="481" height="820" alt="Ulrich Smythe"><figcaption>Ulrich "Whitemane" Smythe</figcaption></figure>
+<figure class="por"><img src="img/p-gertie.jpg" width="435" height="900" alt="Gertie Gartside"><figcaption>Gertie "Devil's Grin" Gartside</figcaption></figure>
+<figure class="por"><img src="img/p-simpson.jpg" width="520" height="681" alt="Simpson Thorpe"><figcaption>Simpson "Dog" Thorpe</figcaption></figure>
+</div>
+
+<p class="keep">Ships that sail near the Jaw had best sail fast. The Lords' flotillas take what they can catch, and their prisoners fight for the crowd in the arena at Greger's Grotto.</p>
+<div class="dm">
+<p class="keep"><strong>The orange Chain.</strong> <strong>Gertie Gartside</strong> wears a Chain of Maedhrosaer as a belt. She does not know what it is. If she sees Chains like hers on her prisoners, she takes them to study.</p>
+<p class="keep"><strong>Captured.</strong> When the party sails past the Jaw, a heavily armed flotilla takes it to the arena.</p>
+<p class="keep"><a class="go" href="../jaw/index.html">Adventure: Prisoners of the Jaw</a></p>
+</div></div></section>
+<section id="the-serpent-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Serpent Sea</h2><div class="cols intro"><p class="dc">The Serpent Sea runs past the rocks of the Serpent's Teeth to the elf isle of Valustra and the Mistway Gate. Few ships go this way without good reason.</p>
+</div><h4 class="area">The Mistway Gate</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Portal to the Feywild</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Guardians</span> Twin blue dragons</p>
+</div>
+
+<p class="keep">The Mistway Gate is a portal to the Fey realm, protected by twin blue dragons. Whatever comes through the gate must also pass the stone golems of Gadun in the Misty Isles, which exist for that one purpose.</p>
+<p class="keep"><img class="scene" src="img/mistway-gate.jpg" width="667" height="754" alt="The Mistway Gate"></p>
+</div><h4 class="area">Valustra</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Elf isle, the Serpent Sea</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">People</span> Elves</p>
+<p class="keep"><span class="k">Settlements</span> The Serpentspire and Loshan</p>
+</div>
+
+<p class="keep">Valustra is the isle of the elves. Only the Serpentspire and Loshan are inhabited.</p>
+<p class="keep"><img class="scene" src="img/serpentspire.jpg" width="391" height="1000" alt="The Serpentspire"></p></div></section>
+<section id="the-fire-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Fire Isles</h2><div class="cols intro"><p class="dc">The Fire Isles, which the dwarves call the Azhrian Isles, are a chain of volcanic islands. They are cold lands for all their fire. The dwarf clans rule them from Dhem Tarum, and their mines run deep under the volcanoes.</p>
+</div><h4 class="area">Dhem Tarum</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Dwarf capital, the Fire Isles</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Lotumir Woldsword, chief of the clan chiefs</p>
+<p class="keep"><span class="k">People</span> Dwarves</p>
+<p class="keep"><span class="k">Known for</span> Mines, forges, and scholars of old runes</p>
+</div>
+
+<p>Dhem Tarum is the seat of the clan chiefs. Its scholars, among them <strong>Scholar Gyles</strong>, know the old runes better than anyone in the isles. A fire giant king, <strong>Snurre</strong>, lives in the old mines under the central volcano, and the clans keep an uneasy truce with him. The city's map, people and secrets are in its own book.</p>
+<div class="dm">
+<p class="keep"><a class="go" href="../dhem-tarum-city/index.html">City: Dhem Tarum, Seat of the Clans</a></p>
+<p class="keep"><a class="go" href="../fire-isles/index.html">Adventure: Hall of the Fire Giant King</a></p>
+</div>
+</div><h4 class="area">The Fire Giant's Volcano</h4><div class="cols">
+<div class="stat fact">
+<h4>The Hall of the Fire Giant King</h4>
+<p class="t">Old dwarf mines under the central volcano</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Snurre, the Fire Giant King</p>
+<p class="keep"><span class="k">People</span> Fire giants, ogres, hill giants</p>
+</div>
+
+<figure class="por"><img src="img/p-snurre.jpg" width="520" height="638" alt="Snurre, the Fire Giant King"><figcaption>Snurre, the Fire Giant King</figcaption></figure>
+
+<p>These are the old dwarven mines in which dwells the fire giant. The giant was banished from the under-realms to these dwarf isles. As soon as it arrived, the giant took over the mines under the volcano and made its lair there. An uneasy truce between the clans and the giant held until the king, bored of his exile, decided to stir up trouble. The Fire Giant has been getting angrier recently, sending out raiding parties, and the volcano may well erupt any time.</p>
+<p class="keep">In <strong>Snurre</strong>'s entourage are ogres and hill giants. The ceilings of the mines are tall, and the chasms typically jumpable by a giant. Other creatures will have a more difficult time getting around.</p>
+<div class="dm">
+<p><strong>The yellow Chain</strong> is wrapped round a crystal idol in <strong>Snurre</strong>'s halls. Near the throne room are pits that have been hollowed out where gigantic bonfires are kept continuously burning. The giant has done everything it can to elevate the temperature of these cold lands. <strong>Even stepping near the bonfires causes heat damage.</strong> Its personal room has been blocked by a firepit that it keeps continuously stoked.</p>
+<p class="keep"><a class="go" href="../fire-isles/index.html">Adventure: Hall of the Fire Giant King</a></p>
+</div></div></section>
+<section id="the-isles-of-seshaan"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Isles of Seshaan</h2><div class="cols intro"><p class="dc">Seshaan is a loose collection of city states of humans, dwarves and elves. Seshaan used to be run by a reclusive emperor. When the last of his line died out in secrecy, his bureaucracy continued running his empire and eventually quietly transitioned to a Hegemony run by a Council of Elder Statesmen, elected from within the bureaucracy.</p>
+<p class="keep">Since there is now no Imperial imperative to expand the empire, the Nazjar military and navy have become largely ceremonial and are a fraction of their previous numbers.</p>
+</div><h4 class="area">Nazjar</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Capital city of Seshaan</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> The Council of Elder Statesmen</p>
+<p class="keep"><span class="k">Population</span> 96,000, the largest city in the isles</p>
+<p class="keep"><span class="k">People</span> Humans, dwarves and elves</p>
+<p class="keep"><span class="k">Temples</span> Moskev, Betoces, Syval, Orairoal</p>
+</div>
+
+<p>A bustling trade city of ninety-six thousand souls, Nazjar is the largest city in the Lost Isles and is the Capital City State of the Isles of Seshaan. Its two palaces stand empty of emperors. The city's map, key, temples, people and festivals are in its own book.</p>
+<div class="dm">
+<p class="keep"><a class="go" href="../nazjar-city/index.html">City: Nazjar, Capital of Seshaan</a></p>
+<p class="keep"><a class="go" href="../nazjar/index.html">Adventure: Of Thieves and Undead</a></p>
+</div>
+</div><h4 class="area">Other Cities of Seshaan</h4><div class="cols">
+<ul>
+<li><strong>Malantis</strong>, <strong>Dos Palantis</strong>, <strong>Va'Resk</strong> and <strong>Kah'Sesh</strong> are lesser city states of the league.</li>
+<li><strong>Iszhal</strong> is an elf port. Its captains trade as far as the boat market above Trinis.</li>
+</ul></div></section>
+<section id="the-vashj-ari-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Vashj&#x27;ari Isles</h2><div class="cols intro"><p class="dc">The Vashj'ari Isles are hot, rich and decadent. Slug-men rule here. Humans serve them as soldiers, clerks and shopkeepers, and crab-men do the heavy labour. The Seven Sons, heads of the Lu crime families, rule the isles from Vrask. Opium, tea and knowledge pass through their hands.</p>
+</div><h4 class="area">Vrask</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Chief city of the Vashj'ari Isles</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> The Seven Sons</p>
+<p class="keep"><span class="k">People</span> Slug-men, humans, crab-men</p>
+<p class="keep"><span class="k">Known for</span> Scholars of artifacts</p>
+</div>
+
+<p class="keep">Vrask is the seat of the Seven Sons and the main city of the isles. It lies not far from the Jaw, and its traders reach as far as the boat market above Trinis. Vrask is home to famous scholars of artifacts.</p>
+<div class="dm">
+<p class="keep"><strong>The Seven Sons.</strong> The Old Voice whispers to the Sons. After the Soul escapes Khuragzir, they are Soul-touched, and they want the green Chain in the shrine outside Lu'Golu. Vrask's scholars can read part of the God Egg's runes.</p>
+</div>
+</div><h4 class="area">Lu'Golu, the Yellow City</h4><div class="cols">
+<div class="stat fact">
+<p class="t">The Yellow City, on the Golden River delta</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> The Houses of the Seven Sons; no public law</p>
+<p class="keep"><span class="k">People</span> Slug-men, humans, crab-men</p>
+<p class="keep"><span class="k">Known for</span> Opium and tea, the League of the Road, the Gilded Stumps</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/lu-golu.jpg" width="1000" height="625" alt="Lu'Golu, the Yellow City"></p>
+<blockquote class="read">
+<p>The sea turns brown, then green, then the colour of strong tea. Ahead, the Golden River splits into a hundred channels, and on every bank and island stands the city. Its towers, domes and stepped temples are built of a yellow stone that catches the sun and burns like gold. Long before you can make out a single street, you can smell it: incense, rotting fruit, wet smoke, pepper and sewage, all at once.</p>
+</blockquote>
+<p class="keep">This is a decadent oriental style city, filled with hot, sticky intrigue, drugs and crime. The Seven Sons, heads of the Lu crime families, rule it. They often come here to watch over their interests, and they stay in summer houses on Lotus Isle.</p>
+<p>The City is based around the Golden River delta. The city stretches back into the jungle with the older portions away from the delta and the river falling gradually more and more into disrepair, before finally being swallowed into the greenery. Two gilded stumps in the main channel are all that is left of an old golden bridge.</p>
+<p class="keep"><strong>The Old Town.</strong> As one moves West the city gradually quietens and grows less and less busy. First houses, then entire streets, then finally entire neighbourhoods seem abandoned and partly overgrown.</p>
+<p>These jungle ruins indicate that once the city was even larger than it is now, but over millennia its population has receded and moved southwards, leaving ancient suburbs to rot in the jungle. The people of the city-proper fear the Old Town, and tell of ghosts and spirits living there, as well as criminal exiles and mad men. The people also believe that in the ruins are treasures and strange artefacts beyond the imagination of ordinary men.</p>
+<div class="dm">
+<p><strong>The shrine.</strong> A hidden shrine lies in the Old Town. The priest-kings once held the golden bridge up with a chain of the gods: the green Chain of Maedhrosaer, which now lies in the shrine's hidden room. The Fourth Son, <strong>Lu Mapahu</strong>, takes a new drug, the amber haze, from the shrine. Nobody outside his House knows where it comes from.</p>
+<p class="keep"><a class="go" href="../lu-golu-city/index.html">City: Lu'Golu, the Yellow City</a>
+<a class="go" href="../lu-golu-shrine/index.html">Adventure: Hidden Shrine of Lu'Golu</a></p>
+</div>
+</div><h4 class="area">Other Places in the Vashj'ari Isles</h4><div class="cols">
+<ul>
+<li><strong>Trask</strong>, <strong>Shim'Ba</strong> and <strong>Shazra</strong> are lesser towns of the isles.</li>
+</ul></div></section>
+<section id="the-fanged-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> The Fanged Isles</h2><div class="cols intro"><p class="dc">The Fanged Isles are the homeland of the Lizardfolk. Their cities are built of stepped stone and great plazas, and their faith runs on blood. A century ago a Lizardfolk horde crossed the sea, swept through Asran and took Khuragzir. Few outsiders who land here come back.</p>
+</div><h4 class="area">Sehir</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Political capital of the Lizardfolk</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> The Lizardfolk ruler</p>
+<p class="keep"><span class="k">People</span> Lizardfolk</p>
+</div>
+
+<p class="keep">Sehir is the seat of Lizardfolk rule. Its war bands and shamans answer to its ruler.</p>
+<div class="dm">
+<p><strong>The ruler.</strong> After the Soul escapes Khuragzir, it takes hold of the ruler of Sehir. The Lizardfolk start to gear up for war. If the party carries the fight to the Lizardfolk homeland, it will need every ally it has made. Free the Lizardfolk from their Soul-touched ruler, and the threat of war falls away.</p>
+<p class="keep"><a class="go" href="../sehir/index.html">Adventure: Sehir and the City of Blood</a></p>
+</div>
+</div><h4 class="area">The City of Blood</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Religious capital of the Lizardfolk</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">People</span> Lizardfolk priests and shamans</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/city-of-blood.jpg" width="1000" height="563" alt="The City of Blood"></p>
+<p class="keep">The City of Blood is the holy city of the Lizardfolk, the centre of their priesthood and their rites.</p>
+<div class="dm">
+<p class="keep"><strong>The priests</strong> bless the war that Sehir plans. A grand priest hears the Old Voice and is mad with its whispers.</p>
+</div></div></section>
+<section id="the-sea-of-tricks"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> The Sea of Tricks</h2><div class="cols intro"><p class="dc">The Sea of Tricks looks like empty water. Under it lies Trinis, the domed city of the sea elves. Beyond it lies Illadria's Refuge, the court of a fey queen.</p>
+</div><h4 class="area">Trinis</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Undersea city of the sea elves</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> King Leomaris</p>
+<p class="keep"><span class="k">People</span> Sea elves</p>
+<p class="keep"><span class="k">Temple</span> Drozev, the Sea Queen</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/trinis-dome.jpg" width="1000" height="723" alt="The dome of Trinis"></p>
+<p>Trinis lies under a great dome of air on the bed of the Sea of Tricks. It is the heart of the sea elf empire. Trade reaches it through a boat market moored to barren rocks on the surface above, where the trademasters of Trinis meet captains from all over the isles. <strong>King Leomaris</strong> took the throne from <strong>King Nerrocen</strong>. Travellers say the city has grown closed and fearful.</p>
+<div class="dm">
+<p><strong>The idol.</strong> <strong>Leomaris</strong> found an idol of the Old Voice in the deep. He drove out the true king, <strong>Nerrocen</strong>, and holds vile rites in the closed Temple of Drozev. A resistance meets in the Deep, a tavern in the common quarters, waiting for the true king to return. The city's map, key, people and secrets are in its own book.</p>
+<p class="keep"><a class="go" href="../trinis-city/index.html">City: Trinis, City Beneath the Waves</a></p>
+<p class="keep"><a class="go" href="../trinis/index.html">Adventure: King of an Empire Lost</a></p>
+</div>
+</div><h4 class="area">Illadria's Refuge</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Fey stronghold beyond the Sea of Tricks</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> Illadria, the Fey Queen</p>
+<p class="keep"><span class="k">People</span> Fey</p>
+</div>
+
+<p class="keep"><img class="scene" src="img/illadria-refuge.jpg" width="1000" height="750" alt="Illadria's Refuge"></p>
+<figure class="por"><img src="img/p-illadria.jpg" width="600" height="840" alt="Illadria, the Fey Queen"><figcaption>Illadria, the Fey Queen</figcaption></figure>
+
+<p class="keep">Court of the Fey Queen <strong>Illadria</strong>: a dock and a fey stronghold beyond the Sea of Tricks.</p>
+<div class="dm">
+<figure class="por"><img src="img/p-nerrocen.jpg" width="400" height="766" alt="Nerrocen"><figcaption>Nerrocen</figcaption></figure>
+<p><strong>Nerrocen.</strong> <strong>Ricven</strong>'s stepfather, <strong>Nerrocen</strong>, is being held, kept and honored here as a hostage, prisoner and guest. <strong>Illadria</strong> is keeping him to use against <strong>Ricven</strong>'s brother and father, <strong>Leomaris</strong>, should he attempt to invade her lands. She can threaten to release him and support his battle for the throne. But she refuses to release him because he's "safe where he is" and she's "supporting him", although in truth he is more of a hostage.</p>
+<p><strong>The red Chain.</strong> <strong>Illadria</strong> wears a Chain of Maedhrosaer. She resists the Old Voice by her own fey power, not through the Chain, which is not that powerful to a fey queen. Her true fear is that <strong>Leomaris</strong> will unlock the true power of his idol. <strong>Ricven</strong> can sweet-talk her into giving him the Chain. In exchange he must promise to restore <strong>Nerrocen</strong> and to keep Trinis and <strong>Leomaris</strong> off her lands, and he must pay a fey price.</p>
+<p class="keep"><strong>The Feywild.</strong> If pressed or attacked, <strong>Illadria</strong> teleports the party to the Feywild. <strong>Tamsin Dask</strong>, sister of <strong>Wenna Dask</strong> of the Floating City, has been lost there for three years.</p>
+<p class="keep"><a class="go" href="../illadria/index.html">Adventure: Illadria's Refuge</a></p>
+<p class="keep"><a class="go" href="../lambent/index.html">Adventure: The Lambent Delirium</a></p>
+</div></div></section>
+<section id="the-secret-of-the-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> The Secret of the Isles</h2><div class="cols intro"><p class="dmonly">For the DM only.</p>
+
+<div class="sub"><h3>The Old Voice</h3>
+<figure class="por"><img src="img/p-mhogddhri.jpg" width="600" height="825" alt="Mhogdd'dhri, the Old Voice"><figcaption>Mhogdd'dhri, the Old Voice</figcaption></figure>
+
+<p><strong>Mhogdd'dhri</strong>, the Old Voice, is a Great Old One, Lord of the Dark Deeps. Before the world was made, the gods split it in two. They sealed its Soul in a rune-covered God Egg under the rock of the Misty Isles. Its Body lies in the Well of the Abyss, held in the arms of Maedhrosaer, a war titan the gods built. The gods hid the titan's Heart and its six Chains across the isles, so that nobody could wake it.</p>
+<p class="keep">For ages the Soul existed only as a Voice. It whispered to the weak-willed and the easily corrupted, and twisted them to worship it. A century ago the dwarves of Khuragzir dug up the egg. Uncovered, the Voice grew stronger.</p>
+</div></div><div class="lead-in"><h3>The Chains of Maedhrosaer</h3>
+<p>Whoever holds the Chains and the Heart controls Maedhrosaer. When the Soul escapes the egg, it touches the minds of powerful people across the isles and sends them after the Chains. It wants all of them carried to the Well, so that the titan opens its arms, the Body goes free, and the Soul takes it for its own.</p>
+<p class="keep">Each Chain is won or lost in one battle, at one place and one time, against the Old Voice's agents. The party can visit the Chain sites in any order.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Chain</th>
+<th>Where it lies</th>
+<th>Agent of the Old Voice</th>
+<th>Levels</th>
+<th>Adventure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purple (Charisma, radiant)</td>
+<td>Khuragzir, the hatching chamber</td>
+<td>The Soul itself, the Lizardfolk shamans</td>
+<td>4 to 5</td>
+<td><a href="../khuragzir/index.html">Khuragzir</a></td>
+</tr>
+<tr>
+<td>Yellow (Wisdom, necrotic)</td>
+<td><strong>Snurre</strong>'s halls, the Fire Isles</td>
+<td><strong>Gotur Bluntbane</strong>, the traitor</td>
+<td>6</td>
+<td><a href="../fire-isles/index.html">Hall of the Fire Giant King</a></td>
+</tr>
+<tr>
+<td>Red (Strength, force)</td>
+<td>Worn by <strong>Illadria</strong></td>
+<td>None. <strong>Illadria</strong> resists the Voice by her own power</td>
+<td>7</td>
+<td><a href="../illadria/index.html">Illadria's Refuge</a></td>
+</tr>
+<tr>
+<td>Orange (Dexterity, lightning)</td>
+<td><strong>Gertie Gartside</strong>'s belt, the Jaw</td>
+<td>Whoever the Voice sends for it</td>
+<td>8 to 9</td>
+<td><a href="../jaw/index.html">Prisoners of the Jaw</a></td>
+</tr>
+<tr>
+<td>Blue (Intelligence, psychic)</td>
+<td>The vault under the Imperial Palace, Nazjar</td>
+<td><strong>Vesh Maganti</strong></td>
+<td>9 to 11</td>
+<td><a href="../nazjar/index.html">Of Thieves and Undead</a></td>
+</tr>
+<tr>
+<td>Green (Constitution, poison)</td>
+<td>The hidden shrine outside Lu'Golu</td>
+<td>The Seven Sons</td>
+<td>10 to 11</td>
+<td><a href="../lu-golu-shrine/index.html">Hidden Shrine of Lu'Golu</a></td>
+</tr>
+<tr>
+<td>The Heart</td>
+<td>The Temple of Azjhara</td>
+<td><strong>Malachi</strong></td>
+<td>12 to 13</td>
+<td><a href="../azjhara/index.html">The Temple of Azjhara</a></td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>The Soul-Touched</h3>
+<p class="keep">These people hear the Old Voice, or are touched by the Soul after it escapes Khuragzir:</p>
+<ul>
+<li><strong>King Leomaris</strong> of Trinis, through the idol he found in the deep.</li>
+<li><strong>Vesh Maganti</strong> of Nazjar.</li>
+<li><strong>The Seven Sons</strong> of the Vashj'ari Isles.</li>
+<li><strong>The ruler of Sehir</strong> and the grand priest of the Lizardfolk.</li>
+<li><strong>Malachi</strong>, master of the Temple of Azjhara.</li>
+<li><strong>Illadria</strong>, who resists by her own fey power. She fears that <strong>Leomaris</strong> will unlock the true power of his idol.</li>
+</ul>
+</div></div><h4 class="area">The Temple of Azjhara</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Lost temple, reached by portal</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Master</span> Malachi, a necromancer</p>
+<p class="keep"><span class="k">Holds</span> The Heart of Maedhrosaer</p>
+</div>
+
+<p>Nobody knows where the Temple of Azjhara stands. A map and a key to a portal that leads there wait in a secret compartment of a chest in Khuragzir. The temple was the last known destination of the dwarf <strong>Belarum Ironblood</strong>. Inside, the necromancer <strong>Malachi</strong> drains the Heart of Maedhrosaer to open a rift to the Old Voice's realm.</p>
+<p class="keep"><a class="go" href="../azjhara/index.html">Adventure: The Temple of Azjhara</a></p>
+</div><h4 class="area">The Well of the Abyss</h4><div class="cols">
+<div class="stat fact">
+<p class="t">A trench at the bottom of the ocean</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Holds</span> The Body of Mhogdd'dhri, in the arms of Maedhrosaer</p>
+</div>
+
+<p>Far below the sea, in the Well of the Abyss, the titan Maedhrosaer holds the Body of the Old Voice in its still embrace. The titan sleeps without its Heart and its Chains. Whoever reaches the Well with the Chains and the Heart decides the fate of the Lost Isles. The campaign ends here, at levels 13 to 15.</p>
+<p class="keep"><a class="go" href="../well/index.html">Adventure: The Well of the Abyss</a></p></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><span class="li-card prev blank"></span><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../farport-city/index.html"><small>Next ›</small><span>Farport, Gateway to the Isles</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+<script>
+{ for (const i of document.querySelectorAll('figure:not(.por) img')) i.addEventListener('click', () => i.classList.toggle('zoom')); }
+</script>
+</body>
+</html>

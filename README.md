@@ -10,7 +10,8 @@ content/
 layouts/          templates (baseof, home, page, section, term, reactions/page)
 assets/css/       main.css + syntax-highlight themes, bundled and fingerprinted by Hugo
 assets/js/        reactions gallery script (filter, preview, copy link)
-static/           copied as-is: icons, _headers, _redirects
+static/           copied as-is: icons, _headers, _redirects, _routes.json, lost-isles/ (campaign book)
+functions/        Cloudflare Pages Functions (password for sealed Lost Isles pages)
 build.sh          Cloudflare Pages build command (pins the Hugo version)
 hugo.toml         site config, nav menu, social links
 ```
@@ -36,6 +37,20 @@ Tips:
 - Supported formats: gif, jpg, png, webp, mp4, webm.
 - **Cloudflare Pages rejects any file over 25 MiB.** The build fails with a clear message if you add one. Large GIFs are much smaller as MP4, e.g. `ffmpeg -i big.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" big.mp4`.
 - The published URL is `https://percussiverepair.net/reactions/<filename>`.
+
+## The Lost Isles campaign book
+
+`static/lost-isles/` is a ready-built static site (the D&D campaign book), published at `/lost-isles/`. Hugo copies it as-is. To update it, replace the folder with the contents of a new `lost-isles-book.zip`, then run the lock step again (below).
+
+Adventures the players have not reached yet are sealed with a password, checked on the server by a Cloudflare Pages Function:
+
+- `functions/lost-isles/_middleware.js` holds the list of sealed folders (`LOCKED`) and shows the password page.
+- `static/_routes.json` sends only those folders to the function, so the rest of the site never runs it. Keep both lists the same.
+- The password is a Cloudflare secret, never in git: **Workers & Pages → (this project) → Settings → Variables and Secrets → Add → Secret**, name `LOST_ISLES_PASSWORD`, for Production and Preview. If it is missing, the sealed pages stay sealed for everyone. Changing it signs everyone out.
+- After the party finishes an adventure, remove its folder name from both lists to open it.
+- On the contents page, sealed adventures have their chapter list removed (spoilers) and a "sealed" mark. A fresh zip does not have these marks, so after an update, remove the `<details>` list of each sealed entry again.
+
+Local test: put `LOST_ISLES_PASSWORD=something` in `.dev.vars` (git-ignored), run `bash build.sh`, then `npx wrangler pages dev public`.
 
 ## Cloudflare Pages settings
 

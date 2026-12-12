@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stormkirk&#x27;s Blight · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 1 · <b>Stormkirk&#x27;s Blight</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html" selected>Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../prologue/index.html" title="Prologue">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../path-of-ink-and-ice/index.html" title="The Path of Ink and Ice"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Stormkirk&#x27;s Blight</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 3rd level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-stormkirk-estate"><span>The Stormkirk Estate</span></a></li><li><a href="#stormkirk-manor"><span>Stormkirk Manor</span></a></li><li><a href="#the-people-of-stormkirk"><span>The People of Stormkirk</span></a></li><li><a href="#days-at-the-manor"><span>Days at the Manor</span></a></li><li><a href="#the-investigation"><span>The Investigation</span></a></li><li><a href="#the-chapel-and-the-crypts"><span>The Chapel and the Crypts</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 3rd level. It follows the Prologue. The characters bring the lost warhammer <em>Storm's Herald</em> to Stormkirk Manor, a fading country house two days south of Farport. At the feast held in their honour the lights go out, the lord is murdered and the hammer is gone. To solve the murder the characters must look past a bitter butler to the thing in the crypts that set him on: a starving mind flayer. Among the guests is a dwarf who knows the old tales of Khuragzir.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>Synopsis</h3>
+<p class="keep">Murder mystery of <strong>Lord Stormkirk</strong> &amp; uncover a mindflayer. This adventure follows on from the Madness of the Rat King.</p>
+<p class="keep">Assuming the players have retrieved the Storms Herald hammer, they may be pointed in the direction of Stormkirk Manor a couple of days travel out into the country from the Fiery Grog Tavern.</p>
+</div><div class="sub"><h3>The House of Stormkirk</h3>
+<p>The Stormkirks were great friends of the dwarves of Khuragzir. The dwarves forged <em>Storm's Herald</em> for a Stormkirk paladin in the defence of Asran, and it was lost when the paladin fell in the war against the Lizardfolk horde. The family has been fading ever since.</p>
+<p><strong>Lady Stormkirk</strong> is heir to the title. She married her husband soon after her father died, as a means of ensuring succession. He took the Stormkirk name. His real name is <strong>Sadoon Tworb</strong>: an insufferable bore who lives off the glories of his wife's ancestors while the name, the lands and the money dwindle. He claims <em>Storm's Herald</em> as his birthright.</p>
+</div><div class="sub"><h3>The Solution</h3>
+<p>The butler did it because he could no longer take the current Lord (who married into the title) belittling his wife and living off the glories of her ancestors, all whilst sitting on his butt and letting their name and lands and money dwindle. He’s placed the hammer on the tomb of <strong>Lady Stormkirk</strong>'s father in the Stormkirk mausoleum at the cemetery near the church in the estate grounds, where he spent his free time being all melancholy. The hammer, has been restored to full magic power. Unknown to him the weakened mindflayer has been convincing him he’s been visited by the ghost of the old <strong>Lord Stormkirk</strong> and stirring evil thoughts in his head from behind a hidden passage in the Stormkirk Mausoleum in the hopes of a full scale revolt and rich brain pickings. The mindflayer has also given him a bag of “beads of darkness” (via leaving them in a niche in the crypt) with which to cover his deeds.</p>
+<p>The Mindflayer, <strong>Guoonchuvak</strong>, has been injured and stranded here. It has been trying to harvest enough brains to devour to gain strength to planeshift home. However the meager pickings from the few villagers it has been able to cull from the herd have led it to become desperate. It hoped that by engineering the death of <strong>Lord Stormkirk</strong> by his butler, who would retreat to the Stormkirk Mausoleum once uncovered as the murderer, would bring enough of an angry mob to his hiding place that he could feast all at once and so gain enough power to return. And it would have gotten away with it, if it wasn’t for you meddling adventurers.</p>
+</div><div class="sub"><h3>The Mind Flayer and the Cleric</h3>
+<p><strong>Guoonchuvak</strong> got trapped in the cellars under the church on the grounds when its route to the underdark collapsed. It has been struggling to survive off the meagre brains it can scrape up from the local populace. It works through <strong>Loreena Rowntree</strong>, the cleric of Froam, whom it secretly controls. Through her it draws the village and manor folk to the chapel, where it can touch their minds. Two elderly commoners in the chapel's sick room died without good explanation: the mind flayer took them as food.</p>
+<p class="keep">Only those whose minds it tries to control dream of dank tombs and slimy faces, of tentacles. <strong>Zora</strong> the cook, under its influence, searched the characters' rooms on the night of the murder and remembers nothing of it.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="keep">The adventure runs over three days.</p>
+<ol>
+<li><strong>Arrival.</strong> The characters arrive at the estate and present the hammer. <strong>Lord Stormkirk</strong> asks them to stay until his party the next night.</li>
+<li><strong>The tour and the feast.</strong> <strong>Borin Wheatflow</strong> shows them the estate. Six guests arrive for the feast. When the hammer is to be unveiled, magical darkness falls, the lord is stabbed and the hammer under the silk is a wooden fake.</li>
+<li><strong>The investigation.</strong> <strong>Lady Stormkirk</strong> charges the characters with finding the killer and the hammer. Clues lead from the manor to the chapel and down into the crypts, to the butler at the old lord's tomb and the mind flayer behind the illusory wall.</li>
+</ol>
+<p class="keep"><strong>Level up.</strong> The characters reach 4th level when they solve the mystery. They are ready for the road to Asran and Khuragzir.</p></div></section>
+<section id="the-stormkirk-estate"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Stormkirk Estate</h2><figure><img src="img/estate.jpg" alt="The Stormkirk estate" loading="lazy"><figcaption>The Stormkirk estate</figcaption></figure><div class="cols"><div class="sub"><h3>Arrival</h3>
+<blockquote class="read">
+<p>Above you on a low hill lies the outer wall of Stormkirk Estate. As you approach you see the great iron gates standing open and a trickle of wagons, handcarts, and people on foot entering and leaving the compound. Workers, tradesmen, merchants and nobles pass each other with wary greetings on the road. Passing under the stone arch and entering the manor grounds you see the grand house rising side-on to you in front, behind a tall hedge. To your left a wide gravel track leads towards a cluster of buildings, possibly a small village. Beyond the manor house, to the north, another gravel track leads to a few large outbuildings and then curves away through the trees.</p>
+</blockquote>
+</div><div class="sub"><h3>Estate Key</h3>
+<ol>
+<li><strong>Stormkirk Church.</strong> The chapel of Froam, kept by <strong>Loreena Rowntree</strong>. See The Chapel and the Crypts.</li>
+<li><strong>Stormkirk Mausoleum.</strong> The family tomb. Stairs lead down from the crypt entrance to the old <strong>Lord Stormkirk</strong>'s tomb.</li>
+<li><strong>Outbuildings &amp; Barns.</strong> Nothing much. Large barns.</li>
+<li><strong>Stormkirk Manor.</strong> See below.</li>
+<li><strong>Staff Quarters.</strong></li>
+<li><strong>Stables.</strong></li>
+<li><strong>Borin Wheatflow's House.</strong> The steward's house.</li>
+<li><strong>Stormkirk Tavern.</strong> The Old Unicorn, kept by <strong>Jarin Writingham</strong>. <strong>Lia Meliamne</strong> stays here.</li>
+<li><strong>Market Green.</strong></li>
+<li><strong>Luth Amblecrown's House.</strong> The butler's cottage.</li>
+<li><strong>Zora Buckman's House.</strong> The cook's cottage.</li>
+<li><strong>Blacksmith/Farrier.</strong> <strong>Cedric Commonbrook</strong>'s forge.</li>
+</ol>
+</div><div class="sub"><h3>The Village</h3>
+<p>People acting funny. A few mysterious disappearances over the last few months. Villagers who are asked about it shrug: old folk wander, young folk leave for Farport. A character who presses with a DC 13 Wisdom (Insight) check sees that they are frightened, and that they all sleep badly.</p></div></div></section>
+<section id="stormkirk-manor"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Stormkirk Manor</h2><figure><img src="img/manor.jpg" alt="Stormkirk Manor" loading="lazy"><figcaption>Stormkirk Manor</figcaption></figure><div class="wide sect"><h3>Manor Key</h3>
+</div><h4 class="area">M1. The Hedge and Front Gate</h4><div class="cols">
+<p class="keep">Stormkirk’s manor is mostly bordered by an 8-foot tall hedge, enough to keep out the casual burglar while still appearing attractive. Servants and workmen enter through the rear gate (M20) instead of the front one.</p></div><h4 class="area">M2. Vestibule</h4><div class="cols">
+<p class="keep">This vestibule has a cloakroom and two lavatories. Doors are typically locked at night (Dex DC 21) unless Stormkirk is hosting a party, but are unlocked during the day.</p></div><h4 class="area">M3. The Great Hall</h4><div class="cols">
+<p>This domed room is a full 90 feet across, and has a balcony circling it 20 feet off the ground. The floor is polished marble tile, and beautiful paintings and statues ring the room. This is the room used for grand balls and parties. During the day, the room usually has only a paucity of furniture in it. Spiral stairs climb to the balcony and on up to the attic guest rooms.</p></div><h4 class="area">M4. Porch</h4><div class="cols">
+<p class="keep">This outside porch overlooks the gardens, and has comfortable chairs and small tables.</p></div><h4 class="area">M5. Dining Room</h4><div class="cols">
+<p class="keep">The area where Stormkirk entertains his guests looks out onto well tended gardens and features a table large enough to sit several guests. Windows line the walls, and a discreet lavatory stands at one corner of the room.</p></div><h4 class="area">M6. Parlor</h4><div class="cols">
+<p class="keep">This room has formal furniture, a portrait of Stormkirk over the fireplace, and a wall of books about many different topics that have probably never been read.</p></div><h4 class="area">M7. Portrait Gallery</h4><div class="cols">
+<p>This portrait gallery ostensibly has portraits of several generations of <strong>Lord Stormkirk</strong>’s family, both male and female relatives of all ages. In truth, Stormkirk commissioned one artist to paint several of the portraits, taking aspects of his facial features to manufacture images of realistic-looking relatives in order to bolster his feelings of belonging.</p></div><h4 class="area">M8. Library</h4><div class="cols">
+<p>The library is a comfortable room with stained glass on the upper windows. The walls are lined with bookcases. Most of the books are on either historical battles or Dwarven culture. Other subjects include architecture, mining, books about good manners, racial customs, the social registry of The Misty Isles, and more.</p></div><h4 class="area">M9. Reading Room</h4><div class="cols">
+<p class="keep">This reading room has a small bar, several very comfortable chairs, and a small table.</p></div><h4 class="area">M10. Lady Stormkirk’s Office</h4><div class="cols">
+<p>This is the office for <strong>Lady Stormkirk</strong>. The door to the office is locked (Dex DC 21 to open), although the PCs might have the key. The desk is piled with paperwork detailing the various expenses and purchases that the estate makes. A DC 18 Investigation check reveals that the estate burns through an impressive amount of money each month, spent by <strong>Lord Stormkirk</strong> to impress the local notables. In addition, a DC 18 Investigation check reveals a key to <strong>Lord Stormkirk</strong>’s office in the top drawer of <strong>Lady Stormkirk</strong>’s desk.</p></div><h4 class="area">M11. Guest Bedroom</h4><div class="cols">
+<p class="keep">The door is unlocked. Compared to the rest of the house, the room seems bare.</p></div><h4 class="area">M12. Stormkirk’s Bedroom</h4><div class="cols">
+<p><strong>Lord Stormkirk</strong>’s bedroom is just as richly decorated as the rest of his house, but a DC 21 Investigation check reveals that there are items in here which are of far cheaper and cruder make than his position would warrant. This may seem unusual, and stems from Stormkirk’s obsession with maintaining his veneer of respectability.</p>
+<p class="keep">Stormkirk’s bedroom is mostly filled with an extravagantly large bed and wardrobes full of fine clothing.</p></div><h4 class="area">M14. Stormkirk’s Office</h4><div class="cols">
+<p>This is <strong>Lord Stormkirk</strong>’s office and sitting room, where he often sits to discuss business with associates. The door to the room is locked (Dex DC 20 to pick the lock unless the PCs have the key). The windows are yellow stained glass that let in the sun, and his wide desk is clear of most paper.</p></div><h4 class="area">M15. Workshop/Armory</h4><div class="cols">
+<p>This is the manors workshop and armory. It is obvious that this workshop has not been used in some time—several years at least. Mainly because the current <strong>Lord Stormkirk</strong> has no interest in risking his skin for glory like his wife’s ancestors did.</p></div><h4 class="area">M16. Storage</h4><div class="cols">
+<p class="keep">This storage area holds furniture and paraphernalia often used for parties.</p></div><h4 class="area">M17. Kitchen</h4><div class="cols">
+<p>This kitchen has a pantry and store-room attached to it. It is large enough to handle food preparation for more than a hundred people. The half orc cook, <strong>Zora Buckman</strong>, refuses to discuss Stormkirk’s private business. If convinced with a DC 18 Intimidate or Persuasion check, however, she admits that she’s grown used to <strong>Lord Stormkirk</strong>’s treatment of <strong>Lady Stormkirk</strong> and his presumption at being treated like actual nobility.</p></div><h4 class="area">M18. Servant Quarters</h4><div class="cols">
+<p class="keep">These houses provide shared lodging for the mansion’s 2 minor staff.</p></div><h4 class="area">M19. Stable</h4><div class="cols">
+<p class="keep">This stable holds Stormkirk’s carriages and horses.</p></div><h4 class="area">M20. Rear Gate</h4><div class="cols">
+<p class="keep">This rear gate is where workers, craftsmen, and deliveries come each day. The gate is typically locked (DC 21 Dex to open).</p></div></section>
+<section id="the-people-of-stormkirk"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The People of Stormkirk</h2><div class="cols"><p class="dc">Use these people to run the manor, the feast and the investigation. All of them can be questioned. Before the murder the staff drop hints but keep quiet. After it, they are far more talkative.</p>
+<div class="npcgrid"><div class="gt">The Family</div>
+<div class="npc"><img src="img/lord-stormkirk.jpg" alt="Lord Stormkirk" loading="lazy"><div><h4>Lord Stormkirk</h4><p>Real name <b>Sadoon Tworb</b>. An insufferable bore, convinced of his importance to the Stormkirk name (which he married into) but really just living off old glories in a fading manor house in the wilds near Farport. Ever so slightly demeaning, tactless and racist towards his guests, staff and wife.</p></div></div>
+<div class="npc"><img src="img/lady-stormkirk.jpg" alt="Lady Stormkirk" loading="lazy"><div><h4>Lady Stormkirk</h4><p class="keep">His long suffering wife. Heir to the Stormkirk title but married her husband soon after her father died as a means of ensuring succession. Rarely happy with her situation but sees no way out. Their children have since left to pursue their own lives.</p></div></div>
+</div>
+
+<div class="npcgrid"><div class="gt">The Guests</div>
+<p class="gi">Six guests come to the feast on the second night.</p>
+<div class="npc"><img src="img/lia.jpg" alt="Lia Meliamne" loading="lazy"><div><h4>Lia Meliamne</h4><p>Female elf scholar, she speaks several languages fluently. She tends to speak loudly and is curious in her dealings with others. She enjoys decadent pleasures and has got in deep gambling debt. Studying the history of the area and the Stormkirk history. Staying at the tavern.</p></div></div>
+<div class="npc"><img src="img/loreena.jpg" alt="Loreena Rowntree" loading="lazy"><div><h4>Loreena Rowntree</h4><p>Female human cleric of Froam. Plain and heavy set with long brown hair. Secretly being controlled by an mindflayer who got trapped in the cellars under the church on the grounds when it's route to the underdark collapsed. It has been struggling to survive off the meager brains it can scrape up from the local populace.</p></div></div>
+<div class="npc"><img src="img/amity.jpg" alt="Amity deGrey" loading="lazy"><div><h4>Amity deGrey</h4><p class="keep">Old female human explorer, now retired to her estate in the country. She has long, wavy, silver hair and green eyes. She dresses simply but carries herself well and can handle a sword. It was she who cast the Dispel Magic spell.</p></div></div>
+<div class="npc"><img src="img/barendd.jpg" alt="Barendd Gorunn" loading="lazy"><div><h4>Barendd Gorunn</h4><p>Male dwarf, dressed in red velvet robes and heavy silver jewellery. Made his money in metal trading and has moved here to be closer to his ancestral mountains. He knows more about the history of Khuragzir. Looks down on <b>Lord Stormkirk</b> because his wife's ancestors were great friends of the Dwarves in the mountains and the current Lord is a jumped up pretender.</p></div></div>
+<div class="npc"><img src="img/walter.jpg" alt="Walter de Mowbray" loading="lazy"><div><h4>Walter de Mowbray</h4><p class="keep">Frizzy haired old local noble. Absent minded and not at all with it. Will not really have any info or have noticed anything amiss. Seems totally confused by the events.</p></div></div>
+<div class="npc"><img src="img/hisni.jpg" alt="Hisni Urigrim Zanybar Briros" loading="lazy"><div><h4>Hisni Urigrim Zanybar Briros</h4><p class="keep">A 160 year old male rock gnome. He has long, curled, gray hair, brown eyes and rough white skin. Very proud of his name and people. Made his money as a jeweller. Very sharp.</p></div></div>
+</div>
+
+<div class="npcgrid"><div class="gt">The Estate Staff</div>
+<div class="npc noimg"><div><h4>Luth Amblecrown, Butler</h4><p>Old male human, recognizable for his exceptional ugliness. Manor's butler and has been for decades since the days of "proper Stormkirk men" as he puts it. Despises the current Lord who wheedled his way into <b>Lady Stormkirk</b>'s affections while she was mourning for her father.</p></div></div>
+<div class="npc noimg"><div><h4>Zora Buckman, Cook</h4><p class="keep">A surprisingly beautiful female half-orc. The Stormkirk Manor cook. She has high Charisma and low Strength. She tends to make constant jokes and puns but is honest in her dealings with others.</p></div></div>
+<div class="npc noimg"><div><h4>Aleida Redstream, Maid</h4><p class="keep">17 year old human female. Stormkirk Manor maid. Deferential and quiet. Noticed <b>Zora</b> sneaking about and entering the party's rooms the night of the murder.</p></div></div>
+<div class="npc noimg"><div><h4>William Rowntree, Footman</h4><p>A 23 year old male human footman. A little surly and disgruntled with his lot in life. Son of <b>Loreena Rowntree</b> the cleric of Froam. He has noticed her acting differently lately. More intense. She seems very eager to get more of the local populace back into her church.</p></div></div>
+<div class="npc noimg"><div><h4>Borin Wheatflow, Steward</h4><p class="keep">A 44 year old male half-elf. The Stormkirk Estate steward. Rarely enters the manor but looks after everything else on the estate and in the surrounding lands. Laconic and efficient.</p></div></div>
+<div class="npc noimg"><div><h4>Cedric Commonbrook, Blacksmith</h4><p class="keep">35 year old male human. Estate blacksmith, farrier and horse trainer. Obstinate and a tough merchant. Always willing to share his wisdom.</p></div></div>
+<div class="npc noimg"><div><h4>Jarin Writingham, Innkeeper</h4><p class="keep">59 years old male human. He has curly, brown hair, cyan eyes and rough brown skin. He stands 179cm tall and has a regular build. Previously a local champion athlete. Quite famous in the area. Retired to run The Old Unicorn.</p></div></div>
+</div>
+
+<div class="npcgrid"><div class="gt">Barendd's Tale</div></div>
+
+<p class="keep"><strong>Barendd</strong> is glad to talk to anyone who admires <em>Storm's Herald</em>. He sees dwarven work in it at once. At the feast, or over a pipe the next day, he tells the old tale of the fortress where the hammer was made:</p>
+<blockquote class="read">
+<p>Gather to hear the tales of the Isles. Our Lost Isles have been home to many over the ages. Dwarves, Lizardfolk, Fey, and Elves all rule realms on the isles and their civilisations have risen and fallen and risen again. Cities are built on ruins built on legends. Why, even our little corner has it’s own share of tales. Fey Armadas at the Mistway Gate, Pirate Kings of The Jaw raiding off our coasts and Dwarven treasure in the Asren Mountains. And so begins the tale of Khuragzir the fortress. High in the peaks above the port city of Asran, Khuragzir was a Dwarven stronghold on the fringes of their empire. As the outpost furthest from their centre of power on the Isle of Fire, Khuragzir engaged in diplomacy and trade with the Humans and Fey of the Misty Isles. Prosperity flowed from its gates down the mountains and out into the world. The hordes came from the Fanged Isles far to the north east. During the Wars, Asran fell to the onslaught and Khuragzir came under siege. The hold fell to the might of the Warlord and the small handful of dwarves that remained sealed tight the remains of their fortune and fled by secret ways back to their kingdom, leaving tales of hidden riches and the savage rites of shamen they had witnessed that befouled their honoured halls. Asran was rebuilt, a shadow of it’s former grandeur without the wealth of the Dwarves paving it’s streets. The trade ways to the fortress lay in disrepair and became blocked. But the invaders remained, lurking in the darkness in the mountains. Khuragzir’s location was never lost but none had nerve to seek the stronghold and its mysteries. Rumors suggest that powerful creatures have laired there and now the time has come to try to reclaim the hidden halls and their fabulous treasures. Seek the Library of Asran and Paquil the Librarian.</p>
+</blockquote>
+<p><strong>Barendd</strong> adds what the tale leaves out. The dwarves forged <em>Storm's Herald</em> in Khuragzir for a Stormkirk paladin. Asran is a long walk south along the coast road, past the mountains. The Library of Asran keeps what records the dwarves left behind.</p></div><h4 class="area">A Hook for an Ironblood</h4><div class="cols">
+<p class="keep">If a dwarf of the Ironblood clan is in the party, such as <strong>Korrick</strong> of Mount Galdur, <strong>Barendd</strong> sees the clan's marks on his gear or in his braids and goes quiet. Then he bows low.</p>
+<blockquote class="read">
+<p class="keep">"Ironblood. I have not seen that mark since I was a boy. Do you know whose halls those were, up in the Asran peaks? The last Lord of Khuragzir was an Ironblood. Your own kin held that mountain when the horde came."</p>
+</blockquote>
+<p><strong>Barendd</strong> knows that the Lord of Khuragzir kept a lineage book, the <em>Lines of the Dwarven Clans</em>, and that it was never carried out of the fortress. If it is found, it names every Ironblood line, perhaps <strong>Korrick</strong>'s own. He also says the Ironbloods swore some old oath on that mountain that no one outside the clan understood. This gives an Ironblood character a personal reason to accept <strong>Paquil</strong>'s task in Asran.</p></div></section>
+<section id="days-at-the-manor"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Days at the Manor</h2><div class="cols"><div class="sub"><h3>Day One: The Hammer Comes Home</h3>
+<p class="keep">Players arrive &amp; present the hammer. They may try to negotiate a reward.</p>
+<p class="keep"><strong>Lord Stormkirk</strong> wants the players to stay til tomorrow night. He was having a party anyway and the Hammer will be the perfect highlight to the night. He will present the party with their reward and a special gift during the party.</p>
+<p class="keep">They're shown to little used guest rooms in the attic of the manor (up the spiral stairs).</p>
+<p>During the intervening time, the players may notice <strong>Lord Stormkirk</strong> treats his lady very casually. Almost like a servant. And treats his servants even worse. Investigation may lead the servants to drop some hints about his history but they will not reveal all, preferring to keep quiet.</p>
+<p><strong>Negotiating.</strong> The standing reward is 1,000 gp and <em>Dearn's Instant Fortress</em>. A character who pushes for more makes a DC 15 Charisma (Persuasion) check. On a success, <strong>Lord Stormkirk</strong> grudgingly adds 250 gp, and he sulks about it all evening.</p>
+<p><strong>Dreams.</strong> Only those whose minds the mind flayer tries to control dream of dank tombs and slimy faces. Before the murder these are <strong>Loreena</strong>, <strong>Luth</strong> and some of the village folk. On the night of the murder it reaches for the characters too, and they wake from the same dreams (see The Morning After). Note who mentions the dreams: they are a clue that links everyone the mind flayer touches.</p>
+</div><div class="sub"><h3>Day Two: The Tour</h3>
+<p>Next morning the main hall has been subtly transformed and a blue silk draped pedestal has been erected in the centre, obviously carrying the hammer. At breakfast, <strong>Lord Stormkirk</strong> advises his guests to tour the grounds with his steward, <strong>Borin Wheatflow</strong>.</p>
+<p><strong>Borin</strong> shows them round the village, the orchards and outbuildings and the chapel. He answers what he is asked and no more. At the chapel, <strong>Loreena Rowntree</strong> welcomes the characters too warmly and asks them, again and again, to come to her service.</p>
+<p class="keep"><strong>Luth</strong> is busy all day with the feast. A character who watches him closely (DC 14 Wisdom (Insight)) sees that he cannot keep his eyes off the silk-covered pedestal.</p>
+</div><div class="sub"><h3>Day Two: The Feast</h3>
+<p class="keep">Next night several (6) guests arrive. A feast is laid out but the Lord is cagey to his guests about who the group is and why they're here.</p>
+<blockquote class="read">
+<p class="keep">"They've done a great service to the house of Stormkirk."</p>
+<p class="keep">"All will be revealed!"</p>
+</blockquote>
+<p class="keep">He takes everyone into his hall. The hammer is under a sheet of blue silk on a pedestal. He presents the party with their reward (1,000 gp and <em>Dearn's Instant Fortress</em> unless negotiated).</p>
+<blockquote class="read">
+<p class="keep">"They've done a great service to the house of Stormkirk."</p>
+<p class="keep">"My ancestors can lie in their rest knowing their legacy has been restored."</p>
+<p class="keep">"And now for the moment we've all been waiting for!"</p>
+</blockquote>
+<p class="keep">Lights suddenly go off. (Magical darkness.) A scuffling of feet and a scream! Someone mutters an incantation and the light returns (<em>dispel magic</em> spell). <strong>Lord Stormkirk</strong> dead! Dagger in his back! Hammer under the sheet is made of wood!</p>
+<p class="keep">The guests mill around. <strong>Amity</strong>, <strong>Barendd</strong> and <strong>Hisni</strong> take control if the players don't.</p>
+<p class="keep"><strong>Lady Stormkirk</strong> charges the players with finding out who killed her husband and retrieving the Hammer.</p></div></div><h4 class="area">What Happened in the Dark</h4><div class="cols">
+<p><strong>Luth</strong> threw one of his <em>beads of darkness</em> on the floor by the pedestal. In the darkness he stabbed his lord, took the real hammer from under the silk and left a wooden copy that he had carved in its place. He slipped out by the servants' door while the guests cried out, and hid the hammer in the mausoleum before dawn. Two beads are still in a small bag in his coat.</p>
+<p class="keep">A character who acts in the darkness can try to stop it:</p>
+<ul>
+<li><strong>Darkvision does not help.</strong> The darkness is magical.</li>
+<li><strong>Listening.</strong> A DC 15 Wisdom (Perception) check hears soft shoes going towards the servants' door, not towards the guests.</li>
+<li><strong>Grabbing.</strong> A character who moves to the pedestal at once touches an old man's sleeve, rough with polish, before it pulls away.</li>
+</ul></div><h4 class="area">Clues in the Hall</h4><div class="cols">
+<ul>
+<li><strong>The dagger</strong> is a plain kitchen knife from the manor (M17). <strong>Zora</strong> says one of hers went missing yesterday.</li>
+<li><strong>The fake hammer</strong> is carved from fruit wood and stained dark. Shavings of the same wood lie in the old workshop (M15). The workshop has not been used for years, except by someone in the last week.</li>
+<li><strong>A small glass shard</strong>, dark and still cold, lies under the pedestal (DC 12 Intelligence (Investigation)). A <em>detect magic</em> spell shows faint evocation magic on it. <strong>Hisni</strong> knows jewels and says it is no jewel: "a bead of some kind, and nasty".</li>
+<li><strong>Who was where.</strong> In the darkness every guest stayed in or near their seat. Only the staff moved: <strong>Luth</strong>, <strong>William</strong> and <strong>Aleida</strong> were serving. <strong>Luth</strong> says he was by the wine. <strong>William</strong> says he was by the door and saw nothing.</li>
+</ul></div></section>
+<section id="the-investigation"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Investigation</h2><div class="cols"><div class="sub"><h3>What the Players Might Do</h3>
+<p><strong>Investigate the manor.</strong> Try and console the widow. Have her ask for the players to find the perpetrator. Have the players shown to hastily prepared rooms in the manor's attic for the night. Talk to the staff. They'll be far more talkative now. Explore the manor. Staff may mention strange behaviour by the cleric, <strong>Loreena</strong>, over the last few months. Her increased fervour in having the village and manor folk attend the chapel regularly and her much more intense behaviour.</p>
+<p class="keep"><strong>Investigate the village.</strong> People acting funny. A few mysterious disappearances over the last few months.</p>
+<p class="keep"><strong>Investigate the outbuildings.</strong> Nothing much. Large barns.</p>
+<p class="keep"><strong>Investigate the chapel.</strong> Talk to the cleric. She's acting funny. Explore the chapel and grounds. Find the crypt, find the hammer, find the secret passage.</p>
+</div><div class="sub"><h3>The Morning After</h3>
+<blockquote class="read">
+<p>You wake from a night of restless, haunted sleep. Dreams of dank tombs and slimy faces fade in the morning light. Your rooms have obviously been subtly disturbed. Small items have been moved, clothing unfolded and packs rifled. Nothing is missing but someone has, obviously, distractedly searched your belongings.</p>
+</blockquote>
+</div><div class="sub"><h3>Zora and the Maid</h3>
+<p class="keep">When the characters search the grounds after the murder:</p>
+<blockquote class="read">
+<p class="keep">Aleida the maid approaches you and says "Beggin' your pardon, sirs, but I know who it was what was looking through your rooms last night. It was Zora the cook"</p>
+</blockquote>
+<p>If confronted, <strong>Zora</strong> has no knowledge of her doing this. Upon further questioning she remembers the same dreams as you had: slimy faces and tentacles. However a successful DC 10 Wisdom (Perception) check will identify a trivial, low value item in <strong>Zora</strong>'s possession as belonging to the party.</p>
+</div><div class="sub"><h3>The Chapel After the Murder</h3>
+<blockquote class="read">
+<p>Entering the chapel feels different. Mild confusion clouds your mind and you feel out of sorts, distracted and vaguely angry. The priest, Loreena Rowntree kneels at the altar praying, though mumbling and tripping over her words. She obviously in a very agitated state.</p>
+</blockquote>
+<p>Players may try and calm the cleric or seek her son <strong>William</strong> at the manor and ask him to do the same. Calming her takes a DC 13 Wisdom (Medicine) or Charisma (Persuasion) check, or a <em>calm emotions</em> or <em>protection from evil and good</em> spell. With <strong>William</strong> beside her, the check has advantage. If she is calmed, and persuaded to leave the chapel, she returns to lucidity. She remembers similar dreams to the players and <strong>Zora</strong>. She then seeks to sit down and instantly falls asleep, as if having been awake for days.</p>
+<p class="keep"><strong>If the characters attack Loreena</strong> in the chapel, the mind flayer drives her to fight (see Appendix A). It cannot make her fight well. She stops at once if she is carried out of the chapel.</p>
+</div><div class="sub"><h3>Finding the Butler</h3>
+<p class="keep">The clues lead to <strong>Luth</strong> in more than one way:</p>
+<ul>
+<li><strong>Luth's cottage</strong> (estate area 10) is empty. On the table are fruit wood shavings, a carving knife and a candle stub. A letter to the old lord, never sent, says: "You came to me again last night, my lord. I will do as you ask."</li>
+<li><strong>The staff</strong> say that <strong>Luth</strong> walks to the mausoleum most evenings, with flowers.</li>
+<li><strong>Lady Stormkirk</strong>, if asked about the old days, says that <strong>Luth</strong> wept more for her father than she did.</li>
+</ul>
+<p><strong>Luth</strong> has gone to the mausoleum (crypt area 4). He waits there by the old lord's tomb with the hammer. He thinks the old lord's ghost has spoken to him. When the characters find him he does not fight unless they attack. He tells them all of it, proud and sad, and asks them to tell <strong>Lady Stormkirk</strong> that he did it for her.</p>
+<p><strong>The mob.</strong> If the characters tell the estate that the butler is the killer, a crowd of villagers and staff gathers with torches to go to the mausoleum. This is what the mind flayer wants. If the crowd goes down into the crypts, the mind flayer tries to stun the first few with its Mind Blast and drag one into the hidden crypts. The characters can stop the crowd with a DC 14 Charisma (Persuasion or Intimidation) check, or with <strong>Lady Stormkirk</strong>'s word.</p></div></div></section>
+<section id="the-chapel-and-the-crypts"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Chapel and the Crypts</h2><figure><img src="img/chapel.jpg" alt="Stormkirk Church" loading="lazy"><figcaption>Stormkirk Church</figcaption></figure><div class="wide sect"><h3>The Chapel</h3>
+<p>The chapel of Froam stands at the edge of the estate, near the cemetery and the mausoleum. Inside, the mind flayer's influence lies on everything. A creature in the chapel or in the crypts below has disadvantage on Wisdom (Insight) checks, and it feels the mild anger of the flavour text above.</p>
+</div><h4 class="area">1. Main Chapel</h4><div class="cols">
+<p class="keep">Kept in mostly good order although a DC 18 Wisdom (Perception) check may indicate a recent decline in the upkeep of the chapel.</p></div><h4 class="area">2. Sick Room</h4><div class="cols">
+<p class="keep">Currently empty but was recently housing two elderly estate commoners. Both died without good explanation from <strong>Loreena</strong> (actually taken as food by the mindflayer).</p></div><h4 class="area">3. Prayer Room</h4><div class="cols">
+<p class="keep">Rarely used. A narrow stair leads up to the bell tower.</p></div><h4 class="area">4. Refectory</h4><div class="cols">
+<p class="keep">Small kitchen and eating area.</p></div><h4 class="area">5. Loreena Rowntree's Room</h4><div class="cols">
+<p class="keep">Dishevelled. Not at all as the Cleric would normally keep it, according to her son <strong>William</strong> who works at the manor.</p></div><h4 class="area">6. Storage</h4><div class="cols">
+<p class="keep">Recently used by the mindflayer to get close to <strong>Loreena</strong> and her congregation to influence them. A stair leads down to the basement.</p></div><h4 class="area">7. Basement</h4><div class="cols">
+<p class="keep">Secret door in corner leads to tunnels to the crypt under the Stormkirk Mausoleum. Finding it takes a DC 13 Wisdom (Perception) check. Wet, dragging marks lead to it across the dust.</p></div><h4 class="area">8. Bell Tower</h4><div class="cols">
+<p class="keep">Empty.</p>
+</div><figure><img src="img/crypts.jpg" alt="The crypts below the church" loading="lazy"><figcaption>The crypts below the church</figcaption></figure><div class="wide sect"><h3>The Crypts</h3>
+<p class="keep">The tunnels from the chapel basement join the old crypts below the church to the Stormkirk Mausoleum. They are dark, cold and quiet. The ceilings are 8 feet high.</p>
+</div><h4 class="area">1. Crypts below Church</h4><div class="cols">
+<p class="keep">Old graves of estate folk lie in the alcoves on each side. The secret door from the chapel basement opens here.</p></div><h4 class="area">2. The Illusory Wall</h4><div class="cols">
+<p class="keep">Passage to North is blocked by illusory wall of rock. A DC 18 Intelligence (Investigation) check, or touching the wall, discovers it. Behind it are the hidden crypts (area 6).</p></div><h4 class="area">3. Storage</h4><div class="cols">
+<p class="keep">Something has obviously been feeding here. Although the bodies of several small creatures are intact, there are deep gouge marks around their heads.</p></div><h4 class="area">4. The Old Lord's Tomb</h4><div class="cols">
+<p>Stormkirk mausoleum. Old <strong>Lord Stormkirk</strong>'s tomb. <strong>Luth Amblecrown</strong> the butler has been moping about here. Fresh flowers and candles are apparent and the place has been swept and tidied. The <em>Storm's Herald</em> hammer can be found on top of the tomb, recharged.</p>
+<p class="keep">The hammer has its full power again (see Appendix B). <strong>Luth</strong> does not know why. A small niche in the wall by the tomb is empty, but for a scrap of black cloth: this is where he found the bag of <em>beads of darkness</em>.</p></div><h4 class="area">5. Mausoleum Stairs</h4><div class="cols">
+<p class="keep">Stormkirk mausoleum. Stairs down from the crypt entrance above.</p></div><h4 class="area">6. The Hidden Crypts</h4><div class="cols">
+<p class="keep">Behind the illusory wall at 2, are a series of hidden crypts. The Mind Flayer has been making it's home here. A number of magical traps have been laid, marked with red x's on the map.</p>
+<p><strong>Raging Silver Fire (central area).</strong> A glowing circle of runes on the ground tempts the victim. Unfortunately, when activated, only being INSIDE the circle protects one from the ensuing blast. A raging inferno of Silver Fire erupts in the room, damaging all occupants not inside the glowing circle of runes.</p>
+<ul>
+<li><em>Trigger.</em> The trap goes off 15 seconds (2 rounds) after a creature enters the central area.</li>
+<li><em>Perception.</em> DC 10: notice the glowing blue runes in a circle on the floor. DC 15: recognise the runes as a protective ward. DC 19: sense the perimeter of the room is beginning to flare up.</li>
+<li><em>Effect.</em> Each creature not inside the circle makes a DC 13 Dexterity saving throw. On a failure it takes 16 (2d10 + 5) fire damage and burns: it takes 3 (1d6) fire damage at the start of each of its turns until it uses an action to put out the flames. On a success it takes 5 (1d10) fire damage.</li>
+<li><em>Countermeasure.</em> Step into the protective circle of runes. A creature that is too far away can try to vault into it with a DC 15 Dexterity (Acrobatics) check before the ward goes off.</li>
+</ul>
+<p><strong>Rune of Hypnosis (wall in the left corridor, near a and b).</strong> DC 10 Wisdom (Perception) to find, DC 10 Intelligence (Arcana) to disable (or <em>dispel magic</em>). It goes off when a creature passes it. Each creature within 10 feet makes a DC 11 Wisdom saving throw. On a failure it is incapacitated for 1d4 rounds.</p>
+<p><strong>Scythe Blade (neck height in the right corridor, near c).</strong> DC 10 Wisdom (Perception) to find, DC 15 Dexterity check with thieves' tools to disable. It swings when a creature passes. Melee attack: +7 to hit against each creature in a 5-foot arc. <em>Hit:</em> 16 (3d10) slashing damage.</p></div><h4 class="area">a. Stolen Furnishings</h4><div class="cols">
+<p class="keep">Fine chairs, rugs and a gilt mirror from houses in the village are piled here. Some of the people of the village will be glad to have them back.</p></div><h4 class="area">b. Library</h4><div class="cols">
+<p class="keep">A small library. Books taken from the manor and the chapel are stacked on a stone shelf. Some are open at drawings of the night sky. A DC 13 Intelligence (Arcana) check shows that the mind flayer was looking for a way home through the planes.</p></div><h4 class="area">c. Music</h4><div class="cols">
+<p class="keep">Musical instruments stolen from the village (a lute, a harp with broken strings, a drum and three flutes) lean against the walls. The mind flayer liked the sound of them in the dark.</p></div><h4 class="area">d. The Brains</h4><div class="cols">
+<p>One alcove has a set of shelves filled with brains in jars. The confused and horrified babble of thoughts that emanates from this alcove requires a DC 12 Wisdom saving throw or be stunned for one minute. A stunned creature repeats the save at the end of each of its turns, and ends the effect on a success. These are the missing villagers.</p></div><h4 class="area">e. Nest</h4><div class="cols">
+<p class="keep">A damp heap of torn robes and straw, where the mind flayer sleeps. In it lie its few treasures: a purse with 140 gp in old coins and two silver rings worth 25 gp each.</p></div><h4 class="area">f. Guoonchuvak</h4><div class="cols">
+<p class="keep">The Mind Flayer will be found waiting for the party in the last room marked (f).</p>
+<blockquote class="read">
+<p>The last crypt is cold and wet. Something sits in the far corner on a pile of rags, thin as a starving dog, its purple skin hanging grey and loose. Four tentacles twitch weakly on its face. Its milky eyes turn to you, and a voice speaks in your head: <em>"You took him from me. You took them all. Very well. Then finish it."</em></p>
+</blockquote>
+<p><strong>Guoonchuvak</strong> is too weak to fight. It tries to bargain first (it offers to tell the characters how to make the hammer stronger, a lie), then it tries to frighten them with one Mind Blast if it has the strength (see Appendix A), then it simply waits to die. It cannot run. Killing it ends the dreams that night, and <strong>Loreena</strong> wakes as herself.</p></div></section>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Conclusion</h2><div class="cols"><p class="keep"><strong>Lady Stormkirk</strong> says the players can take the recharged hammer because it's caused her family nothing but trouble. She seems much happier now her husband is dead. And also the mind flayer is gone.</p>
+<p class="keep"><strong>Luth</strong> is taken to Farport for trial if the characters bring him in. <strong>Lady Stormkirk</strong> asks the magistrate for mercy. If the characters tell the town about the mind flayer's part in it, she gets it.</p>
+<p class="keep"><strong>Level up.</strong> The characters reach 4th level.</p>
+<div class="sub"><h3>The Road South</h3>
+<p><strong>Barendd</strong> sends the characters on their way with a letter for <strong>Paquil</strong>, the Librarian of Asran, and points them down the coast road. The way to Asran runs south-east along the coast, under the mountains. The trip is uneventful: farms, fishing villages and the grey, mist-hung peaks always to the right. The adventure goes on to <a href="../path-of-ink-and-ice/index.html"><em>The Path of Ink and Ice</em></a>.</p>
+<p class="keep"><strong>Things to carry forward:</strong></p>
+<ul>
+<li>The characters have <em>Storm's Herald</em> at full power. It will open doors in Khuragzir, whose smiths made it.</li>
+<li><strong>Barendd</strong>'s tale and letter send the party to the Library of Asran.</li>
+<li>The dreams of slimy faces and tentacles are the first time the characters touch the minds of the deep. A character with the Mark of the Deep has the worst dreams of all.</li>
+</ul></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><p class="dc">The people of the estate who are not listed here use ordinary statistics: the staff and villagers are commoners, <strong>Amity deGrey</strong> is a veteran, and the other guests are nobles.</p>
+<h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<h4>Guoonchuvak, Starving Mind Flayer</h4>
+<p class="t">Medium aberration, lawful evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (5d8)</p>
+<p class="keep"><span class="k">Speed</span> 15 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>9 (−1)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>19 (+4)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>17 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +6, Wis +5, Cha +5</p>
+<p class="keep"><span class="k">Skills</span> Arcana +6, Deception +5, Insight +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Deep Speech, Undercommon, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Magic Resistance.</i></b> Guoonchuvak has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Starving.</i></b> Guoonchuvak is too weak to fight well. It has disadvantage on attack rolls, and it cannot extract a brain. It does not flee: it is too slow to escape.</p>
+<p><b><i>Mind Hold.</i></b> Guoonchuvak can hold one humanoid that it has touched with its mind, such as Loreena Rowntree. While the humanoid is within 300 feet of it, Guoonchuvak can send it dreams and urges and see through its eyes. The hold ends if Guoonchuvak dies.</p>
+<p class="keep"><b><i>Innate Spellcasting (Psionics).</i></b> Guoonchuvak's spellcasting ability is Intelligence (spell save DC 14). It can cast these spells, needing no components: at will: <i>detect thoughts</i>, <i>minor illusion</i>; 1/day: <i>suggestion</i>.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Tentacles.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) psychic damage. (With disadvantage from Starving.)</p>
+<p><b><i>Mind Blast (1/Day).</i></b> Guoonchuvak magically emits psychic energy in a 30-foot cone. Each creature in that area must succeed on a DC 13 Intelligence saving throw or take 9 (2d8) psychic damage and be stunned for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. After this, Guoonchuvak cannot use Mind Blast again until it has eaten.</p>
+</div>
+
+<div class="stat">
+<h4>Loreena Rowntree, Mind-Bound Priest</h4>
+<p class="t">Medium humanoid (human), neutral good</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (chain shirt)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (5d8 + 5)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Medicine +7, Persuasion +3, Religion +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Dwarvish</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Divine Eminence.</i></b> As a bonus action, Loreena can expend a spell slot to cause her melee weapon attacks to magically deal an extra 10 (3d6) radiant damage to a target on a hit. This benefit lasts until the end of the turn.</p>
+<p class="keep"><b><i>Mind-Bound.</i></b> While Guoonchuvak holds her mind, Loreena has disadvantage on attack rolls and on Wisdom saving throws. If she is carried out of the chapel, or if the mind flayer dies, the hold breaks and she stops fighting.</p>
+<p><b><i>Spellcasting.</i></b> Loreena is a 5th-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 13, +5 to hit with spell attacks). She has these cleric spells prepared: Cantrips (at will): <i>light</i>, <i>sacred flame</i>, <i>thaumaturgy</i>; 1st level (4 slots): <i>cure wounds</i>, <i>guiding bolt</i>, <i>sanctuary</i>; 2nd level (3 slots): <i>lesser restoration</i>, <i>spiritual weapon</i>; 3rd level (2 slots): <i>dispel magic</i>, <i>spirit guardians</i>.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Mace.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d6) bludgeoning damage.</p>
+</div>
+
+<div class="stat">
+<h4>Luth Amblecrown</h4>
+<p class="t">Medium humanoid (human), lawful neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 10</p>
+<p class="keep"><span class="k">Hit Points</span> 9 (2d8)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Insight +3, Stealth +2</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Loyal Heart.</i></b> Luth will not raise a hand against <b>Lady Stormkirk</b> or anyone who speaks for her.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Kitchen Knife.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 2 (1d4) piercing damage.</p>
+<p class="keep"><b><i>Bead of Darkness.</i></b> Luth throws one of his two <i>beads of darkness</i> against a hard surface within 30 feet. Magical darkness fills a 15-foot-radius sphere there, as the <i>darkness</i> spell, for 10 minutes.</p>
+</div>
+
+</div>
+</section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
+<div class="card">
+<p class="kick">The Old Lord's Tomb · Crypt Area 4</p>
+<h4>Storm’s Herald</h4>
+<p class="t">Weapon (warhammer), legendary (requires attunement)</p>
+<img class="art clear" src="img/items/storms-herald.jpg" alt="Storm’s Herald" loading="lazy">
+<div class="tr"></div>
+<p class="keep">Runes of power are etched along the surface of this exquisite weapon. The warhammer feels unnaturally light when wielded yet it strikes with tremendous force. The wielder has advantage on <i>Diplomacy</i> and <i>Intimidate</i> checks when dealing with dwarves.</p>
+<p class="keep">You gain a <i>+1 bonus to attack and damage rolls</i> made with Storm’s Herald. In addition, you can strike the ground with the warhammer to cast the <i>thunderwave</i> spell (<i>save DC 15</i>). You can’t use this property again until the following dawn.</p>
+<p class="keep"><b>Legacy Weapon.</b> The wielder unlocks additional powers if they are at least a certain level:</p>
+<p class="keep"><i>Level 8:</i> You can use Storm’s Herald to cast the lightning bolt spell. You can’t use this property again until the following dawn.</p>
+<p class="keep"><i>Level 12:</i> You gain an additional +1 bonus to attack and damage rolls for this weapon.</p>
+<p class="keep"><i>Level 16:</i> You can cast call lightning as an 8th level spell. You can’t use this property again until the following dawn.</p>
+<p class="keep"><i>Level 20:</i> You gain an additional +1 bonus to attack and damage rolls. Additionally, you can raise Storm’s Herald up to the sky to cast the meteor swarm spell. You can’t use this property again until the following dawn.</p>
+<button class="seal" type="button" data-lore="lore-1" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-1" hidden><p>Long ago, the high smith of the Khuragzir dwarves had a dream of the end times. In that dream she gazed upon a warhammer that would herald both the end and the new beginning. When she awoke, she called upon the finest smiths in the kingdom and tasked them to create the weapon imprinted in her mind. Thus, <i>Storm’s Herald</i> was created.</p><p class="keep">Forged by the Dwarves as a weapon of good and presented to a predecessor of the current Lady Stormkirk for use in the defense of Asran. Lost during the war when the Paladin was killed.</p><p class="keep">Its magic returned on the old lord’s tomb, among his kin. From now on all of its properties work.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">The Feast · Luth’s Coat</p>
+<h4>Beads of Darkness</h4>
+<p class="t">Wondrous item, uncommon</p>
+<img class="art clear" src="img/items/beads-of-darkness.jpg" alt="Beads of Darkness" loading="lazy">
+<div class="tr"></div>
+<p class="keep">These usually occur in small bags of three or four and look like dark marbles with swirling mist within. When thrown against a hard surface they create magical <i>Darkness</i> radiating from the point of impact as per the 2nd level Evocation spell.</p>
+<button class="seal" type="button" data-lore="lore-2" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-2" hidden><p><b>Darkness.</b> Magical darkness spreads from the point of impact to fill a 15-foot-radius sphere for 10 minutes. The darkness spreads around corners. A creature with darkvision can’t see through this darkness, and nonmagical light can’t illuminate it. If any of this area overlaps with an area of light created by a spell of 2nd level or lower, the spell that created the light is dispelled.</p><p class="keep">The mind flayer left the bag in a niche by the old lord’s tomb for Luth to find. Two beads are left.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Lord Stormkirk’s Reward</p>
+<h4>Dearn’s Instant Fortress</h4>
+<p class="t">Wondrous item, rare</p>
+<img class="art clear" src="img/items/instant-fortress.jpg" alt="Dearn’s Instant Fortress" loading="lazy">
+<div class="tr"></div>
+<p>Use an action to place this 1-inch metal cube on the ground and speak its command word. It grows into a 20’x20’x30’ high fortress with arrow slits on all sides and a battlement. Inside are two floors with a ladder between them that leads to a roof trapdoor. When activated, the door is on the side facing you. The door opens only at your command (bonus action) and is immune to Knock and similar magic. It remains until you speak the command word that dismisses it, which works only if the fortress is empty.</p>
+<p>Each creature in the activation area makes a DC15 Dex save, taking 10d10 bludgeoning damage on fail, or half on success and pushed to an unoccupied space outside but next to the fortress. Objects in the area that aren’t being worn or carried take this damage and are pushed automatically.</p>
+<button class="seal" type="button" data-lore="lore-3" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-3" hidden><p class="keep">The Stormkirks kept the cube in the manor for three generations and never once used it. Lord Stormkirk gives it away because he does not know what it is worth.</p></div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../prologue/index.html"><small>‹ Previous</small><span>Prologue</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../path-of-ink-and-ice/index.html"><small>Next ›</small><span>The Path of Ink and Ice</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

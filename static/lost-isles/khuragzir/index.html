@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khuragzir · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.hk{break-inside:avoid}
+h3.wide{margin:26px 0 6px}p.wide{margin:0 0 12px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 1 · <b>Khuragzir</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html" selected>Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../path-of-ink-and-ice/index.html" title="The Path of Ink and Ice">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../floating-city/index.html" title="The Floating City"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Khuragzir</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 4th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-road-and-the-courtyard"><span>The Road and the Courtyard</span></a></li><li><a href="#running-khuragzir"><span>Running Khuragzir</span></a></li><li><a href="#level-1-the-trade-halls"><span>Level 1: The Trade Halls</span></a></li><li><a href="#level-2-the-lizardfolk-town"><span>Level 2: The Lizardfolk Town</span></a></li><li><a href="#level-3-the-forge-and-the-caves"><span>Level 3: The Forge and the Caves</span></a></li><li><a href="#level-4-the-quarry"><span>Level 4: The Quarry</span></a></li><li><a href="#the-hatching"><span>The Hatching</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 4th level. It takes place in Khuragzir, a dwarven fortress high in the Asren Mountains above the port of Asran. For a hundred years a trapped Lizardfolk tribe has tried to hatch the God Egg that the dwarves dug out of the deep rock. The party climbs down through four levels of ruined halls to find a lost book, and arrives just as the egg breaks.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Fortress</h3>
+<p class="keep">Khuragzir was the far edge of the dwarven empire, whose seat is on the Isle of Fire. The fortress traded with the humans and the fey of the Misty Isles, and its wealth paved the streets of Asran below. The Lord of Khuragzir was of the Ironblood clan.</p>
+<p class="keep">The dwarves kept a secret way home: a portal on Level 3 that opened onto the dwarven capital in the Fire Isles. When the fortress fell, the last dwarves left through it and closed it behind them.</p>
+</div><div class="sub"><h3>The God Egg</h3>
+<p>A hundred years ago, miners in shaft nine, deep under the quarry, broke into a pocket of black rock. In it lay an ovoid stone as tall as a man, covered in runes. When the miners first touched it, a black and purple ooze seeped out of a crack in the shell. It was a sliver of the Soul of Mhogdd'dhri that broke off when the gods shut the Soul in the egg. The dwarves caught it in an enchanted glass bottle so that they could study it. This is the Fragment of the Old Voice.</p>
+<p>The miners raised the stone on the great lift into the ore store. The Lord had it carried up to the main forge so that his smiths could study the runes, and he sent for scholars to read them. A human mage came from Asran. She brought an old map and a key to a portal in the Temple of Azjhara, because the runes on the egg matched carvings there. She also brought a Chain of Maedhrosaer, one of the six that the gods hid when they bound the Old Voice.</p>
+</div><div class="sub"><h3>The Scholar and the Chain</h3>
+<p>The egg knew the Chain at once: it was a key to the egg's release. When the scholar carried it close and read the runes aloud, the egg struck at her. She turned to stone where she stood, with her hands on the shell. Her arms broke off when the dwarves pulled her away. The dwarves hid her statue behind a tapestry in the gallery (Level 2, area 12).</p>
+</div><div class="sub"><h3>The Fall</h3>
+<p>The unearthing of the egg awoke the Lizardfolk hordes of the Fanged Isles, far to the north-east, from their tribal squabbles. They descended on the Misty Isles in a torrent of war, desperate to awaken their deity. Asran fell in a matter of hours, despite the golem warriors from the Sentinel City of Gadun attempting to stem the tide.</p>
+<p>They swarmed into the mountains and assaulted the fortress at Khuragzir, bringing the defenders to their knees, despite fierce resistance. Gaining access to the fortress through sheer force of numbers, the war descended into the depths as a series of running battles and ambushes in the dark halls. In their final hours, the dwarves grabbed everything of value they could and set off their final trap, filling the upper halls with magma and sealing the invaders in the lower levels to starve.</p>
+<p class="keep">Now reduced in numbers and trapped with the object of their adoration, the Lizardfolk set about awakening the egg and surviving.</p>
+</div><div class="sub"><h3>A Hundred Years in the Dark</h3>
+<p>The Lizardfolk did not starve. They farmed mushrooms, hunted the Kobolds of the old caves, and made the Great Hall their town. Their shamans dragged the egg back down to the ore store, close to the place where it was found, and began a ritual to hatch it. They put the Chain, the bottled Fragment and the scholar's map and key in an iron chest in front of the egg as offerings.</p>
+<p>In the last ten years, the egg grew strong enough that a young white dragon felt it. Vorlianth found a hidden way into the back of the quarry from the mountainside. He offered the shamans his magic in exchange for the service of the whole tribe. He believes that the egg holds the avatar of a dragon god. He is wrong.</p>
+</div><div class="sub"><h3>The Ironblood Oath</h3>
+<p>The <em>Lines of the Dwarven Clans</em>, the book in the Lord's vault, records that the Ironblood clan helped the gods bind the Old Voice and swore to guard what was hidden. This is why the clan built its outpost on this mountain. It is also why Belarum Ironblood can finish his clan's work at the Well of the Abyss.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="dc">The party enters Khuragzir with a key and a task from Paquil, the librarian of Asran (see <a href="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</a>). It finds its way down through four levels:</p>
+<ol>
+<li><strong>Level 1, the trade halls.</strong> Magma blocks the main ways. Scavengers, spiders and the dead hold the shops and workshops.</li>
+<li><strong>Level 2, the Lizardfolk town.</strong> The tribe lives in the Great Hall. The Lord's rooms hide a vault, and in the vault an old dwarf still stands guard. The Queen holds court in the Lord's chamber.</li>
+<li><strong>Level 3, the forge and the caves.</strong> Myconids, grick and a beaten Kobold tribe live in the old training caves. The main forge and a dead portal wait in the halls.</li>
+<li><strong>Level 4, the quarry.</strong> The dragon Vorlianth lairs in the ice. In the ore store, the shamans finish their ritual and the egg hatches.</li>
+</ol>
+<p class="keep">The Soul of Mhogdd'dhri comes out of the egg, fights the party, and flees north through the dragon's lair. The party takes the first Chain of Maedhrosaer, the Fragment of the Old Voice, a map and key to the Temple of Azjhara, and the shards of the egg.</p></div></section>
+<section id="the-road-and-the-courtyard"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Road and the Courtyard</h2><div class="cols"><p class="dc">The characters come here from Asran with Paquil's task and key (see <a href="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</a>).</p>
+<p class="keep">A paved trade road climbs the mountain in long bends. It is wide but broken, and rock falls block it in places. At the top it opens into a courtyard.</p>
+<blockquote class="read">
+<p>Turning the final bend on the trade road, you enter from the south into a large open courtyard, some six hundred feet across. A wide stone slope to the east rises to an imposing set of huge double doors flanked by statuary and guard posts. Signs of both battle and trade are visible. The decayed remnants of hastily raised barricades incorporating crates, sacks and overturned wagons are littered with the armour, weapons and weathered bones of the combatants. You discern the skeletal remains of the defenders to be human and dwarf, warriors and commoners. The attackers seem to be humanoid but with reptilian features to their skulls and long bony tails.</p>
+</blockquote></div></section>
+<section id="running-khuragzir"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Running Khuragzir</h2><h3 class="wide">The Lizardfolk</h4>
+
+<p class="wide">The trapped tribe has these ranks. Their stat blocks are in Appendix A.</p>
+
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Who they are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lizardkin</td>
+<td>The common folk of the clan. They fight only if provoked.</td>
+</tr>
+<tr>
+<td>Scout</td>
+<td>Lightly armoured scavengers and raiders. They pick over Level 1.</td>
+</tr>
+<tr>
+<td>Brute</td>
+<td>Fighting beasts. They go into battle first and are spent first.</td>
+</tr>
+<tr>
+<td>War captain</td>
+<td>Leads war bands and raids, made of scouts, brutes and a shaman.</td>
+</tr>
+<tr>
+<td>Shaman</td>
+<td>The clan's healers and wise ones. Their god lets them change into a crocodile.</td>
+</tr>
+<tr>
+<td>Whitespear</td>
+<td>Elite warriors, sworn to their white dragon master.</td>
+</tr>
+<tr>
+<td>Ravager</td>
+<td>The Queen's guards. They fight only with teeth and claws, as their god meant.</td>
+</tr>
+<tr>
+<td>Champion</td>
+<td>The best warrior of the clan and the Queen's chosen mate.</td>
+</tr>
+<tr>
+<td>Queen</td>
+<td>The mother and ruler of the clan.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Where the Leaders Are</h3><div class="cols">
+<ul>
+<li><strong>The Queen, the Champion and four Ravagers</strong> hold court in the Lord's chamber (Level 2, area 11).</li>
+<li><strong>A war captain, a shaman, two brutes and four scouts</strong> are out on a raid against the Kobolds of Level 3 when the party arrives. The party meets them in the training caves (Level 3, area 1).</li>
+<li><strong>Four Whitespears</strong> guard the north door of the ore store (Level 4, area 8) and fight beside Vorlianth.</li>
+</ul>
+<p class="keep">Each group is its own fight. Do not join two of them in one fight.</p>
+<h3 class="wide">The Halls</h4>
+
+</div><p class="wide">Use these tables in the market and workshops of Level 1 (areas 14 to 24). Roll once on each table for each new shop or workshop that the party enters. Hidden loot needs a successful DC 15 Intelligence (Investigation) check.</p><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d20</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–8</td>
+<td>No encounter</td>
+</tr>
+<tr>
+<td>9</td>
+<td>3 <strong>gray oozes</strong> seep out of the walls</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4 <strong>ghouls</strong> rise out of a pile of rubbish</td>
+</tr>
+<tr>
+<td>11–14</td>
+<td>6 <strong>Lizardfolk scouts</strong> come out of a looted shop</td>
+</tr>
+<tr>
+<td>15</td>
+<td>4 <strong>piercers</strong> drop from the ceiling</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2 <strong>carrion crawlers</strong> crawl out of a pile of dried bodies</td>
+</tr>
+<tr>
+<td>17</td>
+<td>3 <strong>specters</strong> rise from the dead</td>
+</tr>
+<tr>
+<td>18–19</td>
+<td>10 <strong>skeletons</strong> wake and attack</td>
+</tr>
+<tr>
+<td>20</td>
+<td>The party hears a <strong>bulette</strong> dig toward it. It breaks through in 1d4 rounds unless the party leaves the area.</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d20</th>
+<th>Hidden loot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Trap. A loose ceiling stone falls. Each creature below must succeed on a DC 13 Dexterity saving throw or take 11 (2d10) bludgeoning damage.</td>
+</tr>
+<tr>
+<td>2–4</td>
+<td>A page from a dwarven ledger in clan code. A scholar in Asran can read it.</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Nothing of value</td>
+</tr>
+<tr>
+<td>13–18</td>
+<td>1d2 dwarven trinkets: a carved bone die, a clan badge, a brass beard ring, a tin of boot black, a toy golem, or a key to nothing</td>
+</tr>
+<tr>
+<td>19</td>
+<td>One item: a <em>potion of healing</em>, 10 pieces of <em>+1 ammunition</em>, or a <em>driftglobe</em></td>
+</tr>
+<tr>
+<td>20</td>
+<td>A small dwarven treasure: a pouch of 2d6 uncut gems (10 gp each), a <em>potion of climbing</em> or <em>potion of resistance</em> (fire), or a <em>dust of dryness</em></td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<h3 class="wide">The Lord's Clan Residence</h4>
+
+</div><p class="wide">Use these tables in Level 2, area 5. Roll once on each when the party enters, and once each hour that it stays.</p><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d10</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–4</td>
+<td>No encounter</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2 <strong>gray oozes</strong> seep out of the walls</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2 <strong>ghouls</strong> rise out of a pile of rubbish</td>
+</tr>
+<tr>
+<td>7–9</td>
+<td>3 <strong>lizardkin</strong> scavengers search the rooms</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2 <strong>piercers</strong> drop from the ceiling</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d10</th>
+<th>Hidden loot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Nothing of value</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>A silver drinking horn (25 gp)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A clan signet ring (50 gp)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A torn page from the <em>Lines of the Dwarven Clans</em>. Beorn wants it back.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A <em>potion of greater healing</em></td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<h3 class="wide">The Deeps</h4>
+
+</div><p class="wide">Use this table on Levels 3 and 4. Roll once for each hour that the party spends on these levels, and each time a character blows the war horn (Level 3, areas 15 and 16).</p><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d12</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–6</td>
+<td>No encounter</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1d4 <strong>grick</strong> hunt along the ceiling</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A Lizardfolk raid: 4 <strong>lizardkin</strong> and a <strong>lizardkin shaman</strong> with two Kobold prisoners</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2d4 <strong>skeletons</strong> rise from old bones</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A lost Kobold, Snak's cousin Pip. He is scared and wants to go home to area 6.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A <strong>shambling mound</strong> of mould rises from a rotten store</td>
+</tr>
+<tr>
+<td>12</td>
+<td>On Level 4: Vorlianth flies over the party, if he is alive, and watches. On Level 3: 2 <strong>ghouls</strong>.</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="level-1-the-trade-halls"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Level 1: The Trade Halls</h2><p class="wide">This level was the fortress's market and its front door. The dwarves' magma trap blocked most of the ways through it. Lizardfolk scavengers still climb up from Level 2 to pick over the shops. On the map, the darker areas of cooled magma cannot be crossed. The lighter areas have a partial way through.</p><figure><img src="img/level-1.jpg" alt="Khuragzir, Level 1: the trade halls." loading="lazy"><figcaption>Khuragzir, Level 1: the trade halls.</figcaption></figure><h4 class="area">1. Main Entrance</h4><div class="cols">
+<blockquote class="read">
+<p>Passing through the imposing doors you feel the vast, eternal emptiness of these halls. Lofty ceilings carved from the living rock leap in vaulted permanence above you. You enter what must have been the main reception hall. A ruined, mouldy carpet covers the floor, along with hundreds of paper scraps and many pieces of broken wooden furniture. The place reeks of mildew, age and death. You see some large bits of wreckage, including most of several long tables. Barrels and crates are heaped in the rooms center and at least a dozen picks, mattocks, and shovels, all with the patina of age, lie in a heap next to them.</p>
+</blockquote>
+<p class="keep">The paper is old ledgers, cargo lists and trade orders.</p>
+<ul>
+<li><strong>Treasure.</strong> A DC 15 Intelligence (Investigation) check in the rubbish finds a small locked casket (DC 12 to pick, DC 15 to break). It holds 30 gp, a bloodstone (50 gp), <em>oil of etherealness</em> and a <em>potion of superior healing</em>.</li>
+<li><strong>The blocked corridor.</strong> Cooled magma fills most of the corridor east. A character can cut through it: AC 21, 180 hp, damage threshold 6. Several picks from the heap still work and deal 1d8 + 5 damage to stone.</li>
+<li><strong>The way round.</strong> The party can go back out and climb down the mountainside to the north to the Overlook (9). The climb is DC 10 Strength (Athletics). The 15-foot wall at the top is DC 15.</li>
+</ul>
+</div><h4 class="area">2. Trade Hall</h4><div class="cols">
+<blockquote class="read">
+<p>This used to be the trade hall for the fortress. Clerks, tradesmen, merchants and carters must have met here to purchase, barter, organise and agree on shipments to and from the mountains. Now, however, the hall is all but impassable due to a huge rent in the stone ceiling through which has flowed a torrent of magma, now a solid pillar of basalt rock 40 feet in diameter. Everything else in this columned hall has been obliterated by flowing lava and the fires it caused.</p>
+</blockquote>
+<p class="keep">The pillar is the dwarves' last trap. A DC 10 Intelligence (Investigation) check, or any dwarf with Stonecunning, shows that the ceiling was brought down on purpose to let the magma in and seal the halls.</p>
+<ul>
+<li><strong>Magma mephits.</strong> Six <strong>magma mephits</strong> have been shut inside the pillar for a hundred years. Any attempt to break the pillar lets them out, and they are very angry.</li>
+<li>The stairs east are blocked at the bottom by magma that ran over a balcony.</li>
+</ul>
+</div><h4 class="area">3 to 5. Trade Offices</h4><div class="cols">
+<blockquote class="read">
+<p>These rooms appear to have once been the trade offices for the outpost. Bookshelves stand against the walls loaded with files in various stages of deterioration. Drifts of paper lie around the clerks lecterns set in the middle of the rooms, and the room reeks of ancient, dried ink.</p>
+</blockquote>
+<ul>
+<li><strong>Treasure.</strong> A DC 15 Intelligence (Investigation) check in room 5 finds a small steel box in a desk. It holds 210 gp, the oddly shaped key to the Customs Vault (6), and a note for 12 gp of petty cash, signed by Tain Thoron. His family still lives in Asran and will pay the debt.</li>
+<li>The stairs south are blocked at the bottom by magma.</li>
+</ul>
+</div><h4 class="area">6. Customs Vault</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A large, heavy, metal door flanked by two alcoves with suits of human sized armour faces you down this 15ft corridor.</p>
+</blockquote>
+<p class="keep">The steel door is locked and trapped. To pick the lock is DC 20. To break the door is DC 30, or deal 60 damage to it. The lock has a strange shape, and the key from room 5 opens it.</p>
+<ul>
+<li><strong>Trap.</strong> If a character forces the door or fails to pick the lock, the corridor walls slam together on everyone within 10 feet of the door. A successful DC 15 Wisdom (Perception) check finds the trap, and a successful DC 10 Dexterity check with thieves' tools disables it. Each creature in the area must succeed on a DC 13 Dexterity saving throw or take 9 (2d8) bludgeoning damage.</li>
+<li><strong>Guardians.</strong> When the walls pull back, the two suits come to life as <strong>animated armour</strong> and attack.</li>
+<li><strong>Treasure.</strong> Most of the vault is empty. A few closed drawers hold 2,400 cp, 600 sp, 70 gp, a chrysoprase, a jasper and a zircon (50 gp each), a <em>driftglobe</em>, <em>dust of disappearance</em>, a <em>potion of fire breath</em> and a <em>potion of greater healing</em>.</li>
+</ul>
+</div><h4 class="area">7. Barracks</h4><div class="cols">
+<blockquote class="read">
+<p>This room is covered in a layer of dust. It appears to have been a guard station or barracks. There are old rusty axes hanging from racks along the walls, along with a few crossbows, neither of which appear salvageable. Several bunks line the west wall, each with an open and empty footlocker. Decayed and desiccated corpses are arrayed around the room where they fell during the battles.</p>
+</blockquote>
+<ul>
+<li><strong>Treasure.</strong> A DC 18 Intelligence (Investigation) check finds a jewelled amulet (120 gp) in the rotten straw of one mattress.</li>
+<li><strong>The dead.</strong> A search or any loud noise here wakes 1d6 dwarf <strong>zombies</strong>.</li>
+</ul>
+</div><h4 class="area">8. Guest Chambers</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Broken walls and shattered furniture litter this area. The exit to the south west seems to be blocked completely by an ancient magma flow, now cooled to a solid wall of basalt rock.</p>
+</blockquote>
+<p class="keep">The south way is fully blocked. The passage west bends round to a narrow gap in the rock. A character can squeeze through it into the Trade Hall (2).</p>
+</div><h4 class="area">9. Overlook</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This large plaza is surrounded by low crenelated walls with a 15’ drop to the stony mountain surface below. A large magma flow, since solidified, has emerged from the doorway leaving only a narrow gap through which to squeeze into the passage beyond.</p>
+</blockquote>
+<p class="keep">There is nothing here except a fine view down to Asran and the sea.</p>
+</div><h4 class="area">10 and 11. Overlook Guard Rooms</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">An old guard room. Broken furniture and rusted weapons are all that remain.</p>
+</blockquote>
+<p>Two suits of <strong>animated armour</strong> stand at the far end of room 11. If a creature comes in from the east and did not first pass them from the guest chambers inside, the suits step forward. They block the south door and ask for the password in Dwarvish: the words for "stand down". After three wrong tries, or one minute, they attack.</p>
+</div><h4 class="area">12. Tavern</h4><div class="cols">
+<blockquote class="read">
+<p>This was once a fine tavern. Barrels line the walls behind a wooden bar finely carved with mining scenes. Thick cobwebs fill the corners of the room, and wisps of webbing hang from the ceiling and waver in a wind you can barely feel. One corner has a particularly large clot of silk within which another set of reptilian bones are tangled.</p>
+</blockquote>
+<p class="keep">Five <strong>giant spiders</strong> nest here. The dead Lizardfolk's pouch holds 60 gp and a carnelian (50 gp).</p>
+</div><h4 class="area">13. Guild Hall</h4><div class="cols">
+<blockquote class="read">
+<p>A long stage with a podium at it’s centre hugs the north wall. Semicircular rows of pews stand facing the stage, those to the west charred and black. Scorched Guild banners hang behind it. A large archway, leading back towards the Trade Hall, has overflown with more magma and is now blocked by a smooth slope of igneous rock.</p>
+</blockquote>
+<p class="keep">The merchants, traders and crafters of Khuragzir met here. The guild office is in the room down the corridor to the south. The stairs north are blocked at the bottom by magma.</p>
+</div><h4 class="area">14 to 20. Market</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This area seem to have been a market. Broken stalls and handcarts, empty crates and limp sacks litter the walkways and choke the shop bays.</p>
+</blockquote>
+<p class="keep">The shops are: 14 general goods, 15 ore and metals, 16 trader, 17 leatherworker, 18 alchemist, 19 weapons, 20 scribe and mapmaker.</p>
+<p class="keep">Lizardfolk still come up here to scavenge. In each new shop, roll once on each table in "The Halls" (see "Running Khuragzir"). Hidden loot needs a successful DC 15 Intelligence (Investigation) check.</p>
+</div><h4 class="area">21 to 24. Workshops</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Workshops, small forges, smithies and workrooms are spread throughout this area. Piles of rubble, ransacked tools, discarded craftwork and forge miscasts litter the floor and the occasional skeletal remains lie in attitudes of brutal death.</p>
+</blockquote>
+<p class="keep">The rooms are: 21 forge room, 22 carpenter, 23 smithy, 24 mint. Roll on the tables in "The Halls", as for the market.</p>
+</div><h4 class="area">25. Ramp to Level 2</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This large room contains a shallow sloping ramp to the lower levels of the fortress. The ramp is surrounded by crude totems made from impaled remains still clad in the clothes or armour in which they died.</p>
+</blockquote>
+<p class="keep">Five <strong>lizardkin</strong> wait in a small guard post behind the east door. They rush out to stop anyone who goes down to their town. They carry 31 ep and 28 gp.</p></div></section>
+<section id="level-2-the-lizardfolk-town"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Level 2: The Lizardfolk Town</h2><p class="wide">The trapped tribe lives on this level. Most of the tribe is not hostile unless the party threatens its homes. The Lord's clan rooms in the east hold the vault that Paquil's key opens. The Queen keeps her court in the Lord's chamber (11).</p><figure><img src="img/level-2.jpg" alt="Khuragzir, Level 2: the Lizardfolk town." loading="lazy"><figcaption>Khuragzir, Level 2: the Lizardfolk town.</figcaption></figure><h4 class="area">1. Ramps up and down</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This floor of the stronghold is obviously inhabited.</p>
+</blockquote>
+<p class="keep">The ramps link Level 1 (25) and Level 3 (17).</p>
+</div><h4 class="area">2. Residential</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This area is abandoned. Undisturbed dust and debris lie everywhere and the remnants of a society who fled in haste abound. A huddle of civilian corpses are clustered in this area (2), evidently herded to this place by attackers and slaughtered like cattle.</p>
+</blockquote>
+<p class="keep">The rooms and corridors hold everything for daily life: wells, water pumps, a bath hall, empty stores and living quarters.</p>
+<p class="keep">When the party enters area 2, the murdered dwarves rise: 12 <strong>skeletons</strong> and 6 <strong>zombies</strong>.</p>
+</div><h4 class="area">3. Great Hall</h4><div class="cols">
+<blockquote class="read">
+<p>This huge hall houses the tribal settlement of the Lizardfolk. It’s lofty ceilings of rare marble are smoke stained and streaked with soot from the few fires. Crude dwellings assembled from scavenged furniture and stone stand here and there in the gloom. A crack in the ceiling above the middle of the east wall allows a trickle of water to flow down to the floor. The water pools near the base of the wall in a makeshift stone pool, and a rivulet runs along the wall and down the eastern stairs.</p>
+</blockquote>
+<p class="keep">Twenty <strong>lizardkin</strong>, male and female, live here with about as many young. They are not hostile at first. The adults take up their weapons and stand in front of their families and huts.</p>
+<ul>
+<li>The party can back away and leave the hall in peace.</li>
+<li>A character who speaks Draconic can talk to them. The young adults have lived their whole lives in the fortress. Many of them are tired of it and question why the tribe stays.</li>
+<li>They say that "the elders are cracking the God Egg." The phrase can mean either that the shamans are breaking it open or that they are fighting it.</li>
+<li><strong>The Queen.</strong> If the party talks with the tribe, the lizardkin point it to their Queen in the Lord's chamber (11). They say that she speaks for the tribe and that she listens to strangers who come in peace. She is open to help: many of the tribe want to leave the fortress, and a party that can show them a way out wins her favour.</li>
+</ul>
+</div><h4 class="area">4. Residential</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Broken and ransacked evidence of Dwarven life is strewn through these rooms.</p>
+</blockquote>
+<p class="keep">Like area 2, these rooms held wells, pumps, a bath hall, stores and homes. Nothing here is of value.</p>
+</div><h4 class="area">5. Lord's Clan Residence</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Although torn and trampled, the furnishings in these rooms were obviously once of great value. This is likely where the Lord of the fortress and his clan lived.</p>
+</blockquote>
+<p class="keep">The walls are finely carved. Rotten hangings cover them. The stairs down to Level 3 are blocked by magma.</p>
+<p><strong>Treasure.</strong> A DC 12 Wisdom (Perception) check finds hidden valuables: 200 sp, 60 gp, a box of scented candles (25 gp), a ribbon of platinum cloth (25 gp), a pewter idol of a craft god (25 gp), a fine cloth vest sewn with steel thread (25 gp), a <em>potion of climbing</em> and a <em>potion of healing</em>.</p>
+</div><h4 class="area">6. Lord's Rooms</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Maps and diagrams cover the walls of this room above several low bookcases. A large table dominates the center of the area, surrounded by several chairs of various sizes, upon which a leatherbound tome sits.</p>
+</blockquote>
+<p><strong>The Lord's diary.</strong> Most of it is mine reports and forge records. The last months tell how the miners found a strange stone with carved runes in the deep shafts. The Lord had it taken up to the main forge (Level 3, area 11) and sent for scholars to read it. Soon after that, the diary tells of the Lizardfolk attack.</p>
+<p><strong>The six switches.</strong> A DC 20 Intelligence (Investigation) check finds six hidden switches on the north wall. Two are wooden books on a shelf, two are torch holders and two are stone blocks that slide. All six must move at the same moment, so three characters must work together. Each of the three must pass a DC 10 Dexterity check. Success opens one of the two locks on the Lord's vault (10). Paquil's key opens the other.</p>
+<p><strong>Treasure.</strong> A search finds a small hidden casket with 40 gp, three quartz (50 gp each), two sardonyx (50 gp each), a zircon (50 gp), a <em>potion of greater healing</em> and a <em>potion of poison</em>. A <em>robe of useful items</em> hangs in an old wardrobe, with 11 patches left on it.</p>
+</div><h4 class="area">7. Lord's Hall</h4><div class="cols">
+<blockquote class="read">
+<p>This seems to have been an audience and feast hall in a past life. Now a huge stewpot hangs from a thick iron tripod over a crackling fire in the center of this chamber. A crack in the ceiling allows some of the smoke from the fire to escape, but much of it spreads across the vaults and rolls down to fill the room in a dark fog, staining the fine carvings and ragged, opulent hangings. The smoke makes details difficult to make out, but some creature must be nearby, because it smells like a good soup is cooking.</p>
+</blockquote>
+<p class="keep">This is the kitchen for the village in the Great Hall. Four <strong>lizardkin</strong> tend the pot. Four <strong>Lizardfolk brutes</strong> lounge in the smoke.</p>
+</div><h4 class="area">8. Lord's Kitchen</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Once a fine kitchen with large stone ovens, this room is now long abandoned. However, an ornate fountain on the south wall, obviously used as a water source, still seems to run pure and clear.</p>
+</blockquote>
+<p class="keep">The fountain water has magic in it. A creature that drinks regains 1d6 hit points, once per long rest.</p>
+</div><h4 class="area">9. Lord's Store</h4><div class="cols">
+<blockquote class="read">
+<p>Racks and shelves line this room and strong, sour-sweet scent of vinegar assaults your nose. Sundered casks and shelves of broken bottle glass fill one wall, their contents little more than brown and red stains on the stone flags. Only one small barrel remains unbroken amid the rubbish. The rest of the room is empty.</p>
+</blockquote>
+<p class="keep">The barrel holds old dwarven brandy from before the fall (250 gp unopened). A DC 10 Intelligence (History) check knows the label and the value.</p>
+</div><h4 class="area">10. Lord's Vault</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This room is closed with a large metal door. Deep gouges show where something has tried to enter. However the door has remained sealed.</p>
+</blockquote>
+<p class="keep">The door opens only with Paquil's key <strong>and</strong> the six switches in the Lord's rooms (6). When it opens, read this:</p>
+<blockquote class="read">
+<p class="keep">The heavy door swings back. Standing in the middle of the room is one of the oldest, thinnest Dwarves you’ve ever seen. His armour is in tatters, his eyes are wild and he carries the shiniest, most ornamented and jewelled battle axe imaginable.</p>
+</blockquote>
+<p><strong>Beorn.</strong> Beorn is very glad that the people at the door are not Lizardfolk. His Lord gave him the clan axe in the last hours of the siege and told him to guard the vault with his life. He has been inside for a hundred years. He lived on a small spring, a big store of hard bread and the odd rat. He has nearly forgotten how to talk to anyone except himself, in Dwarvish. If a player is to play him at first, give them this:</p>
+<blockquote class="read">
+<p class="keep">The last thing anyone said to you in Dwarvish, was “Guard this with your life”.</p>
+<p class="keep">During the Lizardfolk assault on the fortress, your Clan Lord gave you his axe and tasked you with guarding his vault of clan lineage records, the most valuable thing the clan owns.</p>
+<p class="keep">You have been locked in here for about 150 years surviving on water from a small spring, a large store of hard tack and the odd rat that found its way in.</p>
+<p class="keep">You are quite old for a Dwarf. You are very thin due to your sparse diet. And you have the shiniest axe known to Dwarfkind.</p>
+<p class="keep">You are glad that the people opening the door are not lizards. You have also mostly forgotten how to talk, except to yourself in Dwarvish.</p>
+</blockquote>
+<p class="keep"><strong>The hoard.</strong> Behind Beorn is the vault itself.</p>
+<blockquote class="read">
+<p class="keep">In the room before you is a dragon's hoard of treasure. Coins cover every inch of the room, and jeweled objects of precious metal jut up from the money like glittering islands in a sea of gold.</p>
+</blockquote>
+<p class="keep">The hoard is an illusion. Hands pass through it. A search of the floor finds one enchanted gold piece that makes the image.</p>
+<p><strong>The book.</strong> The <em>Lines of the Dwarven Clans</em> is on a shelf at the back, among other records. A character with passive Perception 15 or more who is looking for it for Paquil sees the big volume at once. Most valuables are gone. A search finds 10 gp, a leather belt with a silver buckle (25 gp), a pewter flask (25 gp) and a pewter scroll case (25 gp).</p>
+</div><h4 class="area">11. Lord's Chamber</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The stout metal door to this chamber is locked.</p>
+</blockquote>
+<p class="keep">The Lizardfolk broke the lock long ago and now bar the door from the inside. A successful DC 18 Strength check forces the bar. A knock and a polite word in Draconic opens it.</p>
+<blockquote class="read">
+<p class="keep">Inside is a well preserved ante room with benches and decaying tapestries on the walls. Beyond lies an opulent audience chamber.</p>
+</blockquote>
+<p class="keep">If the Queen is here, read this:</p>
+<blockquote class="read">
+<p class="keep">On the Lord's stone seat sits a great Lizardfolk female in a crown of dwarven gold rings. A huge, scarred warrior stands at her side, and four more crouch round the seat, ready to spring.</p>
+</blockquote>
+<p class="keep">The Lord held court here. Now the <strong>Lizardkin Queen</strong> does. The <strong>Lizardfolk Champion</strong> and four <strong>Lizardfolk Ravagers</strong> guard her.</p>
+<p><strong>The Queen bargains.</strong> She wants her people out of the fortress, and she fears the dragon. She does not trust the shamans, who serve Vorlianth before her. If the party promises to lead her people out through Level 1, she tells it the way to the ore store and orders the tribe not to attack it. If the party attacks, the Ravagers and the Champion fight to the death to protect her.</p>
+<p class="keep"><strong>Treasure.</strong> The Queen's crown of dwarven rings is worth 250 gp. The room is whole and was costly, but no furniture or hanging is in good enough shape to take.</p>
+</div><h4 class="area">12. Gallery</h4><div class="cols">
+<blockquote class="read">
+<p>Tapestries decorate the walls of this long hall. Although they may once have been brilliant in hue, they now hang in graying tatters. Despite the damage of time and neglect, you can perceive once-grand images of wizards' towers, magical beasts, wondrous crafted items and displays of Dwarven combat prowess. The tapestry that is in the best condition bulges out weirdly, as though someone stands behind it.</p>
+</blockquote>
+<p>Behind the tapestry is a stone statue of a human woman, a spellcaster, with no arms. She is the scholar from Asran who brought the Chain to the egg (see Background). The dwarves hid her here so that the Lizardfolk would not smash her. A DC 15 Intelligence (Arcana) check shows that she is a petrified person, not a carving. A greater restoration spell brings her back to life, without arms. She remembers the egg's runes and what she knows of the Temple of Azjhara. This gives the party a reason to come back to Khuragzir later, and a guide to the Temple of Azjhara.</p></div></section>
+<section id="level-3-the-forge-and-the-caves"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Level 3: The Forge and the Caves</h2><p class="wide">The west half of this level is natural caves that the dwarves used for training. A Kobold tribe, a grick nest and a captive myconid colony live there now. The east half is the great forge, its stores and the homes of the forge workers. Few Lizardfolk come here except to farm mushrooms and to take Kobolds for the dragon.</p><figure><img src="img/level-3.jpg" alt="Khuragzir, Level 3: the forge and the caves." loading="lazy"><figcaption>Khuragzir, Level 3: the forge and the caves.</figcaption></figure><h4 class="area">1. Training Caves</h4><div class="cols">
+<blockquote class="read">
+<p>A natural cavern unfolds before you fading to darkness beyond your torchlight. The floor is littered with human sized stalagmites encrusted with glittering salts and minerals. Stalactites of similar size and appearance hang from the ceiling 30 ft above. Patches of fungi spread into the darkness on the floor and walls to the south.</p>
+</blockquote>
+<p class="keep">The dwarves trained for battle here. The Kobolds live in areas 5 and 6. The grick nest is in area 3.</p>
+<p><strong>The raid.</strong> A <strong>Lizardfolk War Captain</strong>, a <strong>lizardkin shaman</strong>, two <strong>Lizardfolk brutes</strong> and four <strong>Lizardfolk scouts</strong> are here on a raid against the Kobolds when the party arrives. They carry two Kobold captives in nets.</p>
+<p class="keep">The Lizardfolk farm mushrooms in the south part of the cave.</p>
+<blockquote class="read">
+<p class="keep">This is clearly a well tended mushroom farm. The Lizardfolk here have had to adapt from their traditional hunting ways and become somewhat settled to survive.</p>
+</blockquote>
+<p class="keep">The air to the north is thick with spores and hard to breathe. Mushrooms grow everywhere. Roll a d6 when a character picks or disturbs a clump:</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d6</th>
+<th>Mushroom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>White caps. Safe to eat. A creature that eats one regains 1 hit point.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Yellow caps. They puff poison spores when disturbed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Blue caps. They glow with a soft light.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Spotted purple caps. Coated in poison. They whistle softly.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Brown caps. Good for cooking.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Orange caps. They cause mild visions but numb all pain.</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">2. Myconid Cave</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The spores that seed the mushroom farm to the south waft in great clouds from this cavern and huge mounded shapes move within the humid darkness.</p>
+</blockquote>
+<p>Fifteen <strong>myconid adults</strong> and a <strong>myconid sovereign</strong> live here. Inside the spore cloud, the party can speak mind to mind with each other and with the colony. The Lizardfolk and the dragon keep the myconids as prisoners, and the colony wants news. If the party comes in peace, the myconids tell all they know about the Kobolds, the grick, the dragon and the Lizardfolk rituals.</p>
+</div><h4 class="area">3. Grick Nest</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The small pit in this cave writhes with green flesh. A large, scarred wyrm with a beaked mouth surrounded by hooked tentacles rears over the back of the pit. It lunges to attack!</p>
+</blockquote>
+<p class="keep">Six <strong>grick</strong> and their young live in the pit. A <strong>grick alpha</strong> guards them. The grick in the pit fight only to defend their young. The alpha attacks at once.</p>
+<p class="keep"><strong>Treasure.</strong> At the bottom of the slimy pit lies what the grick left of their meals: 1,103 gp, navigator's tools (25 gp), a <em>wand of binding</em> and a <em>dragon slayer</em> longsword.</p>
+</div><h4 class="area">4. Cave Chimney</h4><div class="cols">
+<blockquote class="read">
+<p>The cavern roof in this area soars upwards, seemingly much farther than the upper levels of the stronghold should allow, and your torchlight is lost in the darkness above. As you gaze up, a sliver of light can just be seen glinting many tens of meters above. A large drop of sticky fluid lands on your shoulder with a splat.</p>
+</blockquote>
+<p class="keep">Two <strong>grick</strong> hide in the shadows on the roof and attack anything that passes.</p>
+</div><h4 class="area">5. Kobold Guard Post</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A defeated looking group of Kobolds sit round a dimly flickering fire in this cavern. As they see you enter, they rise wearily to their feet and ready their weapons with hopeless looks on their reptilian faces.</p>
+</blockquote>
+<p class="keep">Ten <strong>kobolds</strong> guard the camp. They defend themselves if attacked. If the party talks to them, they lead it to their elder in area 6. Together they carry 61 cp, 52 sp, 10 ep and 8 gp.</p>
+</div><h4 class="area">6. Kobold Camp</h4><div class="cols">
+<blockquote class="read">
+<p>A small Kobold tribe make their home in this cave. There are males, females and children here around crude campfires and peering from sleeping alcoves in the walls. An elderly female (you think) rises slowly to her feet from her position near the largest fire and approaches.</p>
+</blockquote>
+<p class="keep">Thirty <strong>kobolds</strong> and their children live here. They want only to be left alone. The grick take them, and the Lizardfolk raid them for slaves to give to the dragon.</p>
+<p>The elder, <strong>Whishwik the Gnarled</strong>, tries to bargain, not fight. She tells the party about the level below and the rituals that the Lizardfolk use to please the dragon. If the party has already killed the grick in areas 3 and 4, the Kobolds treat it as heroes.</p>
+<p class="keep"><strong>Treasure.</strong> If threatened, the tribe gives up its small hoard without a fight: 220 cp, 90 sp, 12 gp, a moonstone, a quartz and a zircon (50 gp each), a <em>spell scroll of create or destroy water</em> and three <em>potions of healing</em>.</p>
+</div><h4 class="area">7. Guard Post</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A small guard post. A matched pair of suits of armour stand in the corners of this room.</p>
+</blockquote>
+<p class="keep">Two more <strong>animated armour</strong> suits. They wake only if a monster is in the room or the passage outside, such as a Kobold, a grick or a Lizardfolk. Once awake, they attack everything in the room.</p>
+</div><h4 class="area">8. Tool Workshop</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Workbenches crowd this room. Each has racks and drawers for fine tools above and below. The tools are gone; carefully removed, packed neatly and benches swept before evacuation. Even in the midst of a crisis, a Dwarf cares for his craft.</p>
+</blockquote>
+<p class="keep">A party that searches every bench and drawer for an hour finds enough parts to make one set of tools: smith's tools (DC 12), jeweller's tools (DC 15) or tinker's tools (DC 18).</p>
+</div><h4 class="area">9 and 10. Tool Stores</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Lines of empty shelves march up this room. The tools storage for the workshop and forge hall has been carefully tidied.</p>
+</blockquote>
+<p class="keep">Nothing of value is here.</p>
+</div><h4 class="area">11. Main Forge</h4><div class="cols">
+<blockquote class="read">
+<p>This enormous room seems to have been the main foundry for the stronghold. Forges, smelters and smithing works stand in mute remembrance of the industrious clamour this hall once housed. Smashed equipment and shattered brickwork block the two sets of stairs leading down.</p>
+</blockquote>
+<p class="keep">Nothing of value is left. In the very middle of the room stands an ornate forge where the master smith worked.</p>
+<ul>
+<li><strong>The egg's cradle.</strong> Next to the master's forge, a ring of iron clamps is bolted to the floor. They once held something tall and round. The floor inside the ring is scorched in the shape of runes. This is where the dwarves kept the God Egg while they studied it.</li>
+<li><strong>A weapon comes home.</strong> A dwarven weapon that was forged here hums when it comes near the master's forge.</li>
+</ul>
+</div><h4 class="area">12 to 14. Barracks and Armoury</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A large barracks stands in decayed disarray, mute proof of the urgency of the defence of the fortress. Two offices with crumbling deployment maps upon their walls show the last chokepoints and blockades that were created on this level.</p>
+</blockquote>
+<p class="keep">The racks in the armoury are empty. The dwarves took every weapon to the fight. A character who studies the maps for ten minutes learns the layout of Level 3, and sees a note in Dwarvish by the storage room (18): "the way home".</p>
+</div><h4 class="area">15 and 16. Guard Posts</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Nothing remains intact in these two small guard rooms.</p>
+</blockquote>
+<p class="keep">One dwarf died at his post here, with a dented war horn on its cord round his neck. If a character blows the horn, the sound carries through the level. Roll once on the table in "The Deeps" (see "Running Khuragzir").</p>
+</div><h4 class="area">17. Ramps up and down</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The air here feels different. A breeze blows from the northern passage, bringing with it the scent of deep earth and heavy growth.</p>
+</blockquote>
+<p class="keep">The ramps link Level 2 (1) and Level 4. The breeze comes from the caves.</p>
+</div><h4 class="area">18. Storage</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This small janitorial storage room is untouched by the years. Is some powerful sorcery at work? And if so, why on such a menial room?</p>
+</blockquote>
+<p>The mops and buckets are a fine illusion. Behind it, on the back wall, is a stone arch with runes all round it and blank stone inside. This is the portal that the last dwarves used to go home to their capital in the Fire Isles. They shut it behind them, and it is dead. A character who reads Dwarvish learns where it goes, but not how to open it.</p>
+</div><h4 class="area">19. Mess Hall</h4><div class="cols">
+<blockquote class="read">
+<p>This large room contains two long tables littered with half empty bowls and broken drinking mugs. A number of benches are askew and one is snapped completely in half, marred with dried blood. As you take in the scene, something snores quietly beneath a distant bench.</p>
+</blockquote>
+<p>A Kobold from the camp (6) sleeps here. His name is <strong>Snak</strong>. He comes here to get away from the noise of the camp and from his sharp-tongued wife. If nobody hurts him, he gladly leads the party to his elder. If the party is very kind to him, he shows it the secret panel he found in room 36. He does not know where its key is.</p>
+</div><h4 class="area">20 and 21. Food Store and Kitchen</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The dust and mould of long decayed food lines shelves and racks in these small rooms. It appears empty.</p>
+</blockquote>
+<p class="keep">A mould monster rises out of the rot. Use the <strong>shambling mound</strong> stat block.</p>
+</div><h4 class="area">22 to 35. Forge Workers' Homes</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This area has been untouched in decades. Decayed corpses and scattered bones litter the area. Many more than the previous living areas in the levels above. Evidently the people in this area failed to evacuate in time.</p>
+</blockquote>
+<p class="keep">The forge workers lived here, with wells, pumps, a bath hall, stores and homes. Everything is smashed or looted. The Lizardfolk took every valuable thing for the dragon.</p>
+<p class="keep">Any movement through these rooms, or any touch on the bones, raises a mob of 34 <strong>skeletons</strong>. To spread the fight out, bring them in waves of eight to ten.</p>
+<p><strong>The forge master.</strong> In room 30, one skeleton lies apart from the rest, in a forge master's leather apron. Next to his hand lies a cheap copper pendant in the shape of a hammer, green with age. It is too cheap for a dragon's hoard. It is the key to the secret panel in room 36. He died on his way to fetch what he had hidden there.</p>
+</div><h4 class="area">36. Common Room and Library</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This seems to have been a common room or gathering hall for this residential block. Scattered personal possessions and cooking equipment are strewn across tables and kitchen areas.</p>
+</blockquote>
+<p class="keep">A DC 22 Wisdom (Perception) check, or Snak's help, finds a hidden panel at the back of one kitchen shelf. It has no keyhole, only a hollow in the shape of a hammer. The copper pendant from room 30 opens it.</p>
+<p><strong>Treasure.</strong> Inside is the forge master's small hoard: a <em>brooch of shielding</em>, an <em>immovable rod</em>, three <em>potions of greater healing</em> and a <em>ring of the ram</em>. He died in room 30 on his way to get them for the last fight.</p>
+</div><h4 class="area">37 to 39. Forge Offices</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">These small offices and their anteroom display forge charts, shipment documents and other vitalities of a metalworks. Little remains but crumbling paper and smashed furniture.</p>
+</blockquote>
+<p class="keep">Nothing of value is left.</p></div></section>
+<section id="level-4-the-quarry"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Level 4: The Quarry</h2><p class="wide">This is the deepest level that the party can reach. The quarry, the ore store and the workshops of the miners are here. The dragon Vorlianth lairs in the quarry. The ritual to hatch the egg goes on day and night in the ore store (8). The closer the party gets to the ore store, the stronger the Old Voice is in the air.</p><figure><img src="img/level-4.jpg" alt="Khuragzir, Level 4: the quarry." loading="lazy"><figcaption>Khuragzir, Level 4: the quarry.</figcaption></figure><div class="cols">
+<h3 class="wide">The Taint</h4>
+
+</div><p class="wide">The whole level feels wrong. For each hour that a character spends on this level, the character makes a DC 10 Wisdom saving throw. On a failure, the character feels a strong pull to kneel and worship the voice in the egg, and has disadvantage on Wisdom checks for the next hour. A character with the Mark of the Deep makes the save at DC 15.</p><h4 class="area">1. School</h4><div class="cols">
+<blockquote class="read">
+<p>There are several sets of not so neat rows of school desks and chairs in this room. In front of each of them is a large blackboard. Diagrams of mining techniques, safety lectures written in Dwarvish - with appropriate symbols - and illustrations of proper tool use are among the subjects that were being taught when the fortress was abandoned.</p>
+</blockquote>
+<p class="keep">The dwarves taught their young here.</p>
+<ul>
+<li><strong>Treasure.</strong> A closed bookcase at the back holds books on mining (600 gp). Any search finds them. Only a dwarf, or a character with mining or gem-cutting skill, knows what they are worth.</li>
+<li><strong>The child's slate.</strong> On one small slate, a child drew a picture: miners with picks stand round a big egg covered in marks, and a stick-figure Lord points at it. This is a clue that the egg came from the mines below.</li>
+<li><strong>The dragon's door.</strong> A cave above the school opens onto the mountainside. This is Vorlianth's secret way in and out.</li>
+</ul>
+</div><h4 class="area">2. Quarry</h4><div class="cols">
+<blockquote class="read">
+<p>Rime coats the tunnels leading to this enormous cavern. Gradually the layers build to a thick coating of ice that sparkles with more than just the gleam of light on frost. Looking closer you see gold and gems embedded beneath the surface. The far ends of this long chamber are lost in the gloom.</p>
+</blockquote>
+<p class="keep">This is the lair of the <strong>young white dragon</strong> <strong>Vorlianth</strong>. He found a hidden way in from the mountainside, through the cave above the school. He likes the attention of the shamans and the Kobold slaves they bring him.</p>
+<p class="keep">Vorlianth is cunning but not clever. A party that has learned enough from the Kobolds and the Lizardfolk can trick him. Any attempt at a clever talk soon makes him angry.</p>
+<p class="keep">If the party fights him here, and does not lure him to the ore store (8), the lair acts on initiative count 20 (losing initiative ties). Vorlianth chooses one of these lair actions. He cannot use the same one two rounds in a row.</p>
+<ul>
+<li><strong>Freezing fog.</strong> Fog fills a 20-foot-radius sphere on a point he can see within 120 feet. Each creature in the fog when it appears must make a DC 10 Constitution saving throw, taking 10 (3d6) cold damage on a failure, or half as much on a success. A creature that ends its turn in the fog takes 10 (3d6) cold damage. The fog lasts until he uses another lair action.</li>
+<li><strong>Falling ice.</strong> Jagged ice falls from the roof onto up to three creatures that he can see within 120 feet. He makes one ranged attack roll (+7 to hit) against each. On a hit, the target takes 10 (3d6) piercing damage.</li>
+<li><strong>Ice wall.</strong> A wall of ice up to 30 feet long, 30 feet high and 1 foot thick rises on a solid surface within 120 feet. Each creature in its space is pushed to the side of its choice. Each 10-foot section has AC 5 and 30 hit points, is vulnerable to fire damage, and is immune to acid, cold, necrotic, poison and psychic damage. The wall lasts until he uses this lair action again.</li>
+</ul>
+<p><strong>Treasure.</strong> Most of what the Lizardfolk found has ended up here, in piles under the ice. It takes several hours to dig it all out, or less if the Kobolds help for a share: 3,800 gp; an amber, an amethyst, a chrysoberyl, a garnet, a jade, a pearl, a spinel and two tourmalines (100 gp each); <em>adamantine armour</em> (scale mail), a <em>bag of holding</em>, <em>gloves of missile snaring</em>, a <em>+1 longbow</em> and a <em>sword of vengeance</em> (greatsword).</p>
+</div><h4 class="area">3. Quarry Master's Office</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">An office of some kind.</p>
+</blockquote>
+<p class="keep">The last tally book lists the day's loads from the deep shafts. The last line, in a shaking hand, reads: "Shaft nine. Black rock. Stopped work. Sent word to the Lord." Nothing else here has value.</p>
+</div><h4 class="area">4. Mess Hall</h4><div class="cols">
+<blockquote class="read">
+<p>A large space with the shattered remains of long tables and benches. Maybe a workmans mess or meeting place. A hasty barricade has been erected in one corner and then pulled apart again. Wizened dwarven corpses in various states of miners dress lie in and outside of it, their tools stained with lizard blood still clutched in their lifeless hands.</p>
+</blockquote>
+<p class="keep">The miners made their last stand here. A search finds a miner's lucky charm, a silver pick on a chain (25 gp).</p>
+</div><h4 class="area">5. Mess Kitchen</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This small but functional kitchen has been completely stripped of everything removable. All that remains are workbenches and ovens and even these are gouged and hacked.</p>
+</blockquote>
+<p class="keep">Nothing of value is here. The ovens are still warm: the Lizardfolk use them to cook for the shamans.</p>
+</div><h4 class="area">6 and 7. Storage</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Empty racks and broken barrels. The Lizardfolk have taken everything.</p>
+</blockquote>
+<p class="keep">The Lizardfolk now keep offerings here for the ritual: bundles of incense, jars of lamp oil and sacks of crushed bone. A spark in room 7 sets the oil alight. Every creature in the room takes 2d6 fire damage (DC 12 Dexterity save for half).</p>
+</div><h4 class="area">8. Ore Store and Ritual Chamber</h4><div class="cols">
+<p class="keep">See the chapter "The Hatching". Four <strong>Lizardfolk Whitespears</strong> guard the north door.</p>
+</div><h4 class="area">9 to 12. Quarry Workshops</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">These are the small forges and workshops where tools and equipment were maintained for the quarry. A thick film of stone dust coats every surface and piles of broken machinery and gear lie in the corners and on the benches.</p>
+</blockquote>
+<p>The walls nearest the ore store (8) have veins of purple crystal in the rock. The crystal glows faintly. It glows brighter as a character gets closer to the Chain in the ore store. A character who studies it with a DC 13 Intelligence (Arcana) check senses that something holy and something foul lie close together beyond the wall.</p>
+</div><h4 class="area">13. Miners' Changing Room</h4><div class="cols">
+<blockquote class="read">
+<p>Smashed lockers and benches, strewn with personal effects, miners clothing and broken tools mark this as changing or equipment room. Here and there a corpse lies buried in the wreckage or draped over a debris pile, mute evidence of more Dwarves caught in the combat a century or more ago.</p>
+</blockquote>
+<p class="keep">One locker is still shut. It holds a miner's helmet with a <em>continual flame</em> candle fixed to the front.</p>
+</div><h4 class="area">14 and 15. Residential</h4><div class="cols">
+<blockquote class="read">
+<p>There is a palpable taint to the air as you descend to this level. Shadows crowd just out of your sight and an unheard drone sets your nerves on edge. Whispers in the air sound much like those you heard near the altar in the Rat Kings cavern. These halls reek with incense and the stench of rot. Rime coats the walls, though the air feels warm. Something is very wrong with the world here.</p>
+</blockquote>
+<p class="keep">Spirits fill these halls, drawn by the ritual. The taint (see above) is strongest here. A character with the Mark of the Deep hears the whispers speak their name.</p>
+</div><h4 class="area">16 and 17. Workshops</h4><div class="cols">
+<blockquote class="read">
+<p>The large space houses workbenches and small forges. The smaller spaces house the finer ore grading rooms. The once meticulously organised work areas filled with assayers paraphernalia and gemcutters implements are now in chaotic disarray, having been stripped of every precious metal and gemstone, with no care for the tools of the craftsdwarves who toiled here.</p>
+</blockquote>
+<p class="keep">The Lizardfolk stripped these rooms for the dragon. Nothing of value is left.</p>
+</div><h4 class="area">18. Quarry Master's Rooms</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">These functional but well appointed chambers may once have been the home of some mine supervisor. Cases of mouldering record books line the walls and large tattered shaft maps and geological survey plans hang in tarnished metal frames between them.</p>
+</blockquote>
+<p class="keep">The shaft maps show the mines below the ore store. One shaft, number nine, is marked in red with a Dwarvish rune for "sealed". The quarry master's body lies on the bed, with a dagger in his hand and no wound. He chose to die here and not to flee.</p>
+</div><h4 class="area">19. Miners' Entrance</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A wide passage, worn smooth by many boots, runs past small tally rooms on each side. Each tally room has a hatch in the wall and a counter inside, with a slate board above it. The last tallies are still chalked on the boards.</p>
+</blockquote>
+<p>The miners came and went to their shifts this way, past the Quarry Master's chambers (18). Clerks in the tally rooms counted every miner in and out and wrote down each load. The last board in the east tally room reads: "Shift out: 38. Shift in: 41. Three missing, shaft nine." Nothing of value is here.</p></div></section>
+<section id="the-hatching"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> The Hatching</h2><h3 class="wide">The Ore Store</h4>
+
+<p class="wide">This is Level 4, area 8. Four <b>Lizardfolk Whitespears</b> guard the north door. They fight beside Vorlianth.</p>
+
+<figure><img src="img/egg-room.jpg" alt="Level 4, area 8: the ore store and ritual chamber. One square is 5 feet." loading="lazy"><figcaption>Level 4, area 8: the ore store and ritual chamber. One square is 5 feet.</figcaption></figure>
+<blockquote class="read">
+<p>The south, east and west doors to this room are closed and barricaded. The south door has a large rent in it - too small to climb through, but big enough to observe most of the room without making out much detail - obviously caused by the enormous stone axe still embedded in the foot-thick wood. This colossal, lofty room seems to have used for ore storage and grading. Twin mountains of banked ore sit in the southern corners and a heavy duty lift mechanism, now shattered, stands in the center of the space. Access to the mines below forever blocked by a large pile of debris and rock in the lift shaft. A space has been cleared around this mound. Stinking smoke wafts up from crudely made braziers set around the edges the space. The floor bears scratch marks and lines of soot that form crude pictures and what looks like words in some language. Upon the debris, which has been fashioned into a crude altar and scattered with whatever gold, jewels and valuables the dragon would part with, a man sized stone glows a bright orange. An ironbound chest, painted with a dragon like face in white paint, stands to one side and a group of Lizardfolk wearing heavy robes and headdresses prostrate themselves in front.</p>
+</blockquote>
+<p>This is the ritual chamber. Eight <strong>lizardkin shamans</strong> are here at all times. They chant in Draconic and call on the stone to give up what is inside. The words on the floor say the same. Two rings of ten <strong>lizardkin</strong> kneel round them.</p>
+<p class="keep">The chant has gone on for years, watched over by Vorlianth. He believes that the egg holds the avatar of the dragon god. When the party arrives, the ritual is nearly done.</p>
+<h3>The Egg Cracks</h3><div class="cols">
+<p class="keep">Read this when the party comes into the room or watches for a while.</p>
+<blockquote class="read">
+<p>Approaching, you finally see the source of the power that defiles the air. A man sized, ovoid of jagged black stone, blazes with glowing orange runes. The chanting is a gutteral crescendo that assaults your ears, the lizardfolk shamen leaping and beating themselves into a frenzy on the floor as they pour magic power into the stone.</p>
+</blockquote>
+<p class="keep">If Vorlianth is still alive, read this:</p>
+<blockquote class="read">
+<p>In the doorway to the north, a young White Dragon watches with frightening intensity. It also incants, drawing magic power forth from the ether in great waves before disgorging it into the dazzling mass. Flinging its last enchantment, it slumps to the ground, exhausted.</p>
+</blockquote>
+<p class="keep">Then read this:</p>
+<blockquote class="read">
+<p>And then... the stone... cracks. A roiling darkness seeps from the rents in the stone. Blinding points of blue light flit through the rising mass and a roar of triumph echos through your mind as the entity is released from it’s aeons long imprisonment. Wisps snake along the ground to each of the Lizardfolk Shamen enveloping them in constricting bands. They visibly shrivel, desiccating and slumping yet continuing their frantic ritual cavorting, their droning chant becoming hollow and their leaping steps faltering briefly before increasing their manic pace. Finally the stone shatters into large shards, the fiery runes fading to black. The nebula swells to touch the stone vaults above. And then it speaks.</p>
+</blockquote>
+<div class="sub"><h3>The Soul Speaks</h3>
+<p class="keep">The <strong>Soul of Mhogdd'dhri</strong> (see Appendix A) is free. It enjoys the sound of its own voice. It tells the party:</p>
+<ol>
+<li>The other gods imprisoned it before the world was made.</li>
+<li>Since then, it has been only a Voice. It whispers to the weak and the easily corrupted, and turns them to worship it for its own cruel fun.</li>
+<li>Now it is free to do more than whisper to a few. It will possess those with power, plant chaos in their minds, and cause enough suffering to wake its body. Then it will walk the world again and make a new Abyss.</li>
+</ol>
+<p class="keep"><strong>The Chosen.</strong> The Soul knows any character who carries the Mark of the Deep. It names that character one of the Chosen of Mhogdd'dhri. The character's final change into a twisted merfolk begins at once and takes some hours.</p>
+<p class="keep">Then the Soul attacks.</p>
+</div><div class="sub"><h3>The Fight</h3>
+<ul>
+<li><strong>The Soul</strong> fights to the last. Its stat block is in Appendix A. It cannot die here. When it drops to 0 hit points, it flees with a wailing scream. It goes north through the quarry (2) and out through the dragon's door in the cave above the school (1). Then it breaks apart and scatters into the world.</li>
+<li><strong>The shamans</strong> keep chanting while they shrivel. They feed the Soul and do not fight unless attacked.</li>
+<li><strong>The lizardkin</strong> in the rings rise and defend the Soul.</li>
+<li><strong>Vorlianth.</strong> If the dragon still lives, he recovers after 4 rounds and joins the fight. He has 3 levels of exhaustion: his speed is halved, and he has disadvantage on ability checks, attack rolls and saving throws.</li>
+</ul>
+</div><div class="sub"><h3>The Chest</h3>
+<p class="keep">The chest with the white dragon face holds the shamans' offerings: the Fragment that the dwarves caught from the egg, and the Chain, map and key that the scholar brought.</p>
+<ul>
+<li><strong>The Purple Chain.</strong> The first Chain of Maedhrosaer: a thick metal rope about 5 feet long with a pale purple sheen. See Appendix B.</li>
+<li><strong>The Fragment of the Old Voice.</strong> A legendary weapon: a clear glass bottle with a black and purple storm inside it and one blue eye. It is a sliver of the Soul that broke off when the gods shut the Soul in the egg. It seeped out of the egg when the dwarves first found it, and they caught it in this bottle to study it. See Appendix B.</li>
+<li><strong>A map and a key.</strong> An old map and a strange key. They show the way to a portal in the Temple of Azjhara. The scholar brought them, with the Chain, when the dwarves first studied the egg, because the egg's runes match carvings in that temple.</li>
+</ul>
+</div><div class="sub"><h3>The Shards</h3>
+<p>The broken egg lies in big black shards round the altar. The runes on them are dark now, but they can still be read. A party that takes some shards can have them read by scholars in the Fire Isles, Nazjar or Vrask later in the campaign. The shards tell that whoever holds the Chains and the Heart controls Maedhrosaer.</p></div></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Aftermath</h2><div class="cols"><div class="sub"><h3>What Happens Next</h3>
+<ul>
+<li><strong>The Soul.</strong> It flees north out of the dragon's door and breaks apart. Pieces of it slip into the minds of powerful people across the isles. Do not tell the players who. They find out later, from what those people do and from what the character with the Mark of the Deep hears.</li>
+<li><strong>Vorlianth.</strong> If the party leaves the spent dragon for dead, he lies in the quarry for some days and then crawls out through his door. He is weak and angry. He can come back later in the campaign.</li>
+<li><strong>The Lizardfolk.</strong> Without the egg and the shamans, the tribe breaks up. The young adults of the Great Hall want to leave the fortress. A party that helped them can show them the way out through Level 1.</li>
+<li><strong>The Kobolds and the myconids.</strong> With the dragon gone, they are free. Whishwik's tribe can become a friend to Asran.</li>
+<li><strong>Beorn.</strong> Beorn goes with the party and back to Asran. He tells his story to Paquil and gives the <em>Lines of the Dwarven Clans</em> to the library.</li>
+</ul>
+</div></div><div class="tw"><h3>Threads to Follow</h3><table class="stack">
+<thead>
+<tr>
+<th>Thread</th>
+<th>Where it goes next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Purple Chain</td>
+<td>The first of six Chains. The party now holds a key to Maedhrosaer.</td>
+</tr>
+<tr>
+<td>The egg shards</td>
+<td>Scholars in the Fire Isles, Nazjar and Vrask can read them. They learn that whoever holds the Chains and the Heart controls Maedhrosaer.</td>
+</tr>
+<tr>
+<td>The Fragment of the Old Voice</td>
+<td>The Soul wants all its pieces back. Vesh Maganti in Nazjar is Soul-touched and can carry a second Fragment weapon.</td>
+</tr>
+<tr>
+<td>The Mark of the Deep</td>
+<td>The marked character is now one of the Chosen. At the Well of the Abyss, that character breathes water and hears the Old Voice clearly.</td>
+</tr>
+<tr>
+<td>The Azjhara map and key</td>
+<td>A way into the Temple of Azjhara , where the Heart is.</td>
+</tr>
+<tr>
+<td>The Ironblood clan</td>
+<td>The <em>Lines of the Dwarven Clans</em> records the clan's oath to guard what the gods hid. Belarum Ironblood finishes that oath at the finale.</td>
+</tr>
+<tr>
+<td>The dead portal</td>
+<td>The dwarves' secret way home to the Fire Isles. It stays shut.</td>
+</tr>
+<tr>
+<td>Paquil and Beorn</td>
+<td>The Library of Asran is a safe place to return to, and a source of dwarven lore.</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix A: Creatures</h2><p class="wide">Creatures named in <b>bold</b> in this adventure use their standard stat blocks unless this appendix gives one. The Lizardfolk of Khuragzir and the Soul of Mhogdd'dhri are below.</p><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Soul of Mhogdd'dhri</h4>
+<p class="t">Huge fiend, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 133 (14d10 + 56)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft., fly 40 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>21 (+5)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>19 (+4)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +9, Wis +7, Cha +8</p>
+<p class="keep"><span class="k">Skills</span> Perception +7</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained</p>
+<p class="keep"><span class="k">Senses</span> truesight 120 ft., passive Perception 17</p>
+<p class="keep"><span class="k">Languages</span> all, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Legendary Resistance (2/Day).</i></b> If the Soul fails a saving throw, it can choose to succeed instead.</p>
+<p class="keep"><b><i>Not Yet Whole.</i></b> The Soul cannot die in Khuragzir. When it drops to 0 hit points, it flees with a wailing scream at its full flying speed, through the quarry and out of the dragon's door, and then breaks apart.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Soul makes two claw attacks.</p>
+<p class="keep"><b><i>Claw.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 13 (3d8) psychic damage, and the target must succeed on a DC 14 Constitution saving throw or gain one level of exhaustion.</p>
+<p class="keep"><b><i>Terrorize (Recharge 5–6).</i></b> The Soul lets out a psychic howl. Each creature within 10 feet of it must succeed on a DC 14 Wisdom saving throw or be paralyzed until the end of the Soul's next turn.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">The Soul can take 2 legendary actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. The Soul regains spent legendary actions at the start of its turn.</p>
+<p class="keep"><b><i>Mind Walk.</i></b> The Soul magically teleports up to 40 feet to an unoccupied space that it can see.</p>
+<p><b><i>Torpor (Costs 2 Actions).</i></b> The Soul targets one creature that it can see within 60 feet of it. The target must succeed on a DC 14 Wisdom saving throw or fall unconscious for 8 hours. The target wakes up if it takes damage or if another creature uses an action to shake it awake.</p>
+</div>
+
+</div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Lizardkin</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (4d8 + 4)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>15 (+2)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3, Stealth +4, Survival +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The lizardkin makes two melee attacks, each one with a different weapon.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+<p class="keep"><b><i>Heavy Club.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) bludgeoning damage.</p>
+<p class="keep"><b><i>Javelin.</i></b> <i>Melee or Ranged Weapon Attack:</i> +4 to hit, reach 5 ft. or range 30/120 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+<p class="keep"><b><i>Spiked Shield.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Scout</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (4d8 + 4)</p>
+<p class="keep"><span class="k">Speed</span> 35 ft., swim 35 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +5, Stealth +6, Survival +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Slither.</i></b> The scout can take the Disengage action as a bonus action on each of its turns.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> The scout deals an extra 3 (1d6) damage when it hits a target with a boneblade or bonepick attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the scout that is not incapacitated and the scout does not have disadvantage on the attack roll.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The scout makes two melee attacks or two ranged attacks.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d6) piercing damage.</p>
+<p class="keep"><b><i>Boneblade.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Bonepick.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 20/60 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardkin Shaman</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (5d8 + 5)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>15 (+2)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>15 (+2)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +4, Survival +6</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Spellcasting (Lizardfolk Form Only).</i></b> The shaman is a 5th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 12, +4 to hit with spell attacks). It has these druid spells prepared:</p>
+<p class="keep">Cantrips (at will): <i>druidcraft, produce flame, thorn whip</i><br>1st level (4 slots): <i>entangle, fog cloud</i><br>2nd level (3 slots): <i>heat metal, spike growth</i><br>3rd level (2 slots): <i>conjure animals</i> (reptiles only), <i>plant growth</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack (Lizardfolk Form Only).</i></b> The shaman makes two attacks: one with its bite and one with its claws.</p>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage, or 7 (1d10 + 2) piercing damage in crocodile form. If the shaman is in crocodile form and the target is a Large or smaller creature, the target is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the shaman cannot bite another target. If the shaman reverts to its true form, the grapple ends.</p>
+<p class="keep"><b><i>Claws (Lizardfolk Form Only).</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) slashing damage.</p>
+<p><b><i>Change Shape (Recharges after a Short or Long Rest).</i></b> The shaman magically changes into a crocodile, and stays in that form for up to 1 hour. It can revert to its true form as a bonus action. Its statistics, other than its size, are the same in each form. Any equipment it wears or carries is not changed. It reverts to its true form if it dies.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk War Captain</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 65 (10d8 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>9 (−1)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Intimidation +4, Perception +3, Stealth +3, Survival +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Brute.</i></b> A melee weapon deals one extra die of its damage when the war captain hits with it (included in the attack).</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The war captain makes two melee attacks: one with its greataxe and one with its bite.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Greataxe.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 16 (2d12 + 3) slashing damage.</p>
+<p><b><i>Leadership (Recharges after a Short or Long Rest).</i></b> For 1 minute, the war captain can call out a command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw. The creature can add a d4 to its roll if it can hear and understand the war captain. A creature can benefit from only one Leadership die at a time. This effect ends if the war captain is incapacitated.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Parry.</i></b> The war captain adds 3 to its AC against one melee attack that would hit it. To do so, the war captain must see the attacker and be wielding a melee weapon.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Brute</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 97 (15d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>8 (−1)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3, Stealth +4, Survival +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Overpower.</i></b> The brute has advantage on melee attack rolls against any creature that does not have all its hit points, and deals an extra 7 (2d6) damage if it hits with the attack.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The brute makes two melee attacks.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Javelin.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 30/120 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Warhammer.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) bludgeoning damage, or 8 (1d10 + 3) bludgeoning damage if used with two hands.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Whitespear</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (scale mail)</p>
+<p class="keep"><span class="k">Hit Points</span> 78 (12d8 + 24)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +3</p>
+<p class="keep"><span class="k">Skills</span> Perception +3, Stealth +4, Survival +5</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Cold Aura.</i></b> A creature that ends its turn within 5 feet of the whitespear takes 3 (1d6) cold damage.</p>
+<p class="keep"><b><i>Draconic Devotion.</i></b> While the whitespear is within 60 feet of a white dragon, it has advantage on saving throws against being charmed or frightened.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The whitespear makes two melee attacks.</p>
+<p class="keep"><b><i>Whitespear.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage plus 4 (1d4 + 2) cold damage.</p>
+<p><b><i>Ice Blast.</i></b> The whitespear breathes ice at one creature that it can see within 30 feet. The target must make a DC 13 Dexterity saving throw. On a failure, it takes 9 (2d8) cold damage and its speed is reduced by 10 feet until the start of the whitespear's next turn. On a success, it takes half as much damage and its speed is not reduced.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Ravager</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 120 (16d8 + 48)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>17 (+3)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Perception +2, Survival +2</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Thick Scales.</i></b> The ravager adds its Constitution modifier to its AC instead of its Dexterity modifier.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p><b><i>Pounce.</i></b> If the ravager moves at least 15 feet straight toward a creature and then hits it with a claw attack on the same turn, the target must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is prone, the ravager can make one bite attack against it as a bonus action.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The ravager makes three attacks: one with its bite and two with its claws.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d6 + 3) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Champion</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (natural armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 130 (20d8 + 40)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>9 (−1)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +7, Intimidation +8, Perception +4, Stealth +6, Survival +4</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Common, Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Champion's Resistance.</i></b> The champion's shield is made of white dragon scales. The champion has resistance to cold damage.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Indomitable (1/Day).</i></b> The champion rerolls a failed saving throw. It must use the new roll.</p>
+<p class="keep"><b><i>Shield Adept.</i></b> If the champion is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, it can use its reaction to take no damage if it succeeds on the saving throw.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The champion makes three melee attacks: one with its bite and two with a different weapon, or two ranged attacks with its javelins.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage.</p>
+<p class="keep"><b><i>Boneblade.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+<p class="keep"><b><i>Fangspear.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage.</p>
+<p class="keep"><b><i>Javelin.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 30/120 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardkin Queen</h4>
+<p class="t">Medium humanoid (lizardfolk), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 78 (12d8 + 24)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>17 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>15 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +4, Wis +2</p>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +5, Survival +4</p>
+<p class="keep"><span class="k">Condition Immunities</span> frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Abyssal, Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Skewer.</i></b> Once per turn, when the queen makes a melee attack with her trident and hits, the target takes an extra 10 (3d6) damage, and the queen gains temporary hit points equal to the extra damage dealt.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The queen makes two attacks: one with her bite and one with her claws or trident, or two melee attacks with her trident.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) slashing damage.</p>
+<p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">12</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
+<div class="card">
+<p class="kick">The Hatching · First of Six</p>
+<div class="hk"><h4>Chain of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (requires attunement)</p></div>
+<img class="art" src="img/items/chain-purple.jpg" alt="Chain of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This is a thick metal rope around 5ft long, with an elaborate catch at each end, and can be worn like a belt or a bandolier. The metal has a pale purple sheen</li>
+<li>Attunement happens over the course of several days while the chain is worn close to the body.</li>
+<li>When wearing the attuned chain you gain <b>+1 CHA</b> (to a max of 20) and resistance to radiant damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-chain" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-chain" hidden>
+<p>A mage from Asran brought this Chain to Khuragzir when the dwarves asked scholars to read the runes on the God Egg. The egg knew the Chain as a key to its release and turned her to stone. The shamans later laid the Chain in an iron chest in front of the egg as an offering.</p>
+<p class="keep">Whoever holds the Heart and all six Chains controls the titan Maedhrosaer.</p>
+<p class="keep">A creature that lifts it sees the warden gods bind the Old Voice in chains of light.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Hatching</p>
+<div class="hk"><h4>Fragment of the Old Voice</h4>
+<p class="t">Weapon (any), legendary (requires attunement)</p></div>
+<img class="art" src="img/items/fragment.jpg" alt="Fragment of the Old Voice" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This blade is a thin clear bottle, with a cork attached by string and winged crossguards made of glass. Inside the bottle is a swirling, black and purple mass not bound to any surface, in the center of the mass is a single, unblinking, pure blue eye. The bottle is essentially unbreakable unless intended to be broken.</li>
+<li><b>Take Form.</b> As a Bonus Action, you can uncork the bottle and speak the name of any weapon. The ichor within the bottle will pour forth and take on the form of the named weapon. Once the swirling mass has taken form, it must take a minute to recharge inside the bottle before it can take a new form.</li>
+<li><b>Dark Power.</b> While you are attuned to this item, damage and attack rolls with it have a +3 bonus. Additionally, all damage dealt by this weapon is psychic rather than the damage of the regular form.</li>
+<li><b>Mental Strike.</b> When you reduce an enemy to 0 Hit Points with this weapon, they must make a DC 12 Constitution saving throw. On a failure, it has its Intelligence score reduced to 0 and falls into a catatonic state that it can only recover from through a Restoration spell or a long rest. Once this feature has been used, it can not be used again until after the next dawn.</li>
+<li><b>Brilliant Sacrifice.</b> You can use an action to break the bottle on a solid surface. The bottle is destroyed and releases the entity in an explosion that expands to fill a 15 foot radius sphere centered on it. The entity inside, now free, possesses the body of the sacrificer or closest humanoid. Whoever is possessed must make a DC 20 Constitution saving throw. On a failure, they are possessed and their soul is devoured. On a success, they are reduced to 0 Hit Points and knocked unconscious. Every other creature in this radius must make a DC 15 Intelligence saving throw or take 12d6 psychic damage. The possession feature of this action does not affect creatures with Legendary Resistances.</li>
+<li><b>The Essence of Nightmares.</b> If you fail 3 death saving throws, or die from damage while the Fragment of the Old Voice is in your possession. The swirling mass will pour out of its container and into your body, allowing you to fight for an additional minute, after this time has passed your soul is devoured and the essence retreats back into the bottle.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-fragment" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-fragment" hidden>
+<p class="keep">This is a sliver of the Soul of Mhogdd'dhri that broke off when the gods shut the Soul in the God Egg. It seeped out of a crack in the shell when the dwarves of Khuragzir first found the egg in shaft nine. They caught it in this enchanted bottle to study it.</p>
+<p class="keep">The Soul wants all its pieces back.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">Level 1 · Customs Vault</p>
+<div class="hk"><h4>Driftglobe</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<img class="art" src="img/items/driftglobe.jpg" alt="Driftglobe" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This small sphere of thick glass weighs 1 pound. If you are within 60 feet of it, you can speak its command word and cause it to emanate the <i>light</i> or <i>daylight</i> spell. Once used, the daylight effect can't be used again until the next dawn.</li>
+<li>You can speak another command word as an action to make the illuminated globe rise into the air and float no more than 5 feet off the ground. The globe hovers in this way until you or another creature grasps it. If you move more than 60 feet from the hovering globe, it follows you until it is within 60 feet of you. It takes the shortest route to do so. If prevented from moving, the globe sinks gently to the ground and becomes inactive, and its light winks out.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 2 · Lord's Rooms</p>
+<div class="hk"><h4>Robe of Useful Items</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<img class="art clear" src="img/items/robe.jpg" alt="Robe of Useful Items" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This robe has cloth patches of various shapes and colors covering it. While wearing the robe. you can use an action to detach one of the patches, causing it to become the object or creature it represents. Once the last patch is removed, the robe becomes an ordinary garment.</li>
+<li>The robe has two of each of the following patches: Dagger, Bullseye lantern (filled and lit), Steel mirror, 10-foot pole, Hempen rope (50 feet, coiled), Sack</li>
+<li>And one of each of these: crossbow (loaded), carafe of hot coffee, 4 potions of Healing, Wooden Ladder (24 feet long), Riding Horse with saddle bags, Rowboat (12 feet long), 2 mastiffs, Portable ram, A 10’ x 10’ x 10’ block of ice, 12 climbing spikes, and a Shield spell scroll</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 3 · Grick Nest</p>
+<div class="hk"><h4>Wand of Binding</h4>
+<p class="t">Wand, rare (requires attunement by a spellcaster)</p></div>
+<img class="art clear" src="img/items/wand-of-binding.jpg" alt="Wand of Binding" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This wand has 7 charges for the following properties. It regains 1d6 + 1 expended charges daily at dawn. If you expend the wand’s last charge, roll a d20. On a 1, the wand crumbles into ashes and is destroyed.</li>
+<li><b>Spells</b>. While holding the wand, you can use an action to expend some of its charges to cast one of the following spells (save DC 17): Hold Monster (5 charges) or Hold Person (2 charges).</li>
+<li><b>Assisted Escape.</b> While holding the wand, you can use your reaction to expend 1 charge and gain advantage on a saving throw you make to avoid being Paralyzed or Restrained, or you can expend 1 charge and gain advantage on any check you make to escape a grapple.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 3 · Grick Nest</p>
+<div class="hk"><h4>Dragon Slayer Longsword</h4>
+<p class="t">Weapon (longsword), rare</p></div>
+<img class="art clear" src="img/items/dragon-slayer.jpg" alt="Dragon Slayer Longsword" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you hit a dragon with this weapon, the dragon takes an extra 3d6 damage of the weapon’s type. For the purpose of this weapon, “dragon” refers to any creature with the dragon type, including dragon turtles and wyverns.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 4 · Quarry</p>
+<div class="hk"><h4>Adamantine Armor</h4>
+<p class="t">Armor (scale mail), uncommon</p></div>
+<img class="art clear" src="img/items/scale-mail.jpg" alt="Adamantine Armor" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you’re wearing it, any critical hit against you becomes a normal hit.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 4 · Quarry</p>
+<div class="hk"><h4>Bag of Holding</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<img class="art clear" src="img/items/bag-of-holding.jpg" alt="Bag of Holding" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This bag has 2 ft diameter mouth and is 4 ft deep but can hold much more. Up to 500 pounds and smaller than 64 cubic feet. It weighs 15 lbs, regardless of contents. Retrieving an item takes an action. If it is overloaded or torn, it is destroyed, and its contents are scattered in the Astral Plane. If turned inside out, its contents spill out, unharmed.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 4 · Quarry</p>
+<div class="hk"><h4>Gloves of Missile Snaring</h4>
+<p class="t">Wondrous item, uncommon (requires attunement)</p></div>
+<img class="art clear" src="img/items/gloves.jpg" alt="Gloves of Missile Snaring" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>These gloves seem almost to meld into your hands when you put them on.</li>
+<li>When a ranged weapon attack hits you while you wear them, you can use your reaction to reduce the damage by 1d10 + your Dexterity modifier, if you have a free hand.</li>
+<li>If you reduce the damage to 0, you can catch the missile if it is small enough to hold in that hand.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Level 4 · Quarry</p>
+<div class="hk"><h4>Sword of Vengeance</h4>
+<p class="t">Weapon (greatsword), uncommon (requires attunement), cursed</p></div>
+<img class="art clear" src="img/items/sword-of-vengeance.jpg" alt="Sword of Vengeance" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>You have a +1 bonus to attack and damage rolls made with this magic weapon.</li>
+<li><b>Curse.</b> A vengeful spirit lives in this sword. When you attune to it, the curse extends to you. While you are cursed, you do not want to part with the sword and you keep it on your person at all times. You have disadvantage on attack rolls with any other weapon.</li>
+<li>When another creature damages you while the sword is in your possession, you must succeed on a DC 15 Wisdom saving throw or attack that creature. You keep attacking it until it drops to 0 hit points or you cannot reach it to make a melee attack.</li>
+<li>A <i>remove curse</i> spell breaks the curse and banishes the spirit. The sword then becomes a +1 weapon with no other properties.</li>
+</ul>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../path-of-ink-and-ice/index.html"><small>‹ Previous</small><span>The Path of Ink and Ice</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../floating-city/index.html"><small>Next ›</small><span>The Floating City</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

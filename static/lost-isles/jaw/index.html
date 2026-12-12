@@ -1,0 +1,1467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>Prisoners of the Jaw</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html" selected>Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../trinis/index.html" title="King of an Empire Lost">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../nazjar/index.html" title="Of Thieves and Undead"><span class="li-t">Next</span> ›</a></span></nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisoners of the Jaw · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+</style>
+</head>
+<body>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles: Adventure</p>
+<h1>Prisoners of the Jaw</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 8th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#captured"><span>Captured</span></a></li><li><a href="#greger-s-grotto"><span>Greger&#x27;s Grotto</span></a></li><li><a href="#the-arena"><span>The Arena</span></a></li><li><a href="#elyorac-s-old-friend"><span>Elyorac&#x27;s Old Friend</span></a></li><li><a href="#the-upper-level"><span>The Upper Level</span></a></li><li><a href="#the-port-of-the-black-sand"><span>The Port of the Black Sand</span></a></li><li><a href="#the-pirate-kings-spire"><span>The Pirate Kings Spire</span></a></li><li><a href="#the-chain-battle"><span>The Chain Battle</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li><li><a href="#appendix-c-sea-rules"><span>Appendix C: Sea Rules</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 8th level, and they reach 9th level at its end. On the voyage from Trinis to Nazjar, pirates of the Jaw take the party prisoner and sell them to the arena at Greger's Grotto. The party must survive the arena, break out, and win back their gear in the floating Port of the Black Sand. Then, on the night of the Pirate Lords' moot, they must stop the Old Voice's Merrow from taking the Chains of Maedhrosaer from the top of the Pirate Kings Spire.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Jaw</h3>
+<p>The Jaw is a sunken volcano in the Lusting Sea. A broken ring of islands, the atoll, holds a calm lagoon inside the choppy open sea. On the lagoon floats the Port of the Black Sand, a shanty town of piers, rafts, moored ships and old barges. It grows round the foot of a tall fey tower that was once the Tower of the Jaw and is now the Pirate Kings Spire.</p>
+<blockquote class="read">
+<p>Sailing out of the choppy Lusting Sea and through the islands ringing the smoother waters of the lagoon, you see a tall spire loom from the mist. Elaborate and fey in it’s construction, it reaches for the sky in swooping arches of seemingly impossible stone. Bright terracotta steeples rise from every turret and slender bridges span gaps in the heights. Lurking around the base, at complete antithesis, like an overgrown graveyard around a newly built church, is an agglomeration of piers, jetties, tethered rafts, permanently moored ships and disused barges is a shanty town of astonishing proportions. This, then, must be the Port of the Black Sand, the haven of the Pirate Lords.</p>
+</blockquote>
+</div></div><figure><img src="img/lagoon-map.jpg" alt="The Jaw: the atoll, its lagoon and the Port of the Black Sand" loading="lazy"><figcaption>The Jaw: the atoll, its lagoon and the Port of the Black Sand</figcaption></figure><div class="cols"><div class="sub"><h3>The Pirate Lords</h3>
+<p class="keep">Three captains found the fey tower empty and took it. They share the Jaw, and none of them trusts the other two.</p>
+<ul>
+<li><strong>Ulrich "Whitemane" Smythe</strong> is the youngest lord and the newest. He set up the arena at Greger's Grotto to build wealth and standing among the lords, and he pays the Greger family to run it. The elder lords do not fully accept him, so his place among them is not safe.</li>
+<li><strong>Gertie "Devil's Grin" Gartside</strong> is the most feared lord. She wears an old metal rope as a belt. It is the fourth Chain of Maedhrosaer, but she does not know it. She only knows that it makes her quick.</li>
+<li><strong>Simpson "Dog" Thorpe</strong> runs the flotilla that guards the atoll and takes the ships that pass. He sells his captives to the Grotto.</li>
+</ul>
+<div class="pair">
+<figure class="pf"><img src="img/ulrich.jpg" alt="Ulrich Whitemane Smythe" loading="lazy"><figcaption>Ulrich "Whitemane" Smythe</figcaption></figure>
+<figure class="pf"><img src="img/gertie.jpg" alt="Gertie Devil's Grin Gartside" loading="lazy"><figcaption>Gertie "Devil's Grin" Gartside</figcaption></figure>
+<figure class="pf"><img src="img/simpson.jpg" alt="Simpson Dog Thorpe" loading="lazy"><figcaption>Simpson "Dog" Thorpe</figcaption></figure>
+</div>
+
+</div><div class="sub"><h3>The Chain and the Ruin</h3>
+<p>Under the Spire, below the lagoon, lies a ruin older than the fey tower. It is sacred to the lagoon folk, a tribe of amphibious people who live under the lagoon and take the Pirate Lords' coin for peace. In the ruin, a Crystalline Guardian kept watch over the fourth Chain for an age, asleep until a thief came.</p>
+<p><strong>Ulrich</strong> dug into the ruin to find treasure for his new standing. He found the Chain on the sleeping Guardian's plinth and took it. He gave it to <strong>Gertie</strong> as a gift and a tribute, to buy her favour. The Guardian still sleeps. It is bound to the Chain, and it wakes for whoever wears the Chain and calls it.</p>
+</div><div class="sub"><h3>The Old Voice's Plan</h3>
+<p class="keep">The Soul of Mhogdd'dhri, the Old Voice, knows that a Chain lies in the Jaw. Its servants move now.</p>
+<ul>
+<li><strong>Leomaris</strong> does not come himself. After Trinis he is dead, captured or badly hurt. If he fled the city, he sends the attack from afar.</li>
+<li><strong>Skarrga the Drowner</strong>, a Merrow champion, leads the attack. She is <strong>Leomaris</strong>'s war leader, and the Soul's voice drives her.</li>
+<li><strong>Godrick Greger</strong>, the youngest of the family that runs the Grotto, is Soul Touched. Under his robe he wears the slimy medallion of the cult of the Old Voice. He sends word to <strong>Skarrga</strong> by a pet eel that he keeps in a jar.</li>
+</ul>
+<p class="keep">On the night of the yearly moot, when every crew in the Jaw is drunk in the Spire, <strong>Godrick</strong> will open the sea gate under the Spire to the Deep Ones and the Merrow.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="keep">The adventure has four parts. A clock runs through it: the Pirate Lords' moot starts on the evening of the third day.</p>
+<ol>
+<li><strong>Captured.</strong> <strong>Dog</strong>'s flotilla takes the party at sea. The pirates strip the party of its gear. <strong>Gertie</strong> sees that the party's Chains match her belt and takes them to her tower.</li>
+<li><strong>Greger's Grotto.</strong> The party wakes in the prison caverns under Greger's Island, on the east side of the atoll. They fight in the arena, make friends and enemies among the prisoners, and plan a break out. <strong>Elyorac</strong> meets an old friend from home in the arena. On the night of the moot, half the guards go to the Spire, and the party breaks out.</li>
+<li><strong>The Port of the Black Sand.</strong> The party is free but has no gear. They cross the floating town, take back their gear from Ulrich's Vault, and can win the lagoon folk as allies.</li>
+<li><strong>The Chain Battle.</strong> At the moot, the Old Voice's servants strike. The party fights through the feast hall and over the bridges of the Spire, and faces <strong>Skarrga</strong> at the top of Gertie's tower, where the Crystalline Guardian wakes.</li>
+</ol>
+<div class="sub"><h3>Running the Adventure</h3>
+<p class="keep"><strong>Six level 8 characters.</strong> Every fight in this adventure is built for six characters of 8th level. In the Grotto the characters have no armour and only arena weapons, so a fight there is harder than its numbers show.</p>
+<p class="keep"><strong>Spellbooks and spells.</strong> The pirates take all gear, but the Grotto lets prisoners keep their spellbooks, because the crowd likes magic. Spellcasters keep their spells. The Grotto lets them have an arena focus or holy symbol only in the arena.</p>
+<p><strong>Escape magic.</strong> Level 8 characters have spells that can get one or two of them out, such as <em>dimension door</em> or <em>wild shape</em>. Let these work. Most parties will not leave friends behind, and <strong>Gertie</strong>'s Chains and the gear in Ulrich's Vault keep the party in the Jaw. A guard count, a locked gate or a crowd of witnesses can still make an easy plan hard.</p>
+<p class="keep"><strong>Creatures.</strong> Creatures named in <strong>bold</strong> use their standard stat blocks, unless Appendix A gives one.</p></div></div></section>
+<section id="captured"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Captured</h2><div class="cols"><p class="dc">The party sails from Trinis toward Nazjar. The short route goes past the Jaw. Six level 8 characters do not give up easily, so the capture must feel fair. Use one of these two ways, or let the first fail into the second.</p>
+<div class="sub"><h3>A. The Flotilla</h3>
+<p class="keep">Fog comes down on the Lusting Sea at dawn.</p>
+<blockquote class="read">
+<p>The fog lifts as fast as it fell. Five ships sit around you in a ring, close enough to count the crews at their rails. Every gun port is open. On the largest ship, a bald man with a red beard and a hook for a hand swings a long chain in slow circles and grins. "Strike your sail," he calls, "and you live to see the Jaw."</p>
+</blockquote>
+<p class="keep"><strong>Simpson "Dog" Thorpe</strong> commands the flotilla from his flagship, the <em>Storm Wolf</em>. Each of his five ships carries a bombard and forty crew. If the party fights:</p>
+<ul>
+<li>Each round, one ship's boarding party comes over the rail: 2 <strong>pirate axe throwers</strong>, 2 <strong>pirate chain swingers</strong> and 4 <strong>bandits</strong>.</li>
+<li>Each round, the bombards hit the party's ship. After 4 rounds the ship is holed and starts to sink.</li>
+<li>At the start of round 3, <strong>Dog</strong>'s sea witch (a <strong>sea hag</strong> on the <em>Storm Wolf</em>) calls up a whirlpool under the party's ship. Its pilot makes a DC 15 Wisdom check at the end of each round for 5 rounds. After 3 failures the ship strikes the rocks of the atoll. Each creature on deck makes a DC 15 Dexterity saving throw or takes 11 (2d10) bludgeoning damage and falls prone. A ship on the rocks cannot run.</li>
+<li>From round 4, the sea witch casts <em>hypnotic pattern</em> (save DC 14) over the deck each round from inside the fog.</li>
+</ul>
+<p class="keep"><strong>Dog</strong> wants the party alive, because live prisoners sell. Downed characters are bound, not killed. When the party is down or gives up, the pirates take all their gear.</p>
+</div><div class="sub"><h3>B. Drugged at Anchor</h3>
+<p>The party stops at a small island at the edge of the atoll to take on fresh water. A friendly fisher sells them a cask of good rum. It is laced with essence of ether. Each character who drinks makes a DC 15 Constitution saving throw or falls unconscious for 8 hours. Any character who stays awake faces <strong>Dog</strong>'s boarding crew alone in the dark: 2 <strong>pirate chain swingers</strong> and 6 <strong>bandits</strong> per awake character.</p>
+</div><div class="sub"><h3>What the Pirates Take</h3>
+<p class="keep">The pirates strip every character to their clothes. Weapons, armour, spell foci, coin and magic items go to Ulrich's Vault in the Pirate Kings Spire. Spellbooks stay with the prisoners.</p>
+<p>The Chains of Maedhrosaer go somewhere else. <strong>Pascual</strong> wears the purple Chain, <strong>Ezekiel</strong> the yellow Chain and <strong>Ricven</strong> the red Chain. When the loot is laid out on the deck of the <em>Storm Wolf</em>, <strong>Gertie</strong> comes to see it. She sees that the three Chains match the metal rope at her waist, and this intrigues her. She takes them to her tower to study them. <strong>Gertie</strong> now holds four Chains. <strong>Ulrich</strong>, who thinks he gave her a trinket, is not pleased.</p>
+<blockquote class="read">
+<p class="keep">You wake on cold, wet stone. The air stinks of salt and old blood. A sack is pulled from your head, and you blink at a dim room with a battered table full of old weapons. Somewhere above, a crowd roars.</p>
+</blockquote>
+<p class="keep">The characters wake in preparation room 4D, ready for their first bout (see "The First Bout" in chapter 4).</p></div></div></section>
+<section id="greger-s-grotto"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Greger&#x27;s Grotto</h2><div class="cols"><p class="dc">Greger's Grotto is a network of sea caves under Greger's Island, a round island on the east side of the atoll. Ships moor in a hidden sea cave on the lagoon side. Over many years the Greger family dug halls, stores and an arena into the rock. Crews from every ship in the Jaw come to drink, trade and watch captives fight. <strong>Ulrich Smythe</strong> owns the Grotto and the arena. The Gregers run it for him.</p>
+<p class="keep">The Grotto has three levels:</p>
+<ul>
+<li><strong>The prison caverns</strong> (areas 3A to 3R): natural caves where the prisoners live, and caverns beyond them that nobody alive knows.</li>
+<li><strong>The arena</strong> (areas 4A to 4F): a deep shaft open to the sky, with its preparation rooms, refuse pit and guard room.</li>
+<li><strong>The upper level</strong> (areas 5A to 5Y): halls, a tavern, stores, the family's quarters and the underground harbour.</li>
+</ul>
+<div class="sub"><h3>The Clock</h3>
+<p>In 3 days the three Pirate Lords meet in the Spire for their yearly moot. Every crew in the Jaw comes to drink. On the evening of the third day, half the guards and the whole Greger family except <strong>Gertrude</strong> go to the Spire. This is the best time to break out. It is also the night that the Old Voice's servants strike.</p>
+<p class="keep">Use the days to let the party fight in the arena, learn the prison, meet the people below, and plan. Each day has four events: morning, noon, afternoon and night (see "Random Events").</p>
+</div><div class="sub"><h3>The Greger Family</h3>
+<ul>
+<li><strong>Gladwin Greger</strong> is the head of the family, a bald man with a black beard, the clothes of a lord and the polished breastplate of a buccaneer. He is a gracious host, even to enemies, and he keeps his word. He cares about coin, his family and his good name with <strong>Ulrich</strong>. Harm to his family, or treachery, sends him into a rage. As editor of a bout he bends the rules to keep prisoners alive, because dead prisoners earn nothing. He hates cheats.</li>
+<li><strong>Gillian Greger</strong>, <strong>Gladwin</strong>'s wife and partner, is tall and lean with red hair and two longswords at her belt. She loves bawdy jokes, the high life and the crowd. As editor she builds drama and does what the crowd wants. She can turn nasty when bored.</li>
+<li><strong>Gertrude Greger</strong>, the daughter, runs the Amorous Octopus tavern (5D). She is stout, red haired, loud and kind. She hates the arena and worries that she shares the guilt of the family's coin. As editor she helps the underdog and rarely orders a death. She can become an ally. She can even leave her family to join the party's escape.</li>
+<li><strong>Godrick Greger</strong>, the son, is tall and thin with a shaved head and a black robe. He taught himself magic, and he is rude and cruel. He is Soul Touched. Since a Merrow raider was sold to the Grotto last year, a whisper in his head has promised him the power that his family never gave him. He wears the cult medallion under his robe and keeps a pet eel in a jar of seawater, which he lets go in the harbour to carry messages. As editor, he tries to have the Chain bearers killed. He goes with his family to the moot, and there he opens the sea gate.</li>
+</ul>
+</div><div class="sub"><h3>Drusus and the Guards</h3>
+<p><strong>Drusus Skull-Skewer</strong> commands the guards: a band of hobgoblin mercenaries that <strong>Gladwin</strong> hires. <strong>Drusus</strong> is dour, honest and careful. He cannot lie. He keeps a contract to the letter, and he does not waste the lives of his soldiers.</p>
+<p>There are 36 hobgoblin guards in the Grotto. Each uses the <strong>veteran</strong> stat block. <strong>Drusus</strong> is a <strong>hobgoblin warlord</strong>. Keep count of the guards. If their numbers fall, <strong>Drusus</strong> changes his tactics, and fewer posts are manned.</p>
+<p><strong>Guard habits.</strong> The guards keep their distance from the prisoners. They do not care if a prisoner is hungry, sick or beaten. They do care about a riot or a plague, because that is bad for business. They look through the iron gates before they go in, they go in groups of four, and they shout to the guard room (4F) for help. When things look bad, <strong>Drusus</strong> brings in more guards, then all of them.</p>
+<p class="keep"><strong>Punishment.</strong> The guards punish with fists and clubs, with filthy work duty, with a whipping in the arena before a bout, or with an unfair bout. If a prisoner escapes or dies in the attempt, the guards punish the prisoner's whole faction.</p>
+<p class="keep"><strong>The alarm.</strong> Iron bells hang in the guard room (4F) and in the guard commons (5A). A bell brings the guards from the barracks and the commons in 1d4 rounds.</p>
+</div><div class="sub"><h3>Life in the Prison</h3>
+<p><strong>Food and water.</strong> At sunrise, guards leave tubs of food and fresh water in the Human Cavern (3A). Prisoners return yesterday's tubs. Roll a d20 each morning. On 1 to 14 the rations are full. On 15 to 17 the water is half. On 18 to 19 the food is half. On a 20 there is no food that day. The pools in the caverns are seawater and are not safe to drink.</p>
+<p class="keep"><strong>Sleep.</strong> No one sleeps deeply in a cutthroat prison. Sleeping prisoners use their passive Perception with disadvantage.</p>
+<p class="keep"><strong>Corpses.</strong> Prisoners carry their dead to 3A. The guards throw them into the refuse pit (4E).</p>
+</div><div class="sub"><h3>Drusus' Demonstration</h3>
+<p class="keep">Run this scene on the first day. It shows <strong>Drusus</strong>, and it shows the price of a lone escape.</p>
+<blockquote class="read">
+<p>Nine hobgoblin guards march into the caverns. The one in front wears splint mail that shines even down here, and he carries a dripping sack. He walks into the goblins' cavern and throws the sack to their leader. A goblin head rolls out. "Jisthelek," he says in Goblin. "Is this one of yours?" The goblin grins. "I remember him being taller." The guards laugh. Their leader does not. He turns to the rest of you and speaks in Common. "That one was found far from his work duty. For you new ones, the rule is simple. If you run, your kin pay." He nods to two of his soldiers. "One each."</p>
+</blockquote>
+<p>The two guards kill two goblins while the other prisoners cheer and trip the fleeing goblins. If the party steps in, <strong>Drusus</strong> calls off the killing and turns his attention to the party. He keeps two loyal guards at his back. He answers one or two short questions, then leaves.</p>
+</div><div class="sub"><h3>Prisoner Factions</h3>
+<p class="keep">The prisoners split into four factions. The factions distrust each other but keep a thin peace. Each faction keeps to its own cavern. For anything important, a prisoner sends the party to its leader.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Faction</th>
+<th>Members</th>
+<th>Leader</th>
+<th>Starting attitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human (3A)</td>
+<td>8 <strong>commoners</strong> of many peoples: farmers, merchants and sailors</td>
+<td><strong>Xanthe Jonquil</strong> (<strong>priest</strong>)</td>
+<td>Friendly</td>
+</tr>
+<tr>
+<td>Goblin (3B)</td>
+<td>14 <strong>goblins</strong></td>
+<td><strong>Jisthelek the Grasping</strong> (see Appendix A)</td>
+<td>Indifferent</td>
+</tr>
+<tr>
+<td>Orc (3C)</td>
+<td>6 <strong>orcs</strong></td>
+<td><strong>Haguur</strong> (<strong>gladiator</strong>, orog)</td>
+<td>Unfriendly</td>
+</tr>
+<tr>
+<td>Hobgoblin (3D)</td>
+<td>8 <strong>hobgoblins</strong> and 2 <strong>bugbears</strong></td>
+<td><strong>Festan Elf-Cleaver</strong> (<strong>hobgoblin captain</strong>)</td>
+<td>Unfriendly</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<ul>
+<li><strong>Xanthe Jonquil</strong> is an old human cleric, frail and calm, who fidgets with her holy symbol and gives advice nobody asks for. She hides her true power from everyone outside her faction. She sees the party as the best hope for her people and soon asks them to plan an escape.</li>
+<li><strong>Jisthelek the Grasping</strong> is a grinning goblin with a torso covered in tattoos against bad luck. He led a small gang until a scheme against a pirate crew went wrong. He jokes, lies and never gives a straight answer. He makes a useful ally, but at a good moment he plays a prank on the party, such as a locked door, a shout to the guards or a wrong turn.</li>
+<li><strong>Haguur</strong> is an orog with long black dreadlocks and cold eyes. He speaks little and cannot lie. He wants freedom, and then he wants to kill everyone in the slave trade. He tells the party this only if they ask.</li>
+<li><strong>Festan Elf-Cleaver</strong> is a scarred hobgoblin who wants to win his freedom with honour in the arena. He hates elves. The hobgoblin guards respect him and treat him softly.</li>
+</ul>
+<p><strong>The Merrow raiders.</strong> Three captured <strong>merrow</strong> live chained in a flooded pen in preparation room 4C, between bouts. They whisper in Aquan, day and night, that their war leader is coming for "the belt of the Pirate Queen." A character who speaks Aquan, or who wins their trust, learns that <strong>Skarrga the Drowner</strong> will strike on the night of the moot.</p>
+<p class="keep"><strong>Prisoner rumours.</strong> When the party talks with prisoners, roll a d10 or pick a rumour. Not every rumour is true.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d10</th>
+<th>Rumour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Raise an open palm in the arena to give up. If the crowd likes you, you live. (True.)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sea monsters climb out of the pools at night and drag prisoners down. (False.)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A red glow walks in the empty caverns. It is a dead prisoner's ghost. (Half true: fire beetles from the burrows, 3H.)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>There is a secret way out of the refuse pit. (True: see 4A.)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Godrick Greger</strong> eats the hearts of the dead. (False, but he does talk to his eel.)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Long ago some dwarf slaves dug their way out of these caves. (Half true: see 3J to 3R.)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Gertrude Greger</strong> is the kindest editor. You are lucky if you get her. (True.)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Win ten bouts in a row and you go free. (False.)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>On the night of the moot, half the guards go to the Spire to drink. (True.)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The Merrow in the pen say their war leader can call storms. (False, but a storm does come.)</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Random Events</h3>
+<p class="keep">Roll a d10 for each of the four parts of each day: morning, noon, afternoon and night. At night, a result of 3 to 7 is nothing.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d10</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td><strong>Work duty.</strong> Guards take some prisoners to work (see "Work Duty").</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td><strong>Team bout.</strong> Guards take prisoners from two factions to fight each other in the arena.</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td><strong>Beast bout.</strong> Guards take prisoners from one faction to fight beasts in the arena. If the party is chosen, roll on the Arena Bouts table in chapter 4.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Training.</strong> One faction trains in the arena (see "Training" in chapter 4).</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Quarrel.</strong> Two prisoners from different factions start a fight.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Theft.</strong> One faction takes food or water from another, by trick or by force.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Search.</strong> The guards search one faction's cavern for weapons and other hidden goods.</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Work Duty</h3>
+<p>The guards take prisoners who obey, or prisoners they want to punish, to work in the Grotto. There is one guard for each prisoner, and the guards may chain prisoners' legs together, which halves their speed. The guards count the prisoners at the end of the shift.</p>
+<p>Work duty is a good time to see the upper level, meet the Gregers and <strong>Harry Dodds</strong>, and steal small things. Roll a d6: 1–2, haul cargo at the harbour (5L); 3, scrub a ship's deck (5L); 4, clean the tavern (5D) for <strong>Gertrude</strong>; 5, rake the arena sand (4A); 6, spread refuse in the refuse pit (4E).</p>
+<p class="keep">Hiding a small item on a guarded prisoner takes a DC 15 Dexterity (Sleight of Hand) check.</p>
+</div></div><figure><img src="img/grotto-caverns.jpg" alt="The prison caverns (areas 3A to 3R) and the arena (areas 4A to 4F)" loading="lazy"><figcaption>The prison caverns (areas 3A to 3R) and the arena (areas 4A to 4F)</figcaption></figure><div class="wide sect"><h3>The Prison Caverns</h3>
+<p>The caverns are natural caves with uneven walls. Ceilings are 10 to 30 feet high, with stalactites. All areas are dark unless a description says otherwise. Each pool is seawater, about 30 feet deep. A swimmer who searches a pool makes a DC 10 Strength (Athletics) check, then a Wisdom (Perception) check with disadvantage without a light.</p>
+</div><h4 class="area">3A. Human Cavern</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Beams of sunlight fall through iron grates far overhead, more than a hundred feet up. Fine sand covers the floor round a deep pool. A small group of prisoners stare at you. An old woman among them opens her arms. "Welcome!"</p>
+</blockquote>
+<p class="keep"><strong>Xanthe Jonquil</strong> greets the party and tells them how the prison works. The cavern is bright at noon, dim in the day and dark at night.</p>
+<p class="keep"><strong>Gate.</strong> An iron gate leads to the guard room (4F). Sound and arrows pass through it. Breaking it takes a DC 25 Strength check. Its lock takes a DC 15 Dexterity check with thieves' tools.</p>
+<p><strong>The grates.</strong> The shaft rises 140 feet. The first 40 feet need DC 10 Strength (Athletics) checks, the next 50 feet DC 14 checks, and the last 50 feet DC 18 checks, because the rock leans out and is worn smooth. Strong iron grates close the top (AC 19, 60 hit points, immune to poison and psychic damage). Bending the bars takes a DC 25 Strength check. A creature at the top is outside, on the island above the Grotto.</p></div><h4 class="area">3B. Goblin Cavern</h4><div class="cols">
+<p class="keep">The goblins' cavern has a shaft, grates and a pool like 3A. A rusted shortsword, lost in an old fight, lies at the bottom of the pool (DC 15 Wisdom (Perception) check to find). It breaks if its damage roll is a 1.</p></div><h4 class="area">3C. Orc Cavern</h4><div class="cols">
+<p class="keep">The orcs' cavern has a pool like 3A. A DC 15 Wisdom (Perception) check finds an underwater tunnel that leads south to 3J. A DC 10 check finds a bag of rusty caltrops that someone hid and forgot.</p>
+<p><strong>Underwater tunnels.</strong> The tunnel from 3C is 80 feet long, dark and twisted. It is difficult terrain. A swimmer moves only on a successful DC 10 Strength (Athletics) check each round, with disadvantage in the dark. A swimmer who has crossed it once knows the way, and it is no longer difficult terrain for them.</p></div><h4 class="area">3D. Hobgoblin Cavern</h4><div class="cols">
+<p class="keep">The hobgoblins' cavern has a pool like 3A. A DC 10 Wisdom (Perception) check finds an underwater tunnel, 120 feet long, that leads south to 3K. The hobgoblins know it is there, but they will not use it. Escape without honour is no escape to them.</p></div><h4 class="area">3E. First Empty Cavern</h4><div class="cols">
+<p>The ceiling here is low, as low as 5 feet, and narrow niches run into the walls. Prisoners use the cavern as a graveyard and rubbish heap. Anything useful was taken long ago. One niche hides a short, cramped tunnel to 3F (DC 15 Wisdom (Perception) check, or found at once by a character who searches the niches).</p></div><h4 class="area">3F. Second Empty Cavern</h4><div class="cols">
+<p class="keep">A sack sits in a corner: two homemade slings, 20 sling stones and two sets of open manacles. It is Jisthelek's stash, and he is not happy if he sees the party with it. Two more hidden tunnels lead on, to 3G and 3H (found as in 3E).</p></div><h4 class="area">3G. Spider Cavern</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Thick webs fill the niches in the walls, and some hold lumps the size of a person. Ahead, the ceiling climbs into the dark beyond your light.</p>
+</blockquote>
+<p class="keep">The ceiling rises to 100 feet in the southwest. The whole area is thick web (difficult terrain). Climbing the webs needs a DC 10 Strength (Athletics) check, and a creature who falls lands softly in the web.</p>
+<p class="keep"><strong>The spiders.</strong> Three <strong>phase spiders</strong> hunt here. They came from the Ethereal Plane through a weak place in the rock. They wait in the ceiling, then blink down onto lone prey.</p>
+<p class="keep"><strong>The cocoons.</strong> Eight cocoons hang here: five in the niches and three in the ceiling, at 20, 40 and 60 feet. Four hold only bones. The others hold:</p>
+<ul>
+<li>A hobgoblin guard: studded leather armour, a shortsword, a dagger and 12 gp.</li>
+<li>A goblin smuggler: thieves' tools and a tinderbox.</li>
+<li>A human pirate who came here long before the prison: a rapier, three torches, a spyglass and 40 gp.</li>
+<li>A dwarf miner: a shovel and a miner's pick.</li>
+</ul></div><h4 class="area">3H. Burrows</h4><div class="cols">
+<p class="keep">A tunnel cuts through one niche. It is round and smooth, too small for a Medium creature, and Small creatures must squeeze and crawl. Giant <strong>fire beetles</strong> dug it long ago. A few still come and go, and their glowing glands make a good light.</p>
+<p><strong>The guard room wall.</strong> The northwest end of the burrow stops at a brick wall in the guard room (4F). The guards forgot why it was built. A character can hear loud talk in the guard room through the gaps, or quiet talk with a DC 12 Wisdom (Perception) check. With a tool and a DC 12 Dexterity (Stealth) check, a character can scrape out the mortar to see and hear clearly. Noise in the burrow is also easy to hear in the guard room.</p></div><h4 class="area">The Haunted Caverns</h4><div class="cols">
+<p>Areas 3J to 3R are unknown to everyone alive in the Grotto. Long ago, when the Gregers first dug the Grotto, they used captured dwarves as diggers. The dwarves broke out and hid here while they dug toward the surface. Their tunnel cut a seam of coal, and the gas from the seam poisoned most of them. The last few fought their leader, and he killed them. Then the gas took him too.</p>
+<p><strong>The ghost.</strong> The dwarf leader's <strong>ghost</strong> walks these caverns. He thinks he is still alive and his crew is still digging. He does not leave areas 3J to 3R. Every 15 minutes, roll a d6: 1–2, he stays; 3–4, he moves to a nearby cavern; 5, he goes toward the mining camp (3M); 6, he goes toward the morgue (3R).</p>
+<blockquote class="read">
+<p>A transparent dwarf with a faint blue glow walks out of the rock. Soot covers his ragged clothes and his long braided beard. He carries a mining pick with twine wrapped round the handle. "There you are!" he booms. "Back to the tunnel, the lot of you. We're nearly through!"</p>
+</blockquote>
+<p>He takes the characters for his crew. He gets angry if they refuse to work or call him lazy, and attacks if they keep on. He is easy to fool inside his own story: "Our shift is over" works once (DC 10 Charisma (Deception) check). If the characters tell him how his crew died, with where, with what and why, he breaks down. Then he is stunned until he passes a DC 15 Wisdom saving throw, made every 10 minutes. After that he attacks anyone he sees for 1d4 days. If he is destroyed, he comes back in 1d4 days and remembers nothing. A proper burial of the dwarves in 3R puts him to rest for good.</p>
+<p class="keep">The ghost is a mine expert. If the characters ask the right way, he tells them that the tunnel (3N) cannot reach the surface, and that the ocean pool (3P) "goes out to the sea, but the octopus keeps it."</p></div><h4 class="area">3J. Western Pool Cavern</h4><div class="cols">
+<p class="keep">This cavern has a pool. The underwater tunnel from 3C comes up here.</p></div><h4 class="area">3K. Eastern Pool Cavern</h4><div class="cols">
+<p class="keep">This cavern has a pool. The underwater tunnel from 3D comes up here.</p></div><h4 class="area">3L. Empty Cavern</h4><div class="cols">
+<p class="keep">Nothing is here.</p></div><h4 class="area">3M. Mining Camp</h4><div class="cols">
+<blockquote class="read">
+<p>Dust and filth coat a camp that nobody has touched in years: cold cooking fires, six sleeping mats, small piles of tools. Three dwarf skeletons lie here. One is curled on a mat. One sits against the wall with a pick in its skull, right between the eyes, and the pick's handle is wrapped in twine. The last lies face down, still holding a shovel.</p>
+</blockquote>
+<p>The food, cloth and leather are ruined. These things can still be used: two light hammers, a warhammer, a war pick, ten candles, a crowbar, two hammers, seven miner's picks, three flasks of oil, 50 feet of hempen rope, three shovels, 20 iron spikes, two tinderboxes, seven empty waterskins and an herbalism kit.</p></div><h4 class="area">3N. Escape Tunnel</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A low tunnel slopes up from here, dug by hand. Black seams of coal run through its walls, with thin seams of gleaming gold. Lumps of gold lie on the floor.</p>
+</blockquote>
+<p class="keep">The gold is fool's gold. A DC 14 Intelligence (Nature) check knows it, and knows that coal seams give off bad gas. A DC 16 check spots 1d4 uncut jet gems (100 gp each) in the coal. The tunnel is far from the surface.</p>
+<p><strong>Gas.</strong> For each half hour of digging, roll a d10. On a 1, flammable gas builds up: an open flame makes it explode for 10 (3d6) fire damage to each creature in the tunnel (DC 12 Dexterity saving throw for half). On 2 to 4, poison gas builds up: each creature in the tunnel makes a DC 15 Constitution saving throw or takes 7 (2d6) poison damage and is poisoned for 1 hour.</p></div><h4 class="area">3P. Ocean Pool Cavern</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Small fish dart in the pool here. These are the first living things you have seen in the water. Clean fish bones lie round the edge.</p>
+</blockquote>
+<p><strong>The way out.</strong> A DC 10 Wisdom (Perception) check finds an underwater tunnel to the west. It is 400 feet long and comes out underwater in the harbour of the Grotto (5L). Use the tunnel rules from 3C. A long swim like this needs a way to breathe, or a lot of luck.</p>
+<p class="keep"><strong>The tunnel lurker.</strong> Partway down the tunnel, a <strong>giant octopus</strong> and 2 <strong>hunter sharks</strong> hunt. The octopus attacks from hiding, and it flees in a cloud of ink if it drops below half its hit points.</p>
+<p class="keep"><strong>Food.</strong> The pool is full of sea life. A character can fish here (DC 15 Wisdom (Survival) check) for food, but not for fresh water. Sometimes 1d4 <strong>giant crabs</strong> feed here. They are not hostile unless attacked.</p></div><h4 class="area">3Q. Natural Tunnel</h4><div class="cols">
+<p class="keep">A long, twisting natural tunnel goes down through narrow gaps to a deep crevasse, 20 feet wide and 200 feet deep, with a ledge on each side. A faint yellow glow at the bottom is harmless moss. Nothing here is of use.</p></div><h4 class="area">3R. The Morgue</h4><div class="cols">
+<p class="keep">Five short bodies lie side by side under rotten blankets and sackcloth. A DC 10 Wisdom (Perception) check finds a silk handkerchief in one dwarf's clothes, with five small rubies (25 gp each).</p></div></section>
+<section id="the-arena"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Arena</h2><div class="wide"><p class="dc">The Gregers do not run the arena for love of blood. They run it because it brings crews to the Grotto, and crews spend coin. Up to three bouts happen each day, spaced out so that the crowd stays and drinks.</p>
+</div><figure><img src="img/grotto-arena.jpg" alt="The arena and its rooms (areas 4A to 4F)" loading="lazy"><figcaption>The arena and its rooms (areas 4A to 4F)</figcaption></figure><div class="cols"><div class="sub"><h3>The First Bout</h3>
+<p class="keep">The characters wake in preparation room 4D. Twelve hobgoblin guards (<strong>veterans</strong>) stand at the door, and the gate to the arena is shut.</p>
+<blockquote class="read">
+<p>The table holds old but sound weapons: daggers, maces, a net, shields, shortswords, spears, scimitars and a whip, with a basket of wands, rods and holy symbols. "Take them," barks a hobgoblin guard. The gate to the arena rattles up, and sunlight floods the tunnel.</p>
+<p>You come out onto white sand at the bottom of a deep shaft, eighty feet across. Forty feet up, a gallery is cut into the rock, packed with a jeering crowd of pirates. Far above, the shaft opens onto blue sky. A bald man with a black beard and a breastplate spreads his arms. "New blood!" he booms. "They have only just arrived, so to welcome them, we give them our next newest guests!" Across the sand, a gate rises, and something comes out.</p>
+</blockquote>
+<p class="keep"><strong>Gladwin Greger</strong> is the editor of this bout. Roll on the Arena Bouts table, or use bout 1, Ulrich's Champions, so that <strong>Elyorac</strong> meets <strong>Gaendolac</strong> on the first day.</p>
+<p class="keep">After the bout, the guards take back all weapons and foci, and lead the characters through the guard room (4F) to the Human Cavern (3A). They insist that the characters take their spellbooks.</p>
+</div><div class="sub"><h3>The Rules of the Arena</h3>
+<ul>
+<li><strong>The editor's word is law.</strong> The editor is the member of the Greger family who runs the bouts that day.</li>
+<li><strong>Start.</strong> Each team starts at its own gate and waits for the editor's order.</li>
+<li><strong>Giving up.</strong> A fighter gives up by raising an open palm.</li>
+<li><strong>Killing blows.</strong> A fighter asks the editor before killing a beaten foe or one who has given up. The editor listens to the crowd, then gives the order. Refusing an order to kill is disobedience. These rules are for prisoners only. Beasts kill and die as they like.</li>
+<li><strong>Magic.</strong> Magic is allowed. The editor can order the death of a fighter whose magic puts the crowd at risk, such as a <em>fireball</em>.</li>
+<li><strong>Disobedience.</strong> The editor scolds a new fighter for small faults. Worse faults earn a beating in the arena. An attack on the crowd earns death from the archers in the gallery.</li>
+</ul>
+<p><strong>The editor.</strong> Roll a d4 each day: 1, <strong>Gertrude</strong>; 2, <strong>Gillian</strong>; 3, <strong>Gladwin</strong>; 4, <strong>Godrick</strong>. When <strong>Godrick</strong> is the editor, he picks the worst bout for the characters who carried the Chains, and he orders no mercy.</p>
+<p><strong>The crowd.</strong> The crowd wants blood, drama and skill. It forgives a lack of one if it gets more of another. It loves something new and gets bored fast. It has favourites, and it lets a favourite bend the rules. A character can win the crowd with a bold risk, a fine trick or a boast (DC 15 Charisma (Performance) check). A crowd favourite gets mercy when they give up, and the editor does not punish them in public.</p>
+<p class="keep"><strong>Equipment.</strong> Each preparation room holds 1d4 each of daggers, maces, shields, shortswords, spears, scimitars, nets and whips, and a basket of arcane foci, druidic foci and holy symbols. There is no armour.</p>
+<p><strong>After a bout.</strong> The fighters go back to their preparation room and give up their weapons. The guards watch for smuggling (DC 15 Dexterity (Sleight of Hand) check to hide a small item). The guards give no healing. Living beasts are caught again. Dead ones go to the refuse pit.</p>
+</div><div class="sub"><h3>Arena Bouts</h3>
+<p class="keep">Each bout is a hard fight for six level 8 characters with arena weapons and no armour. Roll a d6, or pick the one that suits the story.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d6</th>
+<th>Bout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Ulrich's Champions.</strong> <strong>Gaendolac</strong> (see Appendix A), 1 <strong>gladiator</strong> and 4 hobgoblin guards (<strong>veterans</strong>). This is <strong>Ulrich</strong>'s own team, and he comes to watch.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>The Beast from the Hold.</strong> 1 <strong>chimera</strong> and 4 <strong>giant hyenas</strong>, starved for three days.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Flood the Pit.</strong> The gates close and seawater pours in until the sand is 5 feet deep. 1 <strong>great wight shark</strong> and 4 <strong>reef sharks</strong>. Small characters must swim. This bout happens after dark, so the shark has no sunlight to hurt its eyes.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>The Raiders.</strong> 6 <strong>merrow</strong> and 1 <strong>merrow shaman</strong>, freshly caught. They fight hard and scream for "the Drowner".</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>The Hydra.</strong> 1 <strong>ancient hydra</strong> with only five heads left. A 30-foot chain holds it to a ring in the centre of the sand.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Prisoner against Prisoner.</strong> <strong>Haguur</strong>, <strong>Jisthelek</strong>, <strong>Festan</strong>, 2 <strong>orcs</strong> and 2 <strong>bugbears</strong>. A clever party can talk the others into a staged fight that wins the crowd without a death.</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep"><strong>Twists.</strong> To spice up a bout, roll a d8 or pick one:</p>
+<ol>
+<li><strong>No mercy.</strong> The losing side dies. Use this only for a hated prisoner or <strong>Godrick</strong>'s spite.</li>
+<li><strong>Choose your weapon.</strong> Each fighter names one weapon and gets it. Nothing magical, nothing with ammunition.</li>
+<li><strong>Weapons in the centre.</strong> The preparation rooms are empty. The weapons lie in a pile in the centre of the sand.</li>
+<li><strong>Chained.</strong> Each team's fighters are chained leg to leg in a line. No one can move more than 20 feet from the fighters next to them.</li>
+<li><strong>Blindfolded.</strong> Two fighters on each team wear locked helmets with no eye holes. They are blinded.</li>
+<li><strong>Bound.</strong> Every fighter starts tied up and restrained. Escaping the ropes takes an action and a DC 13 Strength or Dexterity check.</li>
+<li><strong>King of the hill.</strong> A rope circle, 15 feet across, lies in the centre of the sand. Each round, an archer in the gallery shoots at one random fighter outside the circle (+5 to hit, 6 (1d8 + 2) piercing damage).</li>
+<li><strong>Surprise beasts.</strong> Halfway through the bout, a gate opens and 2 <strong>giant crocodiles</strong> come out.</li>
+</ol>
+<div class="sub"><h3>Training</h3>
+<p class="keep">When the event roll gives training, the faction gets the arena for an hour, with two sets of weapons. Each character can gain one of these benefits for each session. The benefits work only in the arena.</p>
+<ul>
+<li><strong>Conditioning.</strong> Gain 5 temporary hit points at the start of each later bout. This can stack up to 5 times.</li>
+<li><strong>Weapon drill.</strong> Once in a later bout, reroll one damage roll with a chosen weapon and use either roll.</li>
+<li><strong>Footwork.</strong> Once in a later bout, force a foe to reroll the damage of one attack against you.</li>
+<li><strong>Dirty tricks.</strong> Once in a later bout, gain advantage on one grapple, shove or opportunity attack.</li>
+<li><strong>Teamwork.</strong> Train with at least one other character. In each later bout, add +1 to initiative for each session of teamwork, to a maximum of the number of characters you trained with.</li>
+</ul></div></div><div class="wide sect"><h3>The Arena Rooms</h3>
+</div><h4 class="area">4A. The Arena</h4><div class="cols">
+<p class="keep">The arena is a natural shaft, 80 feet across and 140 feet deep, open to the sky. Thick sand covers its floor. It is bright by day and dark by night, and rain falls into it.</p>
+<p class="keep"><strong>Walls.</strong> The first 40 feet need DC 14 Strength (Athletics) checks and reach the gallery (5C). The next 50 feet need DC 16 checks. The last 50 feet need DC 20 checks and reach the open island above. A creature that fails by 5 or more falls.</p>
+<p><strong>Gates.</strong> Iron portcullises lead to the preparation rooms. Their winches are in the gallery above. Lifting one by hand takes a DC 25 Strength check. A winch rope can be cut if a creature can reach the top of the 8-foot gate (AC 11, 5 hit points). Then the gate slams down.</p>
+<p class="keep"><strong>The crawlway.</strong> Twenty feet up the wall, a natural passage, too low to stand in, leads to the refuse pit (4E). It is hard to see against the rough rock (DC 19 Wisdom (Perception) check, or DC 10 for a character who knows to look).</p></div><h4 class="area">4B, 4C and 4D. Preparation Rooms</h4><div class="cols">
+<p>These cut rooms hold fighters before a bout. Each has stools, a table and weapon racks. Iron gates like the one in 3A lead to the guard room (4F). <strong>Gaendolac</strong> sleeps in 4B, where he has a cot and a chest of his own. The three Merrow raiders live in a flooded pen in 4C.</p></div><h4 class="area">4E. Refuse Pit</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A second shaft, narrower than the arena, opens to the sky. Rubbish, waste and bodies lie in a stinking heap on its floor. Forty feet up the north wall is a ledge, where the heap is highest.</p>
+</blockquote>
+<p>Nothing of value is in the rubbish. A character who digs in it must succeed on a DC 11 Constitution saving throw or catch sewer plague. The flimsy door to 4B needs a DC 13 Strength check to force. The climb and the crawlway to the arena use the rules for 4A. The ledge is the Refuse Ledge (5F), and its door is barred on the far side.</p></div><h4 class="area">4F. Guard Room</h4><div class="cols">
+<p class="keep">The guard room holds racks of arena gear and 1d4 + 4 hobgoblin guards (<strong>veterans</strong>) at all times, lit by a few candles. The iron alarm bell hangs here.</p>
+<p class="keep"><strong>Keys.</strong> Hooks on the wall hold the keys to 3A, 4B, 4C, 4D, 4E and 4F. No two doors share a key. The keys are not marked.</p>
+<p><strong>Arena gear.</strong> There are piles of the weapons used in the arena, and 1d4 of any other simple or martial weapon without ammunition. There are spell foci, manacles, chains, bags of ball bearings, caltrops, flasks of oil, rope, ribbons and 1d4 + 1 eyeless helmets.</p>
+<p class="keep"><strong>The bricked wall.</strong> The east wall hides the old beetle burrow (3H). A DC 20 Wisdom (Perception) check notices the odd brickwork.</p></div></section>
+<section id="elyorac-s-old-friend"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Elyorac&#x27;s Old Friend</h2><div class="cols"><p class="keep"><strong>Elyorac</strong> meets a man from his past in the arena. This chapter is for the player of <strong>Elyorac</strong>.</p>
+<div class="sub"><h3>Gaendolac</h3>
+<p><strong>Gaendolac</strong> was master-at-arms to <strong>Baron Danifried Wainkiir</strong>. He is <strong>Gieselle</strong>'s brother. <strong>Gieselle</strong> was promised in marriage to <strong>Robin</strong>, the man <strong>Elyorac</strong> once was. On the day of the killings, <strong>Gaendolac</strong> gave <strong>Robin</strong> the letter that saved his life. Later, <strong>Danifried</strong> learned of the letter. <strong>Gaendolac</strong> lost his post and fled across the sea. Pirates took his ship, and now he fights in the arena as <strong>Ulrich Smythe</strong>'s champion. He has won thirty bouts. The crowd loves him.</p>
+</div><div class="sub"><h3>The Meeting</h3>
+<p><strong>Gaendolac</strong> leads Ulrich's Champions against the party (bout 1). In the middle of the bout he sees <strong>Elyorac</strong>'s face, or a sword style that <strong>Acyorel</strong> taught both of them. He stops dead. Then he lowers his sword, raises an open palm to the gallery and calls for the bout to end as a draw. If the crowd is happy with the fight so far, the editor allows it. <strong>Ulrich</strong> is not pleased, but the crowd cheers his champion.</p>
+</div><div class="sub"><h3>What He Knows</h3>
+<p class="keep">That night, <strong>Gaendolac</strong> comes to the gate of the Human Cavern. The guards let him walk where he likes. He brings news from home:</p>
+<ul>
+<li><strong>Ele</strong> married <strong>Tarquin</strong>. She still wears no jewellery, because she gave her dragonfly brooch to <strong>Robin</strong>.</li>
+<li><strong>Aerondell</strong> still works in the Wainkiir kitchens.</li>
+<li><strong>Gieselle</strong> never married. She still wears the silver stiletto in her hair.</li>
+<li><strong>Danifried</strong> has put a bounty on "Robin Loewin". <strong>Ulrich Smythe</strong> has seen the notice. If <strong>Ulrich</strong> learns who <strong>Elyorac</strong> is, he will sell him to the Wainkiirs.</li>
+</ul>
+</div><div class="sub"><h3>What He Does</h3>
+<p class="keep"><strong>Gaendolac</strong> owes <strong>Robin</strong> a debt and wants to pay it. He gives the party one of these:</p>
+<ul>
+<li>The guards' shift times, and the news that half of them go to the Spire on the night of the moot.</li>
+<li>A copied key to the guard room (4F).</li>
+<li>A place for the party on <strong>Ulrich</strong>'s ship to the moot, as his servants.</li>
+</ul>
+<p class="keep">He asks one thing back: "When you go home, take me with you."</p>
+<p class="keep">If <strong>Gaendolac</strong> dies, the party finds a letter on his body that he never sent. It is from <strong>Gieselle</strong>, and it is addressed to <strong>Robin</strong>.</p></div></div></section>
+<section id="the-upper-level"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Upper Level</h2><div class="wide"><p class="dc">The upper level of the Grotto is a small port town cut into the rock. It has a tavern, a store, warehouses and a harbour, and it welcomes any crew with coin.</p>
+</div><figure><img src="img/grotto-upper.jpg" alt="The upper level (areas 5A to 5Y)" loading="lazy"><figcaption>The upper level (areas 5A to 5Y)</figcaption></figure><div class="cols"><div class="sub"><h3>Common Features</h3>
+<p>The rooms are cut from the rock with skill but no art. Ceilings are 10 feet high and 7 feet in the corridors. Torches in sconces give dim light. Doors are sound wood (DC 18 Strength check to break, DC 14 Dexterity check with thieves' tools to pick a lock). The numbers of people below are for an ordinary day. Change them when the party makes trouble.</p>
+</div><div class="sub"><h3>Visitors</h3>
+<p>Most people on the upper level are not the Gregers' people. They are crews from the ships in the harbour, and they look after themselves. They are indifferent to the party at first. A crowd favourite from the arena finds them friendly. A party that kills everyone in its way finds them hostile. When fighting starts, most visitors get out of the way, and some stay to watch. If the fight grows bad, they go to their ships.</p>
+<p>When you need visitors, roll a d10 for each group: 1–4, <strong>bandits</strong>; 5, a <strong>bandit captain</strong> and 2 <strong>pirate axe throwers</strong>; 6–7, <strong>commoners</strong> (cooks, oarsmen, servants); 8, <strong>thugs</strong>; 9, a <strong>noble</strong> (a fence or a navigator) with 2 <strong>guards</strong>; 10, a member of the Greger family, <strong>Drusus</strong>, or <strong>Harry Dodds</strong>.</p>
+</div><div class="sub"><h3>Breaking Out</h3>
+<p class="keep">The way out is a sandbox. The party can sneak out, start a riot, or fight. Most plans mix all three. Good ways out are:</p>
+<ul>
+<li>The overland door at 5X, onto the island.</li>
+<li>The harbour (5L), on a stolen boat.</li>
+<li>The long underwater tunnel from 3P to the harbour.</li>
+<li>The crawlway from the arena to the refuse pit, then up the shaft or through the ledge door (5F).</li>
+<li>A climb out of the shafts in 3A, 3B, 4A or 4E.</li>
+</ul>
+<p><strong>Allies.</strong> The party can bring other prisoners. The human faction follows <strong>Xanthe</strong>. The orcs follow <strong>Haguur</strong>, but they want to kill every Greger and guard they find. The hobgoblins do not break out without honour, but a fair offer, such as a duel won or a debt of honour, can turn <strong>Festan</strong>. <strong>Jisthelek</strong> joins anyone who looks likely to win. <strong>Gertrude</strong> can open a door, or hold a door shut, if the party has won her trust. Prisoners who get out with the party join them in the Chain Battle.</p>
+<p><strong>Drusus' response.</strong> When the alarm rings, <strong>Drusus</strong> gathers his guards in the guard commons (5A) and moves in groups of six. He does not chase into the dark caverns. He holds the gates and the harbour, and he waits for daylight. On the night of the moot, only 18 guards are in the Grotto.</p>
+<p><strong>Gladwin's last stand.</strong> If the guards lose, <strong>Gladwin</strong> offers gold to the crews in the tavern and the harbour. He raises a militia of 2 <strong>bandit captains</strong>, 4 <strong>pirate chain swingers</strong> and 8 <strong>thugs</strong>, and makes a stand at the harbour.</p></div></div><div class="wide sect"><h3>Upper Level Rooms</h3>
+</div><h4 class="area">5A. Guard Commons</h4><div class="cols">
+<p class="keep">The guards' mess hall and training room. There are always 2d4 hobgoblin guards (<strong>veterans</strong>) off duty here, and sometimes a visitor at the dart board. An alarm bell hangs in the southwest corner. It brings the guards from 4F, 5B and 5C.</p></div><h4 class="area">5B. Guard Barracks</h4><div class="cols">
+<p>Rows of beds and chests hold the guards' camp gear. 3d4 guards are here. On a roll of 1–3 on a d6 they are asleep, and an awake guard has a 50 percent chance to wear armour. Racks hold 2d6 shortswords, 2d4 shields and 1d6 shortbows with arrows. A twenty minute search of the chests finds 3d6 × 10 gp.</p>
+<p class="keep"><strong>Secret passage.</strong> A cupboard at the back hides a rough tunnel to the tavern stores (5M) (DC 19 Wisdom (Perception) check, or DC 13 Intelligence (Investigation) check while searching the cupboard).</p></div><h4 class="area">5C. The Gallery</h4><div class="cols">
+<p class="keep">A wide gallery is cut into the arena wall, 40 feet above the sand. A stone lip only 2 feet high keeps the crowd from falling. A creature shoved over the edge falls 40 feet. Between bouts, the gallery is a place to sit, eat and drink.</p>
+<p class="keep">During a bout, 2d20 visitors watch, or twice that for a big bout, with the editor and 1d4 + 1 hobgoblin guards with bows. Three winches here open the arena gates.</p></div><h4 class="area">5D. The Amorous Octopus</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A painted octopus fills the ceiling of this big, loud tavern. Its nine arms reach across the room and down the walls, with ships and sailors caught in its grip.</p>
+</blockquote>
+<p class="keep"><strong>Gertrude</strong> runs the bar, with two staff. From midday to midnight, 1d20 + 2 visitors drink here, and 1d4 guards off duty. The cash box holds 4d6 × 10 gp.</p></div><h4 class="area">5E. Visitor Commons</h4><div class="cols">
+<p>Old sailcloth hangs from hooks in the ceiling and splits this big hall into small "rooms," where visiting crews sleep on bedrolls. Each "room" holds 1d4 sleeping or resting visitors. Rope, candles, laundry and bone charms hang everywhere. The hall is lightly obscured. Fire spreads through the cloth fast.</p></div><h4 class="area">5F. Refuse Ledge</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The stink hits you first. This room is only a ledge over a refuse pit, open to the sky.</p>
+</blockquote>
+<p class="keep">The ledge looks down into the refuse pit (4E). Its door is barred from the corridor side and has no handle on the ledge side. Breaking it from the ledge takes a DC 12 Strength check.</p></div><h4 class="area">5G. General Store</h4><div class="cols">
+<p class="keep"><strong>Harry Dodds</strong> runs this store, which is open by day. A <strong>thug</strong> guards it. It sells common weapons, armour and gear up to 100 gp, most of it stolen. The cash box holds 6d6 × 10 gp.</p>
+<p><strong>Harry Dodds</strong> (<strong>spy</strong>) is a grinning, cheerful fence and a bad gambler. He bets on the arena and loses his profits. If the characters become crowd favourites, he bets on them. To make his bets pay, he can smuggle a weapon or a potion to them, pay a guard to look away, or sway the editor. He can be a secret friend who never gives his name.</p></div><h4 class="area">5H. Salvage Warehouse</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Behind big doors, the wrecks of old ships loom in the dark. The air smells of rotten wood.</p>
+</blockquote>
+<p class="keep">Old sails, planks, nails and broken hulls fill this warehouse. Anything good was taken long ago.</p></div><h4 class="area">5J. Greger's Warehouse</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Sacks and barrels of fine trade goods stand in neat rows, with chests of coin, paintings, vases, statues and jewellery on stands. The room is spotless.</p>
+</blockquote>
+<p>This is <strong>Gladwin</strong>'s private treasure store. The main doors need a DC 25 Strength check to break or a DC 20 Dexterity check with thieves' tools. A tapestry behind a big table hides a secret passage to <strong>Gladwin</strong>'s store room (5P). A passive Wisdom (Perception) of 16 notices the scrape marks of the table.</p>
+<p><strong>Treasure.</strong> 2,400 gp in coin, 8 art objects (25 gp each), 300 gp of spices and silk, and a <em>potion of greater healing</em>. The smallest chest is a decoy with a poisoned needle in its latch: DC 13 Constitution saving throw or be poisoned for 1 hour and unconscious while poisoned (DC 15 Intelligence (Investigation) check to find, DC 15 Dexterity check with thieves' tools to disarm).</p></div><h4 class="area">5K. Empty Warehouse</h4><div class="cols">
+<p class="keep">Dust, rats and a few old crates.</p></div><h4 class="area">5L. The Harbour</h4><div class="cols">
+<blockquote class="read">
+<p>A huge sea cave opens before you. A wide shelf of rock holds sacks, barrels, coils of rope and stacks of timber. Jetties reach out into the black water, where ships ride at anchor under the torchlight. Far across the cave you see the grey glow of the open lagoon.</p>
+</blockquote>
+<p>The harbour is busy by day and quiet at night. There are 3d20 visitors on the shelf by day and 1d12 at night. 1d4 + 2 ships are moored. Each has 1d12 crew aboard, or 3d6 if it is about to sail. The underwater tunnel from 3P comes out deep under the water near the shelf. The cave mouth opens onto the lagoon, a mile of water from the Port of the Black Sand.</p>
+<p class="keep">On the night of the moot, most ships are gone to the Spire. Two small ships stay, each with four drunk crew.</p></div><h4 class="area">5M. Tavern Stores</h4><div class="cols">
+<p class="keep">Barrels and bottles of drink fill this room. Staff from the tavern come in every half hour by day. A wine rack slides aside to show the tunnel to the barracks (5B) (DC 17 Wisdom (Perception) check, or DC 15 Intelligence (Investigation) check while searching).</p></div><h4 class="area">5N. Gladwin's Quarters</h4><div class="cols">
+<p class="keep">A fine bedroom fit for a lord, with a big bed and tapestries. <strong>Gladwin</strong> and <strong>Gillian</strong> sleep here. A drawer hides 60 gp and a 50 gp gem (DC 10 Intelligence (Investigation) check).</p></div><h4 class="area">5P. Gladwin's Store Room</h4><div class="cols">
+<p>Old furniture and a big cracked mirror. The mirror has no dust where hands move it (DC 14 Wisdom (Perception) check). It hides the secret passage to the warehouse (5J). The passage has a pit of spikes, 2 feet deep, in its floor: 3 (1d6) piercing damage and speed reduced by 10 feet until healed. A DC 12 Wisdom (Perception) check notices the odd stone.</p></div><h4 class="area">5Q. Gladwin's Study</h4><div class="cols">
+<p>A fine desk and chair. A torn sail from a navy ship sunk by pirates hangs on the wall as a trophy. The desk holds the Grotto's accounts. They show that <strong>Ulrich</strong> takes half of the profits, and that <strong>Ulrich</strong> owes the bank of the Jaw a lot of gold.</p></div><h4 class="area">5R. Godrick's Quarters</h4><div class="cols">
+<p class="keep">Three desks and many shelves fill this filthy room: old food, dirty robes, open books, melted candles and strange idols from far lands. Most of it is junk. A two-minute search (DC 14 Intelligence (Investigation) check) finds one of these each time:</p>
+<ul>
+<li>A <em>spell scroll</em> of <em>counterspell</em>.</li>
+<li>A <em>wand of magic detection</em>.</li>
+<li>2 <em>potions of healing</em>.</li>
+<li>A letter, wet and smeared, in a strange hand: "The belt of the queen and the three she took. When the lords drink, open the sea gate. The Drowner comes."</li>
+<li>A jar of seawater, empty, where the eel lived.</li>
+</ul></div><h4 class="area">5S. Drusus' Quarters</h4><div class="cols">
+<p class="keep">A plain, tidy room with a bed, a desk and an armour rack. <strong>Drusus</strong>' accounts, in Goblin, show that the Gregers pay his band fairly, but less than their best past contracts.</p></div><h4 class="area">5T. Empty Quarters</h4><div class="cols">
+<p class="keep">A guest room with a bed and nothing else.</p></div><h4 class="area">5U. Gertrude's Quarters</h4><div class="cols">
+<p class="keep">A clean, tidy room with a bed, chests and a wardrobe. <strong>Gertrude</strong> keeps a lute, a horn, a drum and brewer's tools here, and a white feathered costume of a big bird.</p></div><h4 class="area">5V. Dodds' Quarters</h4><div class="cols">
+<p class="keep">A bed, a desk and drawers, with a small chest chained to the drawers. The lock takes a DC 15 Dexterity check with thieves' tools. The chest holds 90 gp and 3 gems (50 gp each).</p></div><h4 class="area">5W. Travellers' Shrine</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Candles light a small temple. A shrine to the Sea Queen fills the far wall, and smaller shrines to lesser gods line the others, each with offerings.</p>
+</blockquote>
+<p class="keep">Crews pray here before they sail. The main shrine is to Drozev, the Sea Queen. A character who prays here and speaks for Drozev may hear a whisper in the candle smoke: "The voice beneath the lagoon is not mine." The offerings hold 3d6 gp.</p></div><h4 class="area">5X. Overland Exit</h4><div class="cols">
+<p>At the north end of this long corridor are thick double doors with a heavy bar and a spy slit. Two hobgoblin guards stand here at all times and watch the corridor. Lifting the bar from the inside takes an action. The doors open onto a steep path down the island to a small dock on the lagoon side.</p></div><h4 class="area">5Y. Main Corridor</h4><div class="cols">
+<p class="keep">This busy corridor runs from the harbour to the gallery. It slopes down one storey from east to west. By day, 1d20 visitors and 1d4 guards are here.</p></div></section>
+<section id="the-port-of-the-black-sand"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Port of the Black Sand</h2><div class="wide"><p class="dc">The party is out of the Grotto, on the evening of the moot. They have no gear, and every crew in the Jaw is on its way to the Spire. Over the dark lagoon, lights burn on every raft and barge.</p>
+</div><figure><img src="img/port.jpg" alt="The Port of the Black Sand" loading="lazy"><figcaption>The Port of the Black Sand</figcaption></figure><div class="cols"><div class="sub"><h3>Getting Across</h3>
+<p>The Grotto is under Greger's Island, on the east side of the atoll. The Port floats a mile to the west, across the lagoon. The party can steal a boat from the harbour (5L) or the dock below 5X, swim (a long swim, with sharks in the water), or go as <strong>Gaendolac</strong>'s servants on <strong>Ulrich</strong>'s own boat. Small boats cross the lagoon all night, and nobody asks a boat full of rough sailors who they are.</p>
+<blockquote class="read">
+<p>The lagoon is black and still. Lanterns bob on a hundred boats, all of them rowing the same way. Ahead, the Port rises out of the water, a heap of hulls and rafts and rope bridges, lit gold from inside. Above it all the Spire climbs into the mist, pale as bone, and music drifts down from its high windows.</p>
+</blockquote></div></div><div class="wide sect"><h3>Places in the Port</h3>
+<p>The Port is a floating town of rafts, barges and old hulls, chained together round the foot of the Spire. Rope bridges and planks join everything, and the whole town rises and falls with the swell. A stone causeway runs from the Port to the Landing on the north island. The lagoon map at the start of this adventure shows the Port and its main places.</p>
+</div><h4 class="area">The Drowned Market</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Hundreds of rafts are lashed together into one heaving square. Lamps swing over stalls of weapons, cloth, rum, parrots, shrunken heads and things that still have their owners' names scratched on them.</p>
+</blockquote>
+<p class="keep">Anything stolen can be bought here at normal prices, and most common gear is for sale. A character can steal from a stall with a DC 15 Dexterity (Sleight of Hand) check. A failed check brings 1d4 <strong>thugs</strong>.</p></div><h4 class="area">The Salt Chapel</h4><div class="cols">
+<blockquote class="read">
+<p>A ship's hull lies upside down on a wide barge, its keel to the sky. Salt crusts the old timbers white. Inside, candles burn in nets of rope round a carving of a tall, slender woman with long, wavy hair, her robe painted the blue of storms and a dolphin curled at her feet. Her face is sad. An old man with milky eyes sits below her, and turns his face to you before you speak.</p>
+</blockquote>
+<p>A wrecked hull, turned upside down on a barge, is a shrine to Drozev, the Goddess of the Sea, whom sailors and pirates pray to for luck at sea. A blind priest (<strong>priest</strong>) heals for coin: 50 gp for a <em>cure wounds</em>, 100 gp for <em>lesser restoration</em>. He heals for free a person who swears they fight the Merrow. He has heard singing under the lagoon at night for a week, "the old songs of the drowned, the ones that call things up."</p></div><h4 class="area">Dog's Kennels</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Black-hulled ships crowd a long pier of chained barges. Iron cages line the walkway, and big dogs throw themselves at the bars as you pass. A tired guard leans on a post with a chain looped over his shoulder, and watches you.</p>
+</blockquote>
+<p><strong>Simpson Thorpe</strong>'s docks hold the flotilla when it is in port. The party's own ship is here, tied up, guarded by 4 <strong>bandits</strong> and a <strong>pirate chain swinger</strong>, its hold empty. Tonight most of <strong>Dog</strong>'s crews are at the moot.</p></div><h4 class="area">The Lagoon Folk</h4><div class="cols">
+<p>A tribe of amphibious people lives under the lagoon in houses of coral and sunken timber. The lords pay them for peace, and they keep out of the lords' way. The ruin under the Spire is sacred to them. When <strong>Ulrich</strong> dug into it and took the Chain, he broke the peace in their eyes, but they have not yet answered.</p>
+<p>Their shaman, <strong>Akoria</strong>, has heard the drowned songs in the water, and she knows that the sleeping Guardian in the ruin is restless. If the party goes into the water, or makes noise about the Merrow, a lagoon folk scout finds them and leads them to her.</p>
+<blockquote class="read">
+<p>A round face with wide black eyes rises out of the dark water beside you, then another, and another. Gills flutter at their necks. A woman with shells woven into her hair speaks in Common, slow and careful. "You are not the lords' people. And you smell of the deep thing's servants. Speak."</p>
+</blockquote>
+<p><strong>Akoria</strong> is hostile at first. A successful DC 15 Charisma (Persuasion) check makes her friendly. A character has disadvantage if they lie, or if they wear anything taken from the ruin. She asks two things: that the party stop the Merrow, and that someone put right the theft from the ruin.</p>
+<p>If she trusts the party, she tells them about the Crystalline Guardian, and that "the one who wears its chain commands it." Her warriors join the Chain Battle: <strong>Akoria</strong>, 1 <strong>lagoon folk war chief</strong>, 3 <strong>lagoon folk heroes</strong> and 12 <strong>lagoon folk warriors</strong>. They fight the Deep Ones in the feast hall, and the Merrow in the water round the Spire.</p></div><h4 class="area">The Pirate Lords</h4><div class="cols">
+<p class="keep">A party with a plan can bargain with a lord instead of fighting.</p>
+<ul>
+<li><strong>Ulrich</strong> wants to be first among the lords. He gives the party back their gear if they shame <strong>Gertie</strong> or <strong>Dog</strong> in public at the moot. He is angry about the Chains. He thought he gave <strong>Gertie</strong> a pretty belt, and now he thinks it was worth a fortune. If he learns that <strong>Elyorac</strong> is "Robin Loewin", he sends word to the Wainkiirs.</li>
+<li><strong>Gertie</strong> will not give up the Chains. She wants to know what they are. If the party tells her the truth, she laughs, but she listens. She lends one Chain to the party if they save her life.</li>
+<li><strong>Dog</strong> sells anything to anyone. For 500 gp he gives back the party's ship. He also knows that Merrow scouts follow his ships, and he sells this news for 50 gp.</li>
+</ul></div></section>
+<section id="the-pirate-kings-spire"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> The Pirate Kings Spire</h2><div class="wide"><blockquote class="read">
+<p>The Spire rises out of the heart of the Port, a needle of pale stone that curves and twists as if it grew there. No joint or block shows anywhere in it. Arches swoop up its sides in shapes no mason would try. High above, two hair-thin bridges link the main tower to a slender pinnacle, and a crown of stone sits at the very top, lit by a single green lamp.</p>
+</blockquote>
+</div><figure><img src="img/spire.jpg" alt="The Pirate Kings Spire in the Jaw" loading="lazy"><figcaption>The Pirate Kings Spire in the Jaw</figcaption></figure><div class="cols">
+<p>The Spire was built by the fey, long before the pirates came. Its stone is smooth and warm, and it never takes a mark. Three captains found it empty and took it, and the Pirate Lords now share it. <strong>Ulrich</strong> keeps his rooms and his vault in the lower halls. <strong>Gertie</strong> lives at the very top. <strong>Dog</strong> sleeps on his ships and comes to the Spire only for the moot.</p>
+<p><strong>The Spine.</strong> A column of clear crystal, 10 feet across, rises through the centre of the Spire, from the ruin below the lagoon to the crown at the top. It is hollow, and a faint light moves inside it like a slow pulse. No tool or spell has ever cut it. The pirates call it the Spine and touch it for luck. Only the Crystalline Guardian can enter it. In the Chain Battle, the Guardian climbs up inside the Spine to the Crown.</p>
+<p class="keep"><strong>Light and noise.</strong> On the night of the moot, the lower halls are lit and loud. The upper Spire is dark, and the wind sings in its arches.</p>
+</div><figure><img src="img/spire-halls.jpg" alt="The Spire: Lower Halls" loading="lazy"><figcaption>The Spire: Lower Halls</figcaption></figure><div class="wide sect"><h3>The Lower Halls</h3>
+<p class="keep">The lower halls sit just above the waterline, at the foot of the Spire. The causeway from the Landing ends at their gate. Ceilings are 20 feet high, and 40 feet in the Hall of Arches and the Feast Hall. Lamps light every room on the night of the moot.</p>
+</div><h4 class="area">S1. Causeway Gate</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A great double gate of black iron stands open, and a river of drunk pirates pours through it. Two small guardrooms flank the passage, their doors propped open. Beyond, the passage opens into a pale hall full of noise and smoke.</p>
+</blockquote>
+<p>The gate faces the Port and the causeway. On a normal night it is shut, and 4 <strong>bandits</strong> from <strong>Ulrich</strong>'s crew guard it. Tonight the gate is open, and the guards are drunk. A character who looks and acts like crew can walk in (DC 12 Charisma (Deception) check). <strong>Gaendolac</strong>'s servants walk in without a check.</p></div><h4 class="area">S2. Hall of Arches</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The hall is round, and its pale walls sweep up into a forest of arches. In the middle stands a column of clear crystal, as wide as a cart, glowing faintly from inside. Pirates touch it as they pass, and laugh.</p>
+</blockquote>
+<p class="keep">The Spine rises through the middle of this hall. Pirates crowd the hall all night. Six slender pillars hold up the arches. Passages lead to every part of the lower halls.</p></div><h4 class="area">S3. Feast Hall</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Two hundred pirates fill a long hall with noise. Long tables groan under roast pig, fish and barrels of rum. At a high table at the far end, three figures sit above the crowd and watch one another more than they watch their crews.</p>
+</blockquote>
+<p>This is where the moot takes place, and where the Chain Battle begins (see Stage 1). The three lords sit at the high table by the north wall. <strong>Dog</strong>'s crews hold the west tables and <strong>Ulrich</strong>'s crews the east tables. <strong>Gertie</strong>'s crew stands along the walls and does not drink.</p></div><h4 class="area">S4. Kitchens</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Heat and steam roll out of the doorway. Cooks shout over the hiss of fat. Barrels of rum stand in a row along the wall.</p>
+</blockquote>
+<p class="keep">Six cooks (<strong>commoners</strong>) and two cabin boys work here. They do not fight, and they run at the first sign of trouble. A character can get a cook's apron and a tray here, which lets them move through the feast hall without notice.</p></div><h4 class="area">S5. Ulrich's Rooms</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A wide bed with red covers, a desk heaped with maps and ledgers, and a mirror in a gold frame. A white wolf pelt lies on the floor. The room smells of perfume and lamp oil.</p>
+</blockquote>
+<p><strong>Ulrich</strong>'s rooms have two doors from the hall, both locked (DC 15 Dexterity check with thieves' tools). The ledgers show what <strong>Ulrich</strong> paid the Gregers, and what he earns from the arena. A character who searches the room and succeeds on a DC 18 Wisdom (Perception) check finds a secret door in the south wall. It opens on a short stair that leads down into the vault (S7). <strong>Ulrich</strong> uses this way when he does not want the other lords to see him go to his gold.</p>
+<p class="keep">Tonight <strong>Ulrich</strong> is at the moot, and he has his key on a chain round his neck. A spare key is hidden in the frame of the mirror (DC 15 Wisdom (Perception) check to find).</p></div><h4 class="area">S6. Vault Door</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A short passage ends at a heavy double door of black iron, set with three locks. Someone has scratched a grinning skull into the stone above it.</p>
+</blockquote>
+<p class="keep">The door to <strong>Ulrich</strong>'s treasure is locked. The lock needs a DC 20 Dexterity check with thieves' tools, or <strong>Ulrich</strong>'s key. A character who fails the check by 5 or more sets off a bell in the vault, and the golems in S7 wake.</p></div><h4 class="area">S7. Ulrich's Vault</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Chests and crates fill a stone room to the walls. Coins spill from a split sack. In two corners stand two stone statues of pirate kings, each with a cutlass in one hand and a crown on its head. Their eyes are polished stones, and they seem to follow you.</p>
+</blockquote>
+<p class="keep">The two statues are 2 <strong>stone golems</strong>, carved to look like dead pirate kings. They attack anyone who comes in without <strong>Ulrich</strong>. They do not leave the vault.</p>
+<p class="keep">The vault holds all of the party's gear, except the three Chains. It also holds 2,000 gp in mixed coin and a <em>cloak of the manta ray</em>.</p></div><h4 class="area">S8. Cellar Stair</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A wide stair goes down into the dark. Cold, salty air blows up from below, and you hear the slap of water.</p>
+</blockquote>
+<p class="keep">The stair leads down to the Sea Cellar (B3 and B1). In Stage 1 of the Chain Battle, the Deep Ones come up this stair into the feast hall.</p></div><h4 class="area">S9. Spiral Stair</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A huge spiral stair, of the same pale stone as the tower, winds up round a dark core, narrowing as it ascends into the darkness. Despite hundreds of years of passing feet the stairs remain pristine.</p>
+</blockquote>
+<p class="keep">The stair climbs 120 feet to the Bridge Terrace (T1). <strong>Gertie</strong>'s crew guard its foot: 2 <strong>bandit captains</strong> who let no one up without <strong>Gertie</strong>'s word. Tonight they are at the moot with their lord.</p>
+</div><figure><img src="img/spire-beneath.jpg" alt="Beneath the Spire" loading="lazy"><figcaption>Beneath the Spire</figcaption></figure><div class="wide sect"><h3>Beneath the Spire</h3>
+<p class="keep">Under the lower halls is the Sea Cellar, where the lords keep their boats out of the weather. Below that, older than the Spire, is the ruin that the lagoon folk hold sacred.</p>
+</div><h4 class="area">B1. Sea Cellar</h4><div class="cols">
+<blockquote class="read">
+<p>Lamplight shines on black water. A wide pool fills most of this great cellar, and two jetties reach out into it, with longboats tied at their ends. Barrels and crates stand along the walls. At the north end, a huge iron gate holds back the open lagoon, and a great winch with a chain as thick as your arm stands beside it.</p>
+</blockquote>
+<p>The pool is 20 feet deep and opens to the lagoon through the sea gate (B2). Ten longboats and the lords' three barges are tied here. The winch beside the gate raises the gate. It takes two people, or one person with a DC 15 Strength (Athletics) check, a full minute to turn it.</p>
+<p class="keep">On the night of the moot, <strong>Godrick Greger</strong> comes down here alone and opens the gate. See Stage 1 of the Chain Battle.</p></div><h4 class="area">B2. Sea Gate</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A gate of black iron bars, green with weed, closes the channel to the lagoon. Through the bars, the dark water goes on forever.</p>
+</blockquote>
+<p class="keep">The gate is 30 feet wide and reaches 10 feet under the water. A Small creature can squeeze through the bars under the water with a DC 15 Dexterity (Acrobatics) check. The lagoon folk know this, but they do not use the gate.</p></div><h4 class="area">B3. Cellar Stair</h4><div class="cols">
+<p class="keep">The stair from S8 comes down here. A door opens into the Sea Cellar. The door is not locked.</p></div><h4 class="area">B4. Ulrich's Dig</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A rough hole has been hacked through the south wall of the cellar. Broken stone and old tools lie in it. Beyond, a crooked tunnel slopes down into the dark, and the air smells of old salt and something sweet, like hot metal.</p>
+</blockquote>
+<p><strong>Ulrich</strong> paid miners to dig here when he heard tales of treasure under the Spire. They broke into the ruin after a month. Two of them never came back up, and the others would not go down again. <strong>Ulrich</strong> went down himself, and came back with the Chain. The tunnel is difficult terrain.</p></div><h4 class="area">B5. Hall of Songs</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Six pillars carved like coiling fish hold up a low roof. The walls are covered in carvings of people with gills and wide eyes, swimming and singing round a giant figure of stone. Shells, pearls and small carved fish lie in neat rows at the foot of the walls.</p>
+</blockquote>
+<p class="keep">The lagoon folk come here to sing to the sleeping Guardian. The offerings are worth 300 gp in all. A character who takes any of them has disadvantage on all Charisma checks with the lagoon folk.</p>
+<p>The carvings show a stone giant bound by chains of six colours, and a figure of crystal that keeps watch over one chain. A character who studies the carvings and succeeds on a DC 15 Intelligence (History) check understands that the crystal figure guards the chain, and obeys whoever wears it.</p>
+<p class="keep">If the party comes here with <strong>Akoria</strong>, she sings here first, and asks the party to wait in silence.</p></div><h4 class="area">B6. Guardian's Rest</h4><div class="cols">
+<blockquote class="read">
+<p>The room is round. In its centre, a dais of pale stone rises under the foot of the crystal column, which goes up through the roof and out of sight. On the dais stands a figure of crystal twice the height of a man, still as a statue, its head bowed. Four small crystals glow in niches round the walls. One niche, at the figure's feet, is empty.</p>
+</blockquote>
+<p>The <strong>Crystalline Guardian</strong> (see Appendix A) stands asleep on the dais. The empty niche held the orange Chain until <strong>Ulrich</strong> took it. The Guardian does not wake for anything but a call from the wearer of the orange Chain, or an attack. If it is attacked, it fights until the attackers leave the room, then goes back to sleep.</p>
+<p class="keep">The four small crystals are worth 250 gp each. If any is taken, the Guardian wakes and attacks the thief.</p></div><h4 class="area">B7. Drowned Way</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Still water fills this tunnel to the roof. Faint green light glows from somewhere far along it.</p>
+</blockquote>
+<p class="keep">The tunnel is fully under water. It runs 200 feet to the bed of the lagoon, near the lagoon folk's coral houses. This is how the lagoon folk come to the ruin. A character who swims through needs to hold their breath, or use magic to breathe.</p></div><h4 class="area">B8. Fallen Gate</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A great arch once stood here. Now the roof has fallen in, and a slope of broken stone fills the passage. Through the cracks, you hear water dripping far away.</p>
+</blockquote>
+<p class="keep">This was the ruin's first entrance, before the Spire was built over it. It cannot be cleared without a week of work.</p>
+</div><figure><img src="img/spire-tower.jpg" alt="The Spire: Gertie's Tower" loading="lazy"><figcaption>The Spire: Gertie's Tower</figcaption></figure><div class="wide sect"><h3>Gertie's Tower</h3>
+<p class="keep"><strong>Gertie</strong>'s rooms are at the top of the Spire, past two slender bridges of fey stone over a 60-foot drop. Her crew guard the foot of the spiral stair (S9). Tonight she is at the moot.</p>
+</div><h4 class="area">T1. Bridge Terrace</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The stair comes out onto a broad ledge on the side of the Spire. Wind tugs at your clothes. Far below, the lights of the Port look like coals in a fire. A bridge of pale stone, no wider than a plank, runs out from the ledge into the dark.</p>
+</blockquote>
+<p class="keep">The terrace has no rail. In a storm, a creature that starts its turn on the terrace's edge must succeed on a DC 10 Dexterity saving throw or fall prone.</p></div><h4 class="area">T2. First Bridge</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The bridge is a single curve of stone, one stride wide and smooth as glass. It hums faintly under your feet.</p>
+</blockquote>
+<p>The bridge is 50 feet long and 5 feet wide, with no rail, over a 60-foot drop to the lower roofs. A creature that falls takes 21 (6d6) bludgeoning damage. Moving at full speed on the bridge needs a DC 10 Dexterity (Acrobatics) check; on a failure, the creature stops and falls prone. In the rain, the DC is 13.</p></div><h4 class="area">T3. The Needle</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The bridge ends at a slender pinnacle, its top carved flat into a small round landing. Another bridge, even thinner, climbs from here towards the crown of the Spire.</p>
+</blockquote>
+<p class="keep">The landing is 15 feet across. Merrow can climb onto it from the outside of the pinnacle.</p></div><h4 class="area">T4. Second Bridge</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The second bridge climbs steeply up to an iron door in the tower's side. Rain runs down it in sheets.</p>
+</blockquote>
+<p class="keep">The bridge is 25 feet long and climbs 20 feet. It counts as difficult terrain. The rules for the first bridge apply. The iron door at the top is locked (DC 18 Dexterity check with thieves' tools). <strong>Gertie</strong> has the only key.</p></div><h4 class="area">T5. Trophy Hall</h4><div class="cols">
+<blockquote class="read">
+<p>The round room is full of a pirate's life: flags of a dozen navies hang from the walls, ship's figureheads stare from the corners, and a long table holds maps weighed down with daggers. The crystal column rises through the middle of the room. A spiral stair climbs to the roof.</p>
+</blockquote>
+<p><strong>Gertie</strong> keeps her trophies here. Among them are the flags of ships she sank, a stuffed shark, and a statue of a sea god taken from a temple. The maps on the table show the sea lanes between Trinis and Nazjar, with the courses of navy ships marked in red ink.</p></div><h4 class="area">T6. Gertie's Chamber</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A narrow room off the hall holds a big bed with red covers, two iron-bound chests and a table with a half-written letter. A pair of boots stands by the bed, the left one with a knife in it.</p>
+</blockquote>
+<p>The chests are locked (DC 15 Dexterity check with thieves' tools). They hold 600 gp, a bag of pearls worth 400 gp and a <em>potion of superior healing</em>. The letter is to the other lords. In it, <strong>Gertie</strong> writes that the three "belts" taken from the prisoners are "the same work as mine, and older than any of us. I mean to learn what they are."</p></div><h4 class="area">T7. The Crown</h4><div class="cols">
+<blockquote class="read">
+<p>The top of the tower is open to the sky. A low wall rings the roof. In the centre, the crystal column ends in a wide round stone set into a raised dais, and light moves under its surface. Rain gathers in pools on the flat stone. The whole Port lies below you, and the lagoon, and the dark ring of the atoll.</p>
+</blockquote>
+<p class="keep">This is where the last stage of the Chain Battle happens (see Stage 3). The Guardian bursts out of the stone at the top of the Spine.</p></div></section>
+<section id="the-chain-battle"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> The Chain Battle</h2><div class="cols"><p class="dc">On the night of the moot, the Old Voice's servants strike the Spire to take <strong>Gertie</strong>'s four Chains. This is one battle in three stages, with no rest between them. It is hard to deadly for six level 8 characters. Allies the party has made make it easier.</p>
+<div class="sub"><h3>The Storm</h3>
+<p>As the moot starts, a storm with no wind rolls over the lagoon. Lightning strikes the Spire each round on initiative count 20 (losing ties). One random creature on an open bridge or roof makes a DC 15 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much on a success. A creature that wears the orange Chain takes no damage. <strong>Gertie</strong> laughs at the lightning.</p>
+</div><div class="sub"><h3>Stage 1: The Feast Hall</h3>
+<blockquote class="read">
+<p>Two hundred pirates fill the great hall with noise. The three lords sit at the high table: a young man with white hair, a laughing woman with a belt of pale orange metal, and a bald brute who swings a chain over his cup. Then the floor of the hall shudders. Below, a great gate grinds open, and the sea comes in.</p>
+</blockquote>
+<p class="keep"><strong>Godrick</strong> has opened the sea gate (B2) under the Spire. Deep Ones swim into the Sea Cellar (B1), climb the cellar stair (S8) and pour into the feast hall (S3), and the pirates scream and fight.</p>
+<ul>
+<li>1 Deep One priest (<strong>kuo-toa archpriest</strong>) and 2 <strong>kuo-toa whips</strong>.</li>
+<li>6 <strong>kuo-toa</strong>, and 1d4 more climb out of the water each round for 3 rounds.</li>
+<li><strong>Godrick Greger</strong> (see Appendix A) slips upstairs while the fight goes on. He wants to get to Gertie's tower before the party.</li>
+</ul>
+<p>The drunk pirates fight on both sides of the party. Freed prisoners, <strong>Gaendolac</strong> and the lagoon folk join the party here if the party has won them. <strong>Dog</strong> and <strong>Ulrich</strong> fight in the hall. <strong>Gertie</strong> runs for her tower and her Chains.</p>
+</div><div class="sub"><h3>Stage 2: The Bridges</h3>
+<p class="keep">The party must climb the spiral stair (S9) and cross the two slender bridges (T2 and T4) to reach Gertie's tower. Merrow climb the outside of the Spire and attack on the bridges, where the lightning strikes.</p>
+<ul>
+<li>On each bridge, 4 <strong>merrow</strong> and 1 <strong>merrow shaman</strong>.</li>
+<li>A merrow that hits with its harpoon can pull a character to the edge. The character makes a DC 14 Strength saving throw or falls 60 feet into the lagoon.</li>
+<li><strong>Godrick</strong> waits at the iron door at the top of the second bridge (T4). He uses his magic to throw characters off the bridge.</li>
+</ul>
+</div><div class="sub"><h3>Stage 3: The Crown</h3>
+<blockquote class="read">
+<p>The top of the tower is open to the storm. Rain hammers the stone. Gertie kneels in a pool of water with a harpoon at her throat. Above her stands a huge Merrow with grey-green hide, a crown of sharks' teeth and one webbed hand on the four Chains at Gertie's waist.</p>
+</blockquote>
+<p class="keep"><strong>Skarrga the Drowner</strong> came up the outside of the tower from the water with her guard, and caught <strong>Gertie</strong> on the roof of her tower (T7).</p>
+<ul>
+<li><strong>Skarrga the Drowner</strong> (see Appendix A).</li>
+<li>2 <strong>merrow</strong> guards.</li>
+<li><strong>Gertie</strong> (see Appendix A). She is down to half her hit points. She fights <strong>Skarrga</strong> as soon as she is free.</li>
+</ul>
+<p><strong>The Guardian wakes.</strong> On her first turn, <strong>Skarrga</strong> tears the orange Chain from <strong>Gertie</strong>'s belt and calls the Crystalline Guardian (see Appendix A). It wakes in its room under the lagoon (B6), climbs up inside the Spine, and bursts out of the stone at the top of the Spine at the start of round 3. When it arrives, the 2 merrow guards dive into the lagoon to make room. The Guardian obeys whoever wears the orange Chain. A character who takes that Chain back takes control of the Guardian at the start of their next turn.</p>
+<p><strong>The Chains.</strong> <strong>Gertie</strong> wears four Chains: her own and the three she took from the party. A character who takes back their own Chain can wear it again at once, because the Chain already knows them. If <strong>Skarrga</strong> holds a Chain at the start of her turn, she regains 10 hit points from the Soul.</p>
+</div><div class="sub"><h3>How It Ends</h3>
+<ul>
+<li><strong>Win.</strong> <strong>Skarrga</strong> drops below half her hit points, dives from the tower into the lagoon, and takes any Chains she still holds to the Old Voice's servants. Each Chain she takes becomes a fight later, in Nazjar or at the finale. The party keeps the rest.</li>
+<li><strong>Lose.</strong> <strong>Skarrga</strong> takes all four Chains and dives. The party wakes in the wreck of the tower with <strong>Gertie</strong>, who now wants revenge as much as they do.</li>
+</ul>
+<p class="keep">If the party controls the Guardian at the end, it obeys the wearer of the orange Chain from then on. <strong>Akoria</strong> asks for it to go back to sleep in the ruin (B6). A party that agrees earns the friendship of the lagoon folk.</p></div></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Aftermath</h2><div class="cols"><p class="keep">The party reaches 9th level at the end of the Chain Battle.</p>
+<div class="sub"><h3>Rewards</h3>
+<ul>
+<li>The party's own gear, from Ulrich's Vault.</li>
+<li>2,000 gp in mixed coin and a <em>cloak of the manta ray</em>, also from the Vault.</li>
+<li>The orange Chain of Maedhrosaer (see Appendix B), if the party wins it and <strong>Gertie</strong> agrees, or if <strong>Gertie</strong> is dead.</li>
+<li><strong>Gertie</strong> gives the party a token in the shape of a grinning devil. It shows that the party has safe harbour in the Jaw.</li>
+</ul>
+</div><div class="sub"><h3>Allies for the Finale</h3>
+<p class="keep">The Pirate Lords can join the defence of Nazjar on the second front.</p>
+<ul>
+<li><strong>Gertie</strong> joins if the party saved her life.</li>
+<li><strong>Ulrich</strong> joins if he gained standing at the moot.</li>
+<li><strong>Dog</strong> joins anyone who pays.</li>
+<li>The lagoon folk join if the party made peace for the ruin.</li>
+<li><strong>Gaendolac</strong> joins <strong>Elyorac</strong> wherever he goes.</li>
+</ul>
+<p class="keep">Use Appendix C to run a fleet battle, and to track how famous the party has become.</p></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">12</span> Appendix A: Creatures</h2><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The people of the Grotto use these blocks: <strong>Gladwin Greger</strong> a <strong>knight</strong> with a light crossbow, <strong>Gillian Greger</strong> a <strong>gladiator</strong> with two longswords, <strong>Gertrude Greger</strong> and <strong>Harry Dodds</strong> each a <strong>spy</strong>, <strong>Drusus Skull-Skewer</strong> a <strong>hobgoblin warlord</strong>, <strong>Festan Elf-Cleaver</strong> a <strong>hobgoblin captain</strong>, <strong>Haguur</strong> a <strong>gladiator</strong>, <strong>Xanthe Jonquil</strong> a <strong>priest</strong>, and the hobgoblin guards <strong>veterans</strong>. The Deep Ones in the feast hall are <strong>kuo-toa</strong>.</p>
+<h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<h4>Gertie "Devil's Grin" Gartside</h4>
+<p class="t">Medium humanoid (human), chaotic neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17</p>
+<p class="keep"><span class="k">Hit Points</span> 115 (10d10 + 60)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>19 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +8, Wis +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> lightning (orange Chain)</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> Common, Aquan</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Chains of Maedhrosaer.</i></b> Gertie wears the orange Chain as a belt, which gives her +1 Dexterity (included) and resistance to lightning damage. While she also wears the three Chains that she took from the party, she cannot be knocked prone.</p>
+<p><b><i>Parley.</i></b> By the old law of the sea, when a sailor calls for parley, the fight stops while the two sides talk. When Gertie calls for parley, each creature within 60 feet that can hear and understand her makes a DC 17 Charisma saving throw. On a failure, honour binds it to take no hostile action against her until the talk ends. A creature with a sailor background has disadvantage on the save.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Gertie makes three attacks with her cutlass or her flintlock, in any mix.</p>
+<p class="keep"><b><i>Cutlass.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 14 (3d6 + 4) slashing damage.</p>
+<p class="keep"><b><i>Flintlock.</i></b> <i>Ranged Weapon Attack:</i> +8 to hit, range 60 ft., one target. <i>Hit:</i> 22 (4d10) piercing damage. Gertie can fire her pistols 4 times, then needs a long rest to load them all again.</p>
+</div>
+
+<div class="stat">
+<h4>Ulrich "Whitemane" Smythe</h4>
+<p class="t">Medium humanoid (human), chaotic neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 19 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 99 (18d8 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., climb 20 ft., swim 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>15 (+2)</div><div><span>WIS</span>9 (−1)</div><div><span>CHA</span>17 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Acrobatics +7, Athletics +3, Deception +6, Vehicles (water) +10</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Lightfooted.</i></b> Ulrich can take the Dash or Disengage action as a bonus action on each of his turns.</p>
+<p class="keep"><b><i>Sea Legs.</i></b> Ulrich has advantage on Strength and Dexterity checks while he stands on a ship or boat.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> Ulrich deals an extra 14 (4d6) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of his that isn't incapacitated and he doesn't have disadvantage on the attack roll.</p>
+<p class="keep"><b><i>Suave Defense.</i></b> While Ulrich wears light or no armour and no shield, his AC includes his Charisma modifier.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Ulrich makes three attacks: one with his whip and two with his rapier.</p>
+<p class="keep"><b><i>Rapier.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) piercing damage.</p>
+<p class="keep"><b><i>Whip.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 10 ft., one target. <i>Hit:</i> 6 (1d4 + 4) slashing damage. If the target is Medium or smaller, it must succeed on a DC 15 Strength saving throw or be knocked prone.</p>
+</div>
+
+<div class="stat">
+<h4>Simpson "Dog" Thorpe</h4>
+<p class="t">Medium humanoid (human), chaotic evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 120 (16d8 + 48)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +7, Acrobatics +6, Intimidation +4, Vehicles (water) +6</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common, Goblin</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Sea Legs.</i></b> Dog has advantage on Strength and Dexterity checks while he stands on a ship or boat.</p>
+<p class="keep"><b><i>Pack Leader.</i></b> Dog's crew within 30 feet of him who can see him have advantage on saving throws against being frightened.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Dog makes three attacks: two with his chain and one with his hook.</p>
+<p><b><i>Chain.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 10 ft., one target. <i>Hit:</i> 8 (1d8 + 4) piercing damage. Instead of dealing damage, Dog can try to trip the target. The target must succeed on a DC 15 Strength saving throw or be knocked prone.</p>
+<p><b><i>Hook.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d4 + 4) piercing damage. Instead of dealing damage, Dog can try to disarm the target. The target must succeed on a DC 15 Strength saving throw or drop one item of Dog's choice that it is holding. The item lands at its feet.</p>
+</div>
+
+<div class="stat">
+<h4>Gaendolac</h4>
+<p class="t">Medium humanoid (human), lawful good</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 150 (20d8 + 60)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>15 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +7, Dex +5, Con +6</p>
+<p class="keep"><span class="k">Skills</span> Athletics +10, Intimidation +5, Performance +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Brave.</i></b> Gaendolac has advantage on saving throws against being frightened.</p>
+<p class="keep"><b><i>Brute.</i></b> A melee weapon deals one extra die of its damage when Gaendolac hits with it (included in the attack).</p>
+<p class="keep"><b><i>Crowd Favourite.</i></b> While the arena crowd cheers for Gaendolac, he has advantage on Charisma checks against the editor.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Gaendolac makes three melee attacks, or two ranged attacks.</p>
+<p class="keep"><b><i>Spear.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. and range 20/60 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack.</p>
+<p class="keep"><b><i>Shield Bash.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one creature. <i>Hit:</i> 9 (2d4 + 4) bludgeoning damage. If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Parry.</i></b> Gaendolac adds 3 to his AC against one melee attack that would hit him. To do so, he must see the attacker and be wielding a melee weapon.</p>
+</div>
+
+<div class="stat">
+<h4>Godrick Greger</h4>
+<p class="t">Medium humanoid (human), neutral evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (15 with <i>mage armor</i>)</p>
+<p class="keep"><span class="k">Hit Points</span> 66 (12d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>13 (+1)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>17 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +4, Cha +6</p>
+<p class="keep"><span class="k">Skills</span> Arcana +4, Deception +6</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common, Aquan, Deep Speech</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Soul Touched.</i></b> The Old Voice whispers in Godrick's mind. He has advantage on saving throws against being charmed or frightened. A creature that reads his thoughts takes 7 (2d6) psychic damage.</p>
+<p class="keep"><b><i>Wild Magic.</i></b> Right after Godrick casts a spell of 1st level or higher, roll a d20. On a 1, a random magical effect happens, chosen by the GM.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Godrick is a 7th-level spellcaster. His spellcasting ability is Charisma (spell save DC 14, +6 to hit with spell attacks). He knows these sorcerer spells:</p>
+<p>Cantrips (at will): <i>chill touch, mage hand, minor illusion, ray of frost</i><br>1st level (4 slots): <i>charm person, mage armor, shield, thunderwave</i><br>2nd level (3 slots): <i>gust of wind, mirror image, phantasmal force</i><br>3rd level (3 slots): <i>fear, lightning bolt</i><br>4th level (1 slot): <i>Evard's black tentacles</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Quarterstaff.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d6) bludgeoning damage.</p>
+</div>
+
+<div class="stat">
+<h4>Jisthelek the Grasping</h4>
+<p class="t">Small humanoid (goblinoid), chaotic neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (10d6 + 10)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>8 (−1)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Deception +6, Sleight of Hand +8, Stealth +8</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common, Goblin</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Nimble Escape.</i></b> Jisthelek can take the Disengage or Hide action as a bonus action on each of his turns.</p>
+<p><b><i>Sneak Attack (1/Turn).</i></b> Jisthelek deals an extra 10 (3d6) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of his that isn't incapacitated and he doesn't have disadvantage on the attack roll.</p>
+<p class="keep"><b><i>Lucky Tattoos (3/Day).</i></b> When Jisthelek or a creature he can see makes an attack roll, ability check or saving throw, he can roll a d20 and choose which roll is used.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Jisthelek makes two dagger attacks.</p>
+<p class="keep"><b><i>Dagger.</i></b> <i>Melee or Ranged Weapon Attack:</i> +6 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d4 + 4) piercing damage.</p>
+</div>
+
+<div class="stat">
+<h4>Skarrga the Drowner</h4>
+<p class="t">Large monstrosity (merrow), chaotic evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 199 (21d10 + 84)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., swim 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>9 (−1)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +9, Con +8, Wis +5</p>
+<p class="keep"><span class="k">Skills</span> Athletics +9, Intimidation +6, Perception +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common, Deep Speech</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Skarrga can breathe air and water.</p>
+<p class="keep"><b><i>Indomitable (3/Day).</i></b> Skarrga rerolls a failed saving throw. She must use the new roll.</p>
+<p class="keep"><b><i>Hunger of the Soul.</i></b> If Skarrga holds a Chain of Maedhrosaer at the start of her turn, she regains 10 hit points.</p>
+<p class="keep"><b><i>War Leader.</i></b> Merrow within 30 feet of Skarrga that can see her have advantage on attack rolls while she has at least half her hit points.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Skarrga makes three attacks: one with her bite, one with her claws or harpoon, and one with her tail.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (1d8 + 5) piercing damage.</p>
+<p><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d4 + 5) slashing damage. If the target is a creature, it must succeed on a DC 16 Constitution saving throw or be poisoned for 1 minute. The target is also paralyzed while poisoned this way. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+<p class="keep"><b><i>Tail.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one target. <i>Hit:</i> 10 (1d10 + 5) bludgeoning damage.</p>
+<p><b><i>Harpoon.</i></b> <i>Melee or Ranged Weapon Attack:</i> +9 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 11 (2d6 + 5) piercing damage plus 10 (3d6) poison damage. If the target is a Huge or smaller creature, it must succeed on a Strength contest against Skarrga or be pulled up to 20 feet toward her.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Second Wind (Recharges after a Short or Long Rest).</i></b> Skarrga regains 20 hit points.</p>
+</div>
+
+<div class="stat">
+<h4>Akoria, Shaman of the Lagoon Folk</h4>
+<p class="t">Medium humanoid (lagoon folk), neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (leather armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 90 (12d8 + 36)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>8 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>18 (+4)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +5, Wis +7, Cha +3</p>
+<p class="keep"><span class="k">Skills</span> Insight +7, Nature +6, Persuasion +6, Survival +7</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Aberrant Ancestry.</i></b> The creature has advantage on saving throws against being charmed.</p>
+<p class="keep"><b><i>Amphibious.</i></b> The creature can breathe air and water.</p>
+<p class="keep"><b><i>Empowered Healing (2/Day).</i></b> When Akoria casts a spell that restores hit points, she can reroll up to four of the dice. She must use the new rolls.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Akoria is a 10th-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 15, +7 to hit with spell attacks). She has the following cleric spells prepared:</p>
+<p>Cantrips (at will): <i>guidance, light, mending, spare the dying, thaumaturgy</i><br>1st level (4 slots): <i>bless, cure wounds, detect magic, fog cloud, sanctuary, shield of faith</i><br>2nd level (3 slots): <i>hold person, lesser restoration, prayer of healing</i><br>3rd level (3 slots): <i>revivify, water breathing</i><br>4th level (3 slots): <i>death ward, guardian of faith</i><br>5th level (2 slots): <i>greater restoration, mass cure wounds</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Spear.</i></b> <i>Melee or Ranged Weapon Attack:</i> +2 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 2 (1d6 − 1) piercing damage.</p>
+<p><b><i>Preserve Life (2/Day).</i></b> Akoria presents her holy symbol and restores 50 hit points, divided as she chooses among creatures within 30 feet of her. This cannot restore a creature to more than half its hit point maximum, and does not work on undead or constructs.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Combat Healing (2/Day).</i></b> When she takes damage, Akoria can use a spell slot to cast <i>cure wounds</i>, <i>prayer of healing</i> or <i>mass cure wounds</i>.</p>
+</div>
+
+</div><h4 class="area">Other Creatures</h4><div class="cols">
+
+<div class="pair">
+<figure class="pf"><img src="img/axe-thrower.jpg" alt="A pirate axe thrower" loading="lazy"><figcaption>A pirate axe thrower</figcaption></figure>
+<figure class="pf"><img src="img/captain.jpg" alt="A pirate captain of the Jaw" loading="lazy"><figcaption>A pirate captain of the Jaw</figcaption></figure>
+</div>
+
+<div class="stat">
+<h4>Pirate Axe Thrower</h4>
+<p class="t">Medium humanoid (any race), any non-lawful alignment</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 55 (10d8 + 10)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Acrobatics +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> any two languages</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Nimble Action.</i></b> On each of its turns, the pirate can use a bonus action to take the Dash or Disengage action.</p>
+<p class="keep"><b><i>Weapon Juggler.</i></b> The pirate can draw and wield up to three one-handed weapons.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The pirate makes two melee attacks or three ranged attacks with thrown weapons.</p>
+<p class="keep"><b><i>Handaxe.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d6 + 3) slashing damage.</p>
+</div>
+
+<div class="stat">
+<h4>Pirate Chain Swinger</h4>
+<p class="t">Medium humanoid (any race), any non-lawful alignment</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 66 (12d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Acrobatics +5</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> any two languages</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The pirate makes three attacks: two with its chain and one with its hook.</p>
+<p><b><i>Chain.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage. Instead of dealing damage, the pirate can try to trip the target. The target must succeed on a DC 13 Strength saving throw or be knocked prone.</p>
+<p><b><i>Hook.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage. Instead of dealing damage, the pirate can try to disarm the target. The target must succeed on a DC 13 Strength saving throw or drop one item of the pirate's choice that it is holding. The item lands at its feet.</p>
+</div>
+
+<div class="stat">
+<h4>Merrow Shaman</h4>
+<p class="t">Large monstrosity, chaotic evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 102 (12d10 + 36)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., swim 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>8 (−1)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>9 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Religion +4</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> The merrow can breathe air and water.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> The merrow is an 8th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 14, +6 to hit with spell attacks). It has the following druid spells prepared:</p>
+<p>Cantrips (at will): <i>druidcraft, poison spray, shape water, thunderclap</i><br>1st level (4 slots): <i>bane, entangle, thunderwave</i><br>2nd level (3 slots): <i>blindness/deafness, hold person, moonbeam</i><br>3rd level (3 slots): <i>call lightning, tidal wave, wall of water</i><br>4th level (2 slots): <i>control water, watery sphere</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The merrow makes two attacks: one with its bite and one with its claws or harpoon.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d4 + 4) slashing damage.</p>
+<p><b><i>Harpoon.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage plus 7 (2d6) lightning damage. If the target is a Huge or smaller creature, it must succeed on a Strength contest against the merrow or be pulled up to 20 feet toward the merrow.</p>
+<p><b><i>Change Shape (Recharges after a Short or Long Rest).</i></b> The merrow magically turns into a hunter shark for up to 1 hour. It can return to its true form as a bonus action. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It returns to its true form if it dies.</p>
+</div>
+
+<div class="stat">
+<h4>Crystalline Guardian</h4>
+<p class="t">Huge construct, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 122 (12d12 + 48)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>7 (−2)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>1 (−5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, paralyzed, petrified, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> understands the languages of its makers but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p><b><i>Bound to the Chain.</i></b> The Guardian is magically bound to the orange Chain of Maedhrosaer. While both are on the same plane, the creature that wears the Chain can call the Guardian with a thought and give it orders, and the Guardian knows the distance and direction to the Chain. If the Guardian is within 60 feet of the wearer, half of any damage the wearer takes (rounded up) goes to the Guardian instead.</p>
+<p><b><i>Dazzling Light.</i></b> While the Guardian is in bright light, it scatters the light and sheds bright light in a 30-foot radius. When a creature that can see starts its turn within 30 feet of the Guardian, it must make a DC 16 Constitution saving throw. On a failure, it is blinded until the start of its next turn. After a creature makes this save, it is immune to the Dazzling Light for 24 hours. Lightning strikes count as bright light for 1 round.</p>
+<p class="keep"><b><i>Immutable Form.</i></b> The Guardian is immune to any spell or effect that would alter its form.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> The Guardian has advantage on saving throws against spells and other magical effects.</p>
+<p class="keep"><b><i>Magic Weapons.</i></b> The Guardian's weapon attacks are magical.</p>
+<p class="keep"><b><i>Radiant Absorption.</i></b> When the Guardian is subjected to radiant damage, it takes no damage and instead regains a number of hit points equal to the radiant damage dealt.</p>
+<p class="keep"><b><i>Reactive.</i></b> The Guardian can take one reaction on every turn of combat.</p>
+<p class="keep"><b><i>Regeneration.</i></b> The Guardian regains 10 hit points at the start of its turn if it has at least 1 hit point.</p>
+<p><b><i>Rune of Retribution.</i></b> When the Guardian dies, a rune bursts in a 30-foot radius. Each creature in the area must make a DC 17 Dexterity saving throw, taking 35 (10d6) thunder damage and becoming deafened for 1 minute on a failed save, or taking half as much damage on a success. A creature made of stone, crystal or metal has disadvantage on this saving throw.</p>
+<p><b><i>Spell Turning.</i></b> When the Guardian is targeted by a spell (not an area of effect) of 7th level or lower and rolls a 20 on its saving throw, the spell has no effect on it and instead targets the caster, with the caster's slot level, save DC, attack bonus and spellcasting ability. Spells cast by the wearer of the Chain cannot be turned.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Guardian makes two slam attacks.</p>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 22 (4d8 + 4) bludgeoning damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Rune of Fire (1/Day).</i></b> When a melee attack hits the Guardian, it scorches a 10-foot radius around it. Each creature in the area must make a DC 17 Dexterity saving throw, taking 17 (5d6) fire damage on a failed save, or half as much on a success.</p>
+<p class="keep"><b><i>Rune of Shielding (1/Day).</i></b> When an attack hits the Guardian or it is targeted by <i>magic missile</i>, it gains the benefit of the <i>shield</i> spell.</p>
+<p class="keep"><b><i>Shield the Wearer.</i></b> When a creature attacks the wearer of the orange Chain, the Guardian gives the wearer +2 to AC against that attack if the Guardian is within 5 feet of the wearer.</p>
+</div>
+
+</div><figure><img src="img/shark.jpg" alt="The great wight shark" loading="lazy"><figcaption>The great wight shark</figcaption></figure><div class="cols">
+<div class="stat">
+<h4>Great Wight Shark</h4>
+<p class="t">Huge undead, neutral evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 172 (15d12 + 75)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft., swim 50 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>27 (+8)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>21 (+5)</div><div><span>INT</span>1 (−5)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +6</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Blood Frenzy.</i></b> The shark has advantage on melee attack rolls against any creature that doesn't have all its hit points.</p>
+<p class="keep"><b><i>Keen Smell.</i></b> The shark has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Sunlight Sensitivity.</i></b> While in sunlight, the shark has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The shark makes two life draining bite attacks.</p>
+<p><b><i>Life Draining Bite.</i></b> <i>Melee Weapon Attack:</i> +12 to hit, reach 5 ft., one target. <i>Hit:</i> 30 (4d10 + 8) piercing damage. The target must succeed on a DC 17 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. A humanoid slain by this attack rises 24 hours later as a zombie under the shark's control, unless the humanoid is restored to life or its body is destroyed.</p>
+</div>
+
+</div><figure><img src="img/hydra.jpg" alt="The arena hydra" loading="lazy"><figcaption>The arena hydra</figcaption></figure><div class="cols">
+<div class="stat">
+<h4>Ancient Hydra</h4>
+<p class="t">Gargantuan monstrosity, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 201 (13d20 + 65)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., swim 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>23 (+6)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>21 (+5)</div><div><span>INT</span>5 (−3)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +7, Int +2, Cha +3</p>
+<p class="keep"><span class="k">Skills</span> Perception +10</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 14 (11,500 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The hydra can hold its breath for 1 hour.</p>
+<p><b><i>Multiple Heads.</i></b> The hydra has eight heads. The Gregers' hydra has lost three and starts with five. While it has more than one head, it has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned and knocked unconscious. Whenever it takes 25 or more damage in a single turn, one of its heads dies. If all its heads die, the hydra dies. At the end of its turn, it grows two heads for each of its heads that died since its last turn, unless it has taken fire damage since its last turn. It regains 20 hit points for each head regrown this way.</p>
+<p class="keep"><b><i>Reactive Heads.</i></b> For each head the hydra has beyond one, it gets an extra reaction that can be used only for opportunity attacks.</p>
+<p class="keep"><b><i>Wakeful.</i></b> While the hydra sleeps, at least one of its heads is awake.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The hydra makes as many bite attacks as it has heads.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +11 to hit, reach 10 ft., one target. <i>Hit:</i> 17 (2d10 + 6) piercing damage.</p>
+</div>
+
+<p class="keep">The lagoon folk are amphibious people with gills, webbed hands and wide black eyes. They must sink fully into water at least once a day. A lagoon folk who spends more than a day out of water gains a level of exhaustion each hour.</p>
+
+<div class="stat">
+<h4>Lagoon Folk War Chief</h4>
+<p class="t">Medium humanoid (lagoon folk), neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 75 (10d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +4, Con +5, Wis +2</p>
+<p class="keep"><span class="k">Skills</span> Nature +4, Perception +4, Stealth +4, Survival +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Aberrant Ancestry.</i></b> The creature has advantage on saving throws against being charmed.</p>
+<p class="keep"><b><i>Amphibious.</i></b> The creature can breathe air and water.</p>
+<p class="keep"><b><i>Brave.</i></b> The war chief has advantage on saving throws against being frightened.</p>
+<p class="keep"><b><i>Powerful.</i></b> Once per round, when the war chief hits with a melee attack, it can roll the damage twice and use the better result.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The war chief makes two melee attacks.</p>
+<p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack.</p>
+<p><b><i>Leadership (Recharges after a Short or Long Rest).</i></b> For 1 minute, when a friendly creature that the war chief can see within 30 feet of it makes an attack roll or a saving throw, the creature can add a d4 to the roll if it can hear and understand the war chief. The effect ends if the war chief is incapacitated.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Parry.</i></b> The war chief adds 2 to its AC against one melee attack that would hit it. To do so, it must see the attacker and be wielding a melee weapon.</p>
+</div>
+
+<div class="stat">
+<h4>Lagoon Folk Hero</h4>
+<p class="t">Medium humanoid (lagoon folk), neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 75 (10d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>11 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +2, Stealth +4, Survival +2</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Aberrant Ancestry.</i></b> The creature has advantage on saving throws against being charmed.</p>
+<p class="keep"><b><i>Amphibious.</i></b> The creature can breathe air and water.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The hero makes two trident attacks.</p>
+<p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +5 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) piercing damage if used with two hands to make a melee attack.</p>
+</div>
+
+<div class="stat">
+<h4>Lagoon Folk Warrior</h4>
+<p class="t">Medium humanoid (lagoon folk), neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 11 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 13 (2d8 + 4)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>13 (+1)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>8 (−1)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>9 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Aquan, Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Aberrant Ancestry.</i></b> The creature has advantage on saving throws against being charmed.</p>
+<p class="keep"><b><i>Amphibious.</i></b> The creature can breathe air and water.</p>
+<p class="keep"><b><i>Pack Tactics.</i></b> The warrior has advantage on an attack roll against a creature if at least one of the warrior's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +3 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">13</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
+<div class="card">
+<p class="kick">The Jaw · Fourth of Six</p>
+<h4>Chain of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (requires attunement)</p>
+<img class="art" src="img/items/chain-orange.jpg" alt="Chain of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This is a thick metal rope around 5ft long, with an elaborate catch at each end, and can be worn like a belt or a bandolier. The metal has a pale orange sheen</li>
+<li>Attunement happens over the course of several days while the chain is worn close to the body.</li>
+<li>When wearing the attuned chain you gain <b>+1 DEX</b> (to a max of 20) and resistance to lightning damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-chain4" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-chain4" hidden>
+<p>For an age this Chain lay on a plinth in the ruin under the Pirate Kings Spire, watched by a sleeping Crystalline Guardian. Ulrich Smythe dug into the ruin and took it, and gave it to Gertie Gartside as a gift and a tribute. She wore it as a belt and never knew what it was.</p>
+<p class="keep">The Guardian is still bound to this Chain. Its wearer can call the Guardian with a thought and give it orders.</p>
+<p class="keep">Whoever holds the Heart and all six Chains controls the titan Maedhrosaer.</p>
+</div>
+</div></div></section>
+<section id="appendix-c-sea-rules"><div class="rule" aria-hidden="true"></div><h2><span class="num">14</span> Appendix C: Sea Rules</h2><div class="cols"><p class="keep">These are short rules for two things that come up after the Jaw: battles between fleets, and how famous the party is. Use them only if you need them.</p>
+<div class="sub"><h3>Fleet Battles</h3>
+<p>Use these rules when two fleets meet, for example on the second front at Nazjar. The players do not roll their characters' attacks. Each player commands a squadron, and the dice show how the battle goes. Then the heroes board the enemy flagship and fight as normal.</p>
+<p class="keep"><strong>Build each fleet.</strong></p>
+<ul>
+<li><strong>Admiral.</strong> One leader commands the fleet. A fleet can have up to 3 + the admiral's Charisma modifier squadrons.</li>
+<li><strong>Squadron.</strong> A squadron is a group of ships of one type, led by a commodore. It can have up to 3 + the commodore's Charisma modifier ships.</li>
+<li><strong>Command Bonus.</strong> Start with the commander's proficiency bonus if proficient with water vehicles, or 1 per 5 levels if not. Add 1 each for Intelligence +2 or more, Wisdom +2 or more, Charisma +2 or more, and each sea-related background or feature.</li>
+</ul>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Ship size</th>
+<th>Example ships</th>
+<th>Hits per ship</th>
+<th>Damage die</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boat</td>
+<td>raft, rowboat, war canoe</td>
+<td>1</td>
+<td>d2</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>keelboat</td>
+<td>2</td>
+<td>d3</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>sailing ship, longship</td>
+<td>3</td>
+<td>d4</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>galley, warship</td>
+<td>4</td>
+<td>d6</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep"><strong>Squadron numbers.</strong></p>
+<ul>
+<li><strong>Hits:</strong> hits per ship × number of ships.</li>
+<li><strong>Damage:</strong> the damage die + 1 per ship.</li>
+<li><strong>Attack:</strong> the commodore's Command Bonus.</li>
+<li><strong>Defence:</strong> 10 + the commodore's Command Bonus.</li>
+<li><strong>Morale:</strong> starts at 3. Use 1 or 2 for slaves or raw crews, 4 or 5 for veterans. It can never go above 10.</li>
+<li><strong>Morale check:</strong> d20 + the commodore's Charisma modifier, minus 1 for each loss.</li>
+<li><strong>Hero commodore:</strong> if a character or a named NPC leads the squadron, it gets +2 on attack, damage and morale checks.</li>
+</ul>
+<p class="keep"><strong>Boons.</strong> Each character in the fleet, or each named NPC in an enemy fleet, gives the fleet one boon:</p>
+<ul>
+<li><strong>Shield wall:</strong> at the start of each round, one squadron gets +2 Defence.</li>
+<li><strong>All-out attack:</strong> at the start of each round, one squadron gets +4 Attack and −2 Defence until its next attack.</li>
+<li><strong>Battle magic</strong> (needs a caster of 6th-level spells): every squadron gets +1 damage and +1 on morale checks.</li>
+<li><strong>Mending</strong> (needs a caster of 4th-level spells): at the end of each round, repair 1d6 damage in one squadron.</li>
+<li><strong>Blessing</strong> (needs Channel Divinity or Lay on Hands): at the start of each round, one squadron takes 1 less damage from each attack.</li>
+<li><strong>Fast start:</strong> +4 on the admiral's initiative roll.</li>
+<li><strong>Vengeance:</strong> the first time one of your ships sinks in a round, every squadron gets +2 on attacks and morale checks for the rest of that round.</li>
+</ul>
+<p class="keep"><strong>Run a round.</strong> One round is about 10 minutes of battle.</p>
+<ol>
+<li><strong>Initiative.</strong> Each admiral rolls d20 + Command Bonus. The higher roll attacks first, and all of that side's squadrons get +1 on attacks this round.</li>
+<li><strong>Attacks.</strong> The sides take turns. Each squadron attacks one enemy squadron once a round: d20 + Attack against the target's Defence. On a hit, deal full damage. On a miss, use the next smaller die, subtract 1 and add no bonuses. Boats and small ships deal no damage on a miss.</li>
+<li><strong>20 and 1.</strong> A natural 20 hits, the attacker picks which ships take the damage, and its morale goes up by 1. A natural 1 deals no damage, and the squadron's morale goes down by 1.</li>
+<li><strong>Damage.</strong> The defender spreads the damage among its own ships. A ship with damage equal to its hits is disabled: it adds no damage, and its squadron takes 1 loss. A disabled ship that takes more damage sinks: 1 more loss. When a whole squadron is lost, every other squadron on that side takes 1 loss.</li>
+<li><strong>Rout.</strong> After all attacks, each squadron makes a DC 10 morale check. On a failure, its morale drops by 1d4. At 0 morale, the squadron leaves the battle.</li>
+<li><strong>Flee.</strong> At the end of a round, an admiral can try to flee. The enemy gets one free attack. Then both admirals roll d20 + Command Bonus, and the fleeing admiral takes −4. If the fleeing admiral wins, the fleet escapes. If not, every squadron in that fleet loses 1 morale and the battle goes on.</li>
+</ol>
+<p class="keep"><strong>Weather and other cases.</strong></p>
+<ul>
+<li><strong>Light fog, rain or dim light:</strong> −2 on attacks.</li>
+<li><strong>Thick fog, a storm or full dark:</strong> attacks have disadvantage, and each attack has a 50 percent chance to miss.</li>
+<li><strong>Weather that helps one side:</strong> that side gets +2 on initiative.</li>
+<li><strong>Forts:</strong> a wooden fort has 2 hits and +1 Defence. A stone fort has 6 hits and +3 Defence. A fort can attack only a squadron that attacked it.</li>
+<li><strong>Huge sea creatures:</strong> treat them as ships with 1 hit per 100 hit points.</li>
+</ul>
+<p><strong>End of the battle.</strong> A fleet wins when the enemy has no ships left in the fight. The winners board the enemy flagship and fight the enemy leaders as normal, with +2 on attacks, checks and saving throws. If the characters lose, the enemy boards their flagship, and each character starts that fight with 1d6 × 10 percent of their hit points lost.</p>
+<p><strong>In the Lost Isles.</strong> At Nazjar, each Pirate Lord who joins brings one squadron. <strong>Dog</strong> brings 5 sailing ships. The lagoon folk count as a squadron of boats. The Soul's army can use Lizardfolk war canoes as boats, and large sea monsters as ships.</p>
+<div class="sub"><h3>Reputation</h3>
+<p class="keep">Use this to track how famous the party is in the Lost Isles.</p>
+<p class="keep"><strong>Gain reputation.</strong></p>
+<ol>
+<li>After a big deed, one character spends a day in a port to tell the tale.</li>
+<li>That character makes a DC 15 Charisma (Intimidation, Performance or Persuasion) check. Each character who helps for the day lowers the DC by 1.</li>
+<li>On a success, the party gains 1 reputation, or 2 if the check beats the DC by 5, or 3 if it beats it by 10.</li>
+<li>On a failure, the party cannot try again in that port for a week.</li>
+</ol>
+<p class="keep">The party can gain at most 5 reputation in one port for each tier. A very great deed, such as the fall of a Pirate Lord or a Chain taken back, can give reputation with no check.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Reputation</th>
+<th>Tier</th>
+<th>Party level</th>
+<th>What the party gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 to 19</td>
+<td>Noted</td>
+<td>1+</td>
+<td>Pick a home port. +2 on reputation checks there. A free poor lifestyle there.</td>
+</tr>
+<tr>
+<td>20 to 29</td>
+<td>Honoured</td>
+<td>5+</td>
+<td>Advantage on Charisma checks with the common people of the home port.</td>
+</tr>
+<tr>
+<td>30 to 39</td>
+<td>Famous</td>
+<td>8+</td>
+<td>A second home port. +4 on reputation checks in both.</td>
+</tr>
+<tr>
+<td>40 to 49</td>
+<td>Glorious</td>
+<td>11+</td>
+<td>Plunder sells for 10 percent more in home ports.</td>
+</tr>
+<tr>
+<td>50+</td>
+<td>Legendary</td>
+<td>14+</td>
+<td>A third home port. +6 on reputation checks.</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep">A party cannot pass a tier until it reaches the level shown.</p>
+<p class="keep"><strong>Favours.</strong> Once a day, the party can use one favour from its tier or a lower tier.</p>
+<ul>
+<li><strong>Noted, Hold fast:</strong> for 1 minute, the party and their crew within 30 feet have advantage on saving throws against being charmed, frightened, grappled or restrained.</li>
+<li><strong>Honoured, Fair wind:</strong> the party's ship moves at double speed for 1 day.</li>
+<li><strong>Honoured, Ears in the port:</strong> for 1 hour, advantage on Investigation and Perception checks in a home port.</li>
+<li><strong>Famous, Pirate's word:</strong> for 1 hour, advantage on Charisma checks with pirates and sailors.</li>
+<li><strong>Famous, Call to arms:</strong> once a week, 1d4 locals of challenge 1 or lower join one fight.</li>
+<li><strong>Glorious, Rally:</strong> once a week, the party and their crew within 30 feet regain 6d6 hit points.</li>
+</ul>
+<p class="keep"><strong>Recruit crew.</strong> Once a week, a character can make a DC 15 Charisma (Persuasion or Intimidation) check in a port. On a success, 1d8 sailors (<strong>bandits</strong>) join the crew.</p>
+<p class="keep"><strong>In the Lost Isles.</strong> At 8th level, the party starts with about 25 reputation for its past deeds. A Pirate Lord who is not sure can join the defence of Nazjar if the party is Famous (30 or more).</p></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../trinis/index.html"><small>‹ Previous</small><span>King of an Empire Lost</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../nazjar/index.html"><small>Next ›</small><span>Of Thieves and Undead</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>
+
+</body></html>

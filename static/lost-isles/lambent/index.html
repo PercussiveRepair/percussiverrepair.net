@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lambent Delirium · The Lost Isles</title>
+<meta name="claude:search" content="A short tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: a trip into a fey wood of giant glowing mushrooms, a manor frozen in time, two scholars twisted into monsters, and a living ribbon of wild magic to trap in a jar. It has read-aloud boxes, a madness table, stat blocks and a magic item card.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>The Lambent Delirium</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html" selected>The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../illadria/index.html" title="Illadria&#x27;s Refuge">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../trinis/index.html" title="King of an Empire Lost"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>The Lambent Delirium</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 7th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-bellcap-wood"><span>The Bellcap Wood</span></a></li><li><a href="#the-still-house"><span>The Still House</span></a></li><li><a href="#the-courtyard"><span>The Courtyard</span></a></li><li><a href="#going-home"><span>Going Home</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 7th level. It begins when the fey queen <strong>Illadria</strong> sends the party through her mirror into the Feywild (see <em><a href="../illadria/index.html">Illadria's Refuge</a></em>). In her old lands, a wild magic called the Lambent Delirium has broken loose and drives every living thing mad. Three scholars of the Floating City set it free. The party must put it back in its jar, or find another way home.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Lambent Delirium</h3>
+<p>The Lambent Delirium is wild magic without a mind. It cannot speak, think or feel. It looks like a ribbon of shifting light, green and rose and violet, like the lights that dance over the northern sea in winter, and it is warm to the touch. Nothing can harm it, and it passes through trees and walls without a trace. If it is banished to another plane, it comes back at once to the Still House.</p>
+<p class="keep">For an age it slept in a jar of black glass that cannot break. In the mortal world the jar cannot be opened. In the Feywild it can.</p>
+</div><div class="sub"><h3>The Scholars of the Floating City</h3>
+<p><strong>Magister Orrin Vale</strong> and <strong>Magister Isolde Fenn</strong> of the Floating City wanted to give the Delirium a name. They believed that a thing with a true name can be bound, as the Corprisium binds all things. They took the jar to the Feywild, to a fey manor in <strong>Illadria</strong>'s old lands that the queen had lent to the Floating City long ago, and they opened it. <strong>Tamsin Dask</strong>, a young apprentice, went with them to carry their books.</p>
+<p>The Delirium escaped. It froze the manor in a single moment of time, and it touched both magisters. Their minds broke, and their bodies twisted into great fey shapes, one red and one blue. Now they hunt anything that comes near the manor, and they wander between rage and grief. <strong>Tamsin</strong> fled into the woods. She has hidden there for what feels to her like a week. It has been three years.</p>
+</div><div class="sub"><h3>Illadria's Interest</h3>
+<p>The manor stands in <strong>Illadria</strong>'s old lands. Her fey there go mad one by one, and the Delirium drifts closer each day to the Well of Many Worlds in the manor's courtyard. If it passes through the Well, it comes out in the mortal world: in the Lost Isles, at her own Refuge. That is why she sends the party.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has three parts:</p></div><div class="cols"><ol>
+<li><strong>The Bellcap Wood.</strong> The party arrives in a forest of giant glowing mushrooms, meets the frightened apprentice <strong>Tamsin</strong>, and learns what happened.</li>
+<li><strong>The Still House.</strong> The party crosses the Ancient Bridge into the manor, where time has stopped, and searches for the jar and the scholars' notes.</li>
+<li><strong>The Courtyard.</strong> The party faces the two twisted magisters and the Delirium itself at the Well of Many Worlds. It must trap the Delirium in its jar. The Well is the party's road home.</li>
+</ol>
+<p class="keep">The party reaches 8th level at the end of the adventure.</p>
+<h4 class="area tt">The Delirium's Touch</h4><div class="span">
+<p>The Delirium drifts over the wood and the manor and touches anything in its path. When it passes over the party, each creature in the open must succeed on a DC 10 Dexterity saving throw or be touched. A touched creature rolls a d6 on this table. While the effect lasts, the creature can do nothing on its turn except the behaviour in the table and one attempt to break the effect.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d6</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Paranoia.</strong> The creature is sure that its friends will betray it. It flees to safety by the shortest route.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Restlessness.</strong> The creature cannot keep still. It moves its full speed in a random direction each turn.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Frenzy.</strong> The creature attacks the nearest creature, friend or foe, with its best weapon or spell.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Melancholy.</strong> The creature drops prone and weeps. It is incapacitated.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Bewilderment.</strong> The creature cannot tell friend from foe. It is confused, as by the <em>confusion</em> spell.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Euphoria.</strong> The creature is filled with joy. It cannot see any danger, and it has disadvantage on all attack rolls and saving throws.</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep"><strong>Ending the effect.</strong> The effect ends when one of these things happens:</p>
+<ul>
+<li>The creature succeeds on a DC 15 Wisdom saving throw at the end of its turn.</li>
+<li>The creature takes 15 or more damage from a single attack or spell.</li>
+<li>Another creature uses its action and succeeds on a DC 20 Charisma (Persuasion or Intimidation) check to reach it.</li>
+<li>The Delirium goes back into its jar, or through the Well of Many Worlds.</li>
+</ul>
+<p class="keep">The Delirium also touches fey and beasts of the wood. A gentle creature can become a savage one in a moment.</p></div></section>
+<section id="the-bellcap-wood"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Bellcap Wood</h2><div class="wide"><p class="keep">When the party comes out of <strong>Illadria</strong>'s mirror, read:</p></div><div class="cols"><blockquote class="read">
+<p>You fall through cold water and land on soft moss. Above you, mushrooms as tall as ships glow blue and gold, and their caps ring like little bells in the wind. The sky is a deep violet, and it does not change. Far away, over the treetops, a ribbon of coloured light twists slowly through the air, like a living rainbow.</p>
+</blockquote>
+<p><strong>Feywild time.</strong> It is always dusk in the Bellcap Wood. A character who tries to count the hours loses count. A long rest here takes 8 hours as usual, but when the party returns to the mortal world, 1d4 days have passed for every day that it spent here.</p>
+<p class="keep"><strong>The path.</strong> A single path winds through the wood, from the Great Bellcap to the Ancient Bridge. Off the path, the mushrooms crowd so close that a creature moves at a quarter of its speed.</p>
+<figure style="max-width:760px;margin-left:auto;margin-right:auto"><img src="img/bellcap-map.jpg" alt="Map of the Bellcap Wood"></figure>
+
+<div class="sub"><h3>1. The Great Bellcap</h3>
+<p>The party arrives at the foot of the greatest mushroom in the wood. Two blue <strong>faerie dragons</strong> live in its cap. They are curious and full of jokes, and they want to play. A party that plays a game with them, or tells them a good story, learns the way to the Still House and the Ancient Bridge. They also warn of "the red one and the blue one, who used to be people".</p>
+<p class="keep">If the party is rude, the dragons use their euphoria breath on the rudest character and fly away, laughing.</p>
+</div><div class="sub"><h3>2. The Mirror Pool</h3>
+<p class="keep">A still pool in a clearing shows each character's reflection as they truly are. A Soul-touched creature sees a dark shape over its shoulder.</p>
+<p class="keep">A <strong>giant octopus</strong> that the Delirium has touched with frenzy hides in the pool. It attacks anyone who comes within 15 feet of the water.</p>
+</div><div class="sub"><h3>3. The Three Sisters</h3>
+<p>In a hollow under a dead bellcap lives a coven of three <strong>green hags</strong>, the Sisters of the Hollow. They know where the Still House is, and they know that the jar lies in its library. They will trade the knowledge for a price: a happy memory, a voice for a day, or a promise to bring them one page from the scholars' books. Their prices are always more than they seem.</p>
+<p class="keep">If the party attacks them, they fight as a coven, and they flee into the ground when two of them fall.</p>
+</div><div class="sub"><h3>4. Tamsin's Camp</h3>
+<p class="keep">A small campfire burns under a ring of mushrooms. A young human woman in torn grey scholar's robes jumps up when the party appears, holding a staff in shaking hands.</p>
+<blockquote class="read">
+<p class="keep">"Stay back! Are you real? Say something real!" Her eyes are red from crying, and her robes carry the white tower badge of the Floating City.</p>
+</blockquote>
+<p>This is <strong>Tamsin Dask</strong>, the apprentice. She is brave, honest and very frightened. Once she believes that the party is real, she tells it everything in the Adventure Background. If the party has met her sister <strong>Wenna</strong> in the Floating City, she bursts into tears.</p>
+<p class="keep"><strong>What Tamsin knows.</strong></p>
+<ul>
+<li>The jar is in the library of the Still House, where <strong>Magister Vale</strong> left it when the Delirium broke out.</li>
+<li><strong>Magister Fenn</strong> wrote the Delirium's "almost-name" in her journal. She said that with it, the jar could call the Delirium back.</li>
+<li>The red one is <strong>Magister Vale</strong>. The blue one is <strong>Magister Fenn</strong>. "They're still in there. I've heard them call my name."</li>
+<li>The Well of Many Worlds is in the courtyard. It leads home. It also leads the Delirium home.</li>
+</ul>
+<p class="keep"><strong>Tamsin</strong> joins the party if asked. She knows the way through the house.</p>
+</div><div class="sub"><h3>5. The Ancient Bridge</h3>
+<p class="keep">The way to the Still House crosses a deep chasm full of mist on a bridge of old white stone, 200 feet long and 10 feet wide.</p>
+<p>As the party crosses, the twisted magisters come out of the mist behind it: <strong>the Red Magister</strong> and <strong>the Blue Magister</strong> (see Appendix A). Run this as a chase, not a fight to the death. The magisters attack anyone at the back of the party.</p>
+<p class="keep">When the party reaches the gate at the far end, the Delirium rises out of the chasm below the bridge. It frightens the magisters, and they flee back into the mist. They will come back later, in the courtyard.</p></div></div></section>
+<section id="the-still-house"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Still House</h2><div class="wide"><p class="dc">The Still House is a fey manor of white marble with green copper roofs, built in the style of Illadria's Refuge. A wall of dark stone 15 feet high surrounds it. A creature can climb the smooth wall only with a DC 25 Strength (Athletics) check.</p>
+<p><strong>Time stopped.</strong> The Delirium froze the house in the moment that it escaped. Fires burn without heat. Food sits on the table, still warm, and it never cools. Dust hangs in the air and does not fall. Some objects are fixed in their moment and cannot be moved. Nothing here has a smell.</p>
+<p class="keep"><strong>Open sky.</strong> The walkways of the house are open to the sky. Each time the party crosses one, roll a d6. On a 1 or 2, the Delirium passes over (see "The Delirium's Touch").</p>
+</div><figure><img src="img/still-map.jpg" alt="Map of the Still House"></figure><div class="cols"><div class="sub"><h3>Areas of the Still House</h3></div></div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">S1. The Gate</h4>
+<p class="keep">The stairs of the Ancient Bridge end at tall doors of carved white wood, showing waves, sea birds, wind spirits and the White Spire of Illadria's Refuge. A small silver wind-chime hangs over them. It does not move, even in the wind.</p>
+<p class="keep">The party can close and bar the doors with a DC 12 Strength check. If the magisters follow it here, the Red Magister beats on the doors and roars <strong>Tamsin</strong>'s name.</p>
+</div><div class="sub"><h4 class="area">S2. The Entry Hall</h4>
+<p>Weapons and old ship's figureheads hang on the walls. A fire in the centre burns without heat. Doors lead west to the Cloister (S3), east to the Hall of Echoes (S12) and north to the Silver Garden (S8). A <em>detect magic</em> spell shows that one sword on the wall is magical: a <em>fey-bane blade</em> (Appendix B).</p>
+</div><div class="sub"><h4 class="area">S3. The Cloister</h4>
+<p class="keep">A wooden walk round a garden of silver grass, open to the sky. The magisters used to walk here to think. Roll for the Delirium's touch as the party crosses.</p>
+</div><div class="sub"><h4 class="area">S4. The Library</h4>
+<p class="keep">Shelves of books, frozen in mid-fall from where the Delirium burst out. The black glass jar stands on the reading desk. Its lid lies on the floor beside it.</p>
+<p class="keep">One of the two chests in the library is a <strong>mimic</strong>. It is hungry, and time does not hold it.</p>
+<p><strong>Magister Fenn's journal</strong> lies open on the desk. A character who reads it for 10 minutes finds the almost-name of the Delirium: a word that is half a sound and half a colour. A character who knows it has advantage on checks to call the Delirium into the jar.</p>
+</div><div class="sub"><h4 class="area">S5. The West Rooms</h4>
+<p class="keep">The guest rooms where the scholars slept. The beds are made. Under one pillow is a bundle of letters from <strong>Wenna Dask</strong> to her sister. <strong>Tamsin</strong> asks for them if she sees them.</p>
+</div><div class="sub"><h4 class="area">S6. The Dining Hall</h4>
+<p class="keep">Six long tables, and one of them is set for three, with a feast that never cools. Eating the food is safe, but a creature that eats it must succeed on a DC 13 Constitution saving throw or fall into a dreamless sleep for 1 hour.</p>
+<p class="keep">Two <strong>ettercaps</strong> have made a web across the high ceiling. They drop on anyone who walks the length of the tables.</p>
+</div><div class="sub"><h4 class="area">S7. The Storeroom</h4>
+<p class="keep">Barrels of fey wine and crates of honey cakes, all held in their moment. A barrel tipped over in the burst of light hangs in the air, half fallen, its wine frozen in a red ribbon.</p>
+</div><div class="sub"><h4 class="area">S8. The Silver Garden</h4>
+<p class="keep">A bed of pale sand raked in spirals, in a lawn of silver grass, with a bench at each end. It is open to the sky. A creature that sits here in silence for 1 minute has advantage on its next saving throw against the Delirium's touch.</p>
+</div><div class="sub"><h4 class="area">S9. The Quiet Room</h4>
+<p class="keep">A bare room with a brazier that burns cold. The magisters wrote here. Scraps of names they tried and crossed out cover the walls in chalk. With Fenn's journal (S4), a character can see which names failed. Without it, the scraps mean nothing.</p>
+</div><div class="sub"><h4 class="area">S10. The Bell Tower</h4>
+<p class="keep">A squat stone tower in the east yard holds a great silver bell. If it is rung, the Delirium comes to it within 1 round, and so do the magisters. A clever party can use the bell to lead the Delirium where it wants it.</p>
+<p class="keep">Two <strong>helmed horrors</strong> guard the door. They were the manor's servants, and they attack anyone who is not a guest of the house. <strong>Tamsin</strong> was a guest, so she can order them to stand aside.</p>
+</div><div class="sub"><h4 class="area">S11. The East Rooms</h4>
+<p class="keep">The rooms of <strong>Illadria</strong>'s servants, with five narrow beds. The last bed belonged to <strong>Mirelle</strong> (S12). A silver hairpin lies on it. A character who gives it to her ghost has advantage on any check to calm her.</p>
+</div><div class="sub"><h4 class="area">S12. The Hall of Echoes</h4>
+<p>The magisters' hall of study, with star charts on the ceiling and a floor of old grey wood. A <strong>banshee</strong> haunts it: the ghost of <strong>Mirelle</strong>, a fey servant of <strong>Illadria</strong> who died when the Delirium burst out. She is not cruel, only sad. If a character promises to tell her queen what happened to her, she lets the party pass.</p>
+</div></div></div></section>
+<section id="the-courtyard"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Courtyard</h2><div class="wide"><p class="dc">The courtyard (S13) lies at the heart of the house, open to the violet sky. In its centre is the Well of Many Worlds (S14): a round well of white stone, full to the brim with water that shows the stars of another sky. The Well leads to the mortal world, to the mirror in <strong>Illadria</strong>'s court.</p></div><div class="cols"><p class="keep">When the party enters, read:</p>
+<blockquote class="read">
+<p>The ribbon of light hangs over the courtyard, coiling slowly above the round white well. Its colours wash over the stones, green, then rose, then violet. From the shadows on either side, two great shapes step out: one red as a forge, one blue as deep ice. They are taller than any man, with horns and claws, but they wear the torn remains of scholars' robes. "Tamsin," the red one growls. "Tamsin. Run."</p>
+</blockquote>
+<div class="sub"><h3>The Final Fight</h3>
+<p><strong>The Red Magister</strong> and <strong>the Blue Magister</strong> attack. The Delirium drifts over the fight. At the start of each round, roll a d6. On a 1 to 3, it passes over the courtyard, and every creature in the open must make the saving throw for its touch. The magisters are touched too.</p>
+<p><strong>The jar.</strong> A creature holding the open jar within 30 feet of the Delirium can use its action to call it. It makes a DC 15 Wisdom check, with advantage if it speaks the almost-name. Each success draws the Delirium a little further into the jar. After three successes, the Delirium is inside, and the creature can close the lid with a bonus action.</p>
+<p class="keep"><strong>The Well.</strong> If the party does not trap the Delirium within 6 rounds, it drifts down into the Well and is gone, out into the mortal world.</p>
+<p><strong>Saving the magisters.</strong> A magister who takes 15 or more damage from one attack or spell must succeed on a DC 15 Wisdom saving throw, or shake off the Delirium for a moment and lose its next turn. When the Delirium goes into the jar, both magisters fall to the ground and shrink back into their own shapes, alive. A magister at 0 hit points before that moment is dead.</p></div></div></section>
+<section id="going-home"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Going Home</h2><div class="wide"><p class="dc">The party steps into the Well of Many Worlds and falls through cold starlit water. It comes out of the mirror at the foot of <strong>Illadria</strong>'s throne.</p></div><div class="cols"><p><strong>If the Delirium is in the jar.</strong> <strong>Illadria</strong> is delighted. She takes the jar and seals it with her own magic. She says that the party has done well, and she offers her bargain again, with the party's advantage (see <em><a href="../illadria/index.html">Illadria's Refuge</a></em>). If the magisters live, she sends them home to the Floating City. <strong>Vlimuqiohr</strong> will owe the party a debt.</p>
+<p><strong>If the Delirium went through the Well.</strong> It comes out at the Refuge just before the party. The isles reel, fey fall into rage and grief, and the queen holds the Refuge together with all her power. She blames the party. She will still bargain, but her price is now two prices from the table instead of one.</p>
+<p class="keep"><strong>Tamsin.</strong> <strong>Tamsin Dask</strong> goes home to the Floating City, to her sister. She promises the party that the scholars of the Floating City will remember its name.</p>
+<p class="keep">The party reaches 8th level.</p></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The named characters in this table use the standard blocks given.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamsin Dask, the apprentice</td>
+<td><strong>apprentice wizard</strong></td>
+</tr>
+<tr>
+<td>Mirelle, the ghost of the Hall of Echoes</td>
+<td><strong>banshee</strong></td>
+</tr>
+<tr>
+<td>The Sisters of the Hollow</td>
+<td><strong>green hag</strong> (coven of three)</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>The Red Magister and the Blue Magister</h4>
+<p class="t">Large fey, chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 110 (13d10 + 39)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., fly 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>15 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Dex +3, Con +6, Wis +4, Cha +5</p>
+<p class="keep"><span class="k">Skills</span> Arcana +5, Perception +4</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish, Sylvan</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p><b><i>Twisted by the Delirium.</i></b> Magister Orrin Vale (the Red Magister) and Magister Isolde Fenn (the Blue Magister) were scholars of the Floating City. The Delirium broke their minds and gave them these shapes. When the Delirium goes back into its jar, each one that still has hit points returns to its own shape and becomes a <b>mage</b> with no spell slots left.</p>
+<p class="keep"><b><i>Magic Weapons.</i></b> The magister's weapon attacks are magical.</p>
+<p class="keep"><b><i>Regeneration.</i></b> The magister regains 10 hit points at the start of its turn if it has at least 1 hit point.</p>
+<p class="keep"><b><i>Innate Spellcasting.</i></b> The magister's spellcasting ability is Charisma (spell save DC 13). It can innately cast the following spells, requiring no material components:</p>
+<p class="keep">At will: <i>darkness</i>, <i>invisibility</i><br>1/day each: the Red Magister: <i>fireball</i>, <i>sleep</i>; the Blue Magister: <i>cone of cold</i>, <i>sleep</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The magister makes two attacks with its claws or its staff.</p>
+<p class="keep"><b><i>Claw.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+<p class="keep"><b><i>Great Staff.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 10 ft., one target. <i>Hit:</i> 15 (2d10 + 4) bludgeoning damage. The Red Magister's staff deals an extra 7 (2d6) fire damage; the Blue Magister's staff deals an extra 7 (2d6) cold damage.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<p>The other creatures in this adventure use their standard stat blocks: <strong>faerie dragon</strong> (blue), <strong>giant octopus</strong>, <strong>green hag</strong>, <strong>mimic</strong>, <strong>ettercap</strong>, <strong>helmed horror</strong> and <strong>banshee</strong>.</p></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Entry Hall</p>
+<h4>Fey-Bane Blade</h4>
+<p class="t">Weapon (longsword), rare</p>
+<div class="tr"></div>
+<ul>
+<li>You gain a +1 bonus to attack and damage rolls made with this magic weapon.</li>
+<li>When you hit a fey with this weapon, the fey takes an extra 2d6 slashing damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-blade" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-blade" hidden>
+<p class="keep">The scholars of the Floating City brought this sword to the Still House in case the fey of the wood turned against them. They never drew it.</p>
+</div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../illadria/index.html"><small>‹ Previous</small><span>Illadria&#x27;s Refuge</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../trinis/index.html"><small>Next ›</small><span>King of an Empire Lost</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

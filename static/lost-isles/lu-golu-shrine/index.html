@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Shrine of Lu&#x27;Golu · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>Hidden Shrine of Lu&#x27;Golu</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html" selected>Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../nazjar/index.html" title="Of Thieves and Undead">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../sehir/index.html" title="Sehir and the City of Blood"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Hidden Shrine of Lu&#x27;Golu</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 10th or 11th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#adventure-hooks"><span>Adventure Hooks</span></a></li><li><a href="#into-the-old-town"><span>Into the Old Town</span></a></li><li><a href="#running-the-shrine"><span>Running the Shrine</span></a></li><li><a href="#the-lower-chambers"><span>The Lower Chambers</span></a></li><li><a href="#the-first-tier"><span>The First Tier</span></a></li><li><a href="#the-second-tier"><span>The Second Tier</span></a></li><li><a href="#the-third-tier"><span>The Third Tier</span></a></li><li><a href="#the-temple-grounds"><span>The Temple Grounds</span></a></li><li><a href="#leaving-the-shrine"><span>Leaving the Shrine</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 10th or 11th level. It takes place in the Old Town, the jungle ruins west of Lu'Golu, the Yellow City. In the top tier of a buried shrine lies the sixth Chain of Maedhrosaer. The party must climb out of the shrine alive, take the Chain, and then deal with the slug-man lord who wants it for himself.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The First City</h3>
+<p>Long before the Lu families, the slug-men of an older age built the first Yellow City further up the Golden River. Their ruins are now the Old Town, where streets turn into jungle and temples turn into green mounds. The people of Lu'Golu fear the Old Town. They say ghosts, exiles and madmen live there.</p>
+</div><div class="sub"><h3>The Chain and the Golden Bridge</h3>
+<p>When the gods hid the six Chains of Maedhrosaer, they gave one to the priest-kings of the First City. The priests used it to hold up a great golden bridge over the Golden River, in plain sight. When the city began to fail, the priests took the Chain down and the bridge fell into the river. They carried the Chain into their deepest shrine and built a maze of tests around it. The stumps of the bridge still stand in the river, and every child in Lu'Golu knows the song about them.</p>
+</div><div class="sub"><h3>The Fall of the Priests</h3>
+<p>The last generation of priests turned away from the warden gods. They took up Mamulu, a bat-winged god of the dark under the world. Old stories in Lu'Golu call Mamulu a herald of the Old Voice. The new priests could not destroy the Chain, so they sealed it in the top tier under a bhuta, a face-stealing fiend. They filled the lower tiers with their own dead and their traps. They also caged the spirit dragon that the warden gods had sent to guard the shrine.</p>
+<p class="keep">Mamulu and the warden gods are slug-man gods, older than the human pantheon. Human priests in Lu'Golu say the warden gods were Drozev and Betoces under older names. Drozev's taste for drowned labyrinths explains the shrine's maze of tests.</p>
+</div><div class="sub"><h3>The Amber Haze</h3>
+<p>The lower tiers of the shrine fill with a poisonous amber gas. The gas leaves a crust on the stones, and that crust is the raw form of a drug that the Seven Sons sell all over the isles. Their diggers scrape the crust off the shrine's upper stones and refine it. This is why a crew of the Fourth Son is in the Old Town when the party arrives.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="dc">The party arrives in Lu'Golu and finds itself between four of the Seven Sons, each with a use for strangers. With a sponsor, a map and an enemy, the party goes into the Old Town to find the sixth Chain. The crew of Lu Mapahu, the Fourth Son, is there first, digging for haze crust. As the two groups meet near the stepped pyramid, the ground gives way, and the party falls into the lowest chamber of the shrine (area 1).</p>
+<p>The way out is up. The party climbs through the Lower Chambers and three tiers of tombs, traps and old guardians while the haze slowly poisons them. On the way they can free a spirit dragon that the last priests caged (area 42). The spirit dragon knows what the Chain is and who hid it. At the top, the Chain lies across the lap of a seated statue (area 52). The statue is a bhuta that steals the face of whoever lifts the Chain.</p>
+<p class="keep">The party leaves through the temple ruin at ground level (area 54) or through the collapsed chamber at area 39. Lu Mapahu's crew waits at the exit to take the Chain by deal or by force.</p></div></section>
+<section id="adventure-hooks"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Adventure Hooks</h2><div class="cols"><p class="keep">Use one or more of these hooks to send the party to the Old Town.</p>
+<ul>
+<li><strong>The egg shards.</strong> The scholars of Vrask read the shards of the God Egg. The shards name a "bridge of gold that a Chain held up". Any old person in Lu'Golu can tell the party where the bridge stood.</li>
+<li><strong>The race.</strong> An agent of the Old Voice is already asking about the golden bridge. The party learns that a Son of Lu'Golu paid for the answer.</li>
+<li><strong>A dream.</strong> A character with the Mark of the Deep dreams of a bat with an octopus in its mouth. The dream ends at the stumps of the golden bridge.</li>
+<li><strong>The League of the Road.</strong> A scholar of this exploring guild has a map of the Old Town in Old Golu, the dead language of the First City. The scholar hires the party to find "the shrine under the pyramid" and bring back a copy of its glyphs.</li>
+</ul>
+<div class="sub"><h3>The Fourth Son and His Crew</h3>
+<p><strong>Lu Mapahu, the Fourth Son.</strong> He is a slug-man, like all the Seven Sons: more man than slug, fat and slimy. He is the youngest of the Sons. He controls the haze trade, and four bearers carry him in a palanquin. The Soul of Mhogdd'dhri touched him when it passed through the isles, so he wants the Chain for reasons he does not understand. He tells the other Sons that the Chain will make the Fourth House first among the Seven, and that it will move the council's seat from Vrask to his own house. His stat block is in the appendix.</p>
+<p><strong>His crew.</strong> Ka li ma is the house's human blade and an <strong>assassin</strong>. Four <strong>veterans</strong> and two <strong>gladiators</strong> guard the diggers. The diggers are crab-men, painted with the Fourth House's colours. If they fight, use the <strong>giant crab</strong> stat block with maximum hit points, +2 to attack rolls and one extra damage die.</p>
+<p><strong>Pa lu the digger.</strong> When the ground gives way, the crew's only human digger falls in with the party. Pa lu is a scared young <em>ulufo</em>, from the lowest human caste, the cockroach herders of the back alleys (<strong>commoner</strong>). He knows the shrine only from rumours. He can be a guide, a hostage, or a spy for the Fourth Son. If he lives, he tells the party that two diggers vanished down a crack last month. Their bodies are in area 39.</p>
+</div><div class="sub"><h3>The Sons in Lu'Golu</h3>
+<p>The Seven Sons rule from Vrask, but they often come to Lu'Golu to watch over their interests and to stay in their summer houses. At the time of the adventure, four Sons are in the city with high-level advisors and members of other crime families. Use <strong>archmage</strong>, <strong>assassin</strong>, <strong>mage</strong> and <strong>noble</strong> stat blocks for these advisors in city scenes before and after the shrine.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Son</th>
+<th>What he wants from the shrine</th>
+<th>Use in the adventure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lu Mapahu, the Fourth Son</td>
+<td>The Chain, and control of the haze trade</td>
+<td>The main villain</td>
+</tr>
+<tr>
+<td>Lu Polahi, the First Son</td>
+<td>No trouble. A war between houses costs him money</td>
+<td>Can order Mapahu to stop, if the party brings proof that Mapahu deals with the Old Voice</td>
+</tr>
+<tr>
+<td>Lu Wulafe, the Second Son</td>
+<td>A share of the haze profits</td>
+<td>Mapahu's quiet partner. Sends one <strong>archmage</strong> to help at the exit if the party looks strong</td>
+</tr>
+<tr>
+<td>Lu Afalo, the Sixth Son</td>
+<td>Mapahu's fall</td>
+<td>A possible patron. Pays the party to bring back proof of the haze source</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep"><strong>If the party loses the Chain.</strong> If the Fourth Son gets the Chain, he takes it to his summer house in Lu'Golu. Getting it back becomes a heist in the Yellow City.</p></div></section>
+<section id="into-the-old-town"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Into the Old Town</h2><div class="cols"><p class="dc">For the city of Lu'Golu, its people and the Sons' intrigue that sends the party here, see <a href="../lu-golu-city/index.html">Lu'Golu, the Yellow City</a> in the <a href="../gazetteer/index.html">Gazetteer of the Lost Isles</a>.</p>
+<p>The shrine lies under a stepped pyramid two segments in from the city edge. Split each day into morning, afternoon and evening. In each segment, roll a d6 for an encounter (an encounter on a 1, or a 1 or 2 at night) and a d6 for getting lost (lost on a 1). A guide from the city removes the chance of getting lost.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d8</th>
+<th>Old Town encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Figments, spirits born from haze dreams: 3 <strong>specters</strong> that look like the party</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A masan, a vampire child that serves Mamulu: 1 <strong>vampire spawn</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pishacha, face-stealing demons: 2 <strong>doppelgangers</strong>. They warn of "the false king" in the shrine</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A chinthe, a lion-dog guardian: 1 <strong>lamassu</strong>, which tests the party before it lets them pass</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Squid-men raiders from the reefs, after the Chain for the Old Voice: 6 <strong>kuo-toa</strong> and 1 <strong>kuo-toa archpriest</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Outlaws and exiles: 1 <strong>bandit captain</strong> and 2d6 <strong>bandits</strong>, who sell rumours</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A rakhosh who wants to return to the city with the party: 1 <strong>rakshasa</strong>, for talk, not a fight</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pilgrims of Mamulu, searching for the shrine: 2d6 <strong>cultists</strong> and 1 <strong>cult fanatic</strong></td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>The Fall</h3>
+<p class="keep">When the party reaches the pyramid, read:</p>
+<blockquote class="read">
+<p>You tread across cracked and overgrown flagstones, stepping over fallen pillars, pushing aside vines and briars. Near the pyramid, crab-men in yellow and black paint scrape at the stones with iron hooks. A palanquin rests in the shade, its curtains closed. Armed men turn to face you.</p>
+<p class="keep">Then the earth shudders and gapes open beneath your feet. You fall amid the roar of collapsing masonry. Dust fills the air, and the sunlight disappears as the darkness swallows you.</p>
+</blockquote>
+<p class="keep">The party, and Pa lu, fall into area 1. Each character takes 10 (3d6) bludgeoning damage. Above them, the hole fills with rubble. Lu Mapahu's crew makes camp at the pyramid and waits for the party to come out.</p></div></div></section>
+<section id="running-the-shrine"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Running the Shrine</h2><figure><img src="img/shrine-map.jpg" alt="The Hidden Shrine of Lu'Golu. One square is 5 feet." loading="lazy"><figcaption>The Hidden Shrine of Lu'Golu. One square is 5 feet.</figcaption></figure><div class="cols"><div class="sub"><h3>General Features</h3>
+<p class="keep"><strong>Walls and ceilings.</strong> The walls are blocks of unmortared stone covered in stucco. Corbel arches hold up the ceilings. Most halls have 20-foot ceilings. Some rooms have ceilings 20 to 40 feet high.</p>
+<p class="keep"><strong>Doors.</strong> Doors are beaten bronze or slabs of stone. They are heavy, but they open without a check unless the text says otherwise.</p>
+<p><strong>Unsafe stonework.</strong> Some arches are weak. A spell that makes an explosion or thunder, such as <em>fireball</em> or <em>thunderwave</em>, has a 25 percent chance to collapse the ceiling in its area. The collapse deals 33 (6d10) bludgeoning damage to each creature in the area, or half as much on a successful DC 15 Dexterity saving throw. A collapse can block exits or bury objects.</p>
+<p><strong>Amber haze.</strong> The haze fills areas 1 to 38. It is amber, and its area is lightly obscured. A successful DC 17 Intelligence (Nature) check shows that it is poison. Flames in the haze sputter and glow red. A nonmagical attempt to light a fire has a 50 percent chance to fail, and a fire's light has half its normal radius.</p>
+<ul>
+<li>A creature takes 7 (2d6) poison damage at the end of each hour in the haze, or half as much on a successful DC 15 Constitution saving throw.</li>
+<li>A short rest in the haze does not restore hit points from Hit Dice.</li>
+<li>The haze is light and gathers near the ceiling.</li>
+<li>The shrine's own inhabitants are immune to it.</li>
+<li>A character with the Mark of the Deep is immune to the haze and hears whispers in it.</li>
+<li>If the doors to area 39 stay open, the haze drains away in one month. If they close again, the haze returns in two weeks.</li>
+</ul>
+<p class="keep"><strong>Haze crust.</strong> The amber crust on the walls of the lower tiers is the raw drug. A character with an alchemist's supplies can scrape 50 gp worth of crust in an hour. The Seven Sons pay this price and ask no questions.</p>
+<p><strong>Dried potions.</strong> Some containers hold the dried sediment of a potion. Mixed with wine, the powder becomes the full potion. Mixed with water, the potion's duration is halved. Eaten dry, it has a 1 in 8 chance to act as a <em>potion of poison</em> and otherwise does nothing.</p>
+<p><strong>Pressure plates.</strong> Several traps use a pressure plate that sinks under weight. A successful DC 22 Wisdom (Perception) check finds a plate. To jam a plate, a character spends 5 minutes with pitons or shims and makes a DC 17 Dexterity check with thieves' tools. If the check fails by 4 or less, the character knows the shims are wrong. If it fails by 5 or more, the character thinks the shims will hold, but they will not.</p>
+<p><strong>Cave-ins.</strong> Several places say that digging or climbing "causes a cave-in". Each digger takes 7 (3d4) bludgeoning damage and must succeed on a DC 15 Dexterity saving throw or be buried, taking 22 (9d4) more bludgeoning damage. If the save fails by 5 or more, the rubble covers the digger completely, and the digger cannot breathe until dug out. Getting out alone takes 1 minute and a successful DC 17 Strength (Athletics) check.</p>
+<p class="keep"><strong>Old Golu.</strong> The glyphs in the shrine are in Old Golu. The spirit dragon, the League of the Road, the scholars of Vrask and <em>comprehend languages</em> can read them. Many of the shrine's names are Old Golu names.</p>
+</div><div class="sub"><h3>Random Encounters</h3>
+<p class="keep">Each hour the party is in the shrine, roll a d12. On a 1, an encounter occurs. Roll a d10 on this table.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d10</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1d4 <strong>ghasts</strong> and 2d4 <strong>ghouls</strong>, the last priests' dead</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2 <strong>swarms of bats</strong> and 1 <strong>vampire spawn</strong>, a servant of Mamulu</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1 <strong>black pudding</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>2d6 <strong>zombies</strong> led by 1 <strong>mummy</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1d3 <strong>will-o'-wisps</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>2 <strong>phase spiders</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>3 <strong>swarms of poisonous snakes</strong> and 1 <strong>giant constrictor snake</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>2d4 <strong>baboons</strong> with 1 <strong>weretiger</strong> in jaguar form</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2 <strong>displacer beasts</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Pa lu's friends: 1 <strong>veteran</strong> and 2 <strong>thugs</strong> from the Fourth Son's crew, who climbed down to find the Chain first</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="the-lower-chambers"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Lower Chambers</h2><div class="cols"><p class="keep">The haze fills every room and hall in this part of the shrine.</p>
+</div><h4 class="area">1. The Vault of Pomova</h4><div class="cols">
+<p class="keep"><em>The place of seven caves.</em> Give this description bit by bit as the characters look around.</p>
+<blockquote class="read">
+<p>You are in a long, narrow chamber that runs east to west. The west end is blocked by fallen stone and rubble. In the east wall is a blank-faced stone door. In the centre of the floor is a half-dome alcove, open toward the door, set in a shallow tiled well. Three niches are cut into each of the side walls. Each alcove and niche holds a small scene of painted figures, six inches tall.</p>
+</blockquote>
+<p class="keep">The figures are stucco, painted with great care. The slug-man priest-kings appear in every scene, taller than the humans who serve them.</p>
+<p><strong>Living figures.</strong> Any figure of a person, and some figures of animals, can be picked up. A figure that is put down on the floor of the vault grows to full size at once. Spirits of the First City fill it, and it attacks. These figures are constructs, but they use the stat blocks given below.</p>
+<ul>
+<li><strong>Centre display.</strong> A hunt in the hills: twelve warriors (<strong>veterans</strong>), one scout (<strong>scout</strong>), a hound (<strong>mastiff</strong>) and a panther (<strong>displacer beast</strong>). The scout holds a metal staff with a hooked end. The deer do not wake.</li>
+<li><strong>Niche A.</strong> A river scene: twelve fishers and reed-cutters (<strong>commoners</strong>).</li>
+<li><strong>Niche B.</strong> Farming: twelve field hands (<strong>commoners</strong>), five guards (<strong>veterans</strong>) and a slug-man priest in a bird costume (<strong>priest</strong>).</li>
+<li><strong>Niche C.</strong> A temple on a stepped pyramid: seven worshippers with offerings (<strong>commoners</strong>), a slug-man priest with a snake (<strong>priest</strong>), and three costumed warriors dressed as a winged serpent, a bear and a coyote (<strong>veterans</strong>). Fifteen bits of gold and jade lie among the offerings, worth 25 gp each.</li>
+<li><strong>Niche D.</strong> A battle: ten warriors painted black and ten painted red (<strong>veterans</strong>). Animated warriors fight the other side first. When their foes fall, they turn on the party.</li>
+<li><strong>Niche E.</strong> The making of the world. The figures here are strange and do not wake. Tall gods bind a great sea beast with chains of light. One small figure, the boastful Lord of Snails, cowers from the fire. This scene shows the warden gods binding the Old Voice.</li>
+<li><strong>Niche F.</strong> Twelve crafters (<strong>commoners</strong>) weave, carve, make pots and grind stone blades.</li>
+</ul>
+<p class="keep"><strong>The door.</strong> Read:</p>
+<blockquote class="read">
+<p class="keep">The door is carved with a sun. It opens inward: the hinges are on this side, and the floor is scratched. There is no lock or handle, but a gap runs along its top. Eight holes, an inch wide, are bored into it. The arched lintel has a keystone at the top.</p>
+</blockquote>
+<p class="keep">The scout's hooked staff is a key (worth 10 gp). It opens the door when turned in a keyhole hidden under the keystone. A successful DC 22 Wisdom (Perception) check finds the keyhole. There are other ways out:</p>
+<ul>
+<li>Pitons driven into the door make handles. This takes 1 minute and a successful DC 12 Strength check. With handles, the door pulls open. Things pushed into the bored holes do not stay.</li>
+<li>The two hinge pins can be broken (AC 12, 20 hit points each). The door then falls inward. A creature holding the door can lower it safely with a successful DC 17 Strength (Athletics) check. Otherwise each creature within 5 feet must succeed on a DC 17 Dexterity saving throw or take 21 (6d6) bludgeoning damage.</li>
+</ul>
+<p class="keep"><strong>The cave-in.</strong> Digging up through the rubble at the west end causes a cave-in and opens no way out.</p>
+</div><h4 class="area">2. The Hall of Thrashing Canes</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The walls of this corridor are carved to look like stacked bamboo. The passage slopes down from a single door, carved like a cave mouth, to double doors of beaten bronze worked with a forest of seaweed.</p>
+</blockquote>
+<p><strong>Pressure plate.</strong> Halfway down the hall is a pressure plate. It triggers under the weight of three or four people. The stone canes swing out from both walls. Each creature on the plate takes 21 (6d6) bludgeoning damage and is pushed 5 feet down the slope. The canes do not swing back. They now block the hall from floor to ceiling, with gaps of only 6 inches.</p>
+</div><h4 class="area">3. Roost of the Conch</h4><div class="cols">
+<blockquote class="read">
+<p>Large stone blocks form this room, buttressed in the corners. The walls are wet and slimy, and thin mud covers the floor. Stone doors are set in the east and west walls, and stairs lead down to the north. In the centre sits a large, polished boulder, brown with dark streaks, amid smaller round stones. A bamboo staff leans against it. In the mud at its base, a creature like a great crayfish faces you.</p>
+</blockquote>
+<p class="keep"><strong>Slippery mud.</strong> The floor is difficult terrain. A creature that Dashes or fights here must first succeed on a DC 12 Dexterity saving throw or fall prone. The creatures that live here ignore the mud.</p>
+<p><strong>The crayfish.</strong> The creature is a <strong>giant crayfish</strong> (see the appendix). It waves its claws and shouts in Old Golu: "Who dares enter the chamber of the guardian? Be gone, or I must do my sacred duty!" If the party backs off, it does not follow. It marches up and down in front of the boulder. If it is attacked, it calls its master.</p>
+<p><strong>Kuluku.</strong> The boulder is the shell of <strong>Kuluku</strong> (see the appendix), an old crab-man elder that the last priests left behind as a servant. The "staff" is one of its legs. A successful DC 17 Intelligence (Nature) check shows this. Kuluku sleeps until the crayfish is attacked. Then it fights or bargains. It speaks Old Golu.</p>
+<p>If the party treats with it, Kuluku says it came here as a hatchling and knows nothing. Asked for directions, it first points to the rubble stair in the east (area 6), and then, if asked again, to the west. If the party shows it real respect, it remembers one thing: "a golden rope that sang, up above, before the priests went bad".</p>
+</div><h4 class="area">4. Mud-Filled Doorway</h4><div class="cols">
+<p class="keep"><strong>From the south.</strong> Read:</p>
+<blockquote class="read">
+<p class="keep">At the foot of a short flight of steps, mud and silt fill the landing and block the door to the north. The door opens inward. Its hinges are on this side, and it has a large grip.</p>
+</blockquote>
+<p class="keep">The door does not open until the silt is cleared. The silt is 18 to 24 inches deep and as thick as quicksand. Scooped silt flows back at once. A large amount of water forced through it washes it under the door and clears the way.</p>
+<p class="keep"><strong>From the north.</strong> Read:</p>
+<blockquote class="read">
+<p class="keep">A thin, muddy stream trickles along the hall and flows out from under the door ahead.</p>
+</blockquote>
+<p class="keep">The door opens only a few inches. Beyond it is a mass of silt.</p>
+</div><h4 class="area">5. Tomb Stone and Wet Lime</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The walls of this corridor are wet and slimy. On the south wall the stucco has rotted away and shows the seams of one large stone block.</p>
+</blockquote>
+<p class="keep">The block seals the tomb in area 7. Its face is covered in wet, caustic lime.</p>
+<p><strong>Wet lime.</strong> Flesh that touches the lime takes 3 (1d6) acid damage at the start of each of its turns until the lime is wiped or washed off. Lime soaks through cloth or soft leather in 2 rounds. Nonmagical leather armour does not soak it up, but each hour of contact lowers its AC by 1, and the armour is useless at AC 10.</p>
+<p><strong>Moving the block.</strong> After the stucco is scraped from the seams, up to four characters with a total Strength of 48 or more can push the block inward. It is 6 feet tall, 3 feet wide and 3 feet thick. Pushing it 10 feet takes 1 minute, and then there is room to pass.</p>
+</div><h4 class="area">6. Rubble-Filled Staircase</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">This staircase climbs a few steps and then ends in packed clay and stone.</p>
+</blockquote>
+<p class="keep">Digging here causes a cave-in. The stair is blocked all the way up and leads nowhere.</p>
+</div><h4 class="area">7. The Sepulchre of Taluka Polova</h4><div class="cols">
+<p class="keep"><em>Master of the outsiders.</em> Beyond the stone block is a small foyer. Read:</p>
+<blockquote class="read">
+<p class="keep">Three sealed urns stand on each side of this small room. To the south are double doors of bronze worked with glyphs.</p>
+</blockquote>
+<p class="keep">The glyphs say: "Here lies Taluka Polova, master of the others, who is like the wind and the night!"</p>
+<p class="keep"><strong>Urns.</strong> The six urns are sealed with beeswax. Each holds as much oil as twenty flasks and weighs 25 pounds.</p>
+<p><strong>Trapped doors.</strong> The doors are locked. A successful DC 17 Dexterity check with thieves' tools picks the lock, and opening the lock makes the trap safe. A successful DC 22 Strength (Athletics) check forces the doors, but this breaks a glass sphere fixed to the far side. A successful DC 22 Wisdom (Perception) check with a light shows the glint of glass in the seam. A character can move the sphere's lever aside with 5 minutes of work and a successful DC 22 Dexterity check with thieves' tools. If that check fails by 5 or more, the sphere breaks.</p>
+<p><strong>Sleep gas.</strong> A broken sphere fills the area with green gas. Each creature that ends its turn here must succeed on a DC 12 Constitution saving throw or be poisoned for 5,000 years. While poisoned in this way, it is unconscious and does not age, and other poisons do not affect it. Magic that ends the poisoned condition also makes the creature immune to the gas for 1 hour. <em>Dispel magic</em> cast with a spell slot of 7th level or higher also ends it. The gas stays for a month unless a strong wind clears it.</p>
+<p class="keep">Beyond the doors, read:</p>
+<blockquote class="read">
+<p>A chamber cut from the rock is hung with calcite and stalactites. Brown buttresses streaked with black rise from the corners, and triangular pillars hold up the high ceiling. In the centre stands a huge monument like a giant's table, carved on every side. A seal with more glyphs is cut into the floor in front of you. On the far wall, six feet up, a battleaxe is stuck fast in the stone.</p>
+</blockquote>
+<p class="keep">The floor seal says: "Ah, defilers! Now you shall join me in my eternal rest!"</p>
+<p><strong>The monument.</strong> A slab 20 feet long and 10 feet wide rests on a 4-foot-thick block, which rests on six huge blocks of dolomite. The top of the slab shows a dark-skinned slug-man fighting a knotted serpent. Beside the picture are the same glyphs as on the door, and below them four face-glyphs in a row. At the foot of the slab is a row of eleven face-glyphs, all different.</p>
+<p>The tomb belongs to Taluka Polova, a priest of Mamulu. The four face-glyphs give his death date, 54-3-9. The eleven glyphs at the foot stand for the numbers 0 to 10. Pressing 5, 4, 3 and 9 in order opens the tomb: the slab grinds back a little. Characters with a total Strength of 20 or more can then slide it open.</p>
+<p><strong>The curse.</strong> One glyph on the slab is a <em>glyph of warding</em> (save DC 19). It casts <em>bestow curse</em> on every creature in the tomb if anyone who does not serve Mamulu opens the crypt. The curse lasts until it is removed. 4d10 days later, Taluka or another agent of Mamulu visits each cursed creature for revenge, even in Lu'Golu.</p>
+<blockquote class="read">
+<p>Inside the hollow block lies a crumbling skeleton in rotted finery, taller than most, plainly a lord. Gems and small ornaments lie on and around it. A jade mask with cowrie-shell eyes covers the face. A jade pendant carved with a man-like bat rests at its neck.</p>
+</blockquote>
+<p><strong>Taluka wakes.</strong> If both the mask and the pendant are taken off, Taluka starts to wake. Dust gathers on the bones as they knit. This takes 2 rounds, while the body has AC 12 and 27 hit points (more if it still wears its <em>bracers of defense</em> and rings). Putting the mask or the pendant back in these 2 rounds returns him to death. After that he lies for 2 more rounds while his flesh fills out. He regains 27 hit points in the first and 28 in the second, has his full AC, and stays prone. He can attack, with disadvantage, in these rounds. If both items are forced back on him now, he returns to death unless he succeeds on a DC 12 Wisdom saving throw. Then he rises and fights.</p>
+<p>Taluka uses the <strong>Taluka Polova</strong> stat block in the appendix. He pulls the axe from the wall as soon as he can and fights with it. He prefers to beat foes unconscious so that he can bleed them later. He does not chase grave robbers at once. He hunts cursed thieves in Lu'Golu days later.</p>
+<p class="keep"><strong>The axe.</strong> The bronze battleaxe has a snakeskin grip and casts a shadow like a withered arm. Creatures within reach feel a cold chill. Nobody can pull it from the wall while Taluka lives. It is <em>Taluka's Bat-Axe</em> (see the appendix).</p>
+<p class="keep"><strong>Treasure.</strong> On and around the body are these things:</p>
+<ul>
+<li>The jade mask (1,000 gp) and the bat pendant (250 gp).</li>
+<li>A white onyx sphere in the crushed jaw (75 gp).</li>
+<li>Black obsidian and red pipestone hair tubes (250 gp for the set).</li>
+<li>A diadem of dark opals and jade discs (1,000 gp).</li>
+<li>Jade earplugs carved as budding flowers (150 gp for the pair).</li>
+<li>A breastplate of jade tubes and bone that protects as studded leather (1,000 gp).</li>
+<li>156 jade beads of many shapes (5 gp each).</li>
+<li>Wide jade bead bracelets: <em>bracers of defense</em>.</li>
+<li>Two jade rings: a man holding the moon (<em>ring of resistance</em>, fire) and a panther about to strike (<em>ring of animal influence</em>).</li>
+<li>A jade cube in the right hand (750 gp) and an agate sphere in the left (250 gp).</li>
+<li>At the feet, a clay vial with flower plugs (a dried <em>potion of invisibility</em>) and a vial with a mother-of-pearl disc (25 gp).</li>
+<li>Among the hip bones, a 6-inch statue of a faceless man with long ears. It is a bottle that holds an <em>elixir of health</em>.</li>
+</ul>
+</div><h4 class="area">8. Courses of the Gods</h4><div class="cols">
+<blockquote class="read">
+<p>This room is wet, and a white crust coats the walls. An inch of muddy water covers the floor. Overturned pedestals and broken statues lie half buried. One pedestal still stands in the northwest corner, with a small metal three-sided pyramid on it. Tiles in the dark ceiling show a starry sky. Above the door in the west wall clings a dark, wet green mass.</p>
+</blockquote>
+<p class="keep">The green mass is harmless algae, though it looks like green slime. A successful DC 17 Intelligence (Nature) check tells the difference. Fire does little to it. Poking it drops slippery lumps on the characters.</p>
+<p class="keep"><strong>Caustic lime.</strong> The walls are thick with lime, as in area 5.</p>
+<p class="keep"><strong>Treasure.</strong> The pyramid is silver (25 gp). It stands for Apukélu, the First City's god of the moon and lightning. The broken statues show other old gods: a coyote, a crab-headed figure, an alligator-headed god, a feathered warrior and a jaguar.</p>
+</div><h4 class="area">9. Stone Statue</h4><div class="cols">
+<blockquote class="read">
+<p>Slime coats the walls and ceiling of this hall, and a stream of water trickles north through the mud on the floor. Glowing silver tracks cross the slime. Against the east wall stands a twelve-foot stone statue of a richly dressed slug-man lord. He holds a stone tray over his head. His eyes are black stones, and the right one hangs out of its socket. The hilt of a sword sticks up behind his left shoulder.</p>
+</blockquote>
+<p>The easy way to reach the sword or the eyes is to climb onto the tray. A successful DC 17 Intelligence (Investigation) check shows that the statue is top-heavy. Proficiency with mason's tools applies. If more than 100 pounds rests on the tray, or a creature pushes the statue above the tray and succeeds on a DC 12 Strength check, the statue topples into the hall. Each creature on or under it must succeed on a DC 17 Dexterity saving throw or take 21 (6d6) bludgeoning damage. Behind the fallen statue is a narrow passage 4 feet above the floor (area 10).</p>
+<p class="keep"><strong>Treasure.</strong> The eyes are polished obsidian (50 gp each). The sword is the <em>Sword of the First Forest</em> (see the appendix). It pulls free easily.</p>
+</div><h4 class="area">10. Secret Passage</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Water beads on the walls of this narrow passage, and the floor is cold and damp. The ceiling is only five feet high.</p>
+</blockquote>
+<p class="keep">The north entrance is a stone block on a central pivot, jammed partly open by debris. From inside, the south entrance looks like a blank wall. A catch where the wall meets the ceiling opens it. A successful DC 17 Wisdom (Perception) check finds the catch.</p>
+</div><h4 class="area">11. The Court of Filoma</h4><div class="cols">
+<p class="keep"><em>The place surrounded by water.</em></p>
+</div><figure><img src="img/court-of-cemanahuac.jpg" alt="Area 11, the Court of Filoma." loading="lazy"><figcaption>Area 11, the Court of Filoma.</figcaption></figure><div class="cols">
+<p class="keep">Give this description as the characters see each part. It assumes they come from the south.</p>
+<blockquote class="read">
+<p class="keep">The doors are bronze, blue with age. Inside are two small alcoves, each with an old fountain cracked and crusted with lime. Rubbish litters the floor around the eastern fountain. The western fountain still holds green, scummy water, and something moves in it.</p>
+<p>A short hall ends in steps down to the main chamber, which is flooded. A dark, foul pool covers the floor. Two rows of massive square columns divide a central hall from narrow aisles. Slime coats the walls, cut with glowing silver lines. Two corroded bronze braziers stand in the pool, and two broken urns poke out of the water near the middle. On the eastern wall glows a huge greenish growth with the same silver sheen as the slime trails.</p>
+</blockquote>
+<p class="keep"><strong>Water.</strong> The water in the centre is 2 feet deep, and the floor is very slippery. Each foot of movement costs 3 feet. A creature that Dashes or fights here must first succeed on a DC 12 Dexterity saving throw or fall prone.</p>
+<p class="keep"><strong>The moat.</strong> The 10-foot strip along the east, west and north walls is 10 feet lower than the rest of the floor, so the water there is 12 feet deep. Characters who do not probe ahead find the drop only when they fall in.</p>
+<p class="keep"><strong>Lime.</strong> Lime coats the walls and fouls the water. Cloth that stays in the water for more than 30 minutes starts to rot away.</p>
+<p class="keep"><strong>Western alcove.</strong> Algae fills the fountain, and bullfrogs raise tadpoles in it.</p>
+<p><strong>Eastern alcove.</strong> The fountain holds a little clear-looking lime solution (as in area 5). Under the crust at the bottom is a brass and chrysoprase amulet engraved "Lord of Snails" (325 gp). A <strong>swarm of rats</strong> nests in the rubbish. The swarm has 49 hit points, +4 to hit, and deals 14 (4d6) piercing damage. A creature it bites must succeed on a DC 12 Constitution saving throw or catch sewer plague.</p>
+<p><strong>Husula.</strong> The glowing growth on the east wall is <strong>Husula, Lord of Snails</strong> (see the appendix). It is a vast, ancient slug-man ancestor, sunk into madness, who thinks it is the moon. It is clever and loves to boast. As it fights, it tells the party in Old Golu what it will do to them and how hopeless they are. It also boasts that "the drowned god" will rise.</p>
+<p>If it starts to lose, the slug either "surrenders" and bargains, or flees and hides in the moat. It accepts the brass amulet as payment for safe passage to area 12. If the party accepts its help, it goes ahead of them to the north side of the moat and stretches its body across the gap so that it looks like solid ground. A character who steps on it without care falls into the moat. It leads the party to the door of area 12, tells them to open it, and flees into the moat as soon as the door opens.</p>
+</div><h4 class="area">12. The Tomb of Hulaku</h4><div class="cols">
+<p class="keep"><em>God of the flood.</em> If the characters come from the north (through 12A), read:</p>
+<blockquote class="read">
+<p class="keep">This passage is slime-covered, and water trickles away from the door. Drops fall on you from the walls, door and ceiling. You hear soft dripping and splashing. The door is warped outward and jammed. Its hinges are on this side.</p>
+</blockquote>
+<p class="keep">The tomb is full of water, which has bowed the door. A successful DC 22 Strength (Athletics) check pulls it open. A character who listens may hear gurgling.</p>
+<p><strong>The flood.</strong> Opening the door releases a wave. Each creature in the hall takes 7 (3d4) bludgeoning damage and must succeed on a DC 17 Strength saving throw or be knocked down and washed north, then west. A creature that succeeds on a DC 17 Strength (Athletics) check at a corner can grab the stonework and stop. The water bursts open the doors of area 11 and dumps anyone in it into the moat. A creature washed down the hall must succeed on a DC 17 Dexterity saving throw or drop what it holds. Heavy things sink in the hall. Light things wash into the moat.</p>
+<p class="keep"><strong>12B. South entrance.</strong> Describe this as the characters move from east to west:</p>
+<blockquote class="read">
+<p class="keep">Mud and rubbish cover this hall. Water flows west to where a stone block in the south wall has shifted. The hall turns north, and the water follows it under a door of bronze-bound wood with a handle and a keyhole.</p>
+</blockquote>
+<p class="keep">Behind the door, stairs go down into a small room filled with water. Only the top 3 inches of the far door show above it.</p>
+</div><h4 class="area">13. Child of Mamulu</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A faint, sweet sound comes from ahead. It may be someone singing, or water dripping in a great cave.</p>
+</blockquote>
+<p class="keep">If the characters burst in, they hear a startled squeal and a splash. Otherwise, read both boxes.</p>
+<blockquote class="read">
+<p>A soft light shows a stretch of rocky beach. Beyond it is a glowing pool that fills half the room, framed by a crystal cave. Green fronds sway in the pool. Light flows from everywhere, and the pool and walls shine like moonlight. On the far side are doors carved with a sun.</p>
+<p class="keep">On the beach sits a slim young woman with long golden hair and pale skin. She gives off a silver light, even through her shawl, which is as white as the foam of waves. She sings in a language you do not know. When the song ends, she dives into the water.</p>
+</blockquote>
+<p class="keep">The pool is 12 feet deep. A ledge runs from the south wall to the east doors, where the water is 2 feet deep and counts as difficult terrain. The east doors have keyholes but are not locked.</p>
+<p><strong>Da sa lí.</strong> The woman is <strong>Da sa lí</strong>, a nereid (see the appendix). She serves Mamulu and speaks Old Golu. She is cunning and cruel under her strange beauty. She now hears the Old Voice in the water, and she offers a Marked character a place at its side. She avoids close combat and hides in the water.</p>
+<p><strong>Selu and the water god.</strong> Two <strong>giant lightning eels</strong> (see the appendix) live in the pool. When Da sa lí calls them, the water heaves and boils, and a <strong>water elemental</strong> rises in the shape of an elephant-headed god with a trident. The eels strike when the "god" points its trident at a character.</p>
+<p class="keep"><strong>Treasure.</strong> If she is in real danger, Da sa lí may give up her treasure. It is in a grotto behind the kelp at the bottom of the pool:</p>
+<ul>
+<li>Six golden statuettes (250 gp each) and a golden mask (500 gp).</li>
+<li>Two crystal scroll cases (125 gp each). Water ruined the scrolls.</li>
+<li>A silver idol (75 gp) that is a bottle with a <em>potion of clairvoyance</em>.</li>
+<li><em>Gloves of missile snaring</em>.</li>
+</ul>
+</div><h4 class="area">14. Flooded Hall</h4><div class="cols">
+<p>Half of this L-shaped hall is flooded with cold water 3 feet deep. The bottom is very slippery: each foot of movement costs 3 feet. A creature that Dashes or fights here must first succeed on a DC 12 Dexterity saving throw or fall prone. The water gets shallower to the east. Past the turn north, stairs rise out of the damp to bronze doors. The doors have keyholes but are not locked.</p>
+</div><h4 class="area">15. The Great Hall</h4><div class="cols">
+<blockquote class="read">
+<p>This hall is twenty feet wide, with rubble along its length. Frescoes cover the walls. The south wall shows a battle against invaders. The north wall shows a people searching for a new land: crossing mountains, sailing stormy seas, and fighting with the help of the gods. In the centre is a pyramid with a temple on top and the sun shining over the land. Double bronze doors stand at the east end of the south wall. To the west, an arch carved as twining serpents leads into shadow.</p>
+</blockquote>
+<p>The hall goes only 5 feet past the arch. The west wall is a clever painting that looks like a hall going on into the haze. A character walks into it unless someone succeeds on a DC 17 Wisdom (Perception) check. Creatures teleported from area 32 arrive in the space in front of this painting.</p>
+<p><strong>Barred niches.</strong> There is a 5-foot-deep niche on each side of the arch. A creature that steps into a niche triggers a pressure plate, and bars drop across the niche and trap it. Removing a plate from the floor takes 10 minutes and the same check as jamming a pressure plate. On a failure, the character tries again after another 10 minutes.</p>
+<p><strong>Sun painting.</strong> The sun in the painting hides a secret door. A successful DC 17 Wisdom (Perception) check shows that the sun is a separate piece that can be pushed in. Pushing it opens the door to the north passage, whose floor is 8 feet above the floor of the hall. Opening it also raises the bars from the niches and resets the plates.</p>
+</div><h4 class="area">16. Secret Door</h4><div class="cols">
+<p class="keep">From the north, read:</p>
+<blockquote class="read">
+<p class="keep">The end of this hall is carved with a warrior holding a spear and a shield. The shield rests on the floor and looks like a sundial, with a pointer that stands out from the wall. Old Golu letters are cut into it.</p>
+</blockquote>
+<p>The letters say "Turn back!" A successful DC 17 Wisdom (Perception) check finds a seam around the shield. The pointer moves. Leaning right, it keeps the door shut. Pushed left, it makes the shield swing and opens the way. The floor beyond is 8 feet lower than this hall.</p>
+</div><h4 class="area">17. Hall of the Great Spirits</h4><div class="cols">
+<blockquote class="read">
+<p>This high hall is decorated with four carved animal heads, six feet above the floor and two to three feet across. A coyote faces the narrow hall to the east, and a grinning bear faces the hall to the west. Near the south end, a bison's head hangs on the east wall. At the north end of the west wall is an eagle's head with an open beak. Something shines inside its mouth.</p>
+</blockquote>
+<p class="keep">A golden bracelet is stuck in the eagle's throat. To get it, a character must reach in or push it out with something.</p>
+<p><strong>Snapping beak.</strong> Disturbing the bracelet makes the beak snap shut and pin whatever is inside, and the hinge jams. Oil frees the hinge, after which the beak opens easily. The beak can also be broken (AC 16, 25 hit points) with bludgeoning damage. If an arm is caught when the beak is struck, the arm's owner takes a quarter of the damage, and the beak takes the rest.</p>
+<p class="keep"><strong>Treasure.</strong> The bracelet is a <em>bracelet of rock magic</em> (see the appendix). It was once a ring or an earring of a stone giant.</p>
+</div><h4 class="area">18. Hallway of the Ancestors</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Along both sides of the hall, deep in shadow, figures seem to float in the air. As you come closer, you see they are withered corpses standing on a ledge two feet above the floor.</p>
+</blockquote>
+<p class="keep">These are the First City's honoured dead. When the leading character reaches the middle of the east-west passage, 10 <strong>zombies</strong> and 4 <strong>mummies</strong> wake and attack. <em>Detect evil and good</em> does not sense them until they move.</p>
+</div><h4 class="area">19. Silver Coffer</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">At the end of the hall, an alcove holds a three-foot stone pedestal with a small silver coffer on it. Fifteen feet in front of the alcove, the floor steps up a little. Inside the alcove, the floor rises two more feet.</p>
+</blockquote>
+<p><strong>Hinged floor.</strong> A successful DC 17 Wisdom (Perception) check at the base of the 2-foot step shows a metal hinge across the whole floor. A character with thieves' tools can take it apart in 5 minutes with a successful DC 17 Dexterity check, which stops the trap. On a failure, the character can try again.</p>
+<p><strong>Shifting slab.</strong> If the hinge is whole, the trap triggers when more weight is on the alcove floor than in front of the step. The alcove floor sinks 10 feet. The 15-foot slab north of the alcove tips up on its south edge. Its north side seals the hall, and its south side becomes a steep slope down into the alcove. Creatures on the slab fall prone, roll down, and take 10 (3d6) bludgeoning damage. They land 13 feet below the coffer. The slab locks in place. Hours of chipping free the lock, and <em>knock</em> opens it.</p>
+<p><strong>Treasure.</strong> The coffer is latched, not locked. It holds a narrow copper figure like a finned fish. Letters on its side spell <em>Ilune</em>, in a script like Elvish. A small panel at the thin end opens on a wall of lit, coloured beads. Touching a bead closes the panel. Moments later the figure rises and flies around the alcove, dodging hands and missiles. When it can, it flies off through the shrine, pausing at doors for a minute at a time. It does nothing more. The coffer is worth 750 gp and weighs 15 pounds. The figure is worth 250 gp.</p>
+</div><h4 class="area">20. Spirit Guard of Ayuva</h4><div class="cols">
+<blockquote class="read">
+<p>A huge bronze door opens on a grand chamber full of rubble and life-sized clay statues, half of them fallen. Near the door stand about twenty spearmen in scraps of leather, with obsidian spearheads and rotted shafts at their feet. Behind them are archers with dry, worm-eaten bows. Further in are warriors with clubs and hand axes in lacquered leather and caps. At the north end stands an honour guard in feathered robes and shell breastplates, with pitted bronze spears, around a dome of stucco with no openings. Against the east wall, two carved columns frame the remains of a curtained litter, with attendant statues beside it.</p>
+</blockquote>
+<p><strong>The cairn.</strong> The dome is a weak cairn. It breaks open after 1 minute of work with blunt tools, shared among the workers. Inside are six sets of bones and six jade bead pectorals (250 gp each). In a dusty corner is a silver and turquoise <em>amulet of the unturned</em> (see the appendix). Set in the floor is a bronze and chrysoprase lamp (75 gp).</p>
+<p class="keep"><strong>Ayuva.</strong> Lifting the lamp opens a hidden hatch and frees Ayuva, a <strong>wraith</strong> who also wears an <em>amulet of the unturned</em>. As he rises, four clay soldiers of the honour guard crack open and free four <strong>wights</strong>.</p>
+<p class="keep"><strong>The litter.</strong> Behind the curtain is a human skeleton chained to the litter by its arms, with three arrowheads in its ribs. Mixed in the broken clay nearby are about five thousand coral and shell beads (5 cp each).</p>
+<p class="keep"><strong>20A.</strong> Behind the columns in the east wall is a bronze door barred on this side with a copper bar. It cannot be opened from outside.</p>
+</div><h4 class="area">21. Stone Block</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A large block of stone blocks the hall ahead. It is sandier than the walls around it. Gaps of several inches show at its sides and above it.</p>
+</blockquote>
+<p>The builders slid this block down the gentle slope to the north to keep grave robbers out. Rollers in the floor of that slope helped move it. Up to four characters with a total Strength of 45 or more can push it back up the rollers. Up to four characters with a total Strength of 50 or more can push it off the rollers onto bare stone. Either way, it moves each round a number of feet equal to half the speed of the slowest worker. If it is pushed up the rollers, it rolls back next round unless something heavy wedges it.</p>
+</div><h4 class="area">22. Chamber of the Nasuva</h4><div class="cols">
+<p class="keep"><em>The achieved ones.</em></p>
+<blockquote class="read">
+<p>Heavy bronze doors surround this diamond-shaped room. Bright glyphs cover the west wall. Two sideboards stand against the east walls. In the middle are two stone couches, each with a figure stretched out on it. Between them, a low table holds a crystal flask and two crystal goblets. Silver dust lies in the bottom of the flask. The figures are a man and a woman of middle years, perfectly preserved, still and dusty, wrapped in dry snakeskin. The woman wears a silver bracelet and holds an ivory wand. The man wears an electrum amulet with a large red stone.</p>
+</blockquote>
+<p class="keep">The glyphs say: "Beware... the many-eyed god will bring down a fiery death." This warns of area 28.</p>
+<p><strong>Poison dust.</strong> The silver dust mixed with any liquid makes a potion. A creature that drinks it must succeed on a DC 22 Constitution saving throw or be poisoned for 5,000 years. While poisoned in this way, it is unconscious but dimly aware, does not age, and ignores other poisons. Magic that ends the poisoned condition also makes the creature immune for 1 hour. <em>Dispel magic</em> with a spell slot of 7th level or higher also ends it.</p>
+<p><strong>The sleepers.</strong> The two are the last servants of the warden gods: <strong>Pi pa lu</strong> and <strong>O me lá</strong> (see the appendix). They took the potion to sleep until "the Chain-bearers" came. If a character carries a Chain of Maedhrosaer, they wake, kneel, and do not fight. They name the spirit dragon of area 42 and say: "The dragon knows. Free it."</p>
+<p>If nobody carries a Chain, disturbing either sleeper wakes both. O me lá says, first in Old Golu and then in an old form of Common: "You have broken our glorious sleep. For this you must atone." They take fighting stances and attack if threatened. If the party bargains, they ask for 2,500 gp or one uncommon or rare magic item, and attack if not paid. They will not leave this room.</p>
+<p class="keep"><strong>Treasure.</strong> O me lá's "wand" is a folded ivory fan (250 gp). Her platinum bracelet is worth 1,250 gp. Pi pa lu's electrum and garnet amulet is worth 500 gp.</p>
+</div><h4 class="area">23. Light Ahead</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Far down the hall, a faint light flickers. It starts to move away from you, wavering at the edge of sight.</p>
+</blockquote>
+<p>The light is a <strong>will-o'-wisp</strong>. It tries to lure the party into a trap and then uses Consume Life on a victim. It leads parties from the west into the north-south hall and on to area 24. It leads parties from the north, who may already know it, on a zigzag route toward area 19.</p>
+<p class="keep"><strong>23A. Triangular stone.</strong> From the south, read:</p>
+<blockquote class="read">
+<p class="keep">A ten-foot-wide pit crosses the hall. Beyond it, a wedge-shaped stone pillar blocks the way. The light you were following is gone, as if it passed through the stone.</p>
+</blockquote>
+<p>The pit is 10 feet deep and holds several skeletons. The pillar's point faces the pit, and scratches on the floor and ceiling show short arcs on each side. The pillar pivots left or right, which opens a 2-foot gap to the north. Through it, the characters see the wisp's light again.</p>
+<p class="keep">From the north, the hall ends at a blank wall that sounds solid. Scratched arcs on the floor and ceiling show that pushing one side makes the pillar pivot.</p>
+</div><h4 class="area">24. Sandbox</h4><div class="cols">
+<p>Two thick lines on the map mark the ends of this trap. A character who looks at the ceiling 20 feet up and succeeds on a DC 17 Wisdom (Perception) check sees a copper band from wall to wall, the bottom edge of a portcullis. A portcullis can be jammed like a pressure plate.</p>
+<p class="keep"><strong>Pressure plate.</strong> The 10-foot square between the lines is a plate that triggers under the weight of three or four people.</p>
+<p><strong>Sand trap.</strong> The characters hear a click, and two portcullises of copper-bound timber crash down and seal the area. Each is a foot thick, with AC 15 and 100 hit points. Lifting one takes a successful DC 27 Strength (Athletics) check, made with disadvantage. If a crowbar first pries it up a little (DC 22 Strength (Athletics)), another creature can grip it without disadvantage.</p>
+<p class="keep">After 5 rounds, stone grinds on stone, and four fist-sized holes open near the ceiling on each wall. Dust trickles out. After 5 more rounds, golden sand pours in, 2 feet deep each minute. The hall is full in 10 minutes.</p>
+<ul>
+<li>After 1 minute, the floor is difficult terrain.</li>
+<li>After 3 minutes, a creature that moves in the sand must succeed on a DC 12 Strength or Dexterity saving throw or be restrained. A crawling creature does not need to save, and a creature with more than two legs has advantage.</li>
+<li>After 5 minutes, the DC is 17.</li>
+<li>A restrained creature can use an action and make a DC 12 Strength or Dexterity check to get free. Another creature can use its action to make the check for it.</li>
+<li>Sand must be dug away from a portcullis before anyone can try to lift it. Sand flows out through open doorways.</li>
+<li>Unless it does not breathe, a creature in the falling dust must make a DC 15 Constitution saving throw at the start of its turn. On a failure, it coughs all turn. It can only move at half speed or try, with disadvantage, to get free of the sand.</li>
+</ul>
+<p class="keep">When the sand starts to flow, the will-o'-wisp from area 23, if it lives, drifts in through a door. It attacks whoever is closest to escaping.</p>
+</div><h4 class="area">25. The Nest of the Warriors</h4><div class="cols">
+<blockquote class="read">
+<p>A bitter stench hits you as you look into this room. Ghostly lights move across the floor among piles of rubbish and dead bracken. The lights come from giant beetles, about a dozen of them, each three feet long. They do not seem to notice you. Something shiny glints in the biggest pile of trash, where most of the beetles cluster.</p>
+</blockquote>
+<p>This room is a safe place for a short rest, if the party is careful. Thirteen <strong>giant fire beetles</strong> nest here. They glow only faintly from their bellies. They attack only if their nest is threatened. A loud noise brings one or two to look. They feel strange objects and bite anything they can eat. If a fight starts, the rest join it.</p>
+<p class="keep">For a real fight, replace the beetles with three <strong>ankhegs</strong>, which wait under the trash.</p>
+<p><strong>Treasure.</strong> In the nest are scraps of metal, polished stones, broken crystal, three large turquoises (100 gp each), and a +1 dagger that looks like junk. When it is used, its grip frays and its blade flakes rust. If its wielder rolls a 1 on an attack roll with it, it breaks and loses its magic.</p></div></section>
+<section id="the-first-tier"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The First Tier</h2><div class="cols"><p class="keep">Either way up out of the Lower Chambers leads to the first tier of the temple. The haze fills areas 26 to 38. It does not reach area 39.</p>
+</div><figure><img src="img/first-tier.jpg" alt="The first tier, areas 26 to 40. One square is 5 feet." loading="lazy"><figcaption>The first tier, areas 26 to 40. One square is 5 feet.</figcaption></figure><h4 class="area">26. Ramp</h4><div class="cols">
+<p class="keep">From the north, read:</p>
+<blockquote class="read">
+<p class="keep">A ramp slopes gently down from north to south. Smooth stone rollers are set in the floor every two feet.</p>
+</blockquote>
+<p class="keep">From the south, the ramp leads up. These are the rollers used to move the block in area 21.</p>
+</div><h4 class="area">27. Stairs</h4><div class="cols">
+<p class="keep">This hall climbs from south to north in a series of short, gentle flights.</p>
+<p><strong>Pressure plate.</strong> The square marked on the map is a plate that triggers under more than 30 pounds. If the party finds it, they can remove it with 10 minutes of work and the same check as jamming a plate. On a failure, they try again after 10 more minutes.</p>
+<p><strong>Rolling stone.</strong> A millstone hidden in the wall behind a layer of stucco waits at the top of the stairs. No nonmagical means can find it. When the trap triggers, the stone breaks through the wall and rolls down the stairs. Each creature with a passive Perception of 16 or lower is surprised. Roll initiative. The stone has a +10 bonus. On its turn, it moves 60 feet. Each creature in its path must make a DC 17 Dexterity saving throw. On a failure, a creature takes 44 (8d10) bludgeoning damage and has a 50 percent chance to drop whatever it holds. If the save fails by 5 or more, the creature is also knocked prone and drops what it holds. Dropped objects are struck by the stone and end up on the stairs.</p>
+<p class="keep">The stone smashes through the doors of area 25 at the bottom. Any beetles left in that room swarm into the stairway, angry and looking for a fight.</p>
+</div><h4 class="area">28. The Arc of Soriya</h4><div class="cols">
+<p class="keep"><em>The Pimply One.</em></p>
+<blockquote class="read">
+<p class="keep">This is a wide vaulted hall, cracked and weathered. The walls are charred and scored. Stone statues of baboon-like creatures lie chipped and toppled on the floor, among the half-eaten remains of a few real baboons covered in fungus.</p>
+</blockquote>
+<p class="keep">As the party goes further in, they see that this was once a hall for processions. At the centre of the worn floor is a carving of a silver sun with a single eye. The thing that lairs here waits until the party sees it.</p>
+<blockquote class="read">
+<p class="keep">Ahead, something round floats at chest height. It has one great eye and about a dozen tentacles on top, each ending in a white ball with a black pupil.</p>
+</blockquote>
+<p><strong>Soriya.</strong> The floating thing is a <strong>gas spore</strong> that the priests called Soriya, "the sun". It has 6 hit points. When it dies, it bursts: each creature within 20 feet must succeed on a DC 17 Constitution saving throw or take 14 (4d6) poison damage and be infected with spores. An infected creature that does not get a cure within 24 hours dies, and new gas spores grow from its body. The glyphs in area 22 warn of this "many-eyed god".</p>
+<p class="keep"><strong>Treasure.</strong> Near the middle of the south wall is a fish-skin sack with seven silver pellets the size of sling bullets (5 gp each).</p>
+</div><h4 class="area">29. The Tomb of the Sun-Ball</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">As you near a bend in the passage, faint line drawings on the walls show people playing a game with a ball, with goals at each end of the field.</p>
+</blockquote>
+<p>At the bend, a capstone covers a hole in the floor. Dusty glyphs on it say: "Do not open this pit unless you will meet the challenge of the sun-ball." Five feet above the capstone, in the south wall, is a round hollow 1 foot across. This is a goal. Sun-ball is still played in the back streets of Lu'Golu, so a character from the city knows the rules.</p>
+<p class="keep">Lifting the capstone needs a lever and up to two characters with a total Strength of 25 or more. Under it is a pit full of the bones of the losers of an old game. On the bones lie jade figurines, a jade plaque and a shiny black ball a foot across.</p>
+<p><strong>Cursed treasure.</strong> One hour after a creature takes anything from the pit, it must succeed on a DC 17 Wisdom saving throw or be cursed. While cursed, it has disadvantage on Strength and Dexterity checks and saving throws. The curse lasts until it is removed.</p>
+<p class="keep">The plaque shows two players in arm and hip pads with a ball between them. The figurines show a sun god in a feathered robe. There are seven jade items, each weighing 1 pound and worth 150 gp. Under the bones is a gold chalice set with amethysts (750 gp).</p>
+<p><strong>The ball.</strong> The ball is rubber wound around a light core, the same size as the goal, and cool to the touch. When a creature picks it up, it jerks free, bounces off the south wall, flies 30 feet north and hovers. It challenges the tomb robbers to a game. Use these statistics for the ball.</p>
+<ul>
+<li>AC 13, 50 hit points. It flies 30 feet and can hover.</li>
+<li>Melee weapon attack +7 to hit, 4 (2d4 − 1) bludgeoning damage.</li>
+<li>It is immune to all damage except magical acid, fire, force, piercing and slashing damage.</li>
+<li>It is immune to most conditions. Effects that work on objects can grapple or restrain it. It makes checks to escape with a +5 bonus.</li>
+</ul>
+<p><strong>The game.</strong> Roll initiative. At first the ball bounces off the walls and strikes characters to make them hit back. Each time a character hits it, it bounces off the south wall, and the goal there glows orange. After the second hit, a trumpet sounds and the game begins. The south goal and a second goal at the north end of the hall, 140 feet away, glow orange until the game ends.</p>
+<ul>
+<li>A character who hits the ball sends it up to 15 feet south.</li>
+<li>To score, the ball must be within 15 feet of the south goal, and the player must say the character is trying to score. If the attack roll beats the ball's AC by 4 or more, the ball goes in.</li>
+<li>On its turn, the ball flies north. Within 5 feet of the north wall, it can score in its own goal with a successful attack roll against AC 15.</li>
+<li>A ball in a goal sticks there for 1 round and cannot be moved without destroying it.</li>
+<li>When the ball scores, one magic missile flies from the north goal at each conscious character in the hall. Each missile deals 10 (3d4 + 3) force damage.</li>
+<li>After a goal, the ball flies to the centre of the hall and waits for the next point.</li>
+<li>If nobody hits the ball for a whole round, a soft drum dirge plays.</li>
+<li>The game ends when the party leads by 2 points, or when the party is dead.</li>
+</ul>
+<p><strong>Victory.</strong> If the party wins, the ball falls still, drums sound in triumph, and the hall goes quiet. The south goal goes dark. The north goal stays lit. A small panel opens at the back of the south goal. Behind it is a fish-skin pouch with ten pink pearls (100 gp each), a topaz and shell necklace (250 gp), and an <em>eagle whistle</em> (see the appendix).</p>
+</div><h4 class="area">30. The Guardian Beast</h4><div class="cols">
+<blockquote class="read">
+<p>This oddly shaped room has a cat theme. The middle of the southeast wall is carved as the face of a snarling tiger with hollow eyes. In the centre of the room is a stuffed tiger, posed as if on the prowl. Its left ear is torn off, and a jagged scar runs across its head. Near it stands a stone statue of a tiger-headed man with a spear. Stuffed house cats sit, stalk and pounce around the floor. One in the middle is knocked over and chewed, with its stuffing hanging out. Lion and leopard skins, tiger heads and a cat-o'-nine-tails hang on the walls. On the northwest wall, a large round calendar stone is mounted above a stone altar. A stuffed cat sits at the foot of the altar as if begging.</p>
+</blockquote>
+<p>The statue is a tall man with two extra sets of nipples. He wears a tiger mask and a loincloth. A jagged scar runs across the left side of his chest above the heart, and his chest is sunken. His stone-hafted spear has a silver head. Everything on the walls is painted stucco. For the calendar stone, see area 31.</p>
+<p><strong>The guardians.</strong> Three things in this room are <strong>weretigers</strong>: the statue, the stuffed tiger and the begging cat. If the altar is disturbed or anything in the room is mistreated, they wake and try to attack by surprise. Each can turn to flesh as a bonus action. The statue drops its spear and takes tiger shape. Each attacks the weakest character first. A weretiger reduced to 0 hit points turns back to stone or stuffing.</p>
+<p><strong>The heart.</strong> The weretigers' heart was cut out by magic and hidden in the head of the stuffed tiger. The scars on the statue and the tiger hint at this. A weretiger can die, but it comes back whole a day later unless the heart is destroyed. The heart has AC 10 and 2 hit points. When it is destroyed, all three weretigers turn to dust.</p>
+<p class="keep">The magic that binds them makes them creatures of earth and stone. The curse of the <em>bracelet of rock magic</em> from area 17 counts them as such.</p>
+<p class="keep"><strong>Treasure.</strong> In the stuffed tiger's belly are 2,500 gp.</p>
+<p class="keep"><strong>Eye of the tiger.</strong> A secret door hides in the mouth of the tiger carving. Its catch is in the hollow of the right eye. A successful DC 22 Wisdom (Perception) check finds the door, and another finds the catch.</p>
+</div><h4 class="area">31. Calendar Stone</h4><div class="cols">
+<p class="keep">The calendar is a great limestone wheel ten feet across, five feet above the floor, over a stone altar. Its centre is a sun surrounded by signs of the seasons. On the altar lie a flint knife and a jade cat.</p>
+<p><strong>Secret passage.</strong> The stone hides a door to a secret passage. A successful DC 17 Wisdom (Perception) check shows that a short stone rod holds it to the wall, with a gap of a few inches behind it. Pushing the sun into the wall makes the calendar and the wall behind it swing aside on hinges.</p>
+<p class="keep"><strong>Treasure.</strong> The flint knife is a +1 dagger. The jade cat weighs 9 pounds and is worth 1,000 gp. Rolled in the tail of the begging cat is a <em>scroll of protection</em> against beasts.</p>
+</div><h4 class="area">32. The Portal to Death</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Behind the hidden door, a narrow tunnel slants down and away. It is barely four feet across, and strange glyphs cover its walls. The floor is slick with a glassy glaze.</p>
+</blockquote>
+<p class="keep">Some glyphs are Old Golu curses on trespassers. Others are abjuration symbols, which any character proficient in Arcana recognises. They are not magic.</p>
+<blockquote class="read">
+<p>The tunnel opens two feet above the floor of a north-south hall. There is a door at each end and double doors in the middle of the west wall. The north door is barred but has no latch. A bear holding an obsidian disc is set in its face, and its lintel is carved as twining serpents. The south door is plated in bronze and etched with two joined circles. The floor in front of it is worn smooth, as if by countless feet. The floor in front of the double doors is sunken and glazed. A golden seal a foot across, cut with glyphs, closes the double doors. Faint scratches mark the lintel, and brown stains spatter the wall and floor.</p>
+</blockquote>
+<p><strong>North door.</strong> This is a false door. Even with the bar removed, it does not open. When a creature pushes on it, three arms spring from the lintel and close around that creature. A successful DC 22 Wisdom (Perception) check spots the arms among the serpents. The arms can be jammed like a pressure plate. A trapped creature gets free with a successful DC 22 Dexterity (Acrobatics) check. Otherwise, two other characters with a total Strength of 30 or more can pry back one arm per round.</p>
+<p>After a creature has been trapped for 5 rounds, the floor in front of the door starts to open over a 5-foot pit lined with spikes. It is fully open 2 rounds later. The arms then spring back, and the victim falls 15 feet into the pit, taking 33 (6d10) bludgeoning damage. The spikes are hard rubber wrapped around light wood, there only for show.</p>
+<p><strong>South door.</strong> The joined circles stand for the twin god of creation. The door is not latched, but it is stuck. <em>Detect magic</em> senses conjuration beyond it. A successful DC 22 Strength (Athletics) check bashes it open. The door gives way suddenly and drops the creature into a narrow space. Any creature that enters this space is teleported to the west end of area 15, in front of the painted wall.</p>
+<p class="keep"><strong>Double doors.</strong> The seal says in Old Golu: "Beware! Beyond this door is death!" Breaking the seal opens the doors, and it cannot reseal them. The gold in the seal is worth 1,250 gp.</p>
+<p class="keep">The doors are trapped. Nothing outside shows it. When they open, five heavy crossbows in the ceiling of area 33 fire: two at each door and one down the middle. Each has a +8 bonus to hit and deals 11 (2d10) piercing damage.</p>
+</div><h4 class="area">33. The Tomb of Hulafa Mo</h4><div class="cols">
+<blockquote class="read">
+<p>Beyond the doors is a porch of pillars above a room that holds a model of a city. Clay guards with bronze-headed spears stand on the porch, each with a different face, as if modelled on real people. Beside each stands a small glazed pot. Bright frescoes show a royal court in ceremonial dress and a slug-man king with his armies.</p>
+<p>The chamber beyond is chilly, like a winter morning. In its centre, a huge tarnished copper raft shaped like a dragon carries a copper coffin. The raft floats on a sea of flowing, silver-white metal, fed by rivers that run across the floor. Between the rivers, stepped pyramid-temples rise among palaces, green fields and round markets. Three of the pyramids seem to have tops that lift off. Some of the models are smashed and melted. Among them you can see a golden bridge over a river, whole and shining.</p>
+</blockquote>
+<p><strong>Fire trap.</strong> Just inside the door is a <em>glyph of warding</em> (save DC 19). The first creature that steps on it makes a <em>wall of fire</em> spring up in the doorway, with its burning side facing away from that creature. The wall lasts 1 minute.</p>
+<p><strong>The doppelgangers.</strong> Two <strong>doppelgangers</strong> hide in the copper coffin. They have 80 hit points each, a +8 bonus to hit, and deal 11 (2d6 + 4) bludgeoning damage with each slam. They climb out through a hole on the far side as soon as the glyph triggers. They take the shapes of any characters trapped alone in the room and attack by surprise. If they kill a character before the wall of fire ends, they hide the body in the coffin. They do not know the rest of the shrine, but they act like the dead characters until found out. In open battle, each takes the form of a creature of molten metal wrapped in flame. The fire is an illusion and does not burn.</p>
+<p><strong>Liquid metal.</strong> The first time on a turn that a creature or object enters or touches the silver liquid, or when a creature starts its turn in it, it takes 10 (3d6) fire damage. The raft, the coffin and the model ships deal the same damage to anyone who touches them. Liquid carried out of the room evaporates in 1 minute.</p>
+<p><strong>The treasure temples.</strong> Three of the pyramid-temples are fixed to the floor. The top of each is hinged like a chest lid. Pressing down on the altar at its top releases the catch. Each holds coin necklaces. Each necklace is 360 silver coins of the First City, pierced and strung on gut, and is worth 180 gp to a collector in Lu'Golu.</p>
+<ul>
+<li><strong>Temple 1.</strong> The lid is jammed. A successful DC 17 Strength (Athletics) check pries it open. Inside are ten coin necklaces, six pairs of jade earplugs (75 gp a pair), an alabaster statuette (250 gp) and an agate ring (25 gp).</li>
+<li><strong>Temple 2.</strong> When a hand goes into the treasure, a vice inside grabs it. The creature must succeed on a DC 17 Dexterity saving throw or be grappled (escape DC 17) and restrained while grappled. Roll initiative. On initiative count 0, six needles spring from the sides. Each needle can be attacked (AC 12, 5 hit points) and deals 1 piercing damage. A creature hit by any needle must make a DC 17 Constitution saving throw, taking 35 (10d6) poison damage on a failure, or half as much on a success. Either way, it is poisoned. It repeats the save every 24 hours, taking 10 (3d6) poison damage on each failure. The poison ends after five successful saves. Until then, the creature cannot regain hit points lost to it, and it shakes with fever. The temple holds nine coin necklaces, eight bead bracelets (25 gp each), four jade and coral figurines (125 gp each) and three jade and alabaster rings (50 gp each).</li>
+<li><strong>Temple 3.</strong> The catch is stiff. Pressing it sprays perfumed oil on everyone within 5 feet. A successful DC 17 Wisdom (Perception) check finds the nozzles. Pressing the catch also lifts a lever inside that fires darts, sealed in tubes behind stucco. A character who opens the lid slowly feels the lever and can see it by peering in. Holding it down with a DC 14 Strength check each round stops the darts. Taking the lid apart without pressing the catch takes 10 minutes with thieves' tools and stops both. If the darts fire, four shoot from the front and four from the back. Each flies up to 60 feet, has +8 to hit, and deals 7 (3d4) piercing damage. Inside are eleven coin necklaces, fifteen obsidian, bronze and shell bracelets (50 gp each), and sixty tourmalines, spinels and topazes (25 gp each) on two silver platters (75 gp each).</li>
+</ul>
+<p><strong>Other treasure.</strong> The twenty wax-sealed pots on the porch hold scented oils, each weighing 10 pounds and worth 75 gp. The model granaries are stone bins of spices and fragrant woods: cinnamon, nutmeg, vanilla, quince, cinchona, sandalwood and pepper (1,250 gp, 10 pounds).</p>
+<p class="keep"><strong>The coffin.</strong> Inside are the bones of the slug-man king Hulafa Mo. The doppelgangers ate his flesh. Around him are his ornaments:</p>
+<ul>
+<li>A stone box (375 gp) with five coral figurines (125 gp each), a large jade thumb ring (50 gp) and eight clay vials of perfume (50 gp each).</li>
+<li>Two jade bracelets (100 gp each) and an alabaster statuette of a snake-woman, the mother of the First City's gods (125 gp).</li>
+<li>In the crook of his right arm, a granite rod that is a scroll case. It holds a <em>spell scroll</em> of <em>stone shape</em>, written in star signs.</li>
+<li>On the skull, a feathered mask with a ferret's face, which works as a <em>hat of disguise</em>.</li>
+</ul>
+</div><h4 class="area">33A. Sacrifice to the Sun</h4><div class="cols">
+<p class="keep">When the characters can see the north end of the chamber, read:</p>
+<blockquote class="read">
+<p class="keep">In an alcove framed by pillars, a shrivelled corpse huddles on a stone bench. Trinkets lie scattered around its feet.</p>
+</blockquote>
+<p class="keep">The corpse is a boy whose heart was cut out. He was a <em>homa</em>, chosen at birth to be given to the sun when he came of age.</p>
+<p class="keep"><strong>Treasure.</strong> At his feet are a heart-shaped agate (75 gp) that is a <em>stone of ill luck</em> (see the appendix), a small gold toad (250 gp), a ring of pink granite (50 gp) and a silver plaque with the face of the sun (75 gp).</p>
+</div><h4 class="area">34. Guardians Bar the Way</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The passage leads to double bronze doors engraved with the face of the jaguar god. Both walls are carved with lines of warriors in profile, with hatchet-headed polearms, facing the doors. They are painted in bright red, black, white, green and yellow.</p>
+</blockquote>
+<p class="keep"><strong>Pressure plate.</strong> A 10-foot plate halfway along triggers under more than 30 pounds.</p>
+<p><strong>Shocking blades.</strong> When the plate sinks, two carved warriors swing out of the walls in front of the party and cross their metal halberds across the hall. The blades spark and hum. A creature that touches a blade takes 15 (6d4) lightning damage and must succeed on a DC 17 Constitution saving throw or be paralysed while it touches the blade. A paralysed creature takes the damage again at the start of each of its turns. A Medium creature can crawl under the blades and between the statues with a successful DC 12 Dexterity check.</p>
+</div><h4 class="area">35. Yapefulu's Audience Chamber</h4><div class="cols">
+<blockquote class="read">
+<p>When the door opens, warm, foul air rushes out. A blood-red glow lights the room. On the far wall hang several human skins and a cat-o'-nine-tails. To the west, the room widens around a statue that almost reaches the ceiling: an ogre-like figure clad in flayed skins, with a gaping mouth that could swallow a cow. Splintered bones, cracked skulls and broken weapons lie in a heap around it. In front of it crouches a great six-legged panther, utterly still, facing away from the statue.</p>
+<p class="keep">To the east, the walls are highly polished. They curve around a carved well that glows from inside. Beyond the well, a blackened mirror in a rich frame hangs on the wall. Directly above the well, in the twenty-five-foot ceiling, is a five-foot-wide opening.</p>
+</blockquote>
+<p class="keep">The statue is Yapefulu the Skinner, the flayer from the jungle tales of Làhàg. This room is the hall outside his lair, which lies above the hole in the ceiling. He hangs his victims' skins in the canopy above the shrine.</p>
+<p><strong>The panther.</strong> The beast is a <strong>displacer beast</strong>. When characters come near, it stands, pads toward them, and walks past. A spell stops it from seeing humanoids or familiars. It attacks any beast companion or other non-humanoid with the party. If nothing attacks it, it paces in front of the door. If the party attacks it, the spell breaks, and it attacks any humanoid it can see.</p>
+<p class="keep"><strong>Treasure.</strong> Most weapons around the statue are junk, but among them is the head of a +2 mace on a broken haft.</p>
+<p><strong>Well of light.</strong> The well glows with liquid light, a fluid that clings like oil and slowly spreads over any surface near other light. A creature that falls in and is pulled out is spotted with it, and it spreads over 5 percent more of its body each round. If it covers the creature's eyes, nose and mouth, the creature cannot breathe until the light is washed off in water. In darkness the light does not spread, and <em>darkness</em> makes it inert for 1 hour.</p>
+<p class="keep">If anything is thrown into the well, light flashes up and a great voice fills the room. Yapefulu asks in Giant who has come and why. He does not come down to look.</p>
+<p><strong>Into the lair.</strong> The walls are too slick to climb. A grappling hook tied to an arrow and shot through the hole always catches, because Yapefulu grabs the rope. If a creature then climbs, he starts to reel it in when it is halfway up. The climber can let go and drop into the well (no damage, but covered in liquid light) or swing out and drop to the floor, taking falling damage. Otherwise, Yapefulu hauls it into his lair in 1 round.</p>
+<p class="keep"><strong>Yapefulu.</strong> His lair is a 30-foot cube. He uses the <strong>Yapefulu the Skinner</strong> stat block in the appendix.</p>
+<p class="keep"><strong>Treasure.</strong> In the lair are:</p>
+<ul>
+<li>A wooden tube with a <em>spell scroll</em> of <em>detect magic</em>.</li>
+<li>Piles of fine cat furs. Eight are worth 100 gp each.</li>
+<li>Two leather bags under the furs, each with 5,000 sp.</li>
+<li>On a small table, a carved ivory cube a foot tall (500 gp). It is a puzzle box. Pushing in two plugs on opposite sides lets its middle slide out. Inside are a silver and aquamarine necklace (625 gp) and a paper packet with three pinches of <em>dust of disappearance</em>.</li>
+</ul>
+</div><h4 class="area">36. Apartment of the Dust of Ages</h4><div class="cols">
+<blockquote class="read">
+<p>Fine grey dust and ash cover the floor three inches deep. Double doors stand across the room. There are empty alcoves to the north and south. On small ledges in each corner lie pieces of broken pottery. As you move, the dust swirls up and takes shape. First, a dusty phantom forms as a weeping woman. She throws up her hands, rushes into an alcove and vanishes. Then two dusty warriors with jagged swords form and block the far doors.</p>
+</blockquote>
+<p>The phantoms are images of the past and can do no harm. When characters come near, the warriors raise their swords. As long as the party stays, other phantoms of priests, sages and mourners form and fade. A creature that walks through a phantom makes it collapse.</p>
+</div><h4 class="area">37. Bed of Silonu</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">In the centre of this room, a withered tree like a leafless willow grows in a terraced hollow. Oily water a few inches deep fills the bottom. A door stands across the room beyond the tree. A five-foot ledge runs around the walls, which drip with condensation.</p>
+</blockquote>
+<p class="keep">The water makes the hollow difficult terrain.</p>
+<p><strong>Silonu.</strong> The "tree" is two <strong>ropers</strong> tangled into one shape, a hungry polyp the First City worshipped as the hairy mother of corn. They have 143 hit points each and a +9 bonus to hit, and each bite deals 26 (5d8 + 4) piercing damage.</p>
+<p class="keep"><strong>Treasure.</strong> In the ropers' guts are twelve pieces of blue jasper (50 gp each) and a silvery rod of copper and nickel, a <em>wand of lightning bolts</em>.</p>
+</div><h4 class="area">38. Barred Pit</h4><div class="cols">
+<blockquote class="read">
+<p>The walls of this passage glow magenta. After fifteen feet, the floor drops into a pit that fills the hall. The pit is twenty-five feet deep. Eight large, spidery bushes with thorny stems, white leaves and huge yellow flowers grow on its bottom. Five feet past the near edge, a bronze bar runs across the pit at floor level, set into the walls. More bars cross the pit every five feet. Broken, rotting planks lie by the edge.</p>
+</blockquote>
+<p><strong>Bridge of bars.</strong> There are eight bars over 45 feet of pit. Moving onto a bar or between bars costs 10 feet of movement for each 5 feet. A creature that moves more than half its speed in a turn must make a DC 12 Dexterity (Acrobatics) check. On a success, it keeps moving. On a failure, it stops to steady itself. If it fails by 5 or more, it falls.</p>
+<p class="keep">The third and sixth bars are corroded. When a character steps onto one, roll a d20. On a 5 or lower (2 or lower for a Small character), the bar breaks. On a 10 or lower, the bar chips or bends where everyone can see it.</p>
+<p><strong>Thorn stingers.</strong> The bushes are <strong>thorn stingers</strong> (see the appendix), one under each bar. They shoot their thorns straight up at anyone on the bars. A creature on a bar that takes thorn damage must make a Dexterity saving throw with a DC of 8 + the damage taken. If it fails by 4 or less, it falls prone and catches the bar. Standing up on a bar takes a check as for moving. If it fails by 5 or more, it falls.</p>
+<p class="keep">A creature that falls lands on a bush. It takes only 3 (1d6) bludgeoning damage, but it lands on the plant's sticky flowers.</p>
+</div><h4 class="area">39. Chamber of the Second Sun</h4><div class="cols">
+<blockquote class="read">
+<p>This chamber is thirty feet high, with mighty buttresses and a vaulted ceiling. Parts of the ceiling and walls have collapsed, and raw earth has spilled through a gaping hole in the east wall. Human remains lie crushed under a fallen block in the centre. Chewed baboon corpses lie around the floor. Daylight and fresh air come in through a hole in the eastern ceiling. Four baboons leap around the hole and shriek, and dirt slides down the banks.</p>
+</blockquote>
+<p class="keep">There is no haze here or in any area above, because the gas escapes through the hole. Rubble makes the floor difficult terrain. Larger piles are 1 to 4 feet high.</p>
+<p class="keep"><strong>Falling earth.</strong> Any loud noise, such as an explosion, shouting or fighting, causes small falls. At the start of each creature's next turn, falling rocks make an attack against it (+7 to hit), dealing 7 (2d6) bludgeoning damage on a hit.</p>
+<p class="keep"><strong>The hydra.</strong> Hidden in the central rubble is a two-headed <strong>hydra</strong>. It starts with two heads and 172 hit points. If it dies, the four <strong>baboons</strong> jump down onto the party. They stayed away out of fear of the snake.</p>
+<p class="keep"><strong>The lost diggers.</strong> The two crushed humans are Pa lu's lost diggers. Up to three characters with a total Strength of 30 or more can move the block. On the bodies are:</p>
+<ul>
+<li>A pouch with 200 ep.</li>
+<li>A bronze and green quartz lizard brooch (125 gp).</li>
+<li>A silver and beryl ring (250 gp).</li>
+<li>A copper-nickel dagger in a boot (50 gp).</li>
+<li>A scroll case with a map of the Old Town. It marks the stumps of the golden bridge, and a note in the Fourth House's cipher says "the Son wants the gold rope".</li>
+<li>A cracked crystal sphere, three inches across, in the shadow of the rubble (225 gp).</li>
+</ul>
+<p class="keep"><strong>Crumbling exit.</strong> The earth banks up to the hole hold only 50 pounds. More weight on any space causes a cave-in. The Fourth Son's crew waits outside this exit as well (see "Leaving the Shrine").</p>
+<p class="keep"><strong>Serpent doors.</strong> The southeast exit is a pair of bronze doors at the end of a short hall. Above them hangs a jade plaque (125 gp) of a two-headed serpent, with its second head where its tail should be.</p></div></section>
+<section id="the-second-tier"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Second Tier</h2><div class="cols"><p class="keep">The stairs at area 40 lead up to the second tier. There is no haze on this tier.</p>
+</div><figure><img src="img/second-tier.jpg" alt="The second tier, areas 40 to 47. One square is 5 feet." loading="lazy"><figcaption>The second tier, areas 40 to 47. One square is 5 feet.</figcaption></figure><h4 class="area">40. Dragon Breath</h4><div class="cols">
+<p class="keep">When the party reaches the foot of the stairs, read:</p>
+<blockquote class="read">
+<p class="keep">A staircase climbs into the gloom. It seems you have found the way into another level of the shrine.</p>
+</blockquote>
+<p>The second 10-foot square of the stairs holds a magical ward like a <em>glyph of warding</em> (save DC 19). When a creature crosses it, nothing happens until a creature steps onto the top 5 feet of the stairs. Then a stone dragon statue rolls out of a secret room at the top and stops at the head of the steps. It has the statistics of a <strong>stone golem</strong> but takes no actions except its breath. It opens its mouth and breathes steam in a line 30 feet long and 10 feet wide. Each creature in the line must make a DC 17 Constitution saving throw, taking 22 (4d10) fire damage on a failure, or half as much on a success.</p>
+<p class="keep">The statue breathes again the next three times a creature moves into or through the warded square. After four breaths, it rolls back into its room, and the door closes. A hot spring in the bedrock below its room refills it.</p>
+<p class="keep"><strong>Slippery steps.</strong> After the first breath, the steam makes the stairs slick and difficult terrain. A creature that moves on them must succeed on a DC 12 Dexterity (Acrobatics) check or fall prone.</p>
+<p class="keep"><strong>Secret door.</strong> If the party reaches the top without setting off the ward, a successful DC 22 Wisdom (Perception) check finds the secret door to the statue's room. It cannot be opened from outside.</p>
+</div><h4 class="area">41. Free Gold</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">At the west end of this hall, gold coins lie heaped on the floor. On top sits a skull with no lower jaw. A black spider lives in its right eye socket. Bones lie among the coins, and the hilt of a broken sword sticks up out of the pile.</p>
+</blockquote>
+<p>The "gold" is covered in pale yellow dust. The whole pile is yellow mold, hidden by a permanent <em>major image</em> (save DC 17). The bones, spider and hilt are real. A creature that touches the mold makes it burst into a cloud of spores in a 5-foot cube. Each creature in the cloud must succeed on a DC 17 Constitution saving throw or take 22 (4d10) poison damage and be poisoned for 1 minute. While poisoned this way, it takes 11 (2d10) poison damage at the start of each of its turns and can repeat the save at the end of each of its turns, ending the effect on a success. Sunlight or any fire damage destroys a patch of mold.</p>
+<p class="keep"><strong>East door.</strong> The stone in the middle of the hall is smoother than the walls around it. A successful DC 17 Wisdom (Perception) check finds the secret door. Stepping hard on a raised cobble opens it. Its two panels swing inward.</p>
+<p class="keep"><strong>West door.</strong> A dark stain on the floor marks this secret door just as clearly. The slab pivots on its middle. Pushing the top or bottom swings the other end out, and a character can crawl through.</p>
+</div><h4 class="area">42. The Chapel of the Spirit Dragon</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Beyond the secret door, the passage bends to the left. At the end of a narrow hall hangs an ornate mirror. A door is set in the east wall beside it.</p>
+</blockquote>
+<p><strong>Magic mirror.</strong> The first creature to come within 10 feet of the mirror must make a DC 17 Wisdom saving throw. On a failure, it believes a feathered warrior has stepped out of the mirror to fight it. This works like <em>phantasmal force</em>: the phantom has +8 to hit and deals 7 (2d6) psychic damage. The effect ends when the creature has dealt damage to the phantom equal to its own hit point maximum. While under this effect, the creature is in fact paralysed, staring into the mirror. If someone shakes it, it can repeat the save and ends the effect on a success.</p>
+<p class="keep"><strong>The door.</strong> When anyone comes close, read:</p>
+<blockquote class="read">
+<p class="keep">The door is heavy and covered in glyphs. In its centre is carved an eagle killing a serpent. Two stone warriors in panther masks are carved into the doorposts.</p>
+</blockquote>
+<p class="keep">The glyphs tell of a journey to find truth and light that ended in failure and prison in the land of the dead. The door opens outward. When the party goes through, read:</p>
+<blockquote class="read">
+<p>A wide hall leads to a round room. On the south wall of the hall, a jade death mask hangs at chest height. In the middle of the room is a cross-shaped dais with stairs up each of its four arms. At its centre rises a cylinder of clear crystal around a strangely carved stone pillar. The stairs facing you are carved with the heads of many gods. The north stairs are stained with blood, and a statue of a warrior stands on top. The east stairs are half hidden in shadow. The south stairs glow and change colour. In each corner where the arms of the cross meet is a low shelf of offerings: silver bracelets, earrings, collars, anklets, coral beads, and silver and jade statuettes.</p>
+</blockquote>
+<p class="keep"><strong>Trapped mask.</strong> The mask (weighs 30 pounds, worth 125 gp) hangs on a lever. Taking it off drops three sets of iron bars that cage whoever stands in front of it. The bars are old. A successful DC 22 Strength (Athletics) check bends or lifts them.</p>
+<p class="keep"><strong>Trapped offerings.</strong> The offerings are worth 2,250 gp in all. If anyone touches them, the exit door seals as if by <em>arcane lock</em>. Magic or a successful DC 27 Strength (Athletics) check forces it open.</p>
+<p><strong>The spirit dragon.</strong> A <strong>spirit dragon</strong> is coiled around the pillar inside the crystal, caged by its magic. Its mind shield is so strong that it cannot be seen. It is a long, wingless dragon with pale jade scales, antlers and long whiskers, and it flies without wings. Use the <strong>couatl</strong> stat block for it. If anyone touches the offerings, it speaks in Common from everywhere at once:</p>
+<blockquote class="read">
+<p>"Intruders, you have trespassed in my sacred chapel. For this, punishment has already begun: you breathe a poison that will soon kill you. Perhaps you came from curiosity and not greed. So you will find the cure on the stone in the middle of the dais, if you can solve the puzzle and find the right way. Choose wisely, and act quickly."</p>
+</blockquote>
+<p class="keep">There is no poison. As the party works, describe how they seem to grow weaker and weaker, so that they feel time running out. <em>Detect magic</em> senses evocation inside the crystal.</p>
+<p><strong>The right path.</strong> The only way up is the north stairs. Two <strong>helmed horrors</strong> and a <strong>shield guardian</strong> guard them. The statue on top is one of the horrors. They attack when anyone comes near. When they are destroyed, the party can walk to the centre. Other ways fail:</p>
+<ul>
+<li>A creature that climbs the shelves takes 7 (3d4) force damage and is pushed back 10 feet.</li>
+<li>The carved heads on the west stairs babble when stepped on. The creature feels too weak to go on and sits down until someone helps it off the stairs.</li>
+<li>The east stairs are in dim light that nothing can brighten. A creature that climbs them falls and rolls to the floor, taking 10 (3d6) bludgeoning damage.</li>
+<li>The south stairs change colour all the time. A creature that tries to climb them makes no progress. They can be walked down.</li>
+</ul>
+<p class="keep">At the crystal, the spirit dragon speaks again:</p>
+<blockquote class="read">
+<p class="keep">"So you have passed the first test. Perhaps you are not the fools you seemed. But it will take the best tool of your cleverest person to breach these crystal walls. Your time is running out."</p>
+</blockquote>
+<p><strong>The crystal.</strong> The cylinder is cold, takes no harm from any blow, and has no gaps. A gap opens if a creature proficient with thieves' tools touches the tools to it while looking for a door or lock. Other clever ideas can also work, such as a wizard (a clever person) touching it with a wand (a tool). You decide which tries succeed.</p>
+<p class="keep"><strong>The cure.</strong> By now the characters should feel very weak. On top of the pillar is a potion bottle behind an invisible wall. A glyph is cut into the pillar just below it. The spirit dragon speaks one last time, its voice now coming from the stone:</p>
+<blockquote class="read">
+<p class="keep">"So you have reached my altar, but your time is nearly gone, and the cure is just out of reach. Trust your souls to the gods, foolish mortals."</p>
+</blockquote>
+<p class="keep">The wall is a <em>wall of force</em>. <em>Disintegrate</em> destroys it, and so does any damage to the glyph. Holy water on the glyph, a holy symbol pressed to it, or a divine spell cast on it also ends the wall. The bottle holds a <em>potion of healing</em>.</p>
+<p><strong>Aftermath.</strong> When a character takes the bottle, the spirit dragon becomes visible and flies out over the room. If the party attacks it at once, it calls them ungrateful fools and fights. If not, it smiles and thanks them for freeing it. It does not know the rest of the shrine, but it tells them this:</p>
+<ul>
+<li>The gods split the Old Voice, and they built Maedhrosaer to hold its body in the Well of the Abyss.</li>
+<li>The gods hid the golem's Heart and its six Chains so that nobody could wake it. Whoever holds the Heart and the Chains controls the titan.</li>
+<li>The Chain of this shrine is in the top tier, "in the lap of a false king". Only the one whose face the king wears can lift it.</li>
+<li>The Heart lies "where a dead man counts the stars". This points to Malachi and the orrery in the Temple of Azjhara.</li>
+</ul>
+<p><strong>Rewards.</strong> If the spirit dragon and the party part as friends, it gives them a <em>balance of harmony</em> with the gems it needs, a <em>mirror of the past</em> (see the appendix for both), and a <em>periapt of wound closure</em>. It also offers one casting of <em>greater restoration</em> and tells them: "Keep this for the false king's victim." If the party asks, it casts other spells to help them. Then it returns to the warden gods.</p>
+</div><h4 class="area">43. The Smoking Mirrors</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A golden haze drifts through this empty room. Strange mirrors of many shapes and colours hang on the walls. In the middle stands a stone basin ten feet long, five feet wide and three feet tall, full of steaming golden liquid.</p>
+<p>The red mirror on the east wall looks like fiery glass in a bronze frame. Light breaks into a thousand flames in it, and ghostly shapes flicker in its depths. On the north wall hang two mirrors: a black one of obsidian in lacquered wood, and a white one in a wrought-iron frame. The black mirror smells of earth and is as dark as a cave. It is roughly made and shows only things held close to it. The white mirror smells of nutmeg and spice, and its depths are cold and smoky. The mirror on the west wall is blue, in a stone frame. Its reflections ripple like water.</p>
+</blockquote>
+<p><strong>Red mirror.</strong> A creature that looks in sees a ghostly white form beside its reflection. The form takes the shape of a monster or trap from this shrine and kills the reflection. The mirror shows this false death once per character. A creature that first touches it on a turn takes 7 (3d4) fire damage.</p>
+<p><strong>Black mirror.</strong> A creature that looks in sees its reflection blur and come back in old robes, like a past life. A long-dead priest of the First City appears over the reflection and says in Old Golu: "Command me to answer, and I shall." A <em>command</em> spell with the word "Answer" makes the spirit answer three yes-or-no questions about the Chain, spoken in Old Golu. It nods or shakes its head. A creature that touches the black mirror must succeed on a DC 15 Charisma saving throw or every valuable metal and gem it carries turns to lead and glass.</p>
+<p><strong>White mirror.</strong> Mist blurs the reflections. A creature that looks into it must succeed on a DC 15 Wisdom saving throw or be stunned until the end of its next turn. On a failure, the "mirror", a <strong>black pudding</strong>, slides out of the frame onto that creature. Behind it is a door, which opens once the pudding is gone.</p>
+<p><strong>Blue mirror.</strong> This is a window of magic glass onto a pool. A creature that touches it must succeed on a DC 15 Charisma saving throw or be pulled through into the water. The glass can be broken (AC 15, 20 hit points). If it breaks, the pool and anyone in it pour out into the room.</p>
+<p class="keep"><strong>Golden liquid.</strong> A nonmagical object dipped in the basin turns to gold for 1 hour. Liquid taken from the basin becomes plain coloured water.</p>
+</div><h4 class="area">44. Sun of Motion</h4><div class="cols">
+<blockquote class="read">
+<p>In the centre of this diamond-shaped room, a strange altar stands on a dais. It is carved as a many-armed, beaked octopus with a large purple-red stone in its forehead. Dust covers the altar and the floor. Paintings of the sun and moon in motion cover the walls. Other paintings show people around a temple, making sacrifices of flesh and blood, while a priest holds a victim's heart above his head.</p>
+</blockquote>
+<p class="keep">This is an altar to the Old Voice. A character with the Mark of the Deep who touches the gem hears the Old Voice speak its name.</p>
+<p><strong>Trapped altar.</strong> <em>Detect magic</em> senses transmutation on the altar. A creature that touches the octopus sticks to it and is grappled (escape DC 17). The altar then spins and drags the creature around the room. After 1 round it is too fast to keep one's feet. The stuck creature takes 10 (3d6) bludgeoning damage at the end of each of its turns. A creature that comes free while it spins tumbles away and takes 7 (3d4) bludgeoning damage.</p>
+<p><strong>The gem.</strong> The gem has AC 17 and 15 hit points. Destroying it stops the altar and frees the victim. The gem looks valuable and can be pried out, but it is cursed. A creature whose skin touches it must succeed on a DC 18 Wisdom saving throw or be affected as by <em>Otto's irresistible dance</em>, spinning until it lets go. It cannot let go by choice unless it is the target of magic that removes a curse or breaks an enchantment. After it has danced for a number of minutes equal to its Constitution score, it must succeed on a DC 12 Constitution saving throw or gain one level of exhaustion. It repeats the save each time that many minutes pass again.</p>
+</div><h4 class="area">45. Mikula, the Drowned Land</h4><div class="cols">
+<blockquote class="read">
+<p>This room is a strange model of the land of the drowned dead, where the First City's dead go. Small, bright clay figures stand for the people of that realm and the souls in their care. In the middle, the floor rises into a small hill. Tiny figures struggle to roll a boulder up it while a devil drives them on. A glowing spot in the ceiling above the hill fills the room with eerie silver light.</p>
+<p>A cobbled path runs from the west door to the foot of the hill. Another runs east and then turns south. Around the edges, different parts of the drowned land are shown. In the west is a region of burning sand, where devils torture the unlucky. Along the south is a grassy plain, where people play and hunt deer. North of the plain is a canyon with a river of lava. East of the hill is an icy waste. North of the hill is a bubbling, stinking marsh, where figures struggle to keep their heads above it. From the marsh, a black, slow river runs west and pours over the lip of a steaming chasm in the northwest corner. In the chasm, worms chase naked people. In the south corner of the east wall is a barred door.</p>
+</blockquote>
+<p>The light comes from the walls of a glowing chute. A character standing on another's shoulders can reach it. To climb it, a character must brace back and legs against the walls, because there are no holds. The steep passage is full of cobwebs and leads to area 48.</p>
+<p><strong>Regions.</strong> The two paths are safe. A creature that leaves them suffers the effect of each region it enters. Unless the text says otherwise, a creature can leave a region whenever it wants. <em>Dispel magic</em> (cast as 5th level, unless stated) ends a lasting effect that is not a spell and makes that creature immune to the region for 1 minute.</p>
+<ul>
+<li><strong>Hill.</strong> A creature that ends its turn on top must succeed on a DC 16 Strength saving throw or be pushed 5 feet off and knocked prone. Roll a d4 for the direction.</li>
+<li><strong>Burning sands.</strong> A creature that ends its turn here must succeed on a DC 16 Constitution saving throw or start to bleed from the nose. It loses 3 hit points at the end of each of its turns. The bleeding stops at the end of its next turn after it leaves.</li>
+<li><strong>Grassy plain.</strong> A creature that enters must succeed on a DC 16 Charisma saving throw or refuse to leave. It can repeat the save every 24 hours, each time it takes damage, and when friends outside try to talk it out. The DC rises by 1 for each repeat.</li>
+<li><strong>Lava canyon.</strong> A creature that enters is affected as by <em>heat metal</em> cast at 5th level (save DC 16).</li>
+<li><strong>Icy waste.</strong> As the lava canyon, but the damage is cold, and the creature never drops the frozen object.</li>
+<li><strong>Marsh.</strong> A creature that enters feels short of breath after 3 rounds and starts to suffocate after 3 more.</li>
+<li><strong>River.</strong> A creature that enters the river for the first time on a turn must succeed on a DC 16 Intelligence saving throw or forget how and why it came here. A spellcaster also forgets how to cast one level of spells for each point by which it failed, starting with its highest. It can prepare them again. <em>Dispel magic</em> does not help, but <em>remove curse</em> and <em>greater restoration</em> do.</li>
+<li><strong>Chasm of the worms.</strong> A creature that enters must succeed on a DC 16 Wisdom saving throw or be affected as by <em>fear</em>.</li>
+</ul>
+</div><h4 class="area">46. Olohá</h4><div class="cols">
+<p class="keep"><em>Mother goddess of the earth.</em></p>
+<blockquote class="read">
+<p class="keep">Beyond the door is a modest room with a lumpy pile of earth in the middle of the floor. A glazed flask sits on a small shelf in the southeast corner. Shelves in the northwest and northeast corners hold a small urn and a thin stone rod.</p>
+</blockquote>
+<p><strong>The mouthers.</strong> When a character steps in, the pile opens one eye, then another and another. It is three <strong>gibbering mouthers</strong> heaped together, with eyes of every size and fanged, drooling mouths that start to babble. They fight until destroyed but do not leave the room.</p>
+<p><strong>Treasure.</strong> The flask holds a dried <em>potion of hill giant strength</em>. The stone rod is a +2 <em>rod of the pact keeper</em>. The urn holds the dried heart of a great serpent-priest. It radiates transmutation magic. A creature that eats all of it can understand the speech of snakes and serpent-folk for the rest of its life.</p>
+</div><h4 class="area">47. Spider in Hiding</h4><div class="cols">
+<p><strong>The spider.</strong> A web-covered hole opens in the wall of the steep chute, 30 feet above where the chute meets the ceiling of area 45. In it lurks a <strong>phase spider</strong>. Its lair is 10 feet long, 4 feet wide and 4 feet high. A successful DC 19 Wisdom (Perception) check spots the hole or the spider before it attacks. If the spider poisons a creature unconscious, it drags it into the lair to feed.</p>
+<p><strong>In the chute.</strong> Weapon attacks in the chute have disadvantage. A creature in the chute that the spider hits must succeed on a DC 13 Dexterity or Strength saving throw (its choice). On a failure, it slides 5 feet down the chute for each point by which it failed. A creature that slides 30 feet falls out of the chute into area 45, takes falling damage, lands prone, and rolls 5 feet in a random direction (roll a d4). The spider follows prey down the chute but rarely leaves it.</p>
+<p class="keep"><strong>Upper end.</strong> A pewter basin covers the top of the chute. A successful DC 12 Strength (Athletics) check moves it.</p></div></section>
+<section id="the-third-tier"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> The Third Tier</h2><div class="cols"><p class="keep">The chute from area 45 opens onto the third tier, the top of the shrine.</p>
+</div><figure><img src="img/third-tier.jpg" alt="The third tier, areas 48 to 53. One square is 5 feet." loading="lazy"><figcaption>The third tier, areas 48 to 53. One square is 5 feet.</figcaption></figure><h4 class="area">48. Hound of the Bat</h4><div class="cols">
+<p class="keep">This description assumes the party came up the chute and pushed the pewter cover aside. The chute ends at the bottom of a stone ring that looks like a well from inside the room. If the party came from the west, the cover is still in place.</p>
+<blockquote class="read">
+<p>This small room is plain. On the north and south sides are fountains of bronze-inlaid marble. The south one is cracked and dry, with only crusted lime left in it. The north one holds two feet of dark water, fed by a trickle from its top. In the water, the white, gauzy shape of a crayfish lies on a bed of lime. To the west, stairs lead up out of the room. On each side of the stairs are narrow, dusty ledges.</p>
+</blockquote>
+<p class="keep"><strong>Water weirds.</strong> Two <strong>water weirds</strong> live in the north fountain. They rise and attack anyone who disturbs the water.</p>
+<p class="keep"><strong>Treasure.</strong> The "crayfish" is an old empty shell. Under it is a platinum key on a chain (100 gp). The key opens the portcullis in area 53.</p>
+</div><h4 class="area">49. Sacred Salumo</h4><div class="cols">
+<blockquote class="read">
+<p>In the middle of this room stands the withered, preserved body of a centaur on a slab of marble. It is tinted green and decked in lacquered leather, feathers and copper wire jewellery. It faces the western entrance and holds a bronze-hafted pike with a broad blue-grey blade shaped like a flame. Cheap jewellery and trinkets of copper, obsidian, shell, quartz and coral lie around the room, most of it heaped at the centaur's hooves as if trampled. Two tall urns shaped like wicker baskets stand along the north wall, full of river stones.</p>
+</blockquote>
+<p><strong>The guardian.</strong> The centaur is the mummified body of the sacred child of Salumo, guardian of the gate to the underworld. It has two tasks: to let none but the dead into the shrine, and to keep those inside from leaving. If a character tries to leave by any door other than the one it came in by, the <strong>Salumo mummy</strong> (see the appendix) wakes and attacks. Two <strong>mummies</strong> step out of the alcoves beside it. It also fights if attacked. It lets pass anyone who shows the mark of Mamulu, or who speaks a word or a pass from that god.</p>
+<p><strong>Treasure.</strong> The eight hundred pieces of cheap jewellery are worth 400 gp in all. The real treasure is under the stones in the two urns: two crushed silver masks (125 gp each), an electrum serpent bracelet (250 gp), a broken marble monkey (250 gp) and four silver hairpins set with jade (25 gp each).</p>
+</div><h4 class="area">50. Jade Wall</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A wall of green, polished stone blocks the way.</p>
+</blockquote>
+<p>The wall is 7 feet wide and 7 feet tall. It is a trap for those who try to break in. If anyone tampers with it, it falls west into the room beyond. A creature under it must make a DC 12 Dexterity saving throw. On a failure, it takes 27 (6d8) bludgeoning damage and is knocked prone and restrained under the wall. A successful DC 17 Strength (Athletics) check lifts the wall off one creature.</p>
+</div><h4 class="area">51. Wind Tunnel</h4><div class="cols">
+<blockquote class="read">
+<p>This five-foot-wide passage is dry and dusty and has not been used for ages. Stone ledges run along the walls three feet below the ceiling. The passage suddenly opens into a cube fifteen feet on each side, with a ridged floor. A round bronze trapdoor is set in the ceiling, latched shut. In each corner, metal rungs form a ladder up and across the arched ceiling to the trapdoor. Many rungs are broken, leaving rusty spikes. On the far side, the passage goes on.</p>
+</blockquote>
+<p><strong>The hatch.</strong> Opening the hatch lets out a whirlwind. The creature that opened it is thrown to the floor and takes 10 (3d6) bludgeoning damage. The wind fills the room. Each foot of movement in the room now costs 3 feet. The hatch cannot be closed, and the wind never stops.</p>
+<p class="keep">Each creature that starts its turn in the room must make a DC 15 Strength saving throw. A creature holding a ladder has advantage.</p>
+<ul>
+<li>On a failure, the wind throws the creature 10 feet in a random direction. It takes 10 (3d6) bludgeoning damage and is knocked prone.</li>
+<li>If it fails by 5 or more, it also hits a rusty spike and takes 10 (3d6) piercing damage.</li>
+<li>A creature thrown into a wall takes another 10 (3d6) bludgeoning damage.</li>
+<li>A creature that a thrown creature hits must succeed on a DC 15 Dexterity saving throw or take 10 (3d6) bludgeoning damage and be knocked prone. On a success, it takes half damage and stays standing.</li>
+<li>A creature that only crawls, gripping the ridged floor, is safe from the wind.</li>
+</ul>
+</div><h4 class="area">52. The Hidden Room of the Bhuta</h4><div class="cols">
+<p><em>The alter ego.</em> A successful DC 22 Wisdom (Perception) check finds one of the secret doors to this room. A door opens when a creature reaches up, grabs the lintel or the moulding about 7 feet up, and pulls down. The door swings inward and closes 30 seconds later. The doors are counterweighted and cannot be spiked open. From inside, a door opens when a creature presses a stone knob to its right. When the party goes through one of the side rooms into the main room, read:</p>
+<blockquote class="read">
+<p class="keep">The walls of this room are painted flat black. The floor is a bright mosaic of strange gods leaping and dancing around a sun. An alcove in the middle of the east wall is hidden behind a curtain of shells and beads.</p>
+</blockquote>
+<p class="keep">When a character pushes the curtain aside, read:</p>
+<blockquote class="read">
+<p>Behind the curtain sits a chalky statue on a stone throne carved like feathers. It wears a feathered headdress and a feathered robe. Across its lap, in its open palms, lies a heavy chain of green metal. Each link glows faintly from within. The strangest thing about the statue is its face.</p>
+</blockquote>
+<p class="keep"><strong>The face.</strong> The statue has the face of the first creature that entered this room.</p>
+<p class="keep"><strong>The Green Chain.</strong> This is the sixth Chain of Maedhrosaer (see the item card in the appendix). It sticks to the statue's palms. Only the creature whose face the statue wears can lift it.</p>
+<p>When that creature lifts it, the Chain fills its mind with a vision: the warden gods binding the Old Voice in chains of light. The holder stands frozen. Others see it lose focus and start to sweat. The holder makes a DC 17 Wisdom saving throw at the end of each of its turns. On a success, it drops the Chain. After three failures, the holder turns to stone. At the same moment, the statue becomes flesh with the holder's face.</p>
+<p class="keep"><strong>The bhuta.</strong> The living statue is a <strong>bhuta</strong>, a fiend that serves Mamulu (see the appendix). It has the stone character's memories. It says it is that character, woken from a past life.</p>
+<ul>
+<li><strong>Its goal.</strong> It picks up the Chain "for safety". It leads the party into the wind tunnel (area 51) and the pit (area 53). At the exit, it tries to hand the Chain to Lu Mapahu.</li>
+<li><strong>Saving the stone character.</strong> Kill the bhuta and touch the Chain to its body, or cast <em>greater restoration</em> on the stone character. The spirit dragon's gift from area 42 does this.</li>
+<li><strong>Another way.</strong> A character can break the statue's hands before anyone lifts the Chain (AC 17, 60 hit points). The bhuta then wakes early and fights in its own shape, as a doppelganger with 80 hit points, +8 to hit and 11 (2d6 + 4) damage with each slam. The Chain can then be lifted by anyone.</li>
+</ul>
+</div><h4 class="area">53. The Valve</h4><div class="cols">
+<p class="keep">When the party enters, read:</p>
+<blockquote class="read">
+<p>Before you is a foyer, ten feet wide and twenty feet long. A narrow hall joins it on the south side. At the north end, a five-foot-wide staircase leads up. In the southwest corner, a wheel is set flat, half into the wall, like a crank. Above it, a bronze lever sticks out of the wall, angled down.</p>
+</blockquote>
+<p><strong>Open and shut.</strong> The stairs end at a blank wall with a secret door. Turning the wheel opens it. The wheel turns only after the lever is pushed up, and only one way. Turning it opens the door, but it also opens the floor in front of the wheel over a 10-foot-square pit. Bones shimmer pale at the bottom, 30 feet down. A 1-foot ledge along the west edge lets someone stand and work the wheel. A 6-inch beam of polished marble crosses the middle of the pit from west to east.</p>
+<p class="keep">The beam is difficult terrain. Crossing it takes a DC 12 Dexterity (Acrobatics) check. On a failure, the character stops for the turn. If it fails by 5 or more, the character falls 30 feet into the pit.</p>
+<p class="keep">If the wheel is let go once the door is open, it spins back and pulls the door shut. Pulling the lever down locks the wheel, but it also drops a portcullis across the foot of the stairs. A successful DC 22 Strength (Athletics) check lifts the portcullis.</p>
+<p class="keep"><strong>Easy way out.</strong> A search of the walls beside the portcullis finds a keyhole. The platinum key from area 48 fits it, and the portcullis then opens like a gate.</p>
+<p class="keep"><strong>Hard way out.</strong> In the ceiling above the pit, a thin slab that looks like normal stone hides a sloping tunnel up to area 54. It cannot be found or worked from this side.</p></div></section>
+<section id="the-temple-grounds"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> The Temple Grounds</h2><figure><img src="img/temple-ruin.jpg" alt="The temple ruin above the shrine (area 54)." loading="lazy"><figcaption>The temple ruin above the shrine (area 54).</figcaption></figure><h4 class="area">54. Temple Ruin</h4><div class="cols">
+<blockquote class="read">
+<p>This was once a great temple. Only its back wall stands, with enough roof to shelter the altar. Fallen debris closes off everything else. Broken pillars litter the floor. Sunlight comes through holes in the roof, thirty-five feet up. The back wall bears a carving of a giant bat-thing, nine feet tall, with wings twenty feet across. In front of it is an altar carved as a mass of squirming rats, weasels and worms. On its front is the head of a screaming bat. Sharp metal bat wings, eight feet long, jut up from each side of the altar. The floor in front of it is worn smooth.</p>
+</blockquote>
+<p><strong>Field of rubble.</strong> Debris fills the temple. In the middle of the south edge, rubble is heaped over what looks like an opening down. It is unstable. Any push from a creature with Strength 15 or more, a heavy object thrown at it, or a spell like <em>thunderwave</em> brings it down. Each creature within 10 feet must succeed on a DC 12 Dexterity saving throw or take 15 (6d4) bludgeoning damage. Climbing anywhere else on the debris causes a cave-in. None of these collapses opens a way inside.</p>
+<p class="keep"><strong>Fragile roof.</strong> Each time a creature ends its turn on the standing roof, there is a 20 percent chance that it gives way. The creature falls 35 feet to the rubble and takes 14 (4d6) bludgeoning damage.</p>
+<p><strong>Trapdoor.</strong> A trapdoor in the floor about 10 feet in front of the altar opens onto a slide down to the hatch above the pit in area 53. A successful DC 17 Wisdom (Perception) check finds its seam. Each creature that walks over it has a 1 in 12 chance to make it open, because the old mechanism is unreliable. Any reasonable attempt by a skilled character keeps it shut. A successful DC 12 Strength (Athletics) check holds it open.</p>
+<p><strong>Secret door.</strong> A second way in hides behind the left wing of the bat carving. A successful DC 22 Wisdom (Perception) check finds it. The door opens when something is put into the carving's mouth. If a limb goes in, the jaws clamp shut, the teeth deal 33 (6d10) piercing damage, and a great bat wing folds out of the wall to show the passage. A creature caught in the mouth is grappled (escape DC 14) but takes no more damage. A successful DC 12 Intelligence (Investigation) check shows that the latch is a machine. If the check succeeds by 10 or more, or a later DC 17 check succeeds, the character knows any object will work.</p>
+<p>When the wing moves, it covers the lower half of the bat's face, and its black eyes start to glow. Each creature that looks at them must succeed on a DC 17 Charisma saving throw or be paralysed. It repeats the save at the end of each minute and whenever it takes damage. The effect ends after 1 hour, or at once if magical light shines on the altar.</p>
+<p><strong>Hinged altar.</strong> Handholds on the front of the altar and hinges at the back show that it tips back. Up to three characters with a total Strength of 30 or more can lift it. If they lift it quickly while standing, the metal wings sweep from the sides to the front, about 4 feet off the floor. Each creature in their path must succeed on a DC 17 Dexterity saving throw or take 40 (9d8) slashing damage. A wing that misses sweeps on toward the next creature in its path. Characters who lift the altar while kneeling, or lift it slowly and carefully, are safe. Under a slowly lifted altar, the levers that drive the wings are easy to see. With the altar propped up, a character can crawl under and disable the trap in 10 minutes with a successful DC 17 Dexterity check with thieves' tools.</p>
+<p class="keep"><strong>Treasure.</strong> Under the altar is an 8-foot pit with two bodies cut in half and a bulky hoard:</p>
+<ul>
+<li>100,000 sp (1,000 pounds of coin).</li>
+<li>Fifty silver goblets (25 gp each) and forty embossed silver chalices and dishes (25 gp each).</li>
+<li>Twenty gold-plated statuettes (50 gp each).</li>
+<li>Eighty pieces of jewellery (25 gp each) and fifty mother-of-pearl pieces (5 gp each).</li>
+<li>A jade plaque of Mamulu (500 gp) and a marble statue of a reclining figure (250 gp).</li>
+</ul>
+<p class="keep">If the party takes much of this hoard, Mamulu learns of it and sends a <strong>vampire</strong> after them in Lu'Golu. This ties in with Taluka's curse from area 7.</p></div></section>
+<section id="leaving-the-shrine"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Leaving the Shrine</h2><div class="cols"><p class="dc">The party leaves by the stairs at area 53 into the temple ruin, or up the loose earth in area 39. Lu Mapahu's crew has camped at the pyramid since the collapse, so they meet the party at either exit.</p>
+<ul>
+<li><strong>The offer.</strong> Lu Mapahu offers 5,000 gp and the friendship of the Fourth House for the Chain. If Pa lu lives and is his spy, the Son already knows what the party carries.</li>
+<li><strong>The fight.</strong> If the party refuses, the crew attacks: Lu Mapahu, Ka li ma the <strong>assassin</strong>, four <strong>veterans</strong> and two <strong>gladiators</strong>. If Wulafe, the Second Son, sent help, an <strong>archmage</strong> joins them. Lu Mapahu flees when he drops below half his hit points. He becomes an enemy of the party in Lu'Golu.</li>
+<li><strong>The bhuta.</strong> If the bhuta is still with the party, it tries to hand the Chain to Lu Mapahu during the talk.</li>
+</ul>
+<div class="sub"><h3>Aftermath</h3>
+<ul>
+<li><strong>The Chain.</strong> The party now holds the sixth Chain. Its holder resists poison and the haze.</li>
+<li><strong>The Fourth Son.</strong> A beaten Mapahu sends Ka li ma after the party in Lu'Golu. Proof of his deals with the Old Voice, such as the diggers' map from area 39 or Pa lu's testimony, lets Polahi, the First Son, rein him in. Afalo, the Sixth Son, pays well for the same proof.</li>
+<li><strong>Curses and debts.</strong> Characters cursed in area 7 or 29 carry those curses into the city. Taluka and Mamulu's vampire can strike in a later session.</li>
+<li><strong>The Heart.</strong> The spirit dragon's words send the party toward Malachi and the orrery in the Temple of Azjhara.</li>
+</ul></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">12</span> Appendix A: Creatures</h2><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The creatures below are unique to the shrine.</p>
+<h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<h4>Lu Mapahu, the Fourth Son</h4>
+<p class="t">Medium humanoid (slug-man), neutral evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (15 with <i>mage armor</i>)</p>
+<p class="keep"><span class="k">Hit Points</span> 72 (maximum of 9d8)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft. (often carried in a palanquin by four bearers)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>9 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>11 (+0)</div><div><span>INT</span>17 (+3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>11 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +6, Wis +4</p>
+<p class="keep"><span class="k">Skills</span> Arcana +6, Deception +3, History +6</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Golu, Old Golu, Common, Vashj'ari</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Soul-Touched.</i></b> Lu Mapahu wants the Chain for reasons he does not understand. He flees when he drops below half his hit points.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Lu Mapahu is a 9th-level spellcaster. His spellcasting ability is Intelligence (spell save DC 16, +8 to hit with spell attacks). He has these wizard spells prepared:</p>
+<p>Cantrips (at will): <i>fire bolt, light, mage hand, prestidigitation</i><br>1st level (4 slots): <i>detect magic, mage armor, magic missile, shield</i><br>2nd level (3 slots): <i>misty step, suggestion</i><br>3rd level (3 slots): <i>counterspell, fireball, fly</i><br>4th level (3 slots): <i>greater invisibility, ice storm</i><br>5th level (1 slot): <i>cone of cold</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Dagger.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 7 (2d4 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<h4>Kuluku</h4>
+<p class="t">Large monstrosity (crab-man elder), neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 152 (16d10 + 64)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>8 (−1)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +8, Wis +6</p>
+<p class="keep"><span class="k">Skills</span> Insight +6, Perception +6</p>
+<p class="keep"><span class="k">Senses</span> blindsight 30 ft., passive Perception 16</p>
+<p class="keep"><span class="k">Languages</span> Old Golu</p>
+<p class="keep"><span class="k">Challenge</span> 8 (3,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Kuluku can breathe air and water.</p>
+<p class="keep"><b><i>Boulder Shell.</i></b> While Kuluku is still, it looks like a polished boulder.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Kuluku makes two claw attacks.</p>
+<p class="keep"><b><i>Claw.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one target. <i>Hit:</i> 16 (2d10 + 5) bludgeoning damage, and the target is grappled (escape DC 17). Kuluku has two claws, and each can grapple one target.</p>
+<p class="keep"><b><i>Crush.</i></b> Kuluku crushes one creature it is grappling. The target must make a DC 17 Strength saving throw, taking 32 (5d10 + 5) bludgeoning damage on a failure, or half as much on a success.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Withdraw.</i></b> Kuluku pulls into its shell. Until it uses a bonus action to come out, its AC is 22, its speed is 0, and it cannot attack.</p>
+</div>
+
+<div class="stat">
+<h4>Husula, Lord of Snails</h4>
+<p class="t">Huge monstrosity (slug-man ancestor), chaotic evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 230 (20d12 + 100)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft., climb 20 ft., swim 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>21 (+5)</div><div><span>DEX</span>6 (−2)</div><div><span>CON</span>20 (+5)</div><div><span>INT</span>16 (+3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +9, Int +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> acid, bludgeoning</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Old Golu</p>
+<p class="keep"><span class="k">Challenge</span> 9 (5,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Husula can breathe air and water.</p>
+<p class="keep"><b><i>Moon-Glow.</i></b> Husula sheds dim silver light in a 20-foot radius.</p>
+<p class="keep"><b><i>Slime.</i></b> Ground that Husula crosses is difficult terrain for 1 hour. A creature that touches it or hits it with a melee attack must succeed on a DC 17 Dexterity saving throw or drop its weapon.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Husula makes two bite attacks.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one target. <i>Hit:</i> 18 (3d8 + 5) bludgeoning damage plus 10 (3d6) acid damage.</p>
+<p class="keep"><b><i>Acid Spit (Recharge 5–6).</i></b> Husula spits acid in a 60-foot line that is 5 feet wide. Each creature in the line must make a DC 17 Dexterity saving throw, taking 45 (10d8) acid damage on a failure, or half as much on a success.</p>
+</div>
+
+<div class="stat">
+<h4>Da sa lí</h4>
+<p class="t">Medium fey (nereid), chaotic evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15</p>
+<p class="keep"><span class="k">Hit Points</span> 112 (15d8 + 45)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 60 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>20 (+5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Deception +9, Perception +5, Stealth +9</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> Old Golu, Aquan</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Da sa lí can breathe air and water.</p>
+<p class="keep"><b><i>Shawl.</i></b> Her white shawl holds her soul. A creature that takes it from her can command her, and she must obey or lose 1 hit point each minute. If the shawl is destroyed, she dies.</p>
+<p class="keep"><b><i>Water Invisibility.</i></b> While fully in water, Da sa lí is invisible.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Da sa lí uses Water Lash twice.</p>
+<p><b><i>Water Lash.</i></b> <i>Ranged Spell Attack:</i> +9 to hit, range 60 ft., one target. <i>Hit:</i> 19 (4d6 + 5) bludgeoning damage, and the target is pushed up to 15 feet toward or away from her. When she uses Water Lash, she can call the water god and her eels (area 13).</p>
+<p><b><i>Drowning Kiss.</i></b> Da sa lí kisses one creature within 5 feet that is charmed, grappled or incapacitated. It must succeed on a DC 17 Constitution saving throw or start to drown. It can hold its breath for 1 round and then drops to 0 hit points. A drowning creature repeats the save at the end of each of its turns and ends the effect on a success.</p>
+<p><b><i>Song of the Deep (Recharge 5–6).</i></b> Each creature within 60 feet that can hear her must succeed on a DC 17 Wisdom saving throw or be charmed by her for 1 minute. A charmed creature walks toward the pool by the safest route. It repeats the save each time it takes damage.</p>
+</div>
+
+<div class="stat">
+<h4>Taluka Polova</h4>
+<p class="t">Medium undead (slug-man priest of Mamulu), lawful evil</p>
+<div class="tr"></div>
+<p class="keep">Use the <b>vampire</b> stat block with these changes.</p>
+<ul>
+<li>He does not bite. To drink blood, he must first drain it into a cup or bowl. Drinking it reduces the victim's hit point maximum as a bite would.</li>
+<li>He has the Shapechanger trait, but he cannot become mist.</li>
+<li>His Children of the Night action calls only bats.</li>
+<li>He can cast <i>hold person</i> at will (save DC 17), with no components, on a target that can see him.</li>
+<li><b><i>Multiattack.</i></b> He makes two attacks with his axe. <b><i>Bat-Axe.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 16 (2d12 + 3) slashing damage. Without the axe, he makes two claw attacks instead.</li>
+<li>He can sense where anything stolen from his tomb lies, and he can find any creature that his tomb's curse marked.</li>
+</ul>
+</div>
+
+<div class="stat">
+<h4>Pi pa lu and O me lá</h4>
+<p class="t">Medium humanoids (human adepts of the warden gods), lawful neutral</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (unarmored defense)</p>
+<p class="keep"><span class="k">Hit Points</span> 110 (13d8 + 52)</p>
+<p class="keep"><span class="k">Speed</span> 50 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>20 (+5)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>18 (+4)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +6, Dex +9, Wis +8</p>
+<p class="keep"><span class="k">Skills</span> Acrobatics +9, Insight +8, Perception +8</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 18</p>
+<p class="keep"><span class="k">Languages</span> Old Golu, an old form of Common</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP) each</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Chain-Bound.</i></b> The adepts do not attack a creature that carries a Chain of Maedhrosaer.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The adept makes four unarmed strikes.</p>
+<p><b><i>Unarmed Strike.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 12 (2d6 + 5) bludgeoning damage. Once per turn, the adept can choose one effect: the target must succeed on a DC 17 Dexterity saving throw or be knocked prone, or on a DC 17 Constitution saving throw or be stunned until the end of the adept's next turn.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Deflect Missile.</i></b> When a ranged weapon attack hits the adept, it reduces the damage by 1d10 + 15. If the damage drops to 0, it catches the missile and can throw it back as part of the same reaction (+9 to hit, range 30/60 ft.).</p>
+</div>
+
+<div class="stat">
+<h4>Yapefulu the Skinner</h4>
+<p class="t">Large giant (oni), lawful evil</p>
+<div class="tr"></div>
+<p class="keep">Use the <b>oni</b> stat block with these changes.</p>
+<ul>
+<li>He has 169 hit points.</li>
+<li>His attacks have +9 to hit. His glaive deals 20 (3d10 + 4) slashing damage, or 14 (2d10 + 4) in Small or Medium form.</li>
+<li>His spell save DC is 15.</li>
+<li>He can also cast <i>cone of cold</i> (save DC 15), <i>ice storm</i> and <i>fear</i> (save DC 15) once per day each. When he casts <i>fear</i>, he bellows and the room shakes.</li>
+<li>He speaks Giant and Old Golu. He hangs the skins of those he kills in the canopy above the shrine.</li>
+</ul>
+</div>
+
+</div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<h4>Giant Crayfish</h4>
+<p class="t">Large beast, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 75 (10d10 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>17 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +3</p>
+<p class="keep"><span class="k">Senses</span> blindsight 30 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> understands Old Golu but can speak only a few words of it</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> The crayfish can breathe air and water.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The crayfish makes two claw attacks.</p>
+<p class="keep"><b><i>Claw.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 10 ft., one target. <i>Hit:</i> 12 (2d8 + 3) bludgeoning damage, and the target is grappled (escape DC 15). The crayfish has two claws, and each can grapple one target.</p>
+</div>
+
+<div class="stat">
+<h4>Giant Lightning Eel</h4>
+<p class="t">Large beast, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 76 (9d10 + 27)</p>
+<p class="keep"><span class="k">Speed</span> 5 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>11 (+0)</div><div><span>DEX</span>17 (+3)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>3 (−4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> lightning</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1,100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Water Breathing.</i></b> The eel can breathe only underwater.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The eel makes two bite attacks.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one creature. <i>Hit:</i> 7 (1d8 + 3) piercing damage plus 9 (2d8) lightning damage.</p>
+<p><b><i>Lightning Jolt (Recharge 5–6).</i></b> Each creature in the water within 15 feet of the eel must make a DC 14 Constitution saving throw. On a failure, it takes 22 (4d10) lightning damage and is stunned until the end of the eel's next turn. On a success, it takes half damage.</p>
+</div>
+
+<div class="stat">
+<h4>Thorn Stinger</h4>
+<p class="t">Medium plant, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (6d8 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>8 (−1)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>1 (−5)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>1 (−5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> fire</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, deafened, frightened, prone</p>
+<p class="keep"><span class="k">Senses</span> tremorsense 60 ft. (blind beyond this radius), passive Perception 10</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Sticky Blossoms.</i></b> A creature that lands on or touches the stinger's flowers is grappled (escape DC 14). Until the grapple ends, the creature is restrained.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Thorn Volley.</i></b> <i>Ranged Weapon Attack:</i> +6 to hit, range 60 ft. straight up, one target. <i>Hit:</i> 10 (3d6) piercing damage.</p>
+<p class="keep"><b><i>Digest.</i></b> One creature grappled by the stinger takes 10 (3d6) acid damage.</p>
+</div>
+
+<div class="stat">
+<h4>Salumo Mummy</h4>
+<p class="t">Large undead (centaur), lawful evil</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 152 (16d10 + 64)</p>
+<p class="keep"><span class="k">Speed</span> 50 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +6</p>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> fire</p>
+<p class="keep"><span class="k">Damage Resistances</span> bludgeoning, piercing and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> necrotic, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, paralyzed, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> understands Old Golu but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 10 (5,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Gatekeeper.</i></b> The mummy lets pass any creature that shows the mark of Mamulu or speaks a word of that god.</p>
+<p><b><i>Trampling Charge.</i></b> If the mummy moves at least 30 feet straight toward a creature and then hits it with a hooves attack, the target must succeed on a DC 17 Strength saving throw or be knocked prone. The mummy can then make a pike attack against it as a bonus action.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The mummy uses Dreadful Glare. It then makes one pike attack and one hooves attack.</p>
+<p><b><i>Pike.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one target. <i>Hit:</i> 16 (2d10 + 5) piercing damage plus 10 (3d6) necrotic damage. The target must succeed on a DC 16 Constitution saving throw or be cursed with mummy rot. A cursed target cannot regain hit points, and its hit point maximum drops by 10 (3d6) every 24 hours. If the curse lowers its maximum to 0, the target dies and turns to dust. The curse lasts until it is removed.</p>
+<p class="keep"><b><i>Hooves.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 5 ft., one target. <i>Hit:</i> 14 (2d8 + 5) bludgeoning damage.</p>
+<p><b><i>Dreadful Glare.</i></b> The mummy targets one creature it can see within 60 feet. If the target can see it, the target must succeed on a DC 16 Wisdom saving throw or be frightened until the end of the mummy's next turn. If the save fails by 5 or more, the target is also paralysed for that time. A creature that succeeds is immune to the Dreadful Glare of every mummy for 24 hours.</p>
+</div>
+
+<div class="stat">
+<h4>The Bhuta</h4>
+<p class="t">Medium fiend (demon, shapechanger), chaotic evil</p>
+<div class="tr"></div>
+<p class="keep">The bhuta uses the game statistics of the character who turned to stone, with these changes.</p>
+<ul>
+<li>It is a fiend, and it is immune to poison damage and the poisoned condition.</li>
+<li>It has the <b>doppelganger</b>'s Shapechanger, Ambusher and Surprise Attack traits and its Read Thoughts action.</li>
+<li>It knows everything the stone character knows and speaks as that character does. It says the character's spirit has joined with a past life.</li>
+<li>If it dies, it falls back into a chalky statue. Touching the Chain to the statue restores the stone character.</li>
+</ul>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">13</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Hidden Room of the Bhuta · Sixth of Six</p>
+<h4>Chain of Maedhrosaer</h4>
+<p class="t">Wondrous item, artifact (requires attunement)</p>
+<img class="art" src="img/items/chain-green.jpg" alt="Chain of Maedhrosaer" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>This is a thick metal rope around 5ft long, with an elaborate catch at each end, and can be worn like a belt or a bandolier. The metal has a pale green sheen</li>
+<li>Attunement happens over the course of several days while the chain is worn close to the body.</li>
+<li>When wearing the attuned chain you gain <b>+1 CON</b> (to a max of 20) and resistance to poison damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-chain" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-chain" hidden>
+<p class="keep">The priest-kings of the First City used this Chain to hold up the golden bridge over the Golden River. When the city began to fail, they took it down and sealed it in the shrine's top tier, in the lap of a false king.</p>
+<p class="keep">The amber haze does not harm a creature attuned to this Chain.</p>
+<p class="keep">Whoever holds the Heart and all six Chains controls the titan Maedhrosaer.</p>
+<p class="keep">A creature that lifts it sees the warden gods bind the Old Voice in chains of light.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Sepulchre of Taluka Polova</p>
+<h4>Taluka's Bat-Axe</h4>
+<p class="t">Weapon (battleaxe), rare (requires attunement), cursed</p>
+<div class="tr"></div>
+<ul>
+<li>You have a −1 penalty to attack and damage rolls made with this bronze axe. Its shadow looks like a withered arm.</li>
+<li>Nobody can pull it from the wall of area 7 while Taluka lives.</li>
+<li><b>Spells.</b> The axe has 12 charges and regains 1d6 + 4 at dawn. As an action, you speak the Old Golu words on its blade and spend charges to cast one spell (save DC 15): <i>burning hands</i> (1 charge per spell level), <i>gust of wind</i> (2 charges) or <i>passwall</i> (5 charges).</li>
+<li>The spells are written on a parchment under the snakeskin grip. If the parchment is removed, the axe loses its spells forever.</li>
+<li><b>Curse.</b> You cannot let go of the axe until the curse is removed. When a hostile creature damages you, you must succeed on a DC 15 Wisdom saving throw or attack the nearest creature with the axe until it is down.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Stone Statue</p>
+<h4>Sword of the First Forest</h4>
+<p class="t">Weapon (longsword), rare</p>
+<div class="tr"></div>
+<ul>
+<li>You have a +2 bonus to attack and damage rolls made with this sword of layered wood set with jagged obsidian teeth.</li>
+<li>It deals an extra 2d6 slashing damage to plants.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Hall of the Great Spirits</p>
+<h4>Bracelet of Rock Magic</h4>
+<p class="t">Wondrous item, rare (requires attunement), cursed</p>
+<div class="tr"></div>
+<ul>
+<li>This gold band was a ring or an earring of a stone giant.</li>
+<li>You cannot be petrified.</li>
+<li>As an action, you can cast <i>stone shape</i>. You can do this three times, and you regain all uses at dawn.</li>
+<li>As an action, you can cast <i>flesh to stone</i> (save DC 15). You cannot do this again until the next dawn.</li>
+<li><b>Curse.</b> Creatures of earth and stone, such as earth elementals, gargoyles, stone golems and the weretigers of area 30, sense the bracelet. When such a creature can see you, it attacks you before any other target.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Spirit Guard of Ayuva</p>
+<h4>Amulet of the Unturned</h4>
+<p class="t">Wondrous item, uncommon (requires attunement by an undead creature)</p>
+<div class="tr"></div>
+<ul>
+<li>While you wear this silver and turquoise amulet, you have advantage on saving throws against effects that turn undead.</li>
+<li>When you succeed on such a save, you can use your reaction to make the creature that tried to turn you take 10 (3d6) necrotic damage.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">The Tomb of the Sun-Ball</p>
+<h4>Eagle Whistle</h4>
+<p class="t">Wondrous item, rare</p>
+<div class="tr"></div>
+<ul>
+<li>As an action, you can start to blow this whistle of eagle bone. While you keep blowing it, you have a flying speed of twice your walking speed.</li>
+<li>You can blow it for up to 1 minute. While you blow it, you cannot speak or cast spells with verbal components.</li>
+<li>When you stop, the whistle cannot be used again for 1 hour. If you use it a second time before a long rest, you must succeed on a DC 15 Constitution saving throw or gain one level of exhaustion.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">Sacrifice to the Sun</p>
+<h4>Stone of Ill Luck</h4>
+<p class="t">Wondrous item, uncommon (requires attunement), cursed</p>
+<div class="tr"></div>
+<ul>
+<li>This heart-shaped agate seems to be a <i>stone of good luck</i>. <i>Identify</i> shows it as one.</li>
+<li><b>Curse.</b> While you are attuned to it, you have a −2 penalty to ability checks and saving throws. You cannot end the attunement or throw the stone away until the curse is removed.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">The Chapel of the Spirit Dragon</p>
+<h4>Balance of Harmony</h4>
+<p class="t">Wondrous item, rare</p>
+<div class="tr"></div>
+<ul>
+<li>This small gold scale comes with two gems: a white one for law and chaos, and a black one for good and evil.</li>
+<li>As an action, you set one gem on a pan and touch the other pan to a creature, or to a hair or drop of blood from it. The scale tips to show where the creature stands on that axis.</li>
+<li>You can use the scale three times. It regains all uses at dawn.</li>
+<li>The spirit dragon uses it to tell friends of the warden gods from servants of the Old Voice.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">The Chapel of the Spirit Dragon</p>
+<h4>Mirror of the Past</h4>
+<p class="t">Wondrous item, very rare</p>
+<div class="tr"></div>
+<ul>
+<li>As an action, you look into this hand mirror and name a place where you stand or an object you hold.</li>
+<li>For up to 1 minute, the mirror shows you any moment of that place's or object's past, up to 1,000 years ago. You see and hear it as if you were there.</li>
+<li>Once used, the mirror cannot be used again until the next dawn.</li>
+<li>Held to a Chain of Maedhrosaer, it shows the day the gods gave the Chain away.</li>
+</ul>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../nazjar/index.html"><small>‹ Previous</small><span>Of Thieves and Undead</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../sehir/index.html"><small>Next ›</small><span>Sehir and the City of Blood</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

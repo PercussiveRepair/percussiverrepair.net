@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Path of Ink and Ice · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 1 · <b>The Path of Ink and Ice</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html" selected>The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../stormkirk/index.html" title="Stormkirk&#x27;s Blight">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../khuragzir/index.html" title="Khuragzir"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>The Path of Ink and Ice</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 4th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#asran"><span>Asran</span></a></li><li><a href="#the-sealed-archive"><span>The Sealed Archive</span></a></li><li><a href="#into-the-mountains"><span>Into the Mountains</span></a></li><li><a href="#the-frozen-tomb"><span>The Frozen Tomb</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 4th level. It follows <em>Stormkirk's Blight</em>. The characters carry <strong>Barendd Gorunn</strong>'s letter south to Asran, where <strong>Paquil</strong> the Librarian asks a favour before he will help them: to clear a sealed room in his library where a brass oracle has talked a lord to death. Then the old dwarven road takes them up into the Asren Mountains toward Khuragzir. A blizzard drives them into a barrow in the ice, the tomb of a battle maiden of Khuragzir, and deeper still into the caves of goblins and a beast that swims in a warm lake.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><p class="dc">Asran was the trade town of Khuragzir, and it grew rich on dwarven gold. When the Lizardfolk horde came a hundred years ago it streamed through the town and took the fortress in the peaks. The trade road up the mountains has been broken and empty ever since. Asran keeps what it can of the old days in its great Library, where <strong>Paquil</strong> the Librarian guards the dwarves' records.</p>
+<p>Long before the horde, Khuragzir had human allies in the lowlands. One of them, <strong>Riran Kelsamuth</strong>, the Argent Squire of Khuragzir, buried his daughter <strong>Taenya</strong>, a battle maiden who fell in battle, in a barrow high on the road to the fortress. He blamed her death on his court wizard, <strong>Kaloc</strong>, and with the help of dark powers he bound the wizard to guard her body forever as a wight. Rockfalls and ice have since broken into the back of the barrow, and the caves behind it are home to a band of runaway goblins and a young remorhaz.</p></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="keep">The adventure has three parts.</p>
+<ol>
+<li><strong>Asran.</strong> The characters bring <strong>Barendd</strong>'s letter to <strong>Paquil</strong>. Before he will talk about Khuragzir, he asks them to find <strong>Lord Maxwell</strong>, who went into the Library's Sealed Archive two days ago and has not come out.</li>
+<li><strong>The road into the mountains.</strong> <strong>Paquil</strong> gives the characters his task for Khuragzir and the key to the Lord's vault. The old road climbs for a week through high, cold passes.</li>
+<li><strong>The Frozen Tomb.</strong> A blizzard drives the characters into the barrow. To get out they must go down through the tomb, past the battle maiden's guardian, and out through the goblin caves and the remorhaz's lair to the far side of the pass.</li>
+</ol>
+<p class="keep"><strong>Levels.</strong> The characters are 4th level for the whole adventure. They come out of the Frozen Tomb near the top of the pass, a short climb from Khuragzir.</p></div></section>
+<section id="asran"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> Asran</h2><figure><img src="img/asran.jpg" alt="Asran" loading="lazy"><figcaption>Asran</figcaption></figure><div class="cols"><div class="sub"><h3>Arriving in Asran</h3>
+<p class="keep">The coast road from Stormkirk runs south-east under the mountains for some days. The trip is uneventful. Then the walls of Asran come in sight where a small river meets the sea.</p>
+<blockquote class="read">
+<p>Upon first glimpse, Asran is quite obviously a Dwarven town. Scrupulously maintained walls surround it and geometric buildings march down either side of the well drained, thoroughly cobbled streets. However, homely touches to the architecture - whorls and gargoyles in stone, and carefully carved scenes in the woodwork - suggest a human influence too.</p>
+<p>Two large buildings, the Library and the Trade House, face each other across the bridge over the small river that runs through the town. The Trade House, with its many bridges over the  circular moat symbolising the many trade flows through the city, and the Library with its carefully sculpted statuary and plazas.</p>
+<p class="keep">However, looking closer, you can also tell this city has fallen on lean times. Streets are not thronged with people, nor merchants with shoppers. Their wealth is not what it once was. Look even closer and see the scars of ancient battle.</p>
+</blockquote>
+<p>Asran was the main trade town for Khuragzir and due to that, was incredibly wealthy. When the lizardkin horde attacked a hundred years ago they did little more than stream through the town, killing anything in their way. As a result the town was mostly left untouched except in human cost.</p>
+<p class="keep">However when Khuragzir fell, the flow of wealth from the mountains ceased and the city fell on hard times. Now it relies on local trade and the reputation of its great library, as well as still being a diplomatic outpost for the dwarves.</p>
+<h4>Asran key</h4>
+<ol>
+<li>Passenger docks</li>
+<li>Taverns and inns</li>
+<li>The Library</li>
+<li>Common Quarter</li>
+<li>Craftsmen's Market</li>
+<li>Tradesmen's Market</li>
+<li>The Trade House</li>
+<li>Wealthy Quarter</li>
+<li>Temple of Froam</li>
+<li>Customs House</li>
+<li>Trade House docks</li>
+<li>Foundry</li>
+</ol>
+<div class="npcgrid"><div class="gt">People of Asran</div>
+<div class="npc"><img src="img/p-paquil.jpg" alt="Paquil the Librarian" loading="lazy"><div><div class="hk"><h4>Paquil the Librarian</h4><p class="keep">He keeps the Library of Asran and its dwarven records. He knows more about Khuragzir than anyone alive. He reads <b>Barendd</b>'s letter twice, then looks at the characters over his spectacles. He will help them, but first he needs help himself.</p></div></div></div>
+<div class="npc noimg"><div><div class="hk"><h4>Haddic Runebuckle</h4><p>Chief diplomat at the Dwarven Consulate in the Noble Quarter, and brother of the dwarf king of the Fire Isles. He is polite and careful. He will not help anyone go to Khuragzir in the dwarves' name, but he will not stop them either. An Ironblood character who visits him is treated with great respect.</p></div></div></div>
+<div class="npc noimg"><div><div class="hk"><h4>Jane</h4><p class="keep">The halfling who owns the Crossed Axes tavern in the Noble Quarter. She hears every rumour in town. She can sell the characters cold weather gear (thick coats, gloves and boots, 15 gp a set) and tells them the old road is no place to be caught in a storm.</p></div></div></div>
+</div></div></div><div class="cols"><div class="sub"><h3>The Tale of Khuragzir</h3>
+<p class="keep">Jane, or any storyteller in the Crossed Axes, tells this tale when the characters ask about Khuragzir. Read or paraphrase it.</p>
+<blockquote class="read"><p class="keep">Gather to hear the tales of the Isles. Our Lost Isles have been home to many over the ages. Dwarves, Lizardfolk, Fey, and Elves all rule realms on the isles and their civilisations have risen and fallen and risen again. Cities are built on ruins built on legends. Why, even our little corner has it’s own share of tales. Fey Armadas at the Mistway Gate, Pirate Kings of The Jaw raiding off our coasts and Dwarven treasure in the Asren Mountains. And so begins the tale of Khuragzir the fortress. High in the peaks above the port city of Asran, Khuragzir was a Dwarven stronghold on the fringes of their empire. As the outpost furthest from their centre of power on the Isle of Fire, Khuragzir engaged in diplomacy and trade with the Humans and Fey of the Misty Isles. Prosperity flowed from its gates down the mountains and out into the world. The hordes came from the Fanged Isles far to the north east. During the Wars, Asran fell to the onslaught and Khuragzir came under siege. The hold fell to the might of the Warlord and the small handful of dwarves that remained sealed tight the remains of their fortune and fled by secret ways back to their kingdom, leaving tales of hidden riches and the savage rites of shamen they had witnessed that befouled their honoured halls. Asran was rebuilt, a shadow of it’s former grandeur without the wealth of the Dwarves paving it’s streets. The trade ways to the fortress lay in disrepair and became blocked. But the invaders remained, lurking in the darkness in the mountains. Khuragzir’s location was never lost but none had nerve to seek the stronghold and its mysteries. Rumors suggest that powerful creatures have laired there and now the time has come to try to reclaim the hidden halls and their fabulous treasures. Seek the Library of Asran and Paquil the Librarian.</p></blockquote></div></div>
+</section>
+<section id="the-sealed-archive"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Sealed Archive</h2><div class="cols"><div class="split"><div>
+<p class="keep"><b>Paquil</b> the Librarian has a task for you.</p>
+<blockquote class="read"><p class="keep">"Masters, my Lord Maxwell, the trade counsel, went into the old sealed archive room to find more information about a property dispute." He glances around, as if nervous, "Two days ago."</p></blockquote>
+<p class="keep">A short trip to the archive through the Stacks of the Library brings you to an ornate door which hangs ajar.</p>
+</div>
+<figure class="side"><img src="img/brass-oracle.jpg" alt="The Brass Oracle" loading="lazy"><figcaption>The Brass Oracle</figcaption></figure>
+</div>
+
+<div class="sub"><h3>Negotiations</h3>
+<blockquote class="read">
+<p class="keep">Beyond the door, Lord Maxwell is dead on floor. Inside is a small library of books and scrolls surrounding a mechanical and magically animated brass bust of a middle aged man. A tall clay statue stands in the shadows at the back.</p>
+</blockquote>
+<p>The bust shouts, "And I suppose you agree with <strong>Lord Maxwell</strong>?" If questioned, the bust will explain that "Those property lines haven't changed in two hundred years, <strong>Lord Maxwell</strong> just wouldn't stand to reason." If the party attempts to move the body, the bust will state that "We haven't concluded our discussion, <strong>Lord Maxwell</strong> still hasn't responded to my assertion." If they attempt again, the bust will use his Disapproving Gaze and tell them to stay out of the debate.</p>
+<p class="keep">If the bust is attacked, the Clay Statue at the back will animate and attack.</p>
+<p class="keep">The bust doesn't understand that he's killed <strong>Lord Maxwell</strong>, thinking that the lord is merely resting. The brass oracle holds hundreds of years of information about Asran and surrounding areas, and shouldn't be destroyed.</p></div></div><h4 class="area">Winning the Argument</h4><div class="cols">
+<p class="keep">The oracle is not evil. It is proud, old and very sure it is right. The characters can end the debate in several ways:</p>
+<ul>
+<li><strong>Agree with it.</strong> A character who takes the oracle's side, and backs it with a DC 12 Intelligence (History) check about the old property lines, wins its favour at once. It declares the matter closed.</li>
+<li><strong>Argue for Maxwell.</strong> The characters can take up <strong>Lord Maxwell</strong>'s side. They need three successful DC 15 Charisma (Persuasion) or Intelligence (History or Investigation) checks before three failures. Each failure brings a Disapproving Gaze. On a success, the oracle grudgingly admits "a point worth recording".</li>
+<li><strong>Tell it the truth.</strong> A DC 13 Wisdom (Medicine) or Charisma (Persuasion) check convinces the oracle that <strong>Lord Maxwell</strong> is dead. It is quiet for a long time. Then it asks the characters to carry him out "with the respect due to a worthy opponent".</li>
+</ul></div><div class="wide sect"><h3>Treasure</h3>
+<p class="keep">Convincing the brass oracle to allow the removal of the body will gain the party the ability to question it in the future.</p>
+<p class="keep">Destroying the oracle will cause the party to lose favor, and even create a few enemies in the city.</p>
+</div><h4 class="area">What the Oracle Knows</h4><div class="cols">
+<p class="keep">If the characters win its favour, the oracle answers three questions now and one each time they come back to Asran. Useful answers:</p>
+<ul>
+<li><strong>The road to Khuragzir.</strong> "A week of climbing on the old trade road. Halfway up, past the timber line, lies the barrow of <strong>Taenya Kelsamuth</strong>, battle maiden of Khuragzir. Take coins for the boatman, and do not wake her keeper."</li>
+<li><strong>Khuragzir.</strong> "The Ironblood lords held it. The last of them sealed their treasure behind two locks before they fled. The Lizardfolk still sing to something in the deep halls."</li>
+<li><strong>The dreams of slimy faces.</strong> "There are older things in the sea than the gods of the Misty Isles. I have no record of their names. I would very much like one."</li>
+</ul></div></section>
+<section id="into-the-mountains"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Into the Mountains</h2><div class="cols"><div class="sub"><h3>Paquil's Task</h3>
+<p class="keep">Once the Sealed Archive is quiet, <strong>Paquil</strong> tells the characters what he knows of Khuragzir. He gives the party two things:</p>
+<ul>
+<li><strong>A task.</strong> Bring back the <em>Lines of the Dwarven Clans</em>, the lineage book of the Lord of Khuragzir. It is in the Lord's vault on Level 2.</li>
+<li><strong>A key.</strong> An old, heavy key that the last dwarves left with the library. It opens one of the two locks on the Lord's vault. <strong>Paquil</strong> does not know where the other lock is.</li>
+</ul>
+<p class="keep"><strong>Paquil</strong> pays 200 gp for the book's safe return. If an Ironblood is in the party, he says that the book is the clan's by right, and asks only to copy it.</p>
+</div><div class="sub"><h3>The Old Road</h3>
+<p class="keep">The Asren Mountains rise behind Farport and Asran. The way to Khuragzir takes a week through high, cold passes. The old dwarven trade road still climbs into the peaks, wide but broken, with rockfalls across it in places.</p>
+<p class="keep">The first days are hard but safe. Then the road leaves the trees behind, and the weather turns. Before the characters reach the top of the pass, run The Frozen Tomb (chapter 6).</p></div></div></section>
+<section id="the-frozen-tomb"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Frozen Tomb</h2><figure><img src="img/frozen-tomb.jpg" alt="The Frozen Tomb" loading="lazy"><figcaption>The Frozen Tomb</figcaption></figure><div class="cols">
+<p>This adventure takes place in a cold, snowy mountain pass. While making the difficult journey, the characters are caught in a terrible storm and must take shelter in a cave in the mountainside, only to discover the cave hides even greater dangers than those posed by the weather.</p>
+<p>If the characters are reluctant to enter, or wish to exit the dungeon during the adventure, impress upon them the extreme and perilous conditions. Characters exposed to the cold must make DC 10 Constitution saves at the end of each hour. Characters without cold weather gear, such as thick coats, gloves, and so on, automatically fail this save. On a failed saving throw, a character gains a level of exhaustion. Visibility is reduced to 50 feet, and creatures suffer disadvantage on saves to avoid becoming surprised.</p>
+<blockquote class="read">
+<p>When you first headed up into the mountains the weather was quite cooperative. About a day ago you left the timber line, sticking to the ancient road as it threaded between the peaks, always leading you up and up, toward a pass between two mighty mountains. Near the center of the pass the weather took an unexpected turn, and soon you were caught in a terrible blizzard. Heavy winds and driving snow created whiteout conditions. Now, with the temperature dropping dangerously, you must find shelter before night falls. Fortunately, you spot a dark hollow in the side of the cliffs, and as you grow closer you see a cave mouth that will be perfect for staying dry in the storm.</p>
+</blockquote></div><div class="wide sect"><h3>General Features</h3>
+<p class="keep"><strong>Light.</strong> The barrow and the caves are dark, except for the goblins' fires in area 11.</p>
+<p class="keep"><strong>Water.</strong> Melt water runs down through the barrow from the cave-in at area 8. Waist-deep water is difficult terrain.</p>
+<p class="keep"><strong>Ceilings.</strong> The barrow's halls are 15 feet high. Areas 3 and 8 have vaulted ceilings 25 feet high. The caves are 8 to 12 feet high.</p>
+</div><h4 class="area">1. The Overhang</h4><div class="cols">
+<p>As the characters get close, ask for a DC 5 Wisdom (Perception) check. Success reveals a set of strange, large tracks leading up through the snow toward the overhang. Anyone can attempt to recognize the tracks, a DC 15 Intelligence (Nature) attempt. If successful, they will be able to recognize owlbear tracks.</p>
+<blockquote class="read">
+<p>Now that you are closer, you can make out more of the depression under the overhang. Two old-looking pillars prop up a cracked stone lintel. Poking out from under mounds of snow are the shattered pieces of a huge stone door. Beyond the gaping doorway, a hallway of cut flagstones leads down a long flight of stairs. The air coming out is cold and humid.</p>
+</blockquote>
+<p>Careful inspection of the area around the door (DC 5 Wisdom (Perception)) will reveal carvings in an unfamiliar language. A successful DC 15 Intelligence (History) check will reveal the script belongs to a people who used to dwell in the lowlands near here but were driven out long ago by invaders.</p>
+<div class="hk"><h4>The Bandits (Optional)</h4>
+<p>If you wish to add an extra wrinkle to the adventure, while the characters are still at the overhang, they will notice three figures approaching through the heavy snow. One seems to be staggering, assisted by another. These are <strong>Agdi</strong>, <strong>Skuli</strong>, and <strong>Cynric</strong>, three bandits who also seek refuge. <strong>Cynric</strong> is the clear leader and the one who does the most talking. He claims they are heading for a hunting camp on the other side of the pass but were ambushed by a goblin scouting party. <strong>Skuli</strong> was hurt badly and is in need of healing, but otherwise they were able to escape the goblins by dropping all their supplies and abandoning their horses.</p></div>
+<p>The wound is fake, though, so they won't let anyone take a close inspection, though they'll let a Cleric expend a healing resource on them, using Charisma (Deception) to make it appear as though the wound was healed. On the part of his two allies, <strong>Cynric</strong> begs the characters to let them camp under the overhang for the night. If the characters refuse, <strong>Cynric</strong> will lay a curse on them and the three will leave, though in actuality they only slink out of sight and return a while later for revenge.</p>
+<p>All three use the <strong>brigand</strong> statistics in Appendix A. <strong>Cynric</strong> has 35 gold pieces, a battleaxe, one <em>potion of healing</em>, and a <em>scroll of protection from evil and good</em>. His friends have 20 gold pieces each and one <em>potion of healing</em> apiece, and are armed with short swords and shortbows. The three bandits can provide crucial assistance to a party that might be lower level or fewer of number, always waiting for the right time to betray the heroes. For six characters, they wait until the party is badly hurt, most likely after area 8.</p></div><h4 class="area">2. Hall of Heroes</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">At the base of the stairs, the hallway turns to the left and continues down another flight. All along the wall you can see old bas-relief images of warriors on horseback battling armies of orcs and the undead.</p>
+</blockquote>
+<p class="keep">A closer look at the floor (DC 5 Wisdom (Perception)) reveals the snowy tracks continuing through here. The scent of wet fur is in the air (DC 10 Wisdom (Perception)), which comes from the owlbears in room 3.</p></div><h4 class="area">3. False Crypt</h4><div class="cols">
+<blockquote class="read">
+<p>At the end of the hallway is a heavy stone door which has been shoved open to reveal a large chamber with a vaulted ceiling. Four intricately-carved pillars stand in the corners. On the opposite wall is a stone sarcophagus at the top of a low dais, its lid pried off. On the wall above it is carved the words, "HEREIN LIES YURVAN, SQUIRE OF MELSOR. 1344 - 1357." In the northeast corner is a huge mound of grasses, fur, spoor and bones. The place reeks.</p>
+</blockquote>
+<p class="keep">A pair of <strong>owlbears</strong> has taken up residence in this room. If they heard the characters approaching, they will attack them as soon as they enter the room.</p>
+<p>Closer inspection of the sarcophagus will reveal a skeleton in tattered old clothing. There is nothing of value on its body. It appears as though this crypt has already been looted, though a DC 15 Intelligence (Investigation) will alert characters to a potential subterfuge: the bones in the crypt were of a child no older than ten who suffered from club foot, and this barrow has been sealed until recently. There is a secret door in the center of the floor, which can be found with a successful DC 10 Wisdom (Perception). An examination of the pillars will reveal nothing useful, other than an image of the same woman is on each pillar, gazing at the floor in the center of the room. Anyone who discovers this fact gains advantage when searching for the secret door.</p>
+<p class="keep"><strong>Treasure.</strong> The owlbears have only 8 gold pieces worth of treasure, but hidden among their offal is a <em>potion of healing</em> and a <em>+1 dagger</em>.</p></div><h4 class="area">4. Secret Stairwell</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">A circular staircase of stone vanishes into the darkness. The air is musty and old, and from somewhere below comes the sound of dripping water.</p>
+</blockquote>
+<p>The stairs descend 40 feet into the earth. There is a false step trap halfway down the stairs, which can be spotted with a DC 15 Wisdom (Perception). Stepping on it triggers a scything blade at neck level. DC 13 Dexterity saving throw, for 2d6 + 2 slashing damage. The trap is heavily corroded and will not respond to a halfling's weight, and will pass over the head of a dwarf or halfling to hit whoever is behind them.</p></div><h4 class="area">5. Catacombs</h4><div class="cols">
+<blockquote class="read">
+<p>The stairs descend into and end in standing water, waist deep and very cold. Just beyond an archway is a wide hall that extends into the darkness. Lining the walls are niches carved into the bare rock. Each niche holds a moldering old skeleton in rusted armor. On either wall is carved the words, "EVEN IN DEATH I SERVE THEE."</p>
+</blockquote>
+<p>This room is 35 feet long and 15 feet wide. When the characters have nearly reached midpoint in this room, the ten <strong>skeletons</strong> will start to twitch and move. Until that point they are inert and do not respond to any stimulus. The skeletons slide out of their narrow burial holes and attack. Their weapons are slightly rusty but still serviceable. The water causes this room to be difficult terrain, and it also makes it harder to notice the pit trap in the center of the room, requiring a DC 15 Wisdom (Perception) check.</p>
+<p>Anyone who steps on the pit must make a DC 15 Dexterity saving throw or fall in, taking 2d6 bludgeoning damage and ending up in a 15 x 15 chamber at the bottom, where they will be chest-deep in water. There is another <strong>skeleton</strong> armed with a sword in this pit. Water from the upper room begins to pour down into the pit, giving disadvantage to anyone trying to fight down there. The stone trap door is cantilevered and closes up 3 rounds later, leaving only knee-deep water in this room.</p>
+<p class="keep"><strong>Treasure.</strong> Each skeleton has a circlet on its head worth 5 gp.</p></div><h4 class="area">6. Archer's Repose</h4><div class="cols">
+<blockquote class="read">
+<p>This broad chamber has a tall ceiling decorated with more mica. Propped up in niches high on either side are skeletons holding bows. A staircase leads up to a closed stone door, over which are carved the words, "MY ARROWS SHALL STRIKE DOWN THINE ENEMIES." The floor dips down a little, and now the water is waist-deep, slowing you down quite a bit. The water seems to be coming from under the door at the top of the stairs, cascading down the steps.</p>
+</blockquote>
+<p>One round after the characters enter, the six <strong>skeletons</strong> animate and attack. They carry old but decent bows with ten arrows each. The water is difficult terrain. The water makes the stairs very slippery, so moving on them requires a DC 10 Dexterity (Acrobatics) check to avoid falling prone.</p>
+<p class="keep"><strong>Optional.</strong> For an additional challenge, an <strong>ochre jelly</strong> is floating in the water, and it will move in to attack any living enemies.</p>
+<p class="keep"><strong>Treasure.</strong> Each archer has a gem on its helmet that can be popped off and sold for 10 gp.</p></div><h4 class="area">7. Trapped Door</h4><div class="cols">
+<blockquote class="read">
+<p>The hallway ends at a heavy stone door covered in intricate knot patterns. In the center of the door is the image of a horrific leering skull with gaping eye sockets. Under it's grinning jaw is carved the words, "THE BOATMAN SHALL HAVE HIS FARE." A thin trickle of water comes from under the door.</p>
+</blockquote>
+<p>The door is locked and trapped. The lock can be bypassed with a DC 20 Dexterity check with thieves' tools, but failing will trigger the trap, a heavy stone block that drops from the ceiling 10 feet back, totally sealing the hallway and doing 6d6 bludgeoning damage to anyone who fails a DC 10 Dexterity saving throw. The block is too heavy to lift. Anyone on the other side is effectively trapped in the crypt forever.</p>
+<p>This trap can be avoided by slipping one gold coin into each eye socket. The coins drop down into the depths of the door and are lost, landing on a pressure plate which will cause the door to open. It is weighted to slowly close once more, however, locking once again in 10 rounds, though the door can be easily propped open. If the door closes, there is no way to open it from the inside. If the block trap falls, the area will begin to slowly fill with water coming from area 8, though it will take days to completely fill, and by then the storm will likely have abated.</p>
+<p class="keep">Characters trapped this way are not lost: the only way on is through area 8 and the cave-in beyond it.</p>
+</div><figure><img src="img/battle-maiden.jpg" alt="The battle maiden's tomb" loading="lazy"><figcaption>The battle maiden's tomb</figcaption></figure><h4 class="area">8. Crypt of the Battle Maiden</h4><div class="cols">
+<blockquote class="read">
+<p>This chamber mirrors the one at the beginning of this barrow complex -- it features a high ceiling, four pillars, and a raised dais upon which rests a sarcophagus. The decorations are much more lavish, however, and along the east and west walls are piles of riches: cups, tapestries, boxes, furniture, weapons and armor. At some point in the past a cave-in shattered the far wall, exposing a natural cavern beyond. A stream of water pours into the room through the hole, covering the floor with a thin layer of water. Above the sarcophagus are carved the words, "HERE RESTS TAENYA KELSAMUTH, BATTLE MAIDEN OF KHURAGZIR, DAUGHTER OF RIRAN KELSAMUTH, ARGENT SQUIRE OF KHURAGZIR. DISTURB NOT HER ETERNAL REST OR SUFFER THE MIGHT OF THE ARGENT FLAME." The air in here seems much colder than in the rest of the barrow, and you begin to grow aware of a dark presence in the room with you.</p>
+</blockquote>
+<p>The body of <strong>Taenya</strong> is guarded by <strong>Kaloc</strong>, a wight, the cursed remains of a wizard who served her father, <strong>Riran</strong>, during his reign. When <strong>Taenya</strong> was killed in battle, <strong>Riran</strong> believed it was <strong>Kaloc</strong>'s negligence that allowed her to fall and he consulted with dark forces to bring the former advisor back into unlife to guard his daughter for eternity. He is assisted by six <strong>zombies</strong>, the bodies of <strong>Taenya</strong>'s honour guard.</p>
+<p class="keep"><strong>Kaloc</strong> uses the statistics in Appendix A. He fights from behind the dais, sends the zombies forward and uses his spells on anyone who touches the sarcophagus. He does not leave the room.</p>
+<p><strong>Treasure.</strong> Hidden inside <strong>Taenya</strong>'s sarcophagus is a <em>+1 longsword</em>, a <em>scroll of bless</em>, and a bejeweled silver dagger (50 gp). The fine tapestries and furniture were ruined by the water, but the rest of the riches can be carried away. They are worth 1,200 gp in all: silver cups and plates (400 gp), a coffer of old coins (300 gp), and dwarf-made arms and armour (500 gp). The arms and armour carry the hammer-and-peak mark of Khuragzir.</p></div><h4 class="area">9. The Cave-In</h4><div class="cols">
+<blockquote class="read">
+<p>A mound of rubble fills the small cavernous chamber, spreading out from the hole that leads from the old crypt. It's hard to find safe purchase on the shifting rocks. The air is musty and old, and frigid water pours in from a hole in the ceiling. Not far away you can see a natural cave twisting away through the stone.</p>
+</blockquote>
+<p class="keep">The rubble is considered difficult terrain. Three <strong>gricks</strong> have made their lair in this room. When at least two of the characters are climbing the rubble, they will attack from behind a pile of stones.</p></div><h4 class="area">10. The Cliff</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The rocky walls give way to ice, and at a bend in the hallway you can hear the sound of howling wind. The sound seems to come through the wall to the right. It is much colder here, your breath frosting in the air.</p>
+</blockquote>
+<p>As soon as the first character passes the middle of the hallway, the vibrations of their footsteps cause the ice wall to break away, suddenly exposing them to frigid winds and a precipitous drop (200 feet). The wall is actually part of a frozen waterfall cascading from high above. Near the bottom it passes the entrance to the Remorhaz lair (area 12).</p>
+<p>A character next to the wall when it breaks makes a DC 13 Dexterity saving throw. On a failure, the character slides to the edge and must grab on: a DC 12 Strength (Athletics) check, or the help of a friend, pulls the character back. A character who falls takes 20d6 bludgeoning damage, or 10d6 if it slides down the ice of the falls (a DC 15 Strength (Athletics) check to slow the slide), and lands at the edge of the frozen lake below area 12.</p></div><h4 class="area">11. Goblin Warrens</h4><div class="cols">
+<blockquote class="read">
+<p>The cave descends farther, and the air here feels noticeably warmer. Perhaps there is a natural geothermal vent down here somewhere. You begin to notice crude carvings on the walls, central to which is a stylized wolf head. The tunnels stink, littered with animal bones, cast-off bits of metal and wood, and half-eaten rotting food. Up ahead you hear guttural chatter, and can see the flickering light from some sort of fire.</p>
+</blockquote>
+<p>Living in a cramped network of tunnels are a clan of goblins, former members of the Dead Wolf tribe who broke away from the rest of their tribe when they stole their former tribe leader's magic wolf armor. It is now worn by <strong>Wolfclaw</strong>, their self-elected leader. The wolf pelt gives those who wear it advantage on Wisdom (Perception) checks that involve hearing.</p>
+<p class="keep">For six characters of 4th level, twenty-four <strong>goblins</strong> live here, with <strong>Wolfclaw</strong> and his two <strong>wolves</strong>. They sit round three fires:</p>
+<ul>
+<li><strong>North fire.</strong> Eight goblins, playing a game with bones. They raise the alarm if they see anything.</li>
+<li><strong>East fire.</strong> Eight goblins, cooking. They come to the north fire in 2 rounds if the alarm goes up.</li>
+<li><strong>South fire.</strong> <strong>Wolfclaw</strong>, his two wolves and eight goblins. <strong>Wolfclaw</strong> waits for his warriors to soften up the enemy. If more than half the goblins fall, he tries to bargain: the characters can go on their way through the danger tunnel to the "big hungry worm". He would very much like that.</li>
+</ul>
+<p>A side tunnel leads steeply up toward the surface, emerging at a hidden overlook farther down the pass. The storm is still raging. Another tunnel leading off the warrens has been blocked with broken crates and piled with logs, with the goblin symbol for "DANGER" carved into it. This tunnel leads down a narrow, winding tunnel into area 12.</p>
+<p class="keep"><strong>Treasure.</strong> The goblins have 2d10 sp each. <strong>Wolfclaw</strong> wears the <em>wolf pelt armor</em> (Appendix B) and carries a pouch with 45 gp and a silver wolf-head brooch (25 gp).</p></div><h4 class="area">12. Lair of the Remorhaz</h4><div class="cols">
+<div class="split"><div>
+<blockquote class="read"><p>Not far from the goblin warrens, the cave drops steeply into darkness. The air is extremely cold but also humid. At the bottom you find yourself in a natural grotto with sword-like icicles dangling above. Covering the floor is a warm lake of indeterminate depth, and under the surface, barely visible, are bones of many creatures.</p></blockquote>
+<p>This huge cavern is home to a <b>young remorhaz</b>. It lies under the warm water and bursts out at the first creature that steps into the lake or onto its shore. The water is 10 feet deep in the middle. A character can knock down an icicle from above with a ranged attack against AC 12: it falls on a creature below for 10 (3d6) piercing damage.</p>
+</div>
+<figure class="side"><img src="img/young-remorhaz.png" alt="The young remorhaz" loading="lazy"><figcaption>The young remorhaz</figcaption></figure>
+</div>
+
+<p class="keep"><strong>Treasure.</strong> The remorhaz's hoard lies scattered among the bones in the lake. Finding it takes a few minutes in the warm water once the beast is dead:</p>
+<ul>
+<li><em>Weapon of warning</em> (staff), <em>boots of elvenkind</em>, <em>ring of mind shielding</em>, <em>gauntlets of ogre power</em> (Appendix B).</li>
+<li>2 bronze crowns (250 gp each), a box of turquoise animal figurines (250 gp), a brass mug with jade inlay (250 gp).</li>
+<li>500 cp, 9,000 sp, 1,900 gp, 90 pp.</li>
+</ul>
+<p class="keep">The lair has another exit at the base of the same frozen waterfall as area 10. The characters will find themselves on the shore of a small half-frozen lake. The blizzard has ended, and they are most of the way up the mountain pass.</p></div></section>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Conclusion</h2><div class="cols"><p class="dc">From the frozen lake, the old road is easy to find again. Half a day's climb takes the characters over the top of the pass. Below them, on the far side, the broken trade road winds up to the gates of Khuragzir. The adventure goes on in <a href="../khuragzir/index.html"><em>Khuragzir</em></a>.</p>
+<p class="keep"><strong>Things to carry forward:</strong></p>
+<ul>
+<li>The arms and armour in area 8 carry the mark of Khuragzir. An Ironblood character, or <strong>Barendd</strong>, knows the mark at once.</li>
+<li>If <strong>Paquil</strong> hears of the battle maiden's tomb, he wants every word of the inscription for the Library.</li>
+<li>If the bandits still live, they follow the characters to Khuragzir, still waiting for their chance.</li>
+</ul></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Appendix A: Creatures</h2><p class="keep">Named characters come first, then the other creatures in alphabetical order.</p>
+<h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Kaloc, the Bound Wizard</h4>
+<p class="t">Medium undead (wight), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 67 (9d8 + 27)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>13 (+1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>15 (+2)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>15 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +4, Wis +3</p>
+<p class="keep"><span class="k">Skills</span> Arcana +4, Perception +3, Stealth +4</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Dwarvish</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Sunlight Sensitivity.</i></b> While in sunlight, Kaloc has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.</p>
+<p class="keep"><b><i>Bound Guardian.</i></b> Kaloc cannot leave area 8. If he is destroyed, he re-forms beside the sarcophagus at the next midnight unless Taenya's body is given holy rites or her sarcophagus is sprinkled with holy water and resealed.</p>
+<p><b><i>Spellcasting.</i></b> Kaloc's spellcasting ability is Intelligence (spell save DC 13, +5 to hit with spell attacks). He can cast these spells: at will: <i>chill touch</i>, <i>ray of frost</i>; 2/day each: <i>shield</i>, <i>magic missile</i> (as a 2nd-level spell, 4 darts); 1/day: <i>hold person</i>.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Kaloc makes two longsword attacks or two longbow attacks. He can use his Life Drain in place of one longsword attack, or cast <i>ray of frost</i> or <i>chill touch</i> in place of one attack.</p>
+<p><b><i>Life Drain.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) necrotic damage. The target must succeed on a DC 13 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. A humanoid slain by this attack rises 24 hours later as a zombie under Kaloc's control.</p>
+<p class="keep"><b><i>Longsword.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d8 + 1) slashing damage, or 6 (1d10 + 1) slashing damage if used with two hands.</p>
+<p class="keep"><b><i>Longbow.</i></b> <i>Ranged Weapon Attack:</i> +5 to hit, range 150/600 ft., one target. <i>Hit:</i> 6 (1d8 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Wolfclaw</h4>
+<p class="t">Small humanoid (goblinoid), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 17 (wolf pelt armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (6d6 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3, Stealth +6</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Goblin</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Wolf Pelt.</i></b> Wolfclaw has advantage on Wisdom (Perception) checks that rely on hearing.</p>
+<p class="keep"><b><i>Nimble Escape.</i></b> Wolfclaw can take the Disengage or Hide action as a bonus action on each of his turns.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Wolfclaw makes two attacks with his scimitar. The second attack has disadvantage.</p>
+<p class="keep"><b><i>Scimitar.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Javelin.</i></b> <i>Ranged Weapon Attack:</i> +2 to hit, range 30/120 ft., one target. <i>Hit:</i> 3 (1d6) piercing damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Redirect Attack.</i></b> When a creature Wolfclaw can see targets him with an attack, he chooses another goblin or wolf within 5 feet of him. The two swap places, and the chosen creature becomes the target instead.</p>
+</div>
+
+</div>
+<h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Brass Oracle</h4>
+<p class="t">Tiny construct, lawful neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (10d4 + 20)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>1 (−5)</div><div><span>DEX</span>1 (−5)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>20 (+5)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Int +7, Wis +5</p>
+<p class="keep"><span class="k">Skills</span> History +11, Insight +5, Persuasion +6</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, prone</p>
+<p class="keep"><span class="k">Senses</span> truesight 30 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Common, Dwarvish, Elvish, Halfling</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p><b><i>Living Archive.</i></b> The oracle remembers every record ever read aloud in the Library of Asran in the last four hundred years. It can answer a question about Asran, Khuragzir or the Misty Isles as if it had rolled 25 on an Intelligence (History) check.</p>
+<p class="keep"><b><i>Immutable Form.</i></b> The oracle is immune to any spell or effect that would alter its form.</p>
+<h5>Actions</h5>
+<p><b><i>Disapproving Gaze (Recharge 5–6).</i></b> One creature the oracle can see within 30 feet of it must make a DC 14 Wisdom saving throw. On a failed save, the target takes 16 (3d10) psychic damage and is incapacitated until the end of its next turn, crushed by the weight of the oracle's contempt. On a success, it takes half as much damage and is not incapacitated. Lord Maxwell, old and argued out, did not survive it.</p>
+<p class="keep"><b><i>Objection.</i></b> The oracle shouts a ruling. One creature within 30 feet that can hear it must succeed on a DC 14 Charisma saving throw or lose its next action, as it can think of nothing but an answer.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Brigand</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (leather, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 33 (6d8 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +4, Deception +3, Stealth +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Second Wind (Recharges after a Short or Long Rest).</i></b> As a bonus action, the brigand regains 1d10 + 3 hit points.</p>
+<p class="keep"><b><i>Action Surge (Recharges after a Short or Long Rest).</i></b> On its turn, the brigand can take one additional action.</p>
+<p class="keep"><b><i>Cunning Liar.</i></b> The brigand has advantage on Charisma (Deception) checks to hide a fake wound or a lie about its past.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The brigand makes two melee attacks.</p>
+<p class="keep"><b><i>Battleaxe or Shortsword.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d8 + 2) slashing damage (battleaxe) or 5 (1d6 + 2) piercing damage (shortsword).</p>
+<p class="keep"><b><i>Shortbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 80/320 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Clay Guardian</h4>
+<p class="t">Large construct, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 76 (9d10 + 27)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>9 (−1)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>1 (−5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> poison, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, frightened, paralyzed, petrified, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> understands the languages of its creator but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 4 (1100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Bound to the Oracle.</i></b> The guardian animates only when the Brass Oracle is attacked. It stops and goes back to its alcove if the oracle tells it to, or if no one has attacked the oracle for 1 minute.</p>
+<p class="keep"><b><i>Acid Absorption.</i></b> Whenever the guardian is subjected to acid damage, it takes no damage and instead regains a number of hit points equal to the acid damage dealt.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> The guardian has advantage on saving throws against spells and other magical effects.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The guardian makes two slam attacks.</p>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) bludgeoning damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Goblin</h4>
+<p class="t">Small humanoid (goblinoid), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (leather armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 7 (2d6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>8 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +6</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> Common, Goblin</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Nimble Escape.</i></b> The goblin can take the Disengage or Hide action as a bonus action on each of its turns.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Scimitar.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Shortbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 80/320 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Grick</h4>
+<p class="t">Medium monstrosity, neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (6d8)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., climb 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>11 (+0)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Stone Camouflage.</i></b> The grick has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The grick makes one attack with its tentacles. If that attack hits, the grick can make one beak attack against the same target.</p>
+<p class="keep"><b><i>Tentacles.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Beak.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Ochre Jelly</h4>
+<p class="t">Large ooze, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 8</p>
+<p class="keep"><span class="k">Hit Points</span> 45 (6d10 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., climb 10 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>15 (+2)</div><div><span>DEX</span>6 (−2)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>6 (−2)</div><div><span>CHA</span>1 (−5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> acid</p>
+<p class="keep"><span class="k">Damage Immunities</span> lightning, slashing</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, prone</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft. (blind beyond this radius), passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amorphous.</i></b> The jelly can move through a space as narrow as 1 inch wide without squeezing.</p>
+<p class="keep"><b><i>Spider Climb.</i></b> The jelly can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Pseudopod.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d6 + 2) bludgeoning damage plus 3 (1d6) acid damage.</p>
+<h5>Reactions</h5>
+<p><b><i>Split.</i></b> When a jelly that is Medium or larger is subjected to lightning or slashing damage, it splits into two new jellies if it has at least 10 hit points. Each new jelly has hit points equal to half the original jelly's, rounded down. New jellies are one size smaller than the original jelly.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Owlbear</h4>
+<p class="t">Large monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 59 (7d10 + 21)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Sight and Smell.</i></b> The owlbear has advantage on Wisdom (Perception) checks that rely on sight or smell.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The owlbear makes two attacks: one with its beak and one with its claws.</p>
+<p class="keep"><b><i>Beak.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (1d10 + 5) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 14 (2d8 + 5) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Remorhaz, Young</h4>
+<p class="t">Large monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 93 (11d10 + 33)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., burrow 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>13 (+1)</div><div><span>CON</span>17 (+3)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> cold, fire</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., tremorsense 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Heated Body.</i></b> A creature that touches the remorhaz or hits it with a melee attack while within 5 feet of it takes 7 (2d6) fire damage.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 20 (3d10 + 4) piercing damage plus 7 (2d6) fire damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Skeleton</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (armor scraps)</p>
+<p class="keep"><span class="k">Hit Points</span> 13 (2d8 + 4)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> bludgeoning</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> understands the languages it knew in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Even in Death.</i></b> The skeletons of the Frozen Tomb are inert until they wake. Until then they do not respond to any stimulus.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Shortsword.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+<p class="keep"><b><i>Shortbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 80/320 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Wolf</h4>
+<p class="t">Medium beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 11 (2d8 + 2)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>6 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3, Stealth +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Hearing and Smell.</i></b> The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.</p>
+<p class="keep"><b><i>Pack Tactics.</i></b> The wolf has advantage on an attack roll against a creature if at least one of the wolf's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (2d4 + 2) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Zombie</h4>
+<p class="t">Medium undead, neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 8</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (3d8 + 9)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>13 (+1)</div><div><span>DEX</span>6 (−2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>6 (−2)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Wis +0</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> understands the languages it knew in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p><b><i>Undead Fortitude.</i></b> If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Slam.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d6 + 1) bludgeoning damage.</p>
+</div>
+
+</div>
+</section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
+<div class="card">
+<p class="kick">Lair of the Remorhaz · Area 12</p>
+<div class="hk"><h4>Weapon of Warning</h4>
+<p class="t">Weapon (staff), uncommon</p></div>
+<div class="tr"></div>
+<p class="keep">This magic weapon warns you of danger. While the weapon is on your person, you have advantage on <i>initiative</i> rolls.</p>
+<p>In addition, you and any of your companions within 30 ft of you can’t be surprised, except when incapacitated by something other than non-magical sleep. The weapon magically awakens you and any companions within range if any of you are sleeping naturally when combat begins.</p>
+</div>
+
+<div class="card">
+<p class="kick">Lair of the Remorhaz · Area 12</p>
+<div class="hk"><h4>Boots of Elvenkind</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<div class="tr"></div>
+<p class="keep">While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on <i>Dexterity (Stealth)</i> checks that rely on moving silently.</p>
+</div>
+
+<div class="card">
+<p class="kick">Lair of the Remorhaz · Area 12</p>
+<div class="hk"><h4>Ring of Mind Shielding</h4>
+<p class="t">Ring, uncommon (requires attunement)</p></div>
+<div class="tr"></div>
+<p class="keep">While wearing this ring, you are immune to magic that allows other creatures to read your thoughts, determine whether you are lying, know your alignment, or know your creature type. Creatures can telepathically communicate with you only if you allow it.</p>
+<p class="keep">You can use an action to cause the ring to become Invisible until you use another action to make it visible, until you remove the ring, or until you die.</p>
+<p>If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.</p>
+<button class="seal" type="button" data-lore="lore-3" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-3" hidden><p class="keep">A good find for anyone who dreamed of slimy faces at Stormkirk. The ring keeps the Old Voice and those it has touched out of the wearer’s head.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Lair of the Remorhaz · Area 12</p>
+<div class="hk"><h4>Gauntlets of Ogre Power</h4>
+<p class="t">Wondrous item, uncommon (requires attunement)</p></div>
+<div class="tr"></div>
+<p class="keep">Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher without them.</p>
+</div>
+
+<div class="card">
+<p class="kick">Goblin Warrens · Area 11</p>
+<div class="hk"><h4>Wolf Pelt Armor</h4>
+<p class="t">Armor (hide), uncommon</p></div>
+<div class="tr"></div>
+<p class="keep">This hide armor is made from the pelt of a huge grey wolf, its head worn as a hood. While you wear it, you have advantage on <i>Wisdom (Perception)</i> checks that involve hearing.</p>
+<button class="seal" type="button" data-lore="lore-5" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-5" hidden><p class="keep">The chief of the Dead Wolf tribe wore it until Wolfclaw stole it and ran with his followers into the mountains. The Dead Wolf tribe still wants it back.</p></div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../stormkirk/index.html"><small>‹ Previous</small><span>Stormkirk&#x27;s Blight</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../khuragzir/index.html"><small>Next ›</small><span>Khuragzir</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

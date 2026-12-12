@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prologue · The Lost Isles</title>
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.hk{break-inside:avoid}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 1 · <b>Prologue</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html" selected>Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../trinis-city/index.html" title="Trinis, City Beneath the Waves">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../stormkirk/index.html" title="Stormkirk&#x27;s Blight"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Prologue</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 1st and 2nd level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-voyage-of-the-rose-marie"><span>The Voyage of the Rose Marie</span></a></li><li><a href="#farport-and-the-fiery-grog"><span>Farport and the Fiery Grog</span></a></li><li><a href="#madness-of-the-rat-king"><span>Madness of the Rat King</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 1st level, and it ends when they reach 3rd level. It begins the Lost Isles campaign. The characters meet on the deck of the <em>Rose Marie</em> as it crosses the Mist Sea, help to stop a mutiny, and land at Farport. In the cellar of a rough dockside tavern they find a way into the lair of the Rat King, a mad wererat alchemist who hears the whispers of the Old Voice. There they find the lost warhammer <em>Storm's Herald</em>, the first signs of an ancient cult, and a line in a madman's diary that will lead them into the mountains: "The secret lies beneath Khuragzir."</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Old Voice</h3>
+<p>Mhogdd'dhri, the Old Voice, is a Great Old One and the Lord of the Dark Deeps of the oceans. Before the world was made, the gods split it in two and locked its soul in a God Egg under the rock of the Misty Isles. It cannot move, but it can whisper. Those who are weak of will or easily corrupted hear it, and it twists them to worship it.</p>
+<p>Long ago a cult of the Old Voice met in the caves under the place where Farport now stands. Its priests wore the likeness of the Deep Ones, fish-like servants of the Old Voice, and they carved their altars in that shape. When a cultist was ready, they left their last possessions in a small chamber and walked down into the dark water to join their master. The cult is long gone. Its shrines and its iron door remain, and the Old Voice still speaks through them.</p>
+</div><div class="sub"><h3>The Rat King</h3>
+<p class="keep">A year ago an elf alchemist came down into these caves. He was once a respected man, until a wererat bit him and his community cast him out for murders that he did not commit. In the caves the Old Voice found him. Its endless whispers drove him mad.</p>
+<p>Now he calls himself <strong>the Rat King</strong>. He breeds mutant rats with alchemy and magic, and his rats steal food and supplies from the town above. In his mind he is the hero of the story: he will raise an army of rats, take the surface, and save the world from the Old Voice. He does not know that the Voice has already won. His diaries are full of its words, and among them is the name of the place where its soul lies: Khuragzir.</p>
+</div><div class="sub"><h3>Storm's Herald</h3>
+<p><em>Storm's Herald</em> is a dwarven warhammer from Khuragzir. The dwarves gave it to an ancestor of <strong>Lady Stormkirk</strong> for the defence of Asran, and it was lost in the war when that paladin fell to the Lizardfolk horde a hundred years ago. How it came to these caves is not known. A generation ago <strong>Emeria</strong>, an elf wizard, led a party down to bring it back to the Stormkirks. The darkmantles that the hammer's hum draws killed them all. The hammer still lies where she saw it, in sight of her bones.</p>
+<p>The Stormkirk manor stands about two days south of Farport. Its master, <strong>Lord Stormkirk</strong>, married into the name and claims the hammer as his birthright. When news of the hammer reaches him, he invites its finders to the manor. That is where the next adventure, <em>Stormkirk's Blight</em>, begins.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="keep">The adventure has four parts.</p>
+<ol>
+<li><strong>The Voyage of the <em>Rose Marie</em>.</strong> The characters meet at breakfast on the last day of the crossing. They clear giant rats from the hold, ride out a storm and stop a mutiny led by the first mate. Award 1st level characters enough experience to reach 2nd level when the ship docks.</li>
+<li><strong>Farport and the Fiery Grog.</strong> The characters land at Farport and take a room at the Fiery Grog Tavern. The gnome tavern keeper wants rats killed in his cellar, an elf scholar wants news of her lost grandmother, and a blacksmith's son is missing.</li>
+<li><strong>Madness of the Rat King.</strong> Under the cellar lies the Rat King's lair, areas A to N. The characters find the cult's shrines, <em>Storm's Herald</em>, the kidnapped boy and the Rat King himself.</li>
+<li><strong>Aftermath.</strong> The characters reach 3rd level. News of the hammer reaches Stormkirk Manor, and the diaries point to Khuragzir.</li>
+</ol>
+<div class="sub"><h3>Running for Six</h3>
+<p class="keep">All numbers in this adventure are for six characters. The voyage is for 1st level characters. The Rat King's lair is for 2nd level characters; if the party is still 1st level when it goes below, remove one creature from each fight.</p>
+</div></div><div class="tw"><h3>Threads for the Campaign</h3><table class="stack">
+<thead>
+<tr>
+<th>Thread</th>
+<th>Where it starts</th>
+<th>Where it leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Old Voice</td>
+<td>The shrines in areas C, F and L, and the Rat King's diaries</td>
+<td>The God Egg in Khuragzir</td>
+</tr>
+<tr>
+<td>The cult medallion</td>
+<td>Area C</td>
+<td>Scholars in Asran and beyond can name the cult</td>
+</tr>
+<tr>
+<td>The Mark of the Deep</td>
+<td>Area F, the Offer from the Deep</td>
+<td>The curse grows through the whole campaign</td>
+</tr>
+<tr>
+<td><em>Storm's Herald</em></td>
+<td>Area I</td>
+<td><em>Stormkirk's Blight</em></td>
+</tr>
+<tr>
+<td>"The secret lies beneath Khuragzir"</td>
+<td>The Rat King's diary in area M</td>
+<td>Stormkirk Manor, the Library of Asran, then Khuragzir</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="the-voyage-of-the-rose-marie"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Voyage of the Rose Marie</h2><div class="cols"><p class="dc">The <em>Rose Marie</em> is a transport ship that carries passengers and trade goods from the old lands across the Mist Sea to Farport. The characters are passengers. Each one paid 5 gp for the crossing, or works for their passage by scrubbing decks or emptying chamber pots. Players who want their characters to know each other already can agree on that now. The others meet at breakfast.</p>
+<p class="keep">This part is short and set in a small space, so that the players can find their feet. Run it in about an hour.</p>
+<div class="sub"><h3>All Aboard</h3>
+<blockquote class="read">
+<p>It has been two weeks since you last saw land and stood on a floor that wasn't gently swaying. While the worst of the seasickness has passed, and you are grateful for that, you are now concerned that your transition back to dry land will not be pleasant either.</p>
+<p class="keep">You have all heard tales of the Lost Isles: of dwarven gold in the mountains, of pirate kings, and of fortunes waiting for those bold enough to take them.</p>
+<p class="keep">You awake to the sound of the ship's bell being rung vigorously, as it has each morning of the trip. This early in the day the bell calls everyone aboard to breakfast in the mess hall.</p>
+</blockquote>
+<p class="keep">The only free table is the one where the other characters sit. Let the players describe their characters to each other.</p>
+</div><div class="sub"><h3>The Crew</h3>
+<div class="hk"><h4>Captain Claudius Percival</h4>
+<p>He is well kept and finely dressed. The crew call him "Silkbuttons" behind his back. Some say it is for his fine clothes; others say that he can charm a lady out of her delicates with ease. Nobody calls him anything but "Captain" or "Sir" to his face. He is calm and in command, and he does not see that his crew is slipping from him.</p></div>
+<div class="hk"><h4>Eran Bigge</h4>
+<p class="keep">The quartermaster is a huge, muscled man with a pleasant manner. He hands out jobs and discipline in equal measure. He is the captain's old friend and fiercely loyal.</p></div>
+<div class="hk"><h4>Jeras Carnavon</h4>
+<p class="keep">The first mate is sly and quick with a grin. He has turned a handful of the crew against the captain, and he plans to take the ship when the moment comes.</p></div>
+</div><div class="sub"><h3>A Special Problem</h3>
+<p class="keep">During breakfast, <strong>Eran</strong> comes to the characters' table.</p>
+<blockquote class="read">
+<p>Eran approaches from the other side of the room, the large man maneuvering the crowded mess hall with exceptional grace for his size. "Good morrow! Hopin' yer enjoyin' the last of the ship's bacon, if'n ye can actually call it that!" He forces a laugh a bit too loudly, then leans in close. "Look, we have a problem in the hold. A… special problem… a problem that folks like yerselves might be… equipped to handle." He nods towards your belts and weapons. "If ye can help me out, I'd see fit to give ye the rest a the day off to enjoy our haul into port."</p>
+</blockquote>
+<p class="keep"><strong>Eran</strong> takes the characters to the locked lower hold, lets them in and shuts the door. Through the barred window he tells them the truth: the ship has rats, and a clean ship's good name depends on nobody finding out.</p>
+</div></div><h4 class="area">The Hold</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">The hold is dimly lit by a half dozen small windows on either side. All around are crates of supplies, trade goods and the belongings of the other passengers, tied down with netting. At the far end a large tarp hangs from the beams, as if to divide the room.</p>
+</blockquote>
+<p>A DC 10 Intelligence (Investigation) check notices claw and teeth marks on the food crates, much larger than a common rat's. A DC 10 Wisdom (Perception) check hears claws in the beams above. Characters who fail are surprised when <strong>four giant rats</strong> drop on them.</p>
+</div><h4 class="area">The Prisoners</h4><div class="cols">
+<p>Behind the tarp is a hastily built steel cell. In it are two prisoners: <strong>Slick</strong>, tall, wiry and jittery, with slicked-back black hair, and <strong>Tammer</strong>, short, bald and red-bearded, who is happy to sit on the floor and argue. They were locked up for questioning the captain in front of the crew. <strong>Jeras</strong> put the idea in their heads, but they believe that it was their own. A DC 15 Wisdom (Insight) check shows that each man thinks he is better than the other, and a DC 10 Charisma (Persuasion) check can set them quarrelling.</p>
+<p class="keep">The lock is too good to pick, and the cell is too heavy to move. The characters must also get the dead rats up on deck and over the side without being seen. Each check to do so is DC 10.</p>
+<div class="sub"><h3>Silkbuttons</h3>
+<p>The characters find <strong>Eran</strong> in the captain's cabin. As they reach the door, <strong>Jeras</strong> storms out after a shouting match and pushes past them. <strong>Captain Percival</strong> invites the characters in and thanks them. If they ask about the argument, he calls it a difference of opinion; a DC 10 Wisdom (Insight) check shows that neither he nor <strong>Eran</strong> believes it. If they mention the prisoners, the captain is truly shaken: he did not know that <strong>Eran</strong> left passengers alone with them. He will not lock up <strong>Jeras</strong>. His first mate has a good record and only needs shore leave.</p>
+</div><div class="sub"><h3>Rough Seas</h3>
+<p>An alarm bell cuts the talk short. A wall of black cloud and rain lies across the ship's path, and the storm hits in a few minutes. Let each character choose how to ride it out, and ask for one DC 15 check that fits the plan: Strength (Athletics) to hold on in the rigging, Wisdom (Survival) to lash themselves to the mast, Dexterity (Acrobatics) to dodge crates in the hold. A character who fails takes 1d6 bludgeoning damage and is thrown towards the rail. Another character can save them, or a sailor who is going over the side.</p>
+</div><div class="sub"><h3>Mutiny!</h3>
+<p class="keep">In the storm <strong>Jeras</strong> sets <strong>Slick</strong> and <strong>Tammer</strong> free and sends them to deal with the characters below decks.</p>
+<blockquote class="read">
+<p>"Well, well, well." Slick is leaning casually against the wall, a completely different man in everything but appearance. "Seems like this time there aren't any bars between us." Tammer grunts a laugh, resting a club carved from a broken piece of railing on his shoulder.</p>
+</blockquote>
+<p class="keep">The two men argue about which of them will be the new first mate. A character who mocks one of them with a DC 10 Charisma (Persuasion) check makes them waste a round fighting each other.</p>
+<p>When the characters return to the deck, <strong>Jeras</strong> holds the ship. He wears the captain's coat, the captain and the loyal crew are tied to the rails, and <strong>four mutineers</strong> guard them. <strong>Jeras</strong> offers the characters gold to stand aside. If they refuse, he attacks. If they accept, he asks them to kill the captain to prove it.</p>
+<p><strong>Rewards.</strong> If the characters save the ship, the captain gives them his Captain's Coin: a silver coin carved with a rose inside a compass rose. It is worth 1 sp, but every sailor of the Mist Sea knows it, and it marks them as friends of the <em>Rose Marie</em>. If they side with <strong>Jeras</strong>, he pays each of them 10 gp, and no honest sailor will ever trust them again.</p>
+<p class="keep"><strong>Level up.</strong> The characters reach 2nd level when the ship docks at Farport.</p></div></div></section>
+<section id="farport-and-the-fiery-grog"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Farport and the Fiery Grog</h2><figure><img src="img/farport.jpg" alt="Farport" loading="lazy"><figcaption>Farport</figcaption></figure><div class="cols"><div class="sub"><h3>Landfall</h3>
+<p class="keep">Read this as the <em>Rose Marie</em> comes into harbour.</p>
+<blockquote class="read">
+<p class="keep">The long curving spurs of the Devil’s Tusks pass you by on either side as your ship draws into the harbour of Farport.</p>
+<p class="keep">The mountains loom in the background, shading to misty grey far above. Rumours of a lost Dwarven stronghold abound in this part of the world.</p>
+</blockquote>
+<p>Farport is the gateway to the Lost Isles. <strong>Baron Wansall</strong> governs it with the trade houses. The full key to the town, with its taverns, temples and people, is in <a href="../farport-city/index.html">Farport, Gateway to the Isles</a>. Everyone the characters ask about a cheap room and work sends them to the same place: the Fiery Grog, a rough dockside tavern (Farport key, 3).</p>
+</div><div class="sub"><h3>The Fiery Grog Tavern</h3>
+<blockquote class="read">
+<p class="keep">Tucked between the warehouses of the docks stands a long, low building of fieldstone and blackened timbers. A burnt wooden sign over the entrance shows a mug engulfed in flames. A blue glow and raucous laughter spill from inside.</p>
+<p>The tavern is packed. Harbor workers, mercenaries and sailors crowd the long bar on the eastern wall. Curtained booths line the western wall. In the centre of the room a merfolk woman ribbon dances in a great tank of glowing water. Driftglobes float along the ceiling, which is covered by a vast painting of a small fishing village wracked by a terrible storm, and of strange, alien creatures rising from the water.</p>
+</blockquote>
+<p class="keep">The painting is old, and nobody knows who made it. A character who studies it with a DC 13 Intelligence (Religion) check notices that the creatures are fish-like men in priestly robes. The characters will see the same figures again below.</p>
+<p class="keep">A mug of ale costs 4 cp and a room 5 sp a night. The rooms upstairs are surprisingly comfortable, but the roar of drunks makes it hard to sleep.</p>
+<div class="hk"><h4>Tofdir Duflame</h4>
+<p class="keep">The owner is a middle-aged gnome with a long moustache. He claims to be a retired cargo captain, but most say that he was a smuggler. He talks his way out of trouble and wants no killings in his tavern, because the town watch already watches him.</p></div>
+<div class="hk"><h4>Guglug</h4>
+<p class="keep">He is the young half-orc bouncer. His real name is <strong>Gultholomew</strong>. He studies magic and works the door to pay for his books. He tells everyone who enters: "Use your fists or take it outside. No killing inside the tavern."</p></div>
+<div class="hk"><h4>Sylana Vallejo</h4>
+<p>She is a plainly dressed elf scholar with a perfect memory and no tact. Each night she beats the patrons at mage arm-wrestling for gold. She is here to learn what happened to her grandmother, <strong>Emeria</strong>, who came to Farport long ago on a secret errand and never came home.</p></div>
+<div class="hk"><h4>Ari</h4>
+<p class="keep">She is the merfolk dancer. Her shell necklace changes her tail to legs when she leaves the tank. She pretends to be mute so that she need not talk to patrons. Some say she still runs <strong>Tofdir</strong>'s old smuggling trade.</p></div>
+</div><div class="sub"><h3>Tavern Life</h3>
+<p class="keep">Use any of these to give the evening colour before the characters go down into the cellar.</p>
+<ul>
+<li><strong>The Fiery Grog Challenge.</strong> The house drink is a greenish-black spiced rum, lit before serving (1 sp). Drinking one takes a DC 10 Constitution check, +2 for each mug after the first. Fail by 5 or more and the grog comes back up. Three clean mugs in a row and the drinker drinks free all night.</li>
+<li><strong>Mage arm-wrestling.</strong> <strong>Sylana</strong> challenges anyone who can cast <em>mage hand</em>. Each side makes contested Intelligence checks, and the first to win two in a row pins the other's spectral hand. A drunk character rolls with disadvantage. If a character beats her, she demands a rematch and stakes an old vellum map of the Asren Mountains, with a dwarven road marked in faded red ink.</li>
+<li><strong>Bar brawl.</strong> <strong>Durkon</strong> and four red-haired, tattooed dwarves of the Wildaxe clan have just lost to <strong>Sylana</strong> and want a fight. When <strong>Ari</strong> leaves her tank, <strong>Durkon</strong> paws at her, and the brawl starts. Use the <strong>tavern brawler</strong> statistics. Fists, bottles and chairs only; anyone who draws steel or casts a harmful spell is thrown out. Each time the fight crashes into a table, roll a d6: on a 6, another drunk joins in. Beaten, the dwarves leave and swear revenge. Before the fight, they boast of an "armour of invulnerability" lost in caves somewhere near the port.</li>
+</ul>
+</div><div class="sub"><h3>Jobs at the Grog</h3>
+<p><strong>Rats in the cellar.</strong> A sign behind the bar reads "WANTED: Monster Exterminators!" <strong>Tofdir</strong> offers 20 gp to anyone who kills the "big, mean, dire" rats in his cellar and destroys their source. The patrons snigger. In the cellar the characters find three giant rats rolling a wine barrel towards the back wall. When two die, the third runs behind some crates and vanishes. A DC 10 Intelligence (Investigation) check finds a hidden doorway into a natural cave: area A of the Rat King's lair.</p>
+<p class="keep">When <strong>Tofdir</strong> learns that a cave system lies under his tavern, he offers 100 gp more to clear it out and to keep quiet about it to the town watch. A DC 13 Charisma (Persuasion) check raises this to 200 gp.</p>
+<p class="keep"><strong>Emeria.</strong> If <strong>Sylana</strong> hears about the cave, she asks the characters to speak with her in private. She pays 50 gp for any news of her grandmother's fate.</p>
+<p><strong>The blacksmith's boy.</strong> <strong>Ilfen Halfheart</strong>, a Farport blacksmith, comes into the tavern looking for his son. <strong>Bryce</strong> is a restless teenager who heard the dwarves' talk of lost armour in the caves and went to find it. <strong>Ilfen</strong> offers 100 gp for his safe return; it is all he has.</p></div></div></section>
+<section id="madness-of-the-rat-king"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Madness of the Rat King</h2><figure><img src="img/rat-king-lair.jpg" alt="The Rat King's lair" loading="lazy"><figcaption>The Rat King's lair</figcaption></figure><div class="cols">
+<p class="keep">The Rat King's lair is a natural cave system under the Fiery Grog. The cult of the Old Voice used it long before Farport was built. The Rat King has lived here for a year.</p>
+<div class="sub"><h3>Features of the Caves</h3>
+<ul>
+<li><strong>Light.</strong> All areas are dark unless the text says otherwise.</li>
+<li><strong>Ceilings and walls.</strong> The caves are 10 to 30 feet high, the tunnels 10 to 15 feet. Climbing the wet walls takes a DC 15 Strength (Athletics) or Dexterity (Acrobatics) check. A check that fails by 5 or more is a fall.</li>
+<li><strong>Sounds.</strong> Dripping water, the soft murmur of a stream, and everywhere the echoing chitter of rats.</li>
+<li><strong>The stream.</strong> A stream runs in at area D and out through area G. In area D it is shallow and slick with moss: a creature that runs or moves fast in combat must pass a DC 10 Dexterity saving throw or fall prone.</li>
+</ul>
+</div><div class="sub"><h3>The Rats</h3>
+<p class="keep">The Rat King breeds mutant rats in area J. Their statistics are in Appendix A:</p>
+<ul>
+<li><strong>Giant rats</strong> and <strong>swarms of rats</strong>, the common stock.</li>
+<li><strong>Spider rats</strong>, eight-legged and multi-eyed, which leap from the ceiling at faces.</li>
+<li><strong>Explodey rats</strong>, bloated with glowing green acid, which burst when they die.</li>
+<li><strong>Dragon rats</strong>, blue-scaled and winged, which breathe lightning.</li>
+<li><strong>Laser rats</strong>, swollen with gas, which float and shoot rays from a beholder-like eye.</li>
+<li><strong>Squeaker rats</strong>, covered in yellow down, which puff up and squeak loud enough to deafen.</li>
+<li><strong>Rat-bear-pigs</strong>, the strength of a bear with the snout of a boar.</li>
+</ul>
+<p class="keep"><strong>Patrols.</strong> If the characters rest in the caves, the Rat King learns of them and sends patrols. A patrol is a rat-bear-pig, a spider rat and a squeaker rat. A patrol can appear in areas A, B, D, J or K.</p>
+<p><strong>Potions of rat control.</strong> The characters can find a <em>potion of rat control</em> in areas B and J. A controlled rat can fight for them, and it can do things that the characters cannot: a rat-bear-pig smells violet fungus from a safe distance, a spider rat climbs to the ceiling in area D, and a squeaker rat deafens the darkmantles in area I.</p>
+</div></div><h4 class="area">A. Cave Entrance</h4><div class="cols">
+<p class="keep">The hidden doorway from the tavern cellar opens into this tunnel. The rats bring their stolen food in this way. A DC 10 Wisdom (Perception) check spots a trail of crumbs that leads on to area B.</p>
+<p><strong>Four giant rats</strong> watch from holes in the tunnel walls, and <strong>four spider rats</strong> cling to the ceiling among the stalactites. A DC 14 Wisdom (Perception) check spots the giant rats; a DC 18 check spots the spider rats. If the spider rats are not spotted, read:</p>
+<blockquote class="read">
+<p class="keep">A high-pitched hiss alerts you to trouble from above. On the ceiling is an eight-legged, multi-eyed rodent. It bares its needle-like teeth before leaping off the ceiling at your face!</p>
+</blockquote>
+<p class="keep">The rats fight to the death.</p>
+</div><h4 class="area">B. Storage Room</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Large musty wooden barrels line the walls of this cave room. Piled atop the barrels are smaller casks of wine and ale. A small leather book sits on one of the barrels, alongside a small glass vial containing a strange liquid.</p>
+</blockquote>
+<p class="keep">The barrels hold wine, ale, salted meat, dried fruit, nuts and stale bread, all stolen from the town.</p>
+<p><strong>Swinging axe trap.</strong> A pressure plate covers one 5-foot square near the entrance. A DC 12 Wisdom (Perception) check notices its worked edges, or the axe hung along the ceiling. A weight of 20 pounds or more on the plate swings the axe down: DC 11 Dexterity saving throw, taking 7 (2d6) slashing damage on a failed save, or half as much on a success.</p>
+<p class="keep"><strong>The Rat King's journal.</strong> Most of it is mad scrawl. A DC 12 Intelligence (Investigation) check picks out these lines:</p>
+<blockquote class="read">
+<p class="keep">"I have finally perfected my potion of rat domination. Unfortunately, the ingredients must be harvested from the fungus chamber, and it's impossible to identify the deadly violet fungus hiding there. Many of my minions have perished collecting what I need."</p>
+<p class="keep">"My genius knows no bounds! My latest creation, the mighty rat-bear-pig, is a complete success. Its keen snout can safely sniff out the violet fungus so I can avoid them and collect my ingredients unharmed."</p>
+<p class="keep">"Potion of rat control ingredients: yellow puffball and weeping wig, both found in the fungus chamber. Don't forget! Always forgetting! Damn that Old Voice's buzzing!"</p>
+</blockquote>
+<p class="keep"><strong>The vial</strong> holds an opaque yellow liquid, a <em>potion of rat control</em>. A small sip identifies it.</p>
+<p class="keep"><strong>Secret door.</strong> A DC 15 Wisdom (Perception) check notices a crease in the northern wall. The hinged rock pulls open to area C.</p>
+</div><h4 class="area">C. Secret Chamber</h4><div class="cols">
+<p class="keep">The cultists left their last earthly possessions in this room before they walked down into the water.</p>
+<blockquote class="read">
+<p>This small square room is layered thick with dust and cobwebs. Random bits of old clothing are strewn about the floor. Staring out at you with bulbous eyes is a strange fish-like humanoid statue garbed in priestly robes. At its webbed stone feet lies a pile of coins.</p>
+</blockquote>
+<p class="keep">The statue is slick with a thin dark mucus. The coins are 400 cp, 160 sp, 8 gp and a citrine worth 10 gp.</p>
+<p><strong>The medallion.</strong> In the pocket of one of the rotten robes is a medallion that shimmers oddly in the dark. Anyone to staring at the medallion intently begins to have a nagging sensation of unease. This was an emblem of the cult of the Old Voice. A buyer in Farport pays 15 gp for it, but a scholar can tell the characters much more (see Aftermath).</p>
+</div><h4 class="area">D. Cavern Crossroad</h4><div class="cols">
+<p class="keep">The main tunnel opens into a large chamber. Tunnels lead on to the north, south-west and south. The stream spills in from the north-east and runs on down the southern tunnel to area G.</p>
+<p><strong>Alarm.</strong> The Rat King has cast <em>alarm</em> on the northern exit. A <em>detect magic</em> spell shows a faint aura of abjuration. When a Medium creature passes through, a hand bell rings for 10 seconds. <strong>Two explodey rats, three dragon rats and two laser rats</strong> come in from the north and south-west tunnels, half from each.</p>
+<p><strong>Treasure above.</strong> A DC 14 Wisdom (Perception) check spots a satchel in a hole in the ceiling, 30 feet up, with no easy way to reach it. It holds the Rat King's escape money: 30 gp, a long golden bracelet that shines ruby-red in torchlight (100 gp), and a packet of <em>dust of dryness</em>.</p>
+</div><h4 class="area">E. Fungus Room</h4><div class="cols">
+<blockquote class="read">
+<p>A forest of fungi covers the cavern here. Some squat on the floor and wiggle strange appendages; others tower 20 feet or more into the air and puff out golden glittery spores. Orbs of violet light shine from the walls and ceiling, casting a lavender glow on the area.</p>
+</blockquote>
+<p class="keep">The violet orbs are <strong>giant fire beetles</strong>, whose glow has turned violet from eating the mushrooms. They light the cave with dim light. They are not hostile and flee if attacked.</p>
+<p class="keep">A DC 12 Intelligence (Nature) check finds yellow puffball and weeping wig, the ingredients of a <em>potion of rat control</em>.</p>
+<p><strong>Eight violet fungi</strong> hide among the other fungi, spread through the cave. While they stay still, nobody can tell them apart from the rest. Each attacks when a character comes within its reach. A controlled rat-bear-pig can sniff them out. Or the characters can just set everything on fire.</p>
+</div><h4 class="area">F. Altar of Forbidden Power</h4><div class="cols">
+<p class="keep">At the far end of the fungus cave is the cult's second shrine. Its power has not faded.</p>
+<blockquote class="read">
+<p>A shallow pool of water covers the floor of this small round chamber. Floating serenely atop the water's surface are two large dark purple lotuses, whose seed pods glow faintly in the darkness. Standing at the center of the room is a stone statue of a fish-like humanoid garbed in priestly robes, its entire surface glistening with a thin blackish mucus. Held in its outstretched webbed hands is a ceremonial bowl filled with a dark purplish liquid.</p>
+<p class="keep">As you enter the room, a primal thought begins to throb in your head persistently. The thought coalesces into a message, a command, growing more enticing and horrible with every repetition. It says, "mix the blood. Take the power."</p>
+</blockquote>
+<p class="keep">While in this room the characters hear only the loudest sounds, as faint echoes. The thought fades about a minute after they leave.</p>
+<p><strong>Black lotus.</strong> The two lotuses bloomed today and will die in a few hours. Wisps of raw magic dance off the seed pods. Few people have heard of black lotus, but the few who have would pay hundreds of gold for even a withered pod. The demon door in area L opens for a black lotus.</p>
+<p><strong>The Offer from the Deep.</strong> The statue's bulbous, lidless eyes seem to follow the characters, with a flicker of malevolent intelligence. The bowl holds a purplish liquid that smells of blood but does not clot. Any character who stares into it understands that the voice wants their blood. A character who willingly adds their own blood to the bowl is cursed with the <em>Mark of the Deep</em> (Appendix B). Do not tell the player what the curse does; tell them only that their eyes now see in the dark and that the water no longer feels cold.</p>
+</div><h4 class="area">G. Flooded Tunnel</h4><div class="cols">
+<blockquote class="read">
+<p>A stream covers this tunnel's floor, rushing southward over slick rocks before dropping off into the abyss. Rising up from the bubbling waters at the edge of the falls is a sinister stone altar. A smaller, dry tunnel branches off to the east. The skeletal remains of a humanoid lie near its mouth.</p>
+</blockquote>
+<p class="keep">The stream here is 2 to 3½ feet deep and counts as difficult terrain. A creature that runs or moves fast in combat must pass a DC 12 Dexterity saving throw or fall prone. The rats never come here: the water is too deep for them.</p>
+<p class="keep"><strong>The shiny ring.</strong> A simple gold ring gleams in the water. Anyone who wears it feels their senses sharpen. It is a <em>ring of alertness</em> (Appendix B).</p>
+<p><strong>Guardians.</strong> <strong>Five skeletons</strong>, the dead of <strong>Emeria</strong>'s party, lie under thick moss at the bottom of the stream (DC 18 Wisdom (Perception) to notice). <strong>Three gray oozes</strong> lie among the rocks; unlike the rocks, nothing grows on them (DC 16 Wisdom (Perception), then a DC 12 Intelligence (Nature) check to name them). They attack when the characters come close, or when a fight starts here.</p>
+<blockquote class="read">
+<p class="keep">You hear the clattering of bones and the splash of water as moss-covered skeletons rise from the stream. Then an oily pool slithers across the water towards you, rising to strike like a liquid snake.</p>
+</blockquote>
+<p><strong>The altar.</strong> A crumbling altar of black stone, carved at its base like a pile of bones, leans over the falls. Its flat top is stained with old blood. A DC 14 Intelligence (Investigation) check finds a hidden compartment with a twisted, black-wet blade: the <em>dagger of sacrifice</em> (Appendix B).</p>
+<p><strong>The falls.</strong> The stream drops into darkness. Nobody has found the bottom. The current is too weak to sweep a character over, but a character who falls drops hundreds of feet into the deep places that belong to the Old Voice. If that happens, the character may not die. They may come back, much later, as the Voice's servant.</p>
+<p class="keep"><strong>Hidden tunnel.</strong> A pile of rubble at the edge of the falls hides the entrance to area H (DC 12 Intelligence (Investigation)).</p>
+</div><h4 class="area">H. Unused Tunnel</h4><div class="cols">
+<p class="keep">This old tunnel links area G with the laboratory (N). Rubble seals its northern end, and the Rat King thinks that it is a dead end. A character who comes this way quietly, without a light, can take him by surprise.</p>
+</div><h4 class="area">I. Storm's Rest</h4><div class="cols">
+<blockquote class="read">
+<p>The skeletal remains of a robed humanoid lean against the wall at the entrance of this chamber, its bony hand clutching a yellowed piece of paper and a lantern by its side. The entire ceiling drips downward with hundreds of stalactites. At the end of the chamber, laying on a raised platform, is an exquisite warhammer that glows blue in the darkness and emits a faint humming that reverberates softly throughout the chamber.</p>
+</blockquote>
+<p><strong>Emeria's remains.</strong> This is <strong>Emeria</strong>, <strong>Sylana</strong>'s grandmother. Her robes hold 25 sp and 6 gp and a water-ruined spellbook; a DC 10 Intelligence (Investigation) check finds <em>darkvision</em>, <em>detect magic</em> and <em>grease</em> still legible. Her lantern is in perfect condition. Its iron case is flecked with silver like a starry sky: a <em>lantern of revealing</em>.</p>
+<p class="keep">Her hand holds a note, written on the back of a <em>spell scroll</em> of <em>silence</em>:</p>
+<blockquote class="read">
+<p>"The chamber ahead is packed with darkmantles. They caught us unaware. Too many to fight off. I managed to escape the attack but my wounds are fatal. Dying here, in sight of Storm's Herald, makes my failure even more bitter. Retrieve the hammer and bring it to Stormkirk Manor. The Stormkirks will reward you handsomely."</p>
+</blockquote>
+<p><strong>Darkmantles.</strong> The hammer's hum draws darkmantles, and the ceiling is full of them. There are far too many for a fair fight. For every 30 feet that the characters move into the chamber, <strong>three darkmantles</strong> drop on them. A character who attacks a random stalactite has a 10 percent chance to hit a darkmantle.</p>
+<p class="keep">The darkmantles see by echoes. A <em>silence</em> spell, or a controlled squeaker rat, deafens them and leaves them blind, long enough for the characters to take the hammer and leave. Let the players try other clever plans.</p>
+<p><strong><em>Storm's Herald.</em></strong> Years of neglect have faded the hammer's magic to its faint hum and glow. When a character first picks it up, the hum stops and the hammer flickers with power. Until its magic is restored, it gives only its +1 bonus; its other powers sleep (see <em>Stormkirk's Blight</em>).</p>
+</div><h4 class="area">J. Breeding Chamber</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Rows of long wood tables fill this filthy room. Dozens of metal cages sit atop the tables, most containing rats of all shapes and sizes. The air is filled with chittering and the foul smell of rat droppings.</p>
+<p class="keep">As you approach the entrance, a voice squeaks in your head, "Stay your weapons! Nibbles wishes to speak with you. Perhaps we can help each other out?"</p>
+</blockquote>
+<p><strong>Nibbles</strong> "Brains" Pinkerton is an albino rat with a large head, awakened by the Rat King to be his second in command. He watches the door while invisible. He believes that his master is lost to madness, and he dreams of the arcane knowledge he could find in the world above. If the characters put away their weapons and let him join them, at least until they reach the surface, he tells them:</p>
+<ul>
+<li>What lies in areas A, B, D, J and K, and that a young human is held prisoner in area K.</li>
+<li>That the Rat King's rooms lie beyond the demon door (L), and that his master always carries a purple flower when he goes to the door.</li>
+<li>That the Rat King plans to take the surface world, and that he goes into the fungus cave (E) with a rat-bear-pig to gather ingredients.</li>
+<li>Where the <em>potion of rat control</em> is hidden in this room.</li>
+</ul>
+<p><strong>Cages.</strong> Most cages hold common rats and giant rats. Larger cages hold <strong>two dragon rats, two rat-bear-pigs, two squeaker rats, two laser rats, one explodey rat and two spider rats</strong>. They are docile in their cages, but each one attacks if released. If <strong>Nibbles</strong> thinks the characters are hostile, he opens one cage each round without breaking his invisibility. If his life is in danger, he surrenders and tells them all he knows.</p>
+<p class="keep"><strong>Potion of rat control.</strong> A DC 12 Intelligence (Investigation) check finds one under the straw of an empty cage. <strong>Nibbles</strong> gives it to the characters if they bargain with him.</p>
+</div><h4 class="area">K. Torture Room</h4><div class="cols">
+<blockquote class="read">
+<p>At the center of this room is a table displaying an array of cruel looking metal utensils used for torture, surgery, or both. An open wooden barrel stands by the wall filled with a bundle of crumpled clothing. Manacled to a bloodstained wall is a human, his once white silken shirt now stained brown and red with dirt and blood.</p>
+</blockquote>
+<p><strong>Bryce Halfheart.</strong> The prisoner is <strong>Bryce</strong>, the blacksmith's son. He came looking for the armour of invulnerability, and the rats caught him at the entrance. He knows little about the caves. He spoke once with the Rat King: an odd, twitchy elf with sharp teeth who muttered that his experiments would save the world. <strong>Bryce</strong> wants to be a great warrior like his grandmother, and he looks up to any character who fights well. The key to his manacles is in area M, or a DC 15 Dexterity check with thieves' tools opens them.</p>
+<p><strong>Secret curse.</strong> While <strong>Bryce</strong> was unconscious, the Rat King bit him. A character who looks closely at his wounds finds a swollen bite on his arm. A DC 12 Intelligence (Nature) check shows that it is from a huge rat; a DC 15 Intelligence (Religion) check shows that it is a sign of lycanthropy. At the next full moon <strong>Bryce</strong> becomes a <strong>wererat</strong>, unless a <em>remove curse</em> spell cures him first.</p>
+<p class="keep"><strong>The barrel</strong> holds the bloodstained clothes of earlier prisoners, with 13 gp, 23 sp and 33 cp in the pockets. Anything taken from a captured character is thrown in here.</p>
+</div><h4 class="area">L. The Demon Door</h4><div class="cols">
+<blockquote class="read">
+<p>As you head south, the rough walls of the cave become smooth and worked. Faded frescoes cover them: robed figures with fish-like heads, each carrying a purple lotus in its webbed hands. They walk in solemn procession southwards to the end of this hall, where a huge fiendish face of iron awaits them.</p>
+</blockquote>
+<p>The door is a thick iron slab in the shape of a demon's face, with swept horns, leering eyes and a fanged, open mouth stained with purple dye. To open it, a character must place a black lotus from area F in its mouth. The door devours the lotus and swings open on area M.</p>
+<p>If anything else is placed in the mouth, or if anyone attacks or forces the door, the painted cultists peel off the walls as <strong>five fresco spirits</strong> and attack. They chase the characters for up to 5 rounds beyond this hall, then return to the walls. Strong characters with a crowbar, or magic, can force the door.</p>
+</div><h4 class="area">M. Rat King's Bedroom</h4><div class="cols">
+<blockquote class="read">
+<p class="keep">Beyond the door is a cramped bedroom: a large bed and a small bedside table, a tall wooden wardrobe, a reinforced wooden chest beside a desk, and a tasselled red rug on the smooth stone floor.</p>
+</blockquote>
+<p>The bed has not been used; the Rat King is an elf and does not sleep. On the bedside table are unfinished letters to governors and kings, each one ordering them to surrender their lands to the Rat King "for the good of humanity". The key to <strong>Bryce</strong>'s manacles hangs on a hook by the bed.</p>
+<p><strong>Maps and the journal.</strong> Maps of the Misty Isles cover the desk. On one, the Asren Mountains above Asran are circled many times over in shaking ink. On top of the maps is another journal. A DC 12 Intelligence (Investigation) check picks out these lines:</p>
+<blockquote class="read">
+<p class="keep">"The Old Voice buzzes in my ears relentlessly. Its call pulls me towards the waters, to the deep, to its domain. I don't know how long I can fight it. I must finish my work! The surface must be warned, and I shall be its savior."</p>
+<p class="keep">"My mind is drowning in a sea of whispers. My thoughts flee from me, only to be replaced by something alien. I must write everything down. The work must be completed! The world needs me. I shall not fail!"</p>
+<p class="keep">"It speaks of a cradle of stone in the mountains. It wants to be found. The secret lies beneath Khuragzir."</p>
+</blockquote>
+<p><strong>The armoire.</strong> The wardrobe is dusty mahogany without a single scratch. <em>Detect magic</em> shows a blinding aura of abjuration, and nothing can harm it. This is the <em>armoire of invulnerability</em>, the source of the rumours of lost armour; a key word was lost in the telling. In the back hangs a silk vest patterned like a cheerful sky: <em>Oswald's magnificent vest</em>.</p>
+<p class="keep"><strong>That's no chest.</strong> The reinforced chest is a <strong>mimic</strong>, kept docile with rats until the Rat King forgot to feed it. A character who touches it sticks fast and is attacked by surprise.</p>
+<blockquote class="read">
+<p class="keep">The wooden chest suddenly springs to life. Its "lid" flies open, revealing a giant gaping maw adorned with razor-sharp teeth and a long, powerful tongue curling back as if ready to swat at you.</p>
+</blockquote>
+<p class="keep"><strong>Trapdoor.</strong> Under the place where the mimic sat, a DC 12 Intelligence (Investigation) check finds a trapdoor. Short stairs lead down to area N.</p>
+</div><h4 class="area">N. Laboratory</h4><div class="cols">
+<blockquote class="read">
+<p>The cool air in this laboratory crackles with an energy that leaves hair standing on end. A jungle of alchemical equipment sprawls over the tables on the southern end. Glass containers of various shapes and sizes hold bubbling and hissing chemicals that cast a green glowing mist about the lab.</p>
+<p>A high-strung elf in a long white coat strides impatiently from table to table, his head jerking quickly to examine the bubbling liquids as he twitches his nose and sniffs them. His hands work a mortar and pestle, the awkward movements spilling half its contents on the floor.</p>
+</blockquote>
+<p class="keep">When the Rat King sees intruders, he shrieks:</p>
+<blockquote class="read">
+<p class="keep">"Intruders!" the elf yells in a high-pitched shriek, revealing sharp feral teeth, "how dare you enter my royal sanctum? I will teach you to interfere with my work!"</p>
+</blockquote>
+<p><strong>The fight.</strong> <strong>The Rat King</strong> fights from behind his tables, throwing vials and bags of goo. On his first turn he calls <strong>one dragon rat, two explodey rats, one spider rat and one squeaker rat</strong> out of cracks in the southern wall; they act at the bottom of the initiative order. Flattery about his genius may make him pause for a moment, but he does not surrender. He flees if the fight turns against him.</p>
+<p class="keep">Normal weapons cannot hurt him. If the party has magic weapons, silvered weapons or many damage spells, raise his hit points to 70 and his AC to 14.</p>
+<p class="keep"><strong>If captured,</strong> the Rat King's arrogance turns to terror. He begs to be freed so that he can finish his work and save the world from the thing that lives "in the deep". With long care his mind might heal.</p>
+<p><strong>Treasure.</strong> Against the wall leans a walking cane carved as a mass of rats tied by their tails: the <em>staff of the Rat King</em>. The laboratory holds alchemical materials and equipment worth 350 gp, ten empty vials, four vials of acid, three <em>potions of healing</em> and two flasks of alchemist's fire.</p></div></section>
+<section id="aftermath"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> Aftermath</h2><div class="cols"><div class="sub"><h3>Level Up</h3>
+<p class="keep">The characters reach 3rd level when they finish the job that took them into the caves. They are ready for <em>Stormkirk's Blight</em>.</p>
+</div><div class="sub"><h3>Loose Ends</h3>
+<p class="keep"><strong>The Rat King.</strong> With the Rat King dead or gone, his rats scatter over the next few days. Farmers near Farport speak of strange rats in the hedges, but the thefts stop.</p>
+<p><strong>Tofdir and Sylana.</strong> <strong>Tofdir</strong> pays what he promised and asks again for silence. <strong>Sylana</strong> knows <strong>Emeria</strong>'s handwriting and her lantern. She grieves quietly, lets the characters keep what they found, and pays them. She does not know <strong>Lord Stormkirk</strong>, only that he lives. She may turn up again in Asran: the Library there holds the old records of the Stormkirk family.</p>
+<p><strong>Bryce.</strong> <strong>Ilfen</strong> pays 100 gp for his son and gives the characters a discount at his forge. If nobody cured <strong>Bryce</strong>'s bite, the next full moon brings a wererat to the streets of Farport, and the town watch will remember who brought him home.</p>
+<p class="keep"><strong>Nibbles.</strong> If the characters bargained with him, <strong>Nibbles</strong> comes along. He can serve one character as a familiar. He is no servant, though: if the characters mistreat him or act against his interests, he leaves.</p>
+<p><strong>The medallion.</strong> The cult medallion unsettles anyone who looks at it long. A pawnbroker pays 15 gp. A scholar, such as <strong>Paquil</strong> in the Library of Asran, can name it: the emblem of the cult of the Old Voice, whose priests walked into the sea.</p>
+<p class="keep"><strong>The Mark of the Deep.</strong> A character who took the Offer from the Deep gains darkvision and a swim speed at once. The rest of the curse unfolds over months, through the whole campaign (Appendix B).</p>
+</div><div class="sub"><h3>The Road to Stormkirk</h3>
+<p>Word travels fast in a port. Within a few days the story of adventurers with a glowing dwarven warhammer reaches Stormkirk Manor, two days south of Farport. A rider brings a letter sealed with the Stormkirk crest: <strong>Lord Stormkirk</strong> invites the finders of <em>Storm's Herald</em> to return it to its rightful house, and promises a handsome reward. If the characters read <strong>Emeria</strong>'s note, they may set out on their own.</p>
+<p class="keep">The Rat King's last words also point the way: "The secret lies beneath Khuragzir." Nobody in Farport knows more than the old stories of a lost dwarven stronghold in the mountains. At Stormkirk Manor, the characters will meet a dwarf who does.</p>
+<p class="keep">The adventure continues in <em>Stormkirk's Blight</em>.</p></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Appendix A: Creatures</h2><p class="dc">Named characters come first, then the other creatures. Each group is in alphabetical order. <strong>Bryce</strong> becomes a <strong>wererat</strong> at the next full moon if he is not cured.</p>
+<h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Bryce Halfheart</h4>
+<p class="t">Medium humanoid (human), chaotic good</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 10</p>
+<p class="keep"><span class="k">Hit Points</span> 11 (2d8 + 2)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Smell.</i></b> Bryce has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Lycanthropy.</i></b> Bryce is cursed. At the next full moon he becomes a <b>wererat</b> and loses control.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Unarmed Strike.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 2 (1d4) bludgeoning damage. Bryce is proficient with simple weapons and light armour if the party arms him.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Jeras Carnavon</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (5d8 + 5)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +3, Deception +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Jeras makes two scimitar attacks, or one scimitar attack and one dagger attack.</p>
+<p class="keep"><b><i>Scimitar.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Dagger.</i></b> <i>Melee or Ranged Weapon Attack:</i> +4 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Parry.</i></b> Jeras adds 2 to his AC against one melee attack that would hit him. To do so, he must see the attacker and be wielding a melee weapon.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Nibbles</h4>
+<p class="t">Tiny beast, neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 21 (6d4 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>5 (−3)</div><div><span>DEX</span>17 (+3)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>16 (+3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common, telepathy 120 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p><b><i>Familiar.</i></b> Nibbles can serve another creature as a familiar, forming a telepathic bond with its willing master. While the two are bonded, the master can sense what Nibbles senses as long as they are within 1 mile of each other. At any time and for any reason, Nibbles can end his service as a familiar, ending the bond.</p>
+<p class="keep"><b><i>Keen Smell.</i></b> Nibbles has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Magic Resistance.</i></b> Nibbles has advantage on saving throws against spells and other magical effects.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage.</p>
+<p class="keep"><b><i>Invisibility.</i></b> Nibbles magically turns invisible until he attacks or until his concentration ends (as if concentrating on a spell). Any equipment Nibbles wears or carries is invisible with him.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>The Rat King</h4>
+<p class="t">Medium humanoid (elf, shapechanger), chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12</p>
+<p class="keep"><span class="k">Hit Points</span> 38 (7d8 + 7)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>16 (+3)</div><div><span>WIS</span>7 (−2)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +2, Stealth +4</p>
+<p class="keep"><span class="k">Damage Immunities</span> bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common, Elvish</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Fey Ancestry.</i></b> The Rat King has advantage on saving throws against being charmed, and magic can't put him to sleep.</p>
+<p class="keep"><b><i>Keen Smell.</i></b> The Rat King has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p><b><i>Shapechanger.</i></b> The Rat King can use his action to polymorph into a rat-humanoid hybrid or into a giant rat, or back into his true form. His statistics, other than his size, are the same in each form. Any equipment he is wearing or carrying isn't transformed. He reverts to his true form if he dies.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Rat King makes two attacks, only one of which can be a bite.</p>
+<p><b><i>Bite (Rat or Hybrid Form Only).</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage. If the target is a humanoid, it must succeed on a DC 11 Constitution saving throw or be cursed with wererat lycanthropy.</p>
+<p class="keep"><b><i>Vial of Acid.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 20 ft., one target. <i>Hit:</i> 7 (2d6) acid damage.</p>
+<p><b><i>Alchemist's Fire.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 20 ft., one target. <i>Hit:</i> 3 (1d6) fire damage, and the target takes 2 (1d4) fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to put out the flames.</p>
+<p><b><i>Tanglefoot Bag (Recharge 5–6).</i></b> The Rat King throws a small sack of tar, resin and other sticky stuff at a point within 20 feet. It bursts in a 10-foot-radius sphere of goo. Each creature in that area must succeed on a DC 13 Dexterity saving throw or be restrained. A restrained creature can use its action to make a DC 13 Strength check, freeing itself on a success. The area becomes difficult terrain.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Slick</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (5d8)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>11 (+0)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>9 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Acrobatics +4</p>
+<p class="keep"><span class="k">Senses</span> passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Slick makes two attacks with his razors.</p>
+<p class="keep"><b><i>Razor.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Tammer</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (studded leather)</p>
+<p class="keep"><span class="k">Hit Points</span> 32 (5d8 + 10)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>8 (−1)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Club.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) bludgeoning damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Grab.</i></b> When a creature misses Tammer with a melee attack, he grabs it with his free hand. The creature is grappled (escape DC 13). Tammer can grapple only one creature at a time.</p>
+</div>
+
+</div>
+<h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Darkmantle</h4>
+<p class="t">Small monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 11</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (5d6 + 5)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., fly 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +3</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Echolocation.</i></b> The darkmantle can't use its blindsight while deafened.</p>
+<p class="keep"><b><i>False Appearance.</i></b> While the darkmantle remains motionless, it is indistinguishable from a cave formation such as a stalactite or stalagmite.</p>
+<h5>Actions</h5>
+<p><b><i>Crush.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) bludgeoning damage, and the darkmantle attaches to the target. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, it attaches by engulfing the target's head, and the target is also blinded and unable to breathe while the darkmantle is attached in this way. While attached, the darkmantle can attack no other creature except the target but has advantage on its attack rolls. Its speed becomes 0, it can't benefit from any bonus to its speed, and it moves with the target. A creature can detach it with a successful DC 13 Strength check as an action. On its turn, the darkmantle can detach itself by using 5 feet of movement.</p>
+<p><b><i>Darkness Aura (1/Day).</i></b> A 15-foot radius of magical darkness extends out from the darkmantle, moves with it, and spreads around corners. The darkness lasts as long as the darkmantle maintains concentration, up to 10 minutes (as if concentrating on a spell). Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Dragon Rat</h4>
+<p class="t">Small beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 24 (7d6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., fly 5 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> lightning</p>
+<p class="keep"><span class="k">Senses</span> blindsight 10 ft., darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hoarder.</i></b> Dragon rats carry shiny objects up to their nests on tiny but surprisingly able wings.</p>
+<h5>Actions</h5>
+<p><b><i>Lightning Breath (Recharge 5–6).</i></b> The rat exhales lightning in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 12 Dexterity saving throw, taking 7 (2d6) lightning damage on a failed save, or half as much damage on a successful one.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage plus 3 (1d6) lightning damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Explodey Rat</h4>
+<p class="t">Small beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 10</p>
+<p class="keep"><span class="k">Hit Points</span> 5 (2d6 − 2)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>8 (−1)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Death Burst.</i></b> The rat explodes when it drops to 0 hit points. Each creature within 10 feet of it must make a DC 11 Dexterity saving throw, taking 10 (3d6) acid damage on a failed save, or half as much damage on a successful one.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Headbutt.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 5 ft., one target. <i>Hit:</i> 2 (1d4) bludgeoning damage. The rat takes this damage as well.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Fresco Spirit</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12</p>
+<p class="keep"><span class="k">Hit Points</span> 16 (3d8 + 3)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>6 (−2)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>13 (+1)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> necrotic, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Two-Dimensional.</i></b> The spirit can move only along solid surfaces, including walls and ceilings, and between small gaps of adjacent surfaces within its reach. It can occupy another creature's space and vice versa.</p>
+<p class="keep"><b><i>Amorphous.</i></b> The spirit can move through a space as narrow as 1 inch wide without squeezing.</p>
+<h5>Actions</h5>
+<p><b><i>Wisdom Drain.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d6 + 2) necrotic damage, and the target's Wisdom score is reduced by 1d4. The target dies if this reduces its Wisdom to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Giant Fire Beetle</h4>
+<p class="t">Small beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 4 (1d6 + 1)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>8 (−1)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>1 (−5)</div><div><span>WIS</span>7 (−2)</div><div><span>CHA</span>3 (−4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> blindsight 30 ft., passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 0 (10 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Illumination.</i></b> The beetle sheds violet light in a 10-foot radius and dim light for an additional 10 feet.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +1 to hit, reach 5 ft., one target. <i>Hit:</i> 2 (1d6 − 1) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Giant Rat</h4>
+<p class="t">Small beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12</p>
+<p class="keep"><span class="k">Hit Points</span> 7 (2d6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>7 (−2)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>11 (+0)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Smell.</i></b> The rat has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Pack Tactics.</i></b> The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Gray Ooze</h4>
+<p class="t">Medium ooze, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 8</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (3d8 + 9)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., climb 10 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>6 (−2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>1 (−5)</div><div><span>WIS</span>6 (−2)</div><div><span>CHA</span>2 (−4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +2</p>
+<p class="keep"><span class="k">Damage Resistances</span> acid, cold, fire</p>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, charmed, deafened, exhaustion, frightened, prone</p>
+<p class="keep"><span class="k">Senses</span> blindsight 60 ft. (blind beyond this radius), passive Perception 8</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amorphous.</i></b> The ooze can move through a space as narrow as 1 inch wide without squeezing.</p>
+<p><b><i>Corrode Metal.</i></b> Any nonmagical weapon made of metal that hits the ooze corrodes. After dealing damage, the weapon takes a permanent and cumulative −1 penalty to damage rolls. If its penalty drops to −5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the ooze is destroyed after dealing damage. The ooze can eat through 2-inch-thick, nonmagical metal in 1 round.</p>
+<p class="keep"><b><i>False Appearance.</i></b> While the ooze remains motionless, it is indistinguishable from an oily pool or wet rock.</p>
+<h5>Actions</h5>
+<p><b><i>Pseudopod.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative −1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Laser Rat</h4>
+<p class="t">Medium beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 27 (6d6 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft. (hover)</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>7 (−2)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4</p>
+<p class="keep"><span class="k">Condition Immunities</span> prone</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Floating.</i></b> The rat hovers 5 feet above the ground.</p>
+<p class="keep"><b><i>Keen Smell.</i></b> The rat has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<h5>Actions</h5>
+<p><b><i>Eye Rays.</i></b> The rat shoots one of the following rays at a creature it can see within 90 feet of it. <i>1. Confusion Ray.</i> The target must succeed on a DC 12 Wisdom saving throw, or it can't take reactions until the end of its next turn. On its turn, the target can't move, and it uses its action to make a melee or ranged attack against a randomly chosen creature within range. If the target can't attack, it does nothing on its turn. <i>2. Wounding Ray.</i> The target must make a DC 12 Constitution saving throw, taking 10 (3d6) necrotic damage on a failed save, or half as much damage on a successful one.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Mimic</h4>
+<p class="t">Medium monstrosity (shapechanger), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 58 (9d8 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 15 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>17 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>5 (−3)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Stealth +5</p>
+<p class="keep"><span class="k">Damage Immunities</span> acid</p>
+<p class="keep"><span class="k">Condition Immunities</span> prone</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p><b><i>Shapechanger.</i></b> The mimic can use its action to polymorph into an object or back into its true, amorphous form. Its statistics are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.</p>
+<p class="keep"><b><i>Adhesive (Object Form Only).</i></b> The mimic adheres to anything that touches it. A Huge or smaller creature adhered to the mimic is also grappled by it (escape DC 13). Ability checks made to escape this grapple have disadvantage.</p>
+<p class="keep"><b><i>False Appearance (Object Form Only).</i></b> While the mimic remains motionless, it is indistinguishable from an ordinary object.</p>
+<p class="keep"><b><i>Grappler.</i></b> The mimic has advantage on attack rolls against any creature grappled by it.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Pseudopod.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) bludgeoning damage. If the mimic is in object form, the target is subjected to its Adhesive trait.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage plus 4 (1d8) acid damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Mutineer</h4>
+<p class="t">Medium humanoid (human), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 11 (leather armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 11 (2d8 + 2)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common</p>
+<p class="keep"><span class="k">Challenge</span> 1/8 (25 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Shortsword.</i></b> <i>Melee Weapon Attack:</i> +3 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d6 + 1) piercing damage.</p>
+<p class="keep"><b><i>Dagger.</i></b> <i>Melee or Ranged Weapon Attack:</i> +3 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 3 (1d4 + 1) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Rat-Bear-Pig</h4>
+<p class="t">Large beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 11 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 51 (6d10 + 18)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>19 (+4)</div><div><span>DEX</span>10 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>13 (+1)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +3</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1 (200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Smell.</i></b> The rat-bear-pig has advantage on Wisdom (Perception) checks that rely on smell. It can smell a violet fungus from 30 feet away.</p>
+<p><b><i>Charge.</i></b> If the rat-bear-pig moves at least 20 feet straight toward a target and then hits it with a tusk attack on the same turn, the target takes an extra 7 (2d6) slashing damage. If the target is a creature, it must succeed on a DC 14 Strength saving throw or be knocked prone.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The rat-bear-pig makes two attacks: one with its tusks and one with its claws.</p>
+<p class="keep"><b><i>Tusks.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Skeleton</h4>
+<p class="t">Medium undead, lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13 (armor scraps)</p>
+<p class="keep"><span class="k">Hit Points</span> 13 (2d8 + 4)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>15 (+2)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>8 (−1)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Vulnerabilities</span> bludgeoning</p>
+<p class="keep"><span class="k">Damage Immunities</span> poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> exhaustion, poisoned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 9</p>
+<p class="keep"><span class="k">Languages</span> understands the languages it knew in life but can't speak</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p class="keep"><b><i>Scimitar.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) slashing damage.</p>
+<p class="keep"><b><i>Shortbow.</i></b> <i>Ranged Weapon Attack:</i> +4 to hit, range 80/320 ft., one target. <i>Hit:</i> 5 (1d6 + 2) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Spider Rat</h4>
+<p class="t">Tiny beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (5d4 + 10)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., climb 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> blindsight 10 ft., darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Spider Climb.</i></b> The spider rat can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.</p>
+<p class="keep"><b><i>Standing Leap.</i></b> The spider rat's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start.</p>
+<h5>Actions</h5>
+<p><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 3 (1d6) poison damage on a failed save, or half as much on a successful one.</p>
+<p><b><i>Face Hug.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage. A Medium or smaller target has its head engulfed: it is blinded and unable to breathe while the spider rat is attached. While attached, the spider rat can attack no other creature except the target but has advantage on its attack rolls. Its speed becomes 0, and it moves with the target. A creature can detach it with a successful DC 11 Strength check as an action. On its turn, the spider rat can detach itself by using 5 feet of movement.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Squeaker Rat</h4>
+<p class="t">Tiny beast, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 15 (6d4)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>7 (−2)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>11 (+0)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>4 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<h5>Actions</h5>
+<p><b><i>Big Squeak.</i></b> Each creature within 5 feet of the rat must make a DC 13 Constitution saving throw. On a failed save, a creature takes 7 (2d6) thunder damage, is pushed 5 feet away from the rat and is knocked prone. On a successful save, it takes half as much damage and isn't pushed or knocked prone.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) piercing damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Deafening Squeak.</i></b> The rat puffs up and squeaks for up to 1 minute. Creatures within 30 feet of it are deafened while it squeaks. When the squeak ends, the rat gains one level of exhaustion.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Swarm of Rats</h4>
+<p class="t">Medium swarm of Tiny beasts, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 10</p>
+<p class="keep"><span class="k">Hit Points</span> 24 (7d8 − 7)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>9 (−1)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>9 (−1)</div><div><span>INT</span>2 (−4)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>3 (−4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> bludgeoning, piercing, slashing</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned</p>
+<p class="keep"><span class="k">Senses</span> darkvision 30 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Keen Smell.</i></b> The swarm has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<p class="keep"><b><i>Swarm.</i></b> The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny rat. The swarm can't regain hit points or gain temporary hit points.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Bites.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 0 ft., one target in the swarm's space. <i>Hit:</i> 7 (2d6) piercing damage, or 3 (1d6) piercing damage if the swarm has half of its hit points or fewer.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Tavern Brawler</h4>
+<p class="t">Medium humanoid (dwarf), chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 11</p>
+<p class="keep"><span class="k">Hit Points</span> 22 (3d8 + 9)</p>
+<p class="keep"><span class="k">Speed</span> 25 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>9 (−1)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5</p>
+<p class="keep"><span class="k">Damage Resistances</span> poison</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 10</p>
+<p class="keep"><span class="k">Languages</span> Common, Dwarvish</p>
+<p class="keep"><span class="k">Challenge</span> 1/2 (100 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Brawler.</i></b> The brawler deals damage to knock out, not to kill. A creature that it reduces to 0 hit points is unconscious and stable.</p>
+<p class="keep"><b><i>Leader.</i></b> <b>Durkon</b> has 30 hit points.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The brawler makes two attacks with its fists or an improvised weapon.</p>
+<p class="keep"><b><i>Fist.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) bludgeoning damage.</p>
+<p class="keep"><b><i>Improvised Weapon.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d4 + 3) bludgeoning damage: a bottle, a chair or a table leg.</p>
+<p class="keep"><b><i>Slam Through a Table.</i></b> The brawler shoves a creature it is grappling into furniture. The target must succeed on a DC 13 Strength saving throw or take 5 (2d4) bludgeoning damage and fall prone.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Grab.</i></b> The brawler grapples a creature within 5 feet of it (escape DC 13).</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Violet Fungus</h4>
+<p class="t">Medium plant, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 5</p>
+<p class="keep"><span class="k">Hit Points</span> 18 (4d8)</p>
+<p class="keep"><span class="k">Speed</span> 5 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>3 (−4)</div><div><span>DEX</span>1 (−5)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>1 (−5)</div><div><span>WIS</span>3 (−4)</div><div><span>CHA</span>1 (−5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Condition Immunities</span> blinded, deafened, frightened</p>
+<p class="keep"><span class="k">Senses</span> blindsight 30 ft. (blind beyond this radius), passive Perception 6</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 1/4 (50 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>False Appearance.</i></b> While the violet fungus remains motionless, it is indistinguishable from an ordinary fungus.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The fungus makes 1d4 Rotting Touch attacks.</p>
+<p class="keep"><b><i>Rotting Touch.</i></b> <i>Melee Weapon Attack:</i> +2 to hit, reach 10 ft., one creature. <i>Hit:</i> 4 (1d8) necrotic damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Wererat</h4>
+<p class="t">Medium humanoid (human, shapechanger), lawful evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 12</p>
+<p class="keep"><span class="k">Hit Points</span> 33 (6d8 + 6)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>10 (+0)</div><div><span>DEX</span>15 (+2)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +2, Stealth +4</p>
+<p class="keep"><span class="k">Damage Immunities</span> bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft. (rat form only), passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Common (can't speak in rat form)</p>
+<p class="keep"><span class="k">Challenge</span> 2 (450 XP)</p>
+<div class="tr"></div>
+<p><b><i>Shapechanger.</i></b> The wererat can use its action to polymorph into a rat-humanoid hybrid or into a giant rat, or back into its true form, which is humanoid. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn't transformed. It reverts to its true form if it dies.</p>
+<p class="keep"><b><i>Keen Smell.</i></b> The wererat has advantage on Wisdom (Perception) checks that rely on smell.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The wererat makes two attacks, only one of which can be a bite.</p>
+<p><b><i>Bite (Rat or Hybrid Form Only).</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage. If the target is a humanoid, it must succeed on a DC 11 Constitution saving throw or be cursed with wererat lycanthropy.</p>
+<p class="keep"><b><i>Claw (Hybrid Form Only).</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) slashing damage.</p>
+</div>
+
+</div>
+</section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
+<div class="card">
+<p class="kick">Storm's Rest · Area I</p>
+<div class="hk"><h4>Storm’s Herald</h4>
+<p class="t">Weapon (warhammer), legendary (requires attunement)</p></div>
+<img class="art clear" src="img/items/storms-herald.jpg" alt="Storm’s Herald" loading="lazy">
+<div class="tr"></div>
+<p class="keep">Runes of power are etched along the surface of this exquisite weapon. The warhammer feels unnaturally light when wielded yet it strikes with tremendous force. The wielder has advantage on <i>Diplomacy</i> and <i>Intimidate</i> checks when dealing with dwarves.</p>
+<p class="keep">You gain a <i>+1 bonus to attack and damage rolls</i> made with Storm’s Herald. In addition, you can strike the ground with the warhammer to cast the <i>thunderwave</i> spell (<i>save DC 15</i>). You can’t use this property again until the following dawn.</p>
+<p class="keep"><b>Legacy Weapon.</b> The wielder unlocks additional powers if they are at least a certain level:</p>
+<p class="keep"><i>Level 8:</i> You can use Storm’s Herald to cast the lightning bolt spell. You can’t use this property again until the following dawn.</p>
+<p class="keep"><i>Level 12:</i> You gain an additional +1 bonus to attack and damage rolls for this weapon.</p>
+<p class="keep"><i>Level 16:</i> You can cast call lightning as an 8th level spell. You can’t use this property again until the following dawn.</p>
+<p class="keep"><i>Level 20:</i> You gain an additional +1 bonus to attack and damage rolls. Additionally, you can raise Storm’s Herald up to the sky to cast the meteor swarm spell. You can’t use this property again until the following dawn.</p>
+<button class="seal" type="button" data-lore="lore-1" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-1" hidden><p>Long ago, the high smith of the Khuragzir dwarves had a dream of the end times. In that dream she gazed upon a warhammer that would herald both the end and the new beginning. When she awoke, she called upon the finest smiths in the kingdom and tasked them to create the weapon imprinted in her mind. Thus, <i>Storm’s Herald</i> was created.</p><p class="keep">Forged by the Dwarves as a weapon of good and presented to a predecessor of the current Lady Stormkirk for use in the defense of Asran. Lost during the war when the Paladin was killed.</p><p class="keep">When the characters find it, its magic has faded: it has only its +1 bonus until it is restored.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Offer from the Deep · Area F</p>
+<div class="hk"><h4>Mark of the Deep</h4>
+<p class="t">Curse, rare</p></div>
+<div class="tr"></div>
+<p>A creature cursed with this mark begins its slow transformation into a Deep One, a strange fish-like humanoid aberration that live in the sea and serve the Old Voice. A creature with this curse should not instantly know the following details, however they may learn information with appropriate History or Religion checks, certain spells, or finding NPCs with knowledge of the curse.</p>
+<p>The beginning of the transformation could be seen as beneficial: the creature immediately gains darkvision 60 feet if they didn’t already have it, along with a swim speed equal to their movement speed. A few months later, they begin having strange dreams of underwater cities both magnificent and terrible, with strange architectures that seem to defy regular geometry. They feel a compulsion towards entering the water, and slowly in their dreams they contact the Old Voice, who invites the creature to join it in the sea.</p>
+<p class="keep">As the transformation continues, the creature gains gills and the ability to breathe underwater; their hair falls out, they gain a pronounced slouch, their eyes begin to bulge out and they stop blinking. Slowly but surely, they undergo a full transformation.</p>
+<p class="keep">While the transformation is still undergoing, the creature can be cured with a remove curse spell or similar ability. Once fully transformed into a Deep One, however, the curse can only be reversed with the most powerful magic, such as the wish spell.</p>
+<button class="seal" type="button" data-lore="lore-2" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-2" hidden><p class="keep">A Deep One uses kuo-toa statistics.</p><p class="keep">The Old Voice can feel every creature that bears its Mark. Later in the campaign, the Mark lets the bearer sense those whom the Soul of Mhogdd'dhri has touched.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Secret Chamber · Area C</p>
+<div class="hk"><h4>Slimy Robe Medallion</h4>
+<p class="t">Wondrous item, common</p></div>
+<div class="tr"></div>
+<p class="keep">Anyone to staring at the medallion intently begins to have a nagging sensation of unease. This was an emblem of the cult of the Old Voice</p>
+<button class="seal" type="button" data-lore="lore-3" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-3" hidden><p class="keep">The medallion shimmers oddly in the dark. It shows a fish-like face inside a ring of waves.</p><p class="keep">A pawnbroker pays 15 gp for it. A scholar who knows old cults can name it, and it can open doors to anyone who still keeps the cult's ways.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Flooded Tunnel · Area G</p>
+<div class="hk"><h4>Dagger of Sacrifice</h4>
+<p class="t">Weapon (dagger), rare</p></div>
+<img class="art clear" src="img/items/dagger-of-sacrifice.jpg" alt="Dagger of Sacrifice" loading="lazy">
+<div class="tr"></div>
+<p><b>Poison Blade.</b> You can use a bonus action to cause thick, black poison to coat the blade of this magic dagger. The poison remains for 1 minute or until an attack using this weapon hits a creature. That creature must succeed on a <i>DC 15 Constitution</i> saving throw or take <i>3d6</i> <i>poison</i> damage and become poisoned for 1 minute. The dagger can’t be used this way again until the next dawn.</p>
+<p><b>Devour Soul.</b> Whenever you use it to reduce a creature to 0 hit points, the dagger slays the creature and devours its soul, unless it is a construct or an undead. Souls devoured this way become prisoners of old gods and can be restored to life only by a wish spell. When it devours a soul, the dagger grants you temporary hit points equal to twice your character level. These hit points fade after 24 hours.</p>
+<button class="seal" type="button" data-lore="lore-4" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-4" hidden><p class="keep">The cult kept it hidden in the altar above the falls. The "old gods" that take its souls are the Old Voice.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Laboratory · Area N</p>
+<div class="hk"><h4>Staff of the Rat King</h4>
+<p class="t">Staff, rare (requires attunement)</p></div>
+<img class="art clear" src="img/items/staff-of-the-rat-king.jpg" alt="Staff of the Rat King" loading="lazy">
+<div class="tr"></div>
+<p class="keep">This wooden staff is carved to resemble a mass of rats tied together by their tails. You have advantage on <i>Animal Handling</i> checks with rats while you hold this staff.</p>
+<p>The staff has 3 charges. While holding it, you can use an action to expend 1 or more charges, summoning a <i>swarm of rats</i> for each charge expended. The swarms are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don’t issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.</p>
+<p class="keep">The staff regains <i>1d3</i> charges daily at dawn. If you expend the last charge, roll a <i>d20</i>. On a 1, a swarm of rats consumes and destroys the staff, then disperses.</p>
+</div>
+
+<div class="card">
+<p class="kick">Flooded Tunnel · Area G</p>
+<div class="hk"><h4>Ring of Alertness</h4>
+<p class="t">Ring, rare (requires attunement)</p></div>
+<img class="art clear" src="img/items/ring-of-alertness.jpg" alt="Ring of Alertness" loading="lazy">
+<div class="tr"></div>
+<p class="keep">While wearing this plain-looking gold ring, you have a <i>+3 bonus</i> to your <i>passive Wisdom (Perception)</i> and <i>passive Intelligence (Investigation)</i> scores.</p>
+</div>
+
+<div class="card">
+<p class="kick">Rat King's Bedroom · Area M</p>
+<div class="hk"><h4>Oswald’s Magnificent Vest</h4>
+<p class="t">Wondrous item, uncommon</p></div>
+<img class="art clear" src="img/items/oswalds-vest.jpg" alt="Oswald’s Magnificent Vest" loading="lazy">
+<div class="tr"></div>
+<p class="keep">This luxurious silk vest has a baby blue and silvery patterning that resembles a cheerful sky. While wearing this vest, you can cast the <i>prestidigitation</i> spell at will.</p>
+</div>
+
+<div class="card">
+<p class="kick">Areas B and J</p>
+<div class="hk"><h4>Potion of Rat Control</h4>
+<p class="t">Potion, uncommon</p></div>
+<div class="tr"></div>
+<p>When you drink this opaque yellow potion, you can force a rat to serve you. As an action, you can force a rat that you can see within 30 feet of you to make a DC 15 Wisdom saving throw. On a failed save, the rat is under your control for the potion's duration, or until you end your control over it. Rats with an Intelligence of 5 or more, such as Nibbles, are immune.</p>
+<p class="keep">On each of your turns, you can use your action to command the rat mentally, deciding what action it takes and where it moves during its next turn. If you issue no command, it does nothing.</p>
+<p class="keep">You can control only one rat at a time. If you take control of another, the first becomes free-willed. The potion lasts 6 hours.</p>
+<button class="seal" type="button" data-lore="lore-8" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-8" hidden><p class="keep">The Rat King brewed it from yellow puffball and weeping wig, two fungi of area E. A small sip shows what it does.</p></div>
+</div>
+
+<div class="card">
+<p class="kick">Rat King's Bedroom · Area M</p>
+<div class="hk"><h4>Armoire of Invulnerability</h4>
+<p class="t">Wondrous item, legendary</p></div>
+<div class="tr"></div>
+<p class="keep">This ornate wardrobe is made of rich mahogany, with shelves and hanging rails for all your clothing. It is immune to damage of any kind.</p>
+<button class="seal" type="button" data-lore="lore-9" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-9" hidden><p class="keep">Why its first owner, the wizard Oswald the Tailor, needed an invulnerable wardrobe is a tale now lost. The tale of a lost "armour of invulnerability" in the caves is about this wardrobe.</p></div>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../trinis-city/index.html"><small>‹ Previous</small><span>Trinis, City Beneath the Waves</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../stormkirk/index.html"><small>Next ›</small><span>Stormkirk&#x27;s Blight</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>

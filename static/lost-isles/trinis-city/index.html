@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinis, City Beneath the Waves · The Lost Isles</title><meta name="claude:search" content="Trinis undersea city sea elves Sea of Tricks dome gatelocks boat market Leomaris Nerrocen Aerwyna Ricven Kelde Laekces Bawl The Deep Tide Clock Drozev">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+
+/* gazetteer: fact boxes, DM boxes and brass-rimmed adventure links */
+.stat.fact{break-inside:avoid}
+.lead-in h3{margin-top:26px}
+.dm{clear:both;break-inside:avoid;margin:18px 0 22px;padding:14px 18px 12px;background:rgba(43,29,18,.07);border:1px solid rgba(122,28,28,.45);border-left:6px solid var(--red);border-radius:2px;box-shadow:inset 0 0 18px rgba(90,55,20,.12)}
+.dm::before{content:"For the DM";display:block;font:700 13.5px/1 Cinzel,serif;color:var(--red);letter-spacing:.03em;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(122,28,28,.3)}
+.dm p{margin:0 0 .6em;font-size:14px}
+.dmonly{display:inline-block;font:700 14px/1 Cinzel,serif;color:#fff6e0;background:var(--red);padding:8px 14px;border:2px solid var(--gold);border-radius:3px;margin:0 0 12px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+.go.off{background:none;border:2px dashed rgba(197,155,39,.8);box-shadow:none;color:var(--ink);opacity:.85}
+.go.off::before{background:none;border:2px solid rgba(197,155,39,.8);box-shadow:none}
+
+figure img{max-height:82vh;width:auto;height:auto;cursor:zoom-in;object-fit:contain}
+.cols.intro{column-count:1!important;column-rule:none}
+figure img.zoom{max-height:none;cursor:zoom-out}
+.scene{display:block;width:100%;height:auto;margin:6px 0 16px;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(50,25,5,.4);break-inside:avoid}
+figure.por{column-span:none;break-inside:avoid;page-break-inside:avoid;display:block;float:right;width:min(42%,220px);margin:4px 0 12px 16px;text-align:center}
+figure.por img{max-height:none;cursor:default;box-shadow:0 4px 10px rgba(50,25,5,.35)}
+figure.por figcaption{font-size:12.5px;line-height:1.25}
+.dm figure.por{width:min(38%,180px)}
+.cols>.stat.fact,.cols>h4.area+*{clear:both}
+.cols>h4:not(.area),.cols>.sub>h4,.dm>h4{font:700 15.5px/1.25 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:16px 0 6px;break-after:avoid}
+@media(max-width:600px){figure.por{width:40%}}
+.pair{display:flex;gap:16px;justify-content:center;align-items:flex-end;break-inside:avoid;margin:0 0 6px}.pair figure.por{float:none;flex:1 1 0;width:auto;max-width:220px;margin:4px 0 8px}
+#the-gods .cols>p:last-child{break-before:column}
+@media(max-width:700px){#the-gods .cols>p:last-child{break-before:auto}}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}
+figure.inl img{width:100%;border-width:2px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">World Lore · <b>Trinis, City Beneath the Waves</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html" selected>Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html">Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../lu-golu-city/index.html" title="Lu&#x27;Golu, the Yellow City">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../prologue/index.html" title="Prologue"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Trinis, City Beneath the Waves</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">Gazetteer of the Lost Isles · the Sea of Tricks</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#the-domed-city"><span>The Domed City</span></a></li><li><a href="#the-key-to-trinis"><span>The Key to Trinis</span></a></li><li><a href="#people-of-trinis"><span>People of Trinis</span></a></li><li><a href="#secrets-of-trinis"><span>Secrets of Trinis</span></a></li></ol></nav>
+<p class="dc lead">Trinis is the heart of the sea elf empire, a domed city on the bed of the Sea of Tricks. Above it, on barren rocks in the open sea, a boat market is the only door that most outsiders ever see. Under the new king the city has grown closed and fearful.</p>
+<section id="the-domed-city"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> The Domed City</h2><h4 class="area">Arrival</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Undersea city of the sea elves, the Sea of Tricks</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Rule</span> King Leomaris, with the Warden Magisters</p>
+<p class="keep"><span class="k">People</span> Sea elves, with Selachian, Triton, Merfolk and others</p>
+<p class="keep"><span class="k">Temple</span> Drozev, the Sea Queen (now closed)</p>
+<p class="keep"><span class="k">Known for</span> The dome, the gatelocks, the Mako Guard, the Tide Clock</p>
+</div>
+
+<p class="keep">Trade with Trinis passes through a floating market on the barren rocks above the city. When a ship comes to the market, read:</p>
+<blockquote class="read">
+<p>Moored to an outcrop of flat, barren, sea-damp rock plateaus in the middle of the ocean, a small flotilla of merchant ships of all shapes and sizes has congregated.  On one of the larger islands a small purple tent has been erected in defiance of the stinging spray and gusting wind. A flag depicting a silver seahorse flaps wildy on a pole above the tent.  Around the entrance several people are gathered seemingly in vigorous discussion with those inside the tent.</p>
+</blockquote>
+</div><h4 class="area">The Boat Market</h4><div class="cols">
+<p class="keep">Five trademasters of Trinis meet the captains of the isles in the purple tent. Goods and the few approved visitors go down to the city in trade bubbles and pass through the gatelocks into the dome.</p>
+<h4>Cast at the Boat Market</h4>
+<ul>
+<li><strong>Anenon</strong>, one of the five Trinis trademasters, and the reluctant servant of <strong>Baron Ligurian</strong>. Two tradesfolk and four porters from Trinis work under him.</li>
+<li><strong>Malon Erhana</strong>, elf captain of the <em>Azruzuor</em> out of Iszhal in Seshaan.</li>
+<li><strong>Durrir Seatamer</strong>, dwarf shipmaster of the <em>Ironclad</em> from the Fire Isles.</li>
+<li><strong>Elmore Reeve</strong>, who is not at all a pirate, out of Vrask near The Jaw.</li>
+<li><strong>Jurmala</strong>, a porter, and a shady character.</li>
+</ul>
+</div><h4 class="area">Going Down</h4><div class="cols">
+<p class="keep">There are three ways down to the dome:</p>
+<ul>
+<li><strong>A requested bubble.</strong> A trademaster can request a trade bubble for a visitor with a good reason to visit.</li>
+<li><strong>Smuggled down.</strong> A porter can hide a visitor in the cargo of a trade bubble.</li>
+<li><strong>Under their own power.</strong> With <em>water breathing</em> or potions, a visitor can swim down and enter through a gatelock.</li>
+</ul>
+</div><h4 class="area">The City</h4><div class="cols">
+<p class="keep">When visitors first pass through the gatelocks into the dome, read:</p>
+<blockquote class="read">
+<p>Trinis is a pristine, symmetrical, ordered and regimented city. The buildings gleam in white marble (or white plaster in the common quarters), the polished street cobbles glitter and the dappled, sea-filtered sunlight through the dome overhead makes constant hypnotic patterns on every bright surface.</p>
+<p>Shops, temples, libraries and halls mark their wares and services with tall, narrow, bright coloured vertical cloth banners which hang the entire height of the building and the city folk - Sea Elves, Selachian, Triton, Merfolk and even an occasional Sahuagin or Kua-Toa throng the streets.</p>
+<p class="keep">But all is not well and the facade of perfection cracks. The closer to the centre of the city and the royal palace, the greyer the marble becomes. A corruption seeps through the very stones of the city and the source is in the palace itself.</p>
+</blockquote>
+<p class="keep"><img class="scene" src="img/trinis-dome.jpg" width="1000" height="723" alt="The dome of Trinis"></p>
+<div class="dm">
+<p class="keep"><strong>Running the city.</strong> The party comes to Trinis with <strong>Ricven</strong> after the rescue of <strong>King Nerrocen</strong> from Illadria's Refuge. The whole uprising against <strong>Leomaris</strong> is in the adventure.</p>
+<p class="keep"><a class="go" href="../trinis/index.html">Adventure: King of an Empire Lost</a></p>
+<p class="keep"><a class="go" href="../gazetteer/index.html">Gazetteer of the Lost Isles</a></p>
+</div></div></section>
+<section id="the-key-to-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> The Key to Trinis</h2><figure><img src="img/trinis-key.jpg" width="2600" height="2600" alt="Map of Trinis with numbered places" loading="lazy"></figure><h4 class="area">Places of Trinis</h4><div class="cols intro">
+<ol>
+<li><strong>Dome Wards.</strong> These enormous magical wards, hundreds of metres across, ensure Trinis’ dome remains intact</li>
+<li><strong>Gatelocks.</strong> Magical many-layered airlocks, garrisoned by the Mako Guard these portals admit very few outsiders. The only traffic under the new ruler is food from the kelp fields and fishing grounds outside the city, and limited, approved trade from the Boat Market.</li>
+<li><strong>Royal Barracks and Parade Ground.</strong> This used to be where the honoured Royal Guard trained and slept but now <strong>Laekces</strong>, the corrupted Captain of the Guard treats this walled compound like his personal fiefdom. Commoners and captured resistance members fight raging sea creatures for his amusement, dancing girls and alcohol are rife and his men have grown slovenly while they bask in his power and slowly mutate into the corrupted Merrow.</li>
+<li><strong>Coral Market.</strong> The main trade and food market in the city</li>
+<li><strong>Hall of Wardens.</strong> The Warden Magisters sit here. Both City Council and law court. This is also a combination jail, archive and administrarium, filled with busy clerks, librarians, researchers, magistrates and advocates.</li>
+<li><strong>Royal Palace Grounds.</strong> This complex of huge buildings dwarfs the city. Sitting in huge, circular grounds, paved with glittering, polished cobbles, it stands as a symbol of the stability of the city. But it is not inaccessible to the citizens. Small ad-hoc markets spring up here and there. Public performances are enacted on temporary stages to the delight of the crowds. Criers stand on their platforms to announce edicts, events, marriages, births and deaths. Funeral rights are held in the open before the bodies are returned to the sea. And patrols of Mako Guard and Royal Guard roam to keep the peace. But the marble of the palace buildings and the surrounding plaza has begun to tarnish and dim, making the ocean's reflection a dark menace, rather than a bright, playful thing.</li>
+<li><strong>Temple of Drozev.</strong> The temple of the Sea Queen, Drozev has now been twisted to worship the Old Voice. The Temple is now closed to the public and <strong>Leomaris</strong> conducts his vile rites here. The vaulted cellars house a deserted hospital.</li>
+<li><strong>College of Arcanists.</strong> University for scholars, alchemists, mages and fine craftspeople</li>
+<li><strong>College of War.</strong> University for warriors, tradesmen and heavy craftspeople</li>
+<li><strong>Common Quarters.</strong> Poor, but still well maintained, housing, shops, warehouses and taverns for the majority of the cityfolk. Streets are swept clean, houses and shops are painted bright white plaster and the colourful banners of shops and services are ever present.</li>
+<li><strong>Residential and Mercantile.</strong> The middle and upper classes of Trinis live here. Merchants, craftspeople, clerks and Wardens, guildmasters and councilfolk.</li>
+<li><strong>Trades and Crafts Quarter.</strong> Smithys, manufactories, masons, metalworkers, potters and other trades are centred here.</li>
+<li><strong>Tradehalls and Guildhalls.</strong> An array of impressive, large, white marble buildings, decorated with finely carved friezes. They contain large meeting halls and smaller rooms, and are shared amongst local merchant and trade guilds.</li>
+<li><strong>Merchants Quarter.</strong> The shops and counting houses of the city's merchants.</li>
+<li><strong>Alchemists and Arcanists Quarter.</strong> Noisome and perfumed vapours hang in the air in these quarters. Potion sellers, alchemical factories, soap makers, herbalists, enchanters and more ply their trade</li>
+<li><strong>The Tide Clock.</strong> A tall bronze water clock in a small round plaza. Sea water runs through its glass pipes, and its bells ring each turn of the tide across the city. The pump house under the plaza also feeds the city's fountains. <strong>Merrin</strong>, the old clockkeeper, is a quiet friend of the resistance, and the cells set their meetings by its bells.</li>
+<li><strong>The Deep.</strong> A Tavern run by the Selachian, <strong>Bawl</strong>.</li>
+<li><strong>Fountains.</strong> The only source of freshwater in the city. Magically purified from the surrounding ocean. Several large and small circular fountains are situated around the city. Many wealthier houses and buildings have a private fountain inside.</li>
+<li><strong>The Shrine of Voices.</strong> An ornate two storey carved stone wall panel, hundreds of feet long, decorated with many holy symbols and representations of the gods and their avatars. All faiths were represented. A week or so after the players arrive however, many symbols have been profaned. Nobody is seen making the changes. They grow out of the stone as the temple's corruption grows. Eyes removed. Faces once lifted in song now deformed into screams of tortured agony. Holy symbols reversed. Arms lifted in rapture hacked into the semblance of tendrils and tentacles.</li>
+<li><strong>The Golem's Pottery.</strong> A neat potter's workshop, served by a single clay golem. The golem will accept commands from anyone, but only follows commands to craft goblets, bowls, and other simple thrown wares. It is powered by coins placed in a clay hopper by the door.</li>
+<li><strong>Ingor's Armory.</strong> A cluttered armourer's workshop, decorated with a collection of shields from many kingdoms.</li>
+<li><strong>Feaneli's Forge.</strong> The workshop of a blacksmith named <strong>Feaneli</strong>, who was once the best weaponsmith in Trinis. She’s since fallen to drink. Her cellar backs on to the cellars of the royal barracks.</li>
+<li><strong>Militia Guardhouse.</strong> The main militia HQ comprising admin and training. Other guardhouses are dotted around the city at 23a, b, c, d and e</li>
+<li><strong>Royal Guard Armoury.</strong> Storehouse and manufactory for Royal Guard uniform and weapons</li>
+<li><strong>The House of Andromas.</strong> A two-storey stone-walled theatre, home of a female elf named <strong>Arwel</strong> and her troupe.</li>
+<li><strong>The Minstrel's Retreat.</strong> An elegant tavern, often used by merchants for business meetings and dealings.</li>
+</ol>
+</div><figure><img src="img/trinis-quarters.jpg" width="1000" height="1000" alt="The quarters of Trinis." loading="lazy"><figcaption>The quarters of Trinis.</figcaption></figure></section>
+<section id="people-of-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> People of Trinis</h2><h4 class="area">The Royal Family</h4><div class="cols">
+<p>Many years ago the king, <strong>Nerrocen</strong>, went missing, and the city fell into chaos. His only son, <strong>Leomaris</strong>, took the throne and, by tradition, married his mother, <strong>Queen Aerwyna</strong>. The common folk of the city have not seen the queen in public for many months.</p>
+<h4>King Leomaris</h4>
+<p class="keep">The ruler of Trinis. Since he took the throne he has closed the Temple of Drozev, banned the worship of other gods, and let little trade pass the gatelocks. His Royal Guard walk the streets with a swagger, and folk speak of him only in whispers.</p>
+<h4>Queen Aerwyna</h4>
+<p class="keep">The mother of <strong>Leomaris</strong>, and by the old custom his queen. She was much loved by the city. She asked <strong>Captain Kelde</strong> of the Mako Guard to keep the city at peace.</p>
+<h4>Ricven</h4>
+<p class="keep">A young sea elf who ran away from the city to find the true king. Few in Trinis know who he really is.</p>
+<h4>King Nerrocen</h4>
+<figure class="por"><img src="img/p-nerrocen.jpg" width="400" height="766" alt="King Nerrocen"><figcaption>King Nerrocen</figcaption></figure>
+
+<p class="keep">The true king of Trinis, who vanished many years ago. Many in the common quarters still raise a cup to his return.</p>
+</div><h4 class="area">The Guard</h4><div class="cols">
+<figure class="inl"><img src="img/mako-guard.jpg" width="900" height="658" alt="Warriors of the Mako Guard." loading="lazy"><figcaption>Warriors of the Mako Guard.</figcaption></figure>
+
+<h4>Captain Kelde</h4>
+<p class="keep">He leads the Mako Guard, the city militia of about 70 warriors, from the Militia Guardhouse (23). He is unhappy with the king, but he keeps his word to the queen and keeps the peace.</p>
+<h4>Captain Laekces</h4>
+<p class="keep">The Captain of the Royal Guard. He treats the Royal Barracks (3) as his own fiefdom, and holds court at his arena there.</p>
+</div><h4 class="area">Folk of the City</h4><div class="cols">
+<figure class="por"><img src="img/p-bawl.jpg" width="600" height="843" alt="Bawl the Tavernkeeper"><figcaption>Bawl the Tavernkeeper</figcaption></figure>
+
+<h4>Bawl</h4>
+<p class="keep">A large Selachian who runs the Deep (17). He knows the pulse of the city. He asks every new face, "Is the tide high?"</p>
+<h4>Merrin</h4>
+<p class="keep">The old keeper of the Tide Clock (16). Her bells ring each turn of the tide across the city.</p>
+<h4>Feaneli</h4>
+<p class="keep">Once the best weaponsmith in Trinis, at Feaneli's Forge (22). She has since fallen to drink.</p>
+<h4>Arwel</h4>
+<p class="keep">A female elf who runs the House of Andromas (25), a theatre, with her troupe.</p>
+<h4>Baron Ligurian</h4>
+<p class="keep">A noble of the Tradehalls (13), close to the king. He is seldom seen in public now.</p>
+<figure class="inl"><img src="img/scholar.jpg" width="900" height="658" alt="A scholar of the College of Arcanists." loading="lazy"><figcaption>A scholar of the College of Arcanists.</figcaption></figure>
+
+<h4>The Colleges</h4>
+<p class="keep">Scholars, alchemists, mages and fine craftspeople study at the College of Arcanists (8). Warriors, tradesmen and heavy craftspeople study at the College of War (9).</p></div></section>
+<section id="secrets-of-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Secrets of Trinis</h2><div class="cols intro"><p class="dmonly">For the DM only.</p>
+
+</div><h4 class="area">The Truth Behind the Dome</h4><div class="cols">
+<h4>The Idol</h4>
+<p><strong>Leomaris</strong> found an idol of the Old Voice in the deep. He drove out the true king, <strong>Nerrocen</strong>, banned the worship of other gods, and holds vile rites in the closed Temple of Drozev (7). He and his Royal Guard are slowly turning into Merrow. The corruption that greys the marble near the palace, and the profaned carvings of the Shrine of Voices (19), grow from the idol.</p>
+<h4>The Royal Secret</h4>
+<ul>
+<li><strong>Leomaris</strong> is both <strong>Ricven</strong>'s brother and his father. <strong>Ricven</strong> knows his lineage.</li>
+<li><strong>Ricven</strong> was the runt of <strong>Aerwyna</strong>'s litter and the only son. By custom such a child is thrown out to die. His mother hid him instead, in the hope that one day he could unseat his brother and father.</li>
+<li><strong>Nerrocen</strong> fled the city with <strong>Rana</strong> and <strong>Ghul Indra</strong> and took refuge in the realm of the fey queen <strong>Illadria</strong>, who kept him as a hostage.</li>
+<li><strong>Captain Laekces</strong> holds <strong>Queen Aerwyna</strong> in the Royal Barracks (3). While she is a prisoner, <strong>Kelde</strong> will not move against the king.</li>
+</ul>
+<h4>The Resistance</h4>
+<p>A resistance meets in the back room of the Deep (17), waiting for the true king to return. The password is "It turns tonight". <strong>Rana</strong> leads it, and <strong>Ghul Indra</strong>, <strong>Kelde</strong>'s second in the Mako Guard, is secretly a cadre leader. The porter <strong>Jurmala</strong> is a cadre leader too, and <strong>Merrin</strong> sets the cells' meetings by the bells of the Tide Clock.</p>
+<h4>Drozev's Voice</h4>
+<p>Drozev, the Sea Queen, still speaks from her failing temple. She cannot act, but she can whisper. The last priests of Drozev hide among the scholars of the College of Arcanists (8), led by <strong>Sister Ilvara</strong>. They keep a few vials of Drozev's Tears, the temple's holy water.</p>
+<h4>After the Uprising</h4>
+<p>If <strong>Nerrocen</strong> takes the throne again, with <strong>Aerwyna</strong> beside him, the Temple of Drozev opens again and the Shrine of Voices slowly heals. Trinis becomes an ally for the rest of the campaign. Its Mako Guard and Drozev's priests can join the fight to come.</p>
+<p class="keep"><a class="go" href="../trinis/index.html">Adventure: King of an Empire Lost</a></p></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../lu-golu-city/index.html"><small>‹ Previous</small><span>Lu&#x27;Golu, the Yellow City</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../prologue/index.html"><small>Next ›</small><span>Prologue</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+<script>
+{ for (const i of document.querySelectorAll('figure:not(.por) img')) i.addEventListener('click', () => i.classList.toggle('zoom')); }
+</script>
+</body>
+</html>

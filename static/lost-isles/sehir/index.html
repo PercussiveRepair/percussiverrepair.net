@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehir and the City of Blood · The Lost Isles</title>
+<meta name="claude:search" content="A tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: a raid on the jungle homeland of a lizardfolk people with stepped pyramids and blood rites, a temple undercroft, a possessed ruler to free, and optional rules for a large battle. It has read-aloud boxes, keyed maps, stat blocks and magic item cards.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 3 · <b>Sehir and the City of Blood</b></span><select class="li-sel" aria-label="Go to a page" onchange="if(this.value)location.href=this.value"><option value="">Go to…</option><optgroup label="World Lore"><option value="../gazetteer/index.html">Gazetteer of the Lost Isles</option><option value="../farport-city/index.html">Farport, Gateway to the Isles</option><option value="../asran-city/index.html">Asran, Town of the Library</option><option value="../dhem-tarum-city/index.html">Dhem Tarum, Seat of the Clans</option><option value="../nazjar-city/index.html">Nazjar, Capital of Seshaan</option><option value="../lu-golu-city/index.html">Lu&#x27;Golu, the Yellow City</option><option value="../trinis-city/index.html">Trinis, City Beneath the Waves</option></optgroup><optgroup label="Act 1"><option value="../prologue/index.html">Prologue</option><option value="../stormkirk/index.html">Stormkirk&#x27;s Blight</option><option value="../path-of-ink-and-ice/index.html">The Path of Ink and Ice</option><option value="../khuragzir/index.html">Khuragzir</option></optgroup><optgroup label="Act 2"><option value="../floating-city/index.html">The Floating City</option><option value="../fire-isles/index.html">Fire Isles: Hall of the Fire Giant King</option><option value="../illadria/index.html">Illadria&#x27;s Refuge</option><option value="../lambent/index.html">The Lambent Delirium</option><option value="../trinis/index.html">King of an Empire Lost</option><option value="../jaw/index.html">Prisoners of the Jaw</option><option value="../nazjar/index.html">Of Thieves and Undead</option><option value="../lu-golu-shrine/index.html">Hidden Shrine of Lu&#x27;Golu</option></optgroup><optgroup label="Act 3"><option value="../sehir/index.html" selected>Sehir and the City of Blood</option><option value="../azjhara/index.html">The Temple of Azjhara</option><option value="../well/index.html">The Well of the Abyss</option></optgroup></select><span class="li-step"><a class="li-btn" href="../lu-golu-shrine/index.html" title="Hidden Shrine of Lu&#x27;Golu">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../azjhara/index.html" title="The Temple of Azjhara"><span class="li-t">Next</span> ›</a></span></nav>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>Sehir and the City of Blood</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 12th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-fanged-isles"><span>The Fanged Isles</span></a></li><li><a href="#eztlan-the-city-of-blood"><span>Eztlan, the City of Blood</span></a></li><li><a href="#sehir-seat-of-the-speaker"><span>Sehir, Seat of the Speaker</span></a></li><li><a href="#the-speaker"><span>The Speaker</span></a></li><li><a href="#freeing-the-lizardfolk"><span>Freeing the Lizardfolk</span></a></li><li><a href="#the-battle-of-sehir"><span>The Battle of Sehir</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 12th level. Use it only if the party carries the war to the homeland of the Lizardfolk. Far to the north-east of the Misty Isles, the Great Speaker of Sehir hears the voice of his god, and every tribe of the Fanged Isles gathers for war. The party can strike at the City of Blood, where the priests bless the war, and at Sehir, where the Speaker rules. If it frees the Lizardfolk from the Old Voice, the army that the Soul of <strong>Mhogdd'dhri</strong> needs for its last war never sails.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Fanged Isles</h3>
+<p>The Fanged Isles are a ring of steep, green isles that rise from warm water like the teeth of a great jaw. Jungle covers them from the black sand beaches to the cloud on the peaks. They lie in the far north-east of the isles, across the Sea of Blood from the Isles of Seshaan. The largest isle, the great isle, holds Sehir, inland on a shallow lake. The City of Blood stands alone on a small, steep holy isle in the strait south of the great isle, south-west of Sehir. Only priests, pilgrims and captives cross to it. Rivers fall from the heights in white threads, and rain comes every afternoon. Paragriffons nest in the canopy, and giant crocodiles sleep on every mud bank.</p>
+<p>The Lizardfolk build in stone. Their cities stand on cleared hills and in shallow lakes: stepped pyramids, great plazas, ball courts, causeways and canals. They paint their temples red and green, they hang jade and gold on their warriors, and they wear the bright feathers of the jungle birds as a sign of rank.</p>
+</div><div class="sub"><h3>The Sun Crocodile and the Drowned Father</h3>
+<p>In the old days the Lizardfolk fed the sun. They believed that <strong>Tonaxi</strong>, the Sun Crocodile, swims each night through the black water under the world and must fight his way up into the sky each dawn. The priests gave him blood to make him strong: their own blood, from the tongue and the ear, and on the great feasts the blood of captives taken in war.</p>
+<p>Then the Voice came. Long ago a priest of the City of Blood heard a whisper in the sacred well, the deep pool at the heart of the city. The whisper called itself <strong>Mogcoatl</strong>, the Drowned Father, the great serpent asleep below the sea. It said that the sun was a lie, and that the Lizardfolk were its children. It promised them the isles when it woke. Over the centuries the cult of the Drowned Father grew, and the old faith of the sun shrank to a few priests in the jungle. The Drowned Father is the Old Voice, <strong>Mhogdd'dhri</strong>. The Lizardfolk call it a god of their own.</p>
+</div><div class="sub"><h3>The Lizardfolk Wars</h3>
+<p>About a hundred years ago, the dwarves of Khuragzir dug up the God Egg, the prison of the Soul of <strong>Mhogdd'dhri</strong>. Its call reached the City of Blood. The grand priest, <strong>Xotzil</strong>, told the tribes that the Drowned Father was waking in the west, and that his children must go to him. The Fanged Isles had fought among themselves for generations, but the tribes joined into one horde. The horde crossed the sea, burned Asran in a matter of hours and took Khuragzir. Then the dwarves sealed the fortress with magma, and the horde was trapped inside with the egg. The isles never saw it again.</p>
+<p class="keep">The tribes at home went back to their quarrels. <strong>Xotzil</strong> did not. He has lived for more than a hundred and forty years on blood and whispers, and he waited.</p>
+</div><div class="sub"><h3>The Soul Comes Home</h3>
+<p>When the party broke the hatching rite in Khuragzir, the Soul of <strong>Mhogdd'dhri</strong> fled north, weak and torn. As it passed over the isles, it touched the minds of powerful people. In Sehir it found the old Great Speaker of the Lizardfolk, <strong>Itzaxal</strong>, a war chief who had held the tribes together for thirty years by strength and good sense.</p>
+<p>Now <strong>Itzaxal</strong> hears his god. His eyes have turned the green of deep water, and he speaks with two voices, his own and a slow, wet voice under it. He calls himself the Mouth of the Father. He has called every tribe of the Fanged Isles to Sehir, and they have come, because the Speaker has never led them wrong, and because the priests of the City of Blood say that the Father is awake.</p>
+</div><div class="sub"><h3>The Speaker's War</h3>
+<p class="keep">The Soul does not care about the Fanged Isles, or about the Lizardfolk. It needs a distraction. When its Body begins to wake in the Well of the Abyss, it wants every power of the isles to be busy at home, so that no one can come to the Well or help the party.</p>
+<p class="keep">So the host will not sail as one army. It will split into five war fleets and strike five cities on the same night. The fleets are spread thin and many warriors will die, but the Soul does not care. Fire in five cities makes more trouble than one great battle:</p>
+<ul>
+<li><strong>Nazjar</strong>, the largest city of the isles, where the Soul itself leads the attack. This is the second front of the finale.</li>
+<li><strong>Trinis</strong>, under the Sea of Tricks, where the Merrow and the Lizardfolk strike together for <strong>Leomaris</strong>.</li>
+<li><strong>Vrask</strong>, the city of the Seven Sons in the Vashj'ari Isles.</li>
+<li><strong>Dos Palantis</strong>, a city state of the Isles of Seshaan.</li>
+<li><strong>Dhem Tarum</strong>, the seat of the dwarf clans in the Fire Isles.</li>
+</ul>
+<p class="keep">Each fleet is war canoes, war beasts, Jade Jaws, Feathered Fangs and thousands of tribal warriors. The Merrow of the Sea of Tricks join the fleets at Nazjar and Trinis.</p>
+<p>The host is not ready yet. The tribes still arrive, the canoes are still under construction, and the priests must give their blessing at the great feast of the Drowned Sun. <strong>Itzaxal</strong> buys captives for that feast from the pirates at Redwater Landing, and he has sent word to the Merrow.</p>
+</div><div class="sub"><h3>The Old Faith</h3>
+<p>The old faith is not dead. <strong>Mother Cuetla</strong>, the last high priestess of <strong>Tonaxi</strong>, lives in the ruins of the Sun Court, on the cliffs of the great isle that look across the strait at the City of Blood. She keeps the sunstone of the old temple, a disc of gold and fire-opal that holds the first light of the world. She knows what the Drowned Father is. She cannot fight a city alone.</p>
+<p class="keep">In Sehir, the Speaker's own daughter, <strong>Yaoxi</strong>, captain of the Jade Jaws, sees that her father is no longer himself. She is loyal, and she is afraid. She will not betray him to strangers without proof.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has five parts. The party can do them in almost any order. Only the first is needed to reach the others.</p></div><div class="cols"><ol>
+<li><strong>The Fanged Isles.</strong> The isles are closed for war, so few captains will take the party. The party finds a ship that will dare the Sea of Blood, and lands at Redwater Landing, the trading post where pirates sell captives to the Lizardfolk, or in secret on a guarded coast. It learns of the war, of the feast of the Drowned Sun, and of the old priestess in the jungle.</li>
+<li><strong>The Sun Court.</strong> <strong>Mother Cuetla</strong> tells the truth about the Drowned Father and gives the party the sunstone, the only thing that can drive the Soul out of the Speaker.</li>
+<li><strong>Eztlan, the City of Blood.</strong> The party crosses the strait to the holy isle, as captives, as pilgrims, up the cliffs or through the sea caves. It stops the feast of the Drowned Sun. It goes down through the undercroft of the Great Pyramid to the Drowned Shrine, where <strong>Xotzil</strong> feeds the god. Without the priests' blessing, the tribes begin to doubt.</li>
+<li><strong>Sehir and the Speaker.</strong> The party comes to Sehir and faces <strong>Itzaxal</strong>: by stealth, by the old right of challenge in the Sun Game, or by force. It frees the Speaker or kills him.</li>
+<li><strong>The Battle of Sehir (optional).</strong> If the party brings the allies it made in the isles, it can storm Sehir with an army. Use this chapter only if the players choose open war.</li>
+</ol>
+<p class="keep">The chapter "Freeing the Lizardfolk" shows how each result changes the war fleets that sail at the finale.</p>
+<div class="sub"><h3>Running the Adventure</h3>
+<p><strong>The Muster.</strong> The war host does not wait for the party. Track the Muster from 0 to 10. It starts at 4 when the party lands. It goes up by 1 each 3 days, and by 1 more each time the party fails a mission in plain sight (a fight in a city that it loses or runs from, or a captive rescue that is seen). It goes down by 1 each time the party strikes a real blow (the feast stopped, a war canoe yard burned, a tribe turned). At 10, the five war fleets leave Sehir and gather with the Merrow to wait for the Father to rise. See "The War Fleets at the Finale".</p>
+<p><strong>A closed land.</strong> The Fanged Isles were never easy to trade with, and now they are on a war footing. The Speaker has closed the isles to every ship except the tithe ships that bring captives. Outsiders are watched everywhere, and a stranger without a tithe-token is a captive in waiting.</p>
+<p><strong>Disguise.</strong> The Lizardfolk are not fools, but outsiders are rare here, and few of them know the faces of strangers. A <em>disguise self</em> or <em>alter self</em> spell, or a Lizardfolk mask and cloak with a successful DC 15 Charisma (Deception) check, gets a character past common warriors. Jade Jaws, priests and Feathered Fangs look closer: DC 18.</p>
+<p class="keep"><strong>Language.</strong> The Lizardfolk speak Draconic. Some traders at Redwater Landing speak Common. <strong>Mother Cuetla</strong> and <strong>Yaoxi</strong> speak Common badly.</p>
+<p class="keep"><strong>The party's level.</strong> The party should be 12th level at the start, and reach 13th level after it frees the Lizardfolk or wins the battle.</p>
+</div><div class="sub"><h3>Lizardfolk Ways</h3>
+<p class="keep">Use these points to play the Lizardfolk as a people, not only as enemies.</p>
+<ul>
+<li><strong>Blood is a gift.</strong> Every Lizardfolk gives some blood to the gods. Priests cut their tongues and ears. A captive who dies on the altar is honoured, not scorned. Lizardfolk do not understand why outsiders fear this.</li>
+<li><strong>Rank is in feathers.</strong> Green jade and green feathers mark the Jade Jaws. Bright red, blue and yellow feathers mark the Feathered Fangs. Black obsidian and red paint mark the priests of the Drowned Father. Gold marks the Speaker's household.</li>
+<li><strong>Captives, not corpses.</strong> Lizardfolk warriors win glory by taking captives alive. A warrior who knocks a foe out instead of killing it gains more honour. Lizardfolk often fight to capture (they deal nonlethal damage when they drop a foe to 0 hit points), which gives a beaten party a second chance on the altar.</li>
+<li><strong>The word of the Speaker.</strong> The tribes obey the Great Speaker because he won them peace. If he is shown to be the puppet of a thing that lies, they will turn from him. If he simply dies, many will want revenge.</li>
+</ul></div></div></section>
+<section id="the-fanged-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Fanged Isles</h2><div class="wide"><p class="dc">Few ships ever went to the Fanged Isles, and fewer came back. The Lizardfolk traded only through one port, Redwater Landing, at the mouth of the Red River on the south-west coast of the great isle. Now the isles are on a war footing, and even that port is closed to all but the tithe ships that bring captives for the Speaker. From the Landing, the Red River runs 30 miles inland to the lake of Sehir. The City of Blood stands on its own holy isle, 8 miles across the strait to the south.</p></div><div class="cols"><div class="sub"><h3>Finding a Ship</h3>
+<p>No honest captain will take the party to the Fanged Isles. In any port of the isles, a successful DC 15 Charisma (Persuasion) check, or 50 gp in drinks and bribes, finds out what the sailors say: "Nobody goes there now. The lizards burn any hull that isn't a tithe ship, and the tithe ships carry only one kind of cargo." The party has these choices:</p>
+<ul>
+<li><strong>A tithe ship.</strong> Slavers of the Jaw still sail to the Landing with captives. Captain <strong>Mags Orrow</strong> of the <em>Gull's Folly</em> takes the party for 500 gp each, as crew or as cargo. As cargo, the party arrives in chains, which the captain unlocks after landing if she is paid the second half. She will sell the party to the Speaker if they cross her. A successful DC 18 Wisdom (Insight) check sees that she is thinking about it.</li>
+<li><strong>The jade flag.</strong> For 2,000 gp, Captain <strong>Mags Orrow</strong> does not take the party, but she tells it how a tithe ship comes in. It must fly the jade flag, a green banner with a crocodile jaw in black, from the masthead. The war canoes let a ship with the jade flag through to Redwater Landing. She tells the party nothing else, at any price.</li>
+<li><strong>A ship of its own.</strong> A ship the party owns, or one lent by an ally (the Pirate Lords, the dwarf clans of Dhem Tarum, or <strong>Nerrocen</strong> of Trinis), can make the voyage, but it has no tithe-token and must land in secret (see "Landing").</li>
+<li><strong>Under the sea.</strong> Sea elves of Trinis or the lagoon folk can guide a party with <em>water breathing</em> across the bed of the Sea of Blood. The voyage takes twice as long, but the war canoes never see it.</li>
+<li><strong>By air.</strong> Flying across the Sea of Blood is possible with strong magic, but the Feathered Fangs patrol the coasts by day. A party in the air uses the "Feathered Fang" result of every crossing roll.</li>
+</ul>
+<h4 class="area tt">The Crossing</h4><div class="span">
+<p class="keep">The Sea of Blood is named for its red evening light and its storms. From Nazjar or the Jaw, a ship takes about ten days to reach the Fanged Isles. Roll a d6 each day of the last three days of the voyage.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d6</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Storm.</strong> A storm blows the ship off course. The voyage takes 1d2 more days. Each character on deck makes a DC 13 Strength (Athletics) check or is washed against the rail and takes 3d6 bludgeoning damage.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>War canoes.</strong> Six Lizardfolk war canoes on picket. A tithe ship with its jade flag is let through. Any other ship must outrun them (the captain makes a DC 15 Wisdom check with water vehicles) or fight 8 <strong>Lizardfolk Ravagers</strong> and 2 <strong>Lizardfolk Champions</strong> who board it.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Feathered Fang.</strong> A <strong>Feathered Fang</strong> on a <strong>paragriffon</strong> circles the ship. If it flies back to land unharmed, the Muster goes up by 1, and the party has disadvantage on every check in "Landing".</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Burned hull.</strong> The party passes the burned wreck of a trading ship. Its crew hangs from the mast. A note in Common nailed to the mast says: "The isles are closed. By order of the Speaker."</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sharks.</strong> A pack of 4 <strong>hunter sharks</strong> follows the ship, waiting for the dead that the tithe ships throw overboard.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Calm sea. Nothing happens.</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Arrival</h3>
+<blockquote class="read">
+<p>The jungle meets the sea in a wall of green. Black sand, red mangroves, and then trees taller than any mast, loud with birds. The river mouth is the colour of rust. Smoke rises a mile upstream, and on the bank you see huts, tents, a stockade in the water and a long stone hall with two chimneys. Beyond it all, far inland, the steps of a great pyramid catch the sun above the trees.</p>
+</blockquote>
+<figure class="inl"><img src="img/arrive-by-sail.jpg" alt="A ship comes in to the Fanged Isles" loading="lazy"><figcaption>A ship comes in to the Fanged Isles</figcaption></figure>
+
+</div><div class="sub colbreak"><h3>Landing</h3>
+<p class="keep"><strong>At Redwater Landing.</strong> A tithe ship sails up the river mouth to the Landing. Jade Jaws search it and count its captives. A ship without the jade flag is turned away. If it does not go, the war canoes of the Landing burn it.</p>
+<p><strong>In secret.</strong> The coast of the great isle is cliffs, reefs and mangrove swamp, full of crocodiles. A ship that lands in secret must find a safe place at night. The captain makes a DC 17 Wisdom check with water vehicles, or a character makes a DC 17 Wisdom (Survival) check:</p>
+<ul>
+<li><strong>Success.</strong> The party lands unseen in a hidden cove, 1d4 days' walk from the Landing.</li>
+<li><strong>Failure.</strong> The ship runs onto a reef. It takes 1 day to free it, and a Lizardfolk fishing village sees it. The Muster goes up by 1, and 2 <strong>Lizardfolk Champions</strong> and 6 <strong>Lizardfolk Ravagers</strong> come to take captives the next night.</li>
+<li><strong>Failure by 5 or more.</strong> The ship is lost on the reef. The party reaches the shore with what it can carry.</li>
+</ul>
+</div><div class="sub"><h3>Redwater Landing</h3>
+<p>Redwater Landing was a human trading fort once, built by sailors from the old lands who wanted the jade and feathers of the isles. The Lizardfolk let it stand because it is useful. Now the stone hall is the Tithe Hall of the Great Speaker, and pirates sell their captives here for jade, gold and green feathers. Under the Speaker's war law, no outsider may leave the Landing, and no canoe may go up the river or across the strait without a tithe-token. A garrison of 20 <strong>Jade Jaws</strong> watches the docks and the bridge. Two hundred people live at the Landing: Lizardfolk, pirates, and a few human traders who have stayed too long.</p>
+<p class="keep">The factor of the Landing is <strong>Hesk Varro</strong>, a grey, tired human who buys captives for the Speaker and hates himself for it. The Speaker's tithe-taker is <strong>Itzpa</strong>, a priest of the Drowned Father, guarded by Jade Jaws.</p>
+</div></div><figure><img src="img/war-camp.jpg" alt="Redwater Landing"><figcaption>Redwater Landing</figcaption></figure><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">W1. The Bluff Lodges</h4>
+<p>The Lizardfolk of the Landing live up on the bluff, out of reach of the river floods. Their lodges are round, with tall thatched roofs. A war chief of a small river tribe, <strong>Cotzal</strong>, lives in the largest lodge. He came to the Landing to answer the Speaker's call and has been told to wait. He is bored, proud and curious about strangers. If the party shows him honour (a gift of weapons or a good story of a fight), he talks: about the great host at Sehir, about the feast of the Drowned Sun in the City of Blood at the next new moon, and about the Speaker's green eyes. "The Speaker speaks with the Father's voice now. It is a great honour. It is also very strange."</p>
+</div><div class="sub"><h4 class="area">W2. The North Bank</h4>
+<p>Fishers' huts, drying racks and smoking fires. The fishers sell food and river guides. A fisher who is paid well (10 gp) tells the party the trail to Sehir, and the times when the strait to the City of Blood is calm. An old fisher woman says that the sun-priests still live in the jungle, at the broken Sun Court, and that she leaves fish for them on the trail.</p>
+</div><div class="sub"><h4 class="area">W3. The Tithe Hall</h4>
+<p>The old stone fort stands on an island in the river, with a stockade of sharpened logs in the water round it. A wooden bridge crosses to the south bank. Inside, the captives wait in pens: thirty-one people taken from ships and coasts all over the isles. Among them are two dwarves from Dhem Tarum, a family from Asran, and a sea elf from Trinis who fled <strong>Leomaris</strong>.</p>
+<p class="keep"><strong>Itzpa</strong> (a <strong>blood priest</strong>) and four <strong>Jade Jaws</strong> guard the hall. <strong>Hesk Varro</strong> keeps the ledgers in a small room by the door.</p>
+<p><strong>The tithe.</strong> In three days, the captives cross the strait by canoe to the City of Blood, to die at the feast of the Drowned Sun. If the party frees them here, the Muster goes down by 1, but <strong>Itzpa</strong> sends a runner to Sehir if he can, and the Speaker learns that enemies are in the isles.</p>
+<p><strong>Hesk Varro.</strong> The factor is a coward, not a villain. If the party threatens or bribes him, he tells all he knows. He can give the party a tithe-token of green jade, which lets a canoe go up the river or across the strait to the City of Blood with no questions. He can also tell the party that the pirates who bring the most captives are paid in black pearls from the Sea of Tricks, by the Merrow.</p>
+</div><div class="sub"><h4 class="area">W4. The Docks</h4>
+<p class="keep">Tithe ships tie up here. Two are in: the <em>Gull's Folly</em> and the <em>Black Gannet</em>. Their crews are rough men and women who want only to sell and leave. Lizardfolk war canoes, long and painted red and green, lie on the mud beside them.</p>
+</div><div class="sub"><h4 class="area">W5. The Market</h4>
+<p class="keep">Lizardfolk traders sell jade, obsidian blades, cacao, feathers, live birds, tobacco, honey and fruit. The pirates sell steel, salt, rum and cloth. Prices are good for anything made of steel. A steel weapon sells here for twice its normal price.</p>
+</div><div class="sub"><h4 class="area">W6. The Traders' Tents</h4>
+<p>Human and half-orc traders live in these tents. They know the gossip of the Landing. For a few coins or a bottle, a trader says that Lizardfolk war bands pass up the river every day now, more than anyone has ever seen, and that the Speaker has sent a priest down to the sea to talk with the Merrow.</p>
+</div><div class="sub"><h4 class="area">W7. The River</h4>
+<p class="keep">The river is wide, slow and warm. Giant crocodiles lie in the shallows. A canoe from the Landing reaches the lake of Sehir in two days upstream. A canoe crosses the strait to the City of Blood in half a day, if the sea is calm and the canoe has a tithe-token.</p>
+</div></div></div><h4 class="area">The Jungle</h4><div class="cols">
+<p>The jungle trails are narrow, wet and steep. On foot, the party covers 12 miles a day. Sehir is 30 miles north-east of the Landing, up the river, on its lake. The Sun Court is 15 miles east of the Landing, on the cliffs above the strait, off the trail, and only a guide or a successful DC 18 Wisdom (Survival) check finds it. Roll a d8 once each day of travel and once each night.</p>
+<figure class="inl"><img src="img/jungle-gate.jpg" alt="An old gate in the jungle" loading="lazy"><figcaption>An old gate in the jungle</figcaption></figure>
+
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d8</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A <strong>Feathered Fang</strong> on a <strong>paragriffon</strong> flies over the canopy. If it sees the party (its passive Perception 15 against the party's Stealth), it flies to warn the nearest war band. The Muster goes up by 1 unless the party brings it down before it gets away.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A war band on the march: 2 <strong>Lizardfolk Champions</strong> and 6 <strong>Lizardfolk Ravagers</strong>. They take captives if they can. A party in good disguise can pass them with a DC 15 Charisma (Deception) check.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2 <strong>giant crocodiles</strong> wait at a river crossing.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A pride of 4 <strong>paragriffons</strong> hunts in the canopy. Their mimic calls sound like a war band in the trees.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rain. The trail floods. The party covers half the normal distance that day.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A <strong>tyrannosaurus rex</strong>, driven from its hills by the war beasts of Sehir.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>An old stone marker of the Sun Crocodile, a carved face with a disc in its jaws. Sun-priests leave fish and flowers here. A character who leaves an offering and waits an hour meets a sun-priest, who can guide the party to the Sun Court.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2 <strong>Red Claws</strong> hunt a runaway captive, a young Lizardfolk woman of a small tribe who would not give her son to the feast. If the party saves her, she guides it anywhere in the isles.</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">The Sun Court</h4><div class="cols">
+<blockquote class="read">
+<p>Trees grow from the steps of a ruined pyramid. Its top has fallen, and a great stone disc, carved with a crocodile that holds the sun in its jaws, leans against the broken stair. In front of the disc, a small fire burns. An old Lizardfolk woman sits by it, wrapped in a cloak of faded yellow feathers. She does not look up. "You are late," she says in Common. "The sun has waited a hundred years."</p>
+</blockquote>
+<figure class="inl"><img src="img/mother-cuetla.jpg" alt="Mother Cuetla at the Sun Court" loading="lazy"><figcaption>Mother Cuetla at the Sun Court</figcaption></figure>
+
+<p>This was the great temple of <strong>Tonaxi</strong>, before the priests of the Drowned Father pulled it down. Now <strong>Mother Cuetla</strong> (a <strong>priest</strong>) lives here with two younger sun-priests (<strong>priests</strong>) and a tame old <strong>paragriffon</strong> called Sunfeather.</p>
+<p><strong>Mother Cuetla.</strong> She is small, sharp and very old, with scales gone white at the edges. She saw the Voice coming for sixty years, and no one listened. She tells the party what is in "Adventure Background" about the Sun Crocodile, the Drowned Father and the Speaker, if the party asks. She also knows these things:</p>
+<ul>
+<li>"The Drowned Father is not a god. It is a hungry thing from under the sea, and it lies. The gods of the sun and the sea bound it long ago, and it hates them."</li>
+<li>"<strong>Xotzil</strong> has drunk blood for a hundred and forty years. He heard the Voice first. While he lives and blesses the war, the tribes will follow."</li>
+<li>"The Speaker is not wicked. Something sits inside him, like a leech in a wound. It can be burned out. Not by blade. By light."</li>
+<li>"The feast of the Drowned Sun is at the new moon. The captives die on the Great Pyramid, but that is only the show. The true rite is under the pyramid, in the Drowned Shrine, where the blood runs down to the well."</li>
+<li>"Under the pyramid, one image of the Sun Crocodile still stands, on an island in the Croc Pool. Set the sunstone in its empty eye, and the Voice's visions will not touch you for a day. Old <strong>Tlam</strong> guards it. He was the sun's crocodile once, before the priests took him. Do not kill him if you can help it." (See area U12 of the undercroft.)</li>
+</ul>
+<p><strong>The sunstone.</strong> <strong>Cuetla</strong> keeps the sunstone of the old temple in a clay jar by her fire. She gives it to the party if it promises to free the Speaker rather than kill him, and to stop the feast. See Appendix B. She asks one more thing: "When the Speaker is free, bring him here. I will talk to him. He used to listen to me."</p>
+<p><strong>The hunt.</strong> <strong>Xotzil</strong> knows that <strong>Cuetla</strong> lives. On the night after the party arrives, the priests send a hunt for her: 3 <strong>Feathered Fangs</strong> on 3 <strong>paragriffons</strong>, and 1 <strong>Red Claw</strong>. If the party defends the Sun Court, <strong>Cuetla</strong> trusts it fully, and Sunfeather will carry one Small or Medium character for the rest of the adventure.</p></div></section>
+<section id="eztlan-the-city-of-blood"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Eztlan, the City of Blood</h2><div class="wide"><p class="dc">Eztlan is the holy city of the Lizardfolk. It covers the whole of a small, steep isle of red stone in the strait south of the great isle, south-west of Sehir. The city climbs the isle round a deep sacred well, and its Great Pyramid can be seen from far out at sea. Cliffs and reefs ring the isle, and there is only one beach. About four thousand Lizardfolk live here: priests, temple servants, crafters, and the Red Claws, the blood-drinking warriors of the Drowned Father. On feast days, ten thousand more come from all over the isles in fleets of canoes.</p></div><div class="cols"><div class="sub"><h3>Reaching the Holy Isle</h3>
+<p class="keep">Only the priests' canoes, the tithe canoes and the pilgrim fleets on feast days may cross the strait. Two war canoes with Red Claws watch the water by day, and the sacred crocodiles and sharks of the strait hunt by night. The party has these ways across:</p>
+<ul>
+<li><strong>With the captives.</strong> The tithe canoes from Redwater Landing carry the captives across on the morning of the feast. A disguised party can paddle them, or ride among the captives in loose ropes.</li>
+<li><strong>With the pilgrims.</strong> On the feast day, a thousand canoes cross. A disguised party in a canoe of its own passes with a successful DC 15 Charisma (Deception) check.</li>
+<li><strong>Over the cliffs.</strong> The cliffs are 300 feet high and wet. Climbing them needs a successful DC 20 Strength (Athletics) check, or magic. At the top, the party comes out among the Priests' Houses.</li>
+<li><strong>From under the sea.</strong> Two sea caves at the foot of the cliffs lead into the isle: one up the sacred stream to the undercroft (area U16), and one up the Father's Throat to the Drowned Shrine (area D6). The priests do not know that anyone can use them.</li>
+</ul>
+</div></div><figure><img src="img/city-of-blood.jpg" alt="Eztlan, the City of Blood." loading="lazy"><figcaption>Eztlan, the City of Blood.</figcaption></figure><div class="wide sect"><h3>The City</h3>
+<blockquote class="read">
+<p>The trail climbs out of the trees, and the City of Blood rises in front of you. Pyramids of red stone stand one above the other up the hill, their steps lit with torches, their crests carved with horns and fangs. Tall poles carved with crocodiles and serpents line the road. At the top stands the Great Pyramid, so tall that its summit is lost in the cloud. You hear drums, and under the drums, from somewhere deep in the hill, a slow sound like water breathing.</p>
+</blockquote>
+</div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">The Pilgrims' Stair</h4>
+<p>From the only beach, a stone stair cut into the cliff climbs to the city's only gate. Four Red Claws guard it by day, eight by night. They let in anyone with a tithe-token of green jade, any Lizardfolk in feathers or paint, and any captive in a rope. A disguised party passes with the Disguise checks in "Running the Adventure".</p>
+</div><div class="sub"><h4 class="area">The Plaza of the Father</h4>
+<p class="keep">The great plaza at the foot of the Great Pyramid can hold twenty thousand people. It was the Plaza of the Sun once. The old sun-disc in its centre has been broken in half, and a statue of a coiled serpent with a crocodile's jaws stands on the pieces.</p>
+</div><div class="sub"><h4 class="area">The Great Pyramid</h4>
+<p>The Great Pyramid has 365 steps and nine tiers. At its summit stands the Temple of the Drowned Father, with the sacrifice stone and the well room (area U15 on the undercroft map). A stone channel runs down the centre of the stair. On feast nights, blood runs down it.</p>
+<p class="keep">Under the pyramid lies the undercroft of the priests, and under that, the Drowned Shrine.</p>
+</div><div class="sub"><h4 class="area">The Well of Offering</h4>
+<p>West of the pyramid, the ground opens into a sacred well: a round pit two hundred feet across, with sheer sides and green water far below. Priests throw gold, jade and captives into it. The undercroft's Garden of the Drowned (area U5) lies under the far side of the well, and light falls into it from above.</p>
+</div><div class="sub"><h4 class="area">The Skull Rack</h4>
+<p class="keep">A long wooden rack in front of the pyramid holds thousands of skulls on poles, the skulls of a century of captives. A Lizardfolk priest takes a new skull down to the bone store (area U3) each time the rack is full.</p>
+</div><div class="sub"><h4 class="area">The Ball Court</h4>
+<p class="keep">A long court with sloping stone walls and stone rings high on each side. The Lizardfolk play the Sun Game here on feast days. See "By the Sun Game" in the chapter "The Speaker".</p>
+</div><div class="sub"><h4 class="area">The House of the Red Claws</h4>
+<p class="keep">A long, low hall that smells of old blood. Forty <strong>Red Claws</strong> sleep here by day. They hunt by night. The House has no treasure. The Red Claws give all they take to the priests.</p>
+</div><div class="sub"><h4 class="area">The Priests' Houses</h4>
+<p class="keep">Fine stone houses on the north side of the pyramid, painted red. The priests of the Drowned Father live here with their servants. A stair in the largest house goes down to the undercroft (area U11).</p>
+<figure class="inl"><img src="img/red-claw.jpg" alt="A Red Claw of the Drowned Father" loading="lazy"><figcaption>A Red Claw of the Drowned Father</figcaption></figure>
+
+</div></div></div><h4 class="area">The Feast of the Drowned Sun</h4><div class="cols">
+<p class="keep">The feast is held at the new moon. If the party does nothing, this is what happens:</p>
+<ol>
+<li><strong>Dawn.</strong> The captives from Redwater Landing arrive by canoe. They are washed, painted blue and fed.</li>
+<li><strong>Noon.</strong> The Sun Game in the ball court. The losers of the game join the captives.</li>
+<li><strong>Dusk.</strong> A procession of the captives, the priests and the Red Claws climbs the Great Pyramid. The whole city watches from the plaza.</li>
+<li><strong>Midnight.</strong> At the summit, the priests cut the hearts of the captives on the sacrifice stone, one by one. The blood runs down the well shaft in the summit temple (area U15), and from there through the Blood Channel in the undercroft to the Drowned Shrine.</li>
+<li><strong>The true rite.</strong> In the Drowned Shrine, <strong>Xotzil</strong> stands at the altar (area D3) and feeds the blood to the Drowned Father. When the last captive dies, he speaks the Father's blessing on the war, and his voice rises out of the sacred well for the whole city to hear.</li>
+</ol>
+<p class="keep"><strong>If the party stops the feast,</strong> the Muster goes down by 2. If it kills or exposes <strong>Xotzil</strong> as well, see "Freeing the Lizardfolk".</p>
+<p><strong>At the summit.</strong> A party that strikes at the summit fights in front of ten thousand Lizardfolk, against the priests and every Red Claw in the city. Use the Battle of Sehir rules for the fight on the stair, or let the party grab the captives and run. The safer and better way is from below: if the true rite in the Drowned Shrine fails, the priests at the summit lose heart, and the procession breaks up in confusion.</p></div><h4 class="area">The Undercroft</h4><div class="cols">
+<p>Under the Great Pyramid lies a maze of halls, shrines and water channels built by the old sun-priests and taken over by the priests of the Drowned Father. A stone channel lined with gold-brown clay, the Blood Channel, winds through the undercroft from the summit shaft to the floor grates in areas U8 and U9. On feast nights it runs red.</p>
+<p><strong>The way down.</strong> The party must find their way through the undercroft to reach the Drowned Shrine and stop <strong>Xotzil</strong>. The only way down from the undercroft is the stair in the Runewheel Vault (area U9). On the way, the party can wake the sun-disc in the Croc Pool (area U12), find the council papers in the Council Chamber (area U14), and turn the runewheel in area U9 to send the blood out to sea. A party that comes up the Father's Throat from the sea reaches the Drowned Shrine at area D6 and does not need the undercroft.</p>
+<p class="keep">The undercroft is lit by oil lamps in the main halls and dark elsewhere. Its ceilings are 15 feet high in the passages and 30 feet high in the great halls. The map shows these features:</p>
+<ul>
+<li><strong>Plaques.</strong> Carved stone tablets that tell the story of the Drowned Father in pictures. A character who reads all of them, with a successful DC 15 Intelligence (Religion) check, sees that the oldest plaques show a sun-crocodile, chiselled over with a serpent.</li>
+<li><strong>Runewheels.</strong> Stone dials as tall as a person, carved with glyphs. Each one opens a sluice or a door nearby. A successful DC 15 Intelligence (Arcana) or Strength (Athletics) check turns one.</li>
+<li><strong>Croc fonts.</strong> Crocodile heads in the walls that pour water into the channels.</li>
+<li><strong>Statues.</strong> Old statues of crocodile-headed warriors.</li>
+<li><strong>Floor grates.</strong> Iron grates where the Blood Channel drains down to the Drowned Shrine.</li>
+<li><strong>Visions.</strong> Places where the Voice is strong. A creature that stops on one must succeed on a DC 16 Wisdom saving throw or see a vision. On a failure the creature is also frightened until the end of its next turn. A character with the Mark of the Deep hears the Voice call it by name. Choose a vision from the Visions table for each vision point, so that a party that crosses the whole undercroft can see all three.</li>
+</ul>
+<p><strong>Patrols.</strong> On normal days, 2 <strong>blood priests</strong> and 2 <strong>Red Claws</strong> walk through the undercroft once an hour. On the feast night, the priests are at the summit, and the undercroft is quiet except where the key says otherwise.</p>
+<h4 class="area tt">Visions</h4><div class="span">
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Vision</th>
+<th>Read aloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The titan in the dark</strong></td>
+<td><em>The stone floor falls away, and you sink through black water, down and down. Far below, something vast lies in the dark: a titan with its arms wrapped round a body the size of a mountain. Six chains of light hang loose round it. They no longer bind it. Its fingers move.</em></td>
+</tr>
+<tr>
+<td><strong>The sun fights back</strong></td>
+<td><em>You stand in a dark shrine. A Lizardfolk priest in red and gold kneels in front of you. A crocodile of gold light coils round him and holds him up, but green water rises round you both and drags him down. He screams with two voices, his own and a slow, wet voice under it. For one moment his eyes find yours, and they beg you for help. Then the water closes over him.</em></td>
+</tr>
+<tr>
+<td><strong>A thousand feasts</strong></td>
+<td><em>You stand on the summit of a great pyramid under a black sky. The feasts of a hundred years pass in one breath. The knife rises and falls, again and again, and the faces on the stone change: Lizardfolk, then humans, elves and dwarves from every isle. The last faces on the stone are the faces of your friends.</em></td>
+</tr>
+</tbody>
+</table></div><figure><img src="img/undercroft.jpg" alt="The undercroft of the Great Pyramid"></figure><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">U1. The Stream Gate</h4>
+<p>The sacred stream rises from springs in the rock of the isle and runs under the city here, down to the sea. A wooden bridge crosses it. An iron grate in the water stops boats. The runewheel on the east bank (by area U7) raises it. A swimmer can squeeze under the grate with a successful DC 15 Strength (Athletics) check.</p>
+<p class="keep">Two <strong>giant crocodiles</strong>, sacred to the priests, lie in the stream. They attack anything that swims in it without priest paint.</p>
+</div><div class="sub"><h4 class="area">U2. The Cistern of Four</h4>
+<blockquote class="read">
+<p class="keep">Four stone warriors with crocodile heads stand at the corners of a square pool. Water bubbles up through a carved grate in the centre. The air is cold and clean.</p>
+</blockquote>
+<p>This is the drinking water of the priests. The four statues are old guardians of the sun-priests. Two of them are <strong>stone golems</strong>. They wake if anyone fouls the water or fights in the room. A character who touches a statue and speaks the name <strong>Tonaxi</strong> in Draconic calms both golems: they do nothing for 1 hour.</p>
+</div><div class="sub"><h4 class="area">U3. The Bone Store</h4>
+<blockquote class="read">
+<p class="keep">Skulls. Thousands of them, stacked against the walls in heaps that have fallen into drifts across the floor.</p>
+</blockquote>
+<p class="keep">The skulls from the Skull Rack end up here. The heaps are difficult terrain. A plaque on the east wall shows the horde sailing west a hundred years ago, with a glowing egg drawn in the sky above it.</p>
+<p class="keep"><strong>Treasure.</strong> Among the skulls, a successful DC 16 Wisdom (Perception) check finds gifts that families left with their dead: jade and gold worth 900 gp in all.</p>
+</div><div class="sub"><h4 class="area">U4. The Serpent Gallery</h4>
+<p class="keep">A great horseshoe hall runs round the Garden of the Drowned, with stairs at each end. Its floor is a mosaic of footprints and feathers that marks the path of the processions. The Blood Channel runs along its outer edge. A vision point lies by the west stair.</p>
+<p class="keep"><strong>Treasure.</strong> None, but the gallery is the best path through the undercroft. It joins every part of it.</p>
+</div><div class="sub"><h4 class="area">U5. The Garden of the Drowned</h4>
+<blockquote class="read">
+<p class="keep">Daylight falls from a ragged hole high above. Rock islands rise from still green pools, and ferns hang over the water. Things float in the pools. Then you see what they are.</p>
+</blockquote>
+<p>This cavern lies under the sacred well. The captives that the priests throw into the well fall here, and the Voice does not let them rest. When a living creature comes within 10 feet of a pool, 6 <strong>ghasts</strong>, the drowned captives, climb out. Two <strong>water weirds</strong> live in the largest pools.</p>
+<p class="keep">A passage from the south of the cavern climbs a short stair, past a carved crocodile head, to the Hall of the Four Jaws.</p>
+</div><div class="sub"><h4 class="area">U6. The Hall of the Four Jaws</h4>
+<blockquote class="read">
+<p class="keep">Four huge crocodile heads of stone reach out from the corners of this hall, their jaws open. The floor in the centre is black and cracked, as if something burned there. Stairs rise east and west to the gallery.</p>
+</blockquote>
+<p class="keep">This is the robing hall of the priests. On normal days it is empty. On the feast night, 2 <strong>Jade Jaws</strong> of the Speaker stand guard here, sent by <strong>Itzaxal</strong> to watch the rite, with 1 <strong>Red Claw</strong>.</p>
+<p><strong>The Four Jaws.</strong> The black stain is where the priests of the Drowned Father burned the last sun-priest who would not kneel. The stone heads watch the stain. If a creature that is not a priest of the Drowned Father crosses it, each head breathes green fire in a 30-foot cone toward the centre: each creature in a cone must make a DC 16 Dexterity saving throw, taking 22 (4d10) fire damage on a failure, or half as much on a success. A priest's red paint or the sunstone held up high stops the heads.</p>
+</div><div class="sub"><h4 class="area">U7. The Pillared Shrine</h4>
+<blockquote class="read">
+<p class="keep">Rows of pillars lead to a dais and a stone altar. On the dais stands a serpent with the jaws of a crocodile, its coils wrapped round a broken disc. Two other statues stand guard in the corners.</p>
+</blockquote>
+<p>This was a shrine to the Sun Crocodile. The serpent statue was cut from the old sun statue. A plaque by the east door names <strong>Ochatl the First Listener</strong>, the priest who heard the Voice first, centuries ago, and says that he sleeps in the Chamber of the Silent.</p>
+<p class="keep"><strong>Treasure.</strong> On the altar: a bowl of jade beads (300 gp) and an obsidian mirror in a gold frame (250 gp).</p>
+</div><div class="sub"><h4 class="area">U8. The Chamber of the Silent</h4>
+<blockquote class="read">
+<p class="keep">A narrow room with a statue at its far end, a priest with his hands over his ears. A stone coffin lies at the statue's feet.</p>
+</blockquote>
+<p><strong>Ochatl the First Listener</strong> lies here. His body is dry and light. A floor grate by the door drains the Blood Channel. A character who opens the coffin finds a scroll of bark under his hands. It is in old Draconic. A successful DC 15 Intelligence (History) check reads it:</p>
+<blockquote class="read">
+<p class="keep">I went down into the well and heard a voice that called itself the Father. It said the sun is a lie. Now I hear it all the time. I cannot stop. Let no one hear what I heard. I have put my hands over my ears, and still I hear it.</p>
+</blockquote>
+<p class="keep"><strong>Treasure.</strong> A gold mask on the face of the dead priest (750 gp).</p>
+</div><div class="sub"><h4 class="area">U9. The Runewheel Vault</h4>
+<blockquote class="read">
+<p class="keep">A small, square room. A great stone wheel carved with glyphs stands against the north wall. Below it, a floor grate gurgles, and a stair goes down into the dark, wet with water that runs from above.</p>
+</blockquote>
+<p><strong>The wheel.</strong> This runewheel sets the Blood Channel's sluices. As it is, the blood runs down through the grates to the Drowned Shrine. Turned the other way (DC 15 Intelligence (Arcana) or Strength (Athletics)), the channel empties into the stream and out to the sea instead. If the party turns the wheel before midnight on the feast night, the fight with <strong>Xotzil</strong> is easier (see "Confront Xotzil").</p>
+<p class="keep">The stair goes down to area D1 of the Drowned Shrine.</p>
+</div><div class="sub"><h4 class="area">U10. The Green Font</h4>
+<blockquote class="read">
+<p class="keep">A round room, with a green glow in its centre. A shallow pool there gives off a bitter smell, and green mist curls along the floor.</p>
+</blockquote>
+<p>The priests brew their poisons and their green paint here, from the slime of jungle frogs. A creature that touches the pool or breathes the mist for more than a minute must make a DC 15 Constitution saving throw, taking 21 (6d6) poison damage on a failure, or half as much on a success.</p>
+<p class="keep"><strong>Treasure.</strong> Eight clay pots of frog poison on a shelf. One dose coats one weapon or three pieces of ammunition; the next hit within 1 hour deals an extra 2d6 poison damage.</p>
+</div><div class="sub"><h4 class="area">U11. The Stair of the Priests</h4>
+<p class="keep">The priests come down into the undercroft from their houses by these stairs. The rooms round the stairs are store rooms and sleeping cells. On normal days, 4 <strong>blood priests</strong> sleep here by day.</p>
+</div><div class="sub"><h4 class="area">U12. The Croc Pool</h4>
+<blockquote class="read">
+<p class="keep">A wide, deep pool fills most of this hall. On a small island in the middle sits a stone crocodile with a gold disc in its jaws.</p>
+</blockquote>
+<p>The statue is the last image of the Sun Crocodile left in the undercroft. The priests do not dare to break it, and they keep the old sacred crocodile here, <strong>Tlam</strong>, a <strong>giant crocodile</strong> with 150 hit points, to guard it. <strong>Tlam</strong> is old and slow and does not leave the water.</p>
+<p class="keep"><strong>The disc.</strong> A character who sets the sunstone in the statue's empty eye socket sees the statue's disc glow. For the next 24 hours, the visions in the undercroft have no effect on that character's party. <strong>Mother Cuetla</strong> knows this.</p>
+</div><div class="sub"><h4 class="area">U13. The Speaking Caves</h4>
+<blockquote class="read">
+<p class="keep">Natural caves, with pools of black water. The walls whisper. You cannot make out the words, but they sound like your own voice.</p>
+</blockquote>
+<p class="keep">A vision point lies by the north pool. A creature that spends more than 10 minutes here must make a DC 16 Wisdom saving throw. On a failure, it hears the Voice say one true secret about one of its friends, and one lie, and it cannot tell which is which.</p>
+</div><div class="sub"><h4 class="area">U14. The Council Chamber</h4>
+<blockquote class="read">
+<p class="keep">A long table of black wood, with a high seat at its head and a hearth behind. Maps and painted bark-books cover the table.</p>
+</blockquote>
+<p class="keep"><strong>Xotzil</strong> meets his high priests here. The papers on the table show the war:</p>
+<ul>
+<li>A map of the isles with five cities marked in red: Nazjar, Trinis, Vrask, Dos Palantis and Dhem Tarum. Five routes of war canoes lead to them from Sehir, and each route has the name of a war chief beside it.</li>
+<li>Letters in Draconic from <strong>Leomaris</strong> of Trinis, who promises that the Merrow will meet the fleets off Nazjar and above Trinis "when the Father rises from the Well".</li>
+<li>A painted bark-book that counts the war host: the tribes, the canoes, the war beasts.</li>
+<li>A drawing of a deep trench in the sea, with a titan in it, and six marks round it. The priests call it the Father's Bed. It is the Well of the Abyss.</li>
+</ul>
+<p class="keep">These papers are proof. Shown to <strong>Yaoxi</strong> or to the tribal chiefs in Sehir, they show that the Speaker's god wants Lizardfolk to die for a war that is not theirs.</p>
+</div><div class="sub"><h4 class="area">U15. The Summit Shrine</h4>
+<blockquote class="read">
+<p class="keep">A small temple at the top of the world. Cloud blows through its doors. In the middle of the floor, a round shaft drops away into darkness, rimmed in red stone and stained black. Lamps burn round it in carved niches.</p>
+</blockquote>
+<p>This room stands at the top of the Great Pyramid, not in the undercroft. The sacrifice stone stands outside its door. The blood of the captives runs into the shaft and down into the Blood Channel. The shaft is 5 feet wide and 300 feet deep, and its walls are slick (DC 20 Strength (Athletics) to climb).</p>
+</div><div class="sub"><h4 class="area">U16. The Underground Stream</h4>
+<p>The sacred stream leaves the undercroft here and runs east and down through the rock. A swimmer that follows it for half a mile comes out in a sea cave at the foot of the cliffs. This is a secret way into the undercroft from the sea: the iron grate at U1 is the only thing in the way.</p>
+</div></div></div><div class="cols"><h4 class="area tt">The Drowned Shrine</h4><div class="span">
+<p class="keep">Under the undercroft, at the level of the sea, the priests of the Drowned Father built their true temple. The walls are wet. Water runs down the stairs from the undercroft and fills a great hall knee-deep. The air smells of salt.</p>
+</div></div><figure><img src="img/drowned-shrine.jpg" alt="The Drowned Shrine"></figure><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">D1. The Weeping Stair</h4>
+<p class="keep">The stair from area U9 comes down here, under a stone arch. Water from the sacred stream runs down the steps into the hall.</p>
+</div><div class="sub"><h4 class="area">D2. The Flooded Hall</h4>
+<blockquote class="read">
+<p>A hall of square pillars stands in still water, stained dark red, lit by a cold green glow from a crack in the far wall. In the middle of the water, on a raised disc of gold, a heap of bones is piled round a black knife. Above the disc, a round shaft opens in the ceiling. Two bronze urns stand beside it.</p>
+</blockquote>
+<p class="keep">The water is 3 feet deep. It is difficult terrain for creatures without a swimming speed. The green glow comes from a crack in the north wall, through which the sea can be heard. The red is a hundred years of blood that ran off the altar into the hall.</p>
+</div><div class="sub"><h4 class="area">D3. The Altar of the Drowned Sun</h4>
+<p>The gold disc is the old altar of the Sun Crocodile, sunk here by the priests of the Drowned Father to mock it. The Blood Channel ends in the shaft above it. On the feast night, the blood of the captives falls from the shaft in a red stream onto the disc, and over whoever stands there. The urns catch the blood that the grand priest offers to the Father.</p>
+<p class="keep">On the feast night, <strong>Xotzil</strong> waits here. See "Confront Xotzil" below.</p>
+</div><div class="sub"><h4 class="area">D4. The Bone Font</h4>
+<blockquote class="read">
+<p class="keep">A stone font full of black water. Round it lie bones, rags, beads and broken things.</p>
+</blockquote>
+<p>The Voice speaks to <strong>Xotzil</strong> through this font. A creature that looks into the water sees the Well of the Abyss, and the titan, and its own face looking back at it from the bottom. A creature that drinks from the font must succeed on a DC 18 Wisdom saving throw or gain a level of exhaustion as the Voice fills its sleep.</p>
+</div><div class="sub"><h4 class="area">D5. The Clear Font</h4>
+<p class="keep">The old sun-priests' font, fed by a spring of fresh water. If the sunstone is dipped into this font, the black water of the Bone Font boils away, and the Voice cannot use either font again.</p>
+</div><div class="sub"><h4 class="area">D6. The Father's Throat</h4>
+<p>A passage runs east, and a stream runs with it, down to a crack in the rock and on to the sea. The priests call it the Father's Throat. A <em>water breathing</em> spell and an hour of swimming bring a creature out in a sea cave below the cliffs of the isle. The priests say the Throat goes on, much deeper, to the Father's Bed itself. They are right, but it is a path for a later day.</p>
+</div></div></div><h4 class="area">Confront Xotzil</h4><div class="cols">
+<figure class="inl"><img src="img/p-xotzil.jpg" alt="Xotzil, Mouth of the Drowned Father" loading="lazy"><figcaption>Xotzil, Mouth of the Drowned Father</figcaption></figure>
+
+<p class="keep">The last fight in the City of Blood is with the grand priest, at the Altar of the Drowned Sun (area D3).</p>
+<p class="keep"><strong>At midnight on the feast night.</strong> When the party first sees the altar, read:</p>
+<blockquote class="read">
+<p>The steady patter of falling blood echoes through the flooded hall. From a round shaft in the ceiling, a thin red stream falls onto a disc of gold in the middle of the water. A tall Lizardfolk priest in a crown of red feathers stands in the stream with his arms open and his face turned up. Blood runs over his gold and jade, into his open jaws and down his scales into the dark water. He drinks, and laughs, and drinks again. Beside him, a priest in black fills two bronze urns from the stream. Two huge warriors painted red stand in the water, their claws dripping. Far above, the drums beat. Each time they stop, the stream runs thicker for a moment.</p>
+</blockquote>
+<p><strong>Where he is.</strong> On the feast night, <strong>Xotzil</strong> stands on the gold disc from midnight with 1 <strong>blood priest</strong> and 2 <strong>Red Claws</strong> (see Appendix A). Each round, one captive dies at the summit (for twelve rounds), and the stream from the shaft runs thicker over him. He lifts his face into the red stream and drinks, and he fills the urns with it. On other nights, he kneels at the Bone Font (area D4) from midnight to dawn with the same guards, and he listens to the Voice.</p>
+<p class="keep"><strong>What he says.</strong> When the party arrives, <strong>Xotzil</strong> speaks: "You come to stop a god's supper? Then you are the supper." He fights to the death. He believes the Father will raise him again.</p>
+<p><strong>If the blood flows.</strong> If the Blood Channel still runs to the shrine, the blood falls on him, and the Father feeds him. <strong>Xotzil</strong> has his Blood Price trait and all his spell slots. At the start of each round in which a captive dies above, he also regains 10 hit points.</p>
+<p><strong>If the blood is drained.</strong> If the party turned the runewheel in the Runewheel Vault (area U9), no blood falls from the shaft, and the urns are dry. <strong>Xotzil</strong> does not have his Blood Price trait, he regains no hit points from the captives, and he has no 7th-level spell slot. He knows at once what was done. He stands under the dry shaft and speaks in two voices, his own and the slow, wet voice under it:</p>
+<blockquote class="read">
+<p class="keep">"Dry. The cups are dry. Who poured the Father's supper into the sea? A hundred years I have filled these cups, and not one night have they stood empty. You will fill them again. All of you."</p>
+</blockquote>
+<p class="keep">In his rage, <strong>Xotzil</strong> has disadvantage on Wisdom saving throws for the first round of the fight. A character who holds up the sunstone in that round sees his own eyes look out for a moment, as in the vision of the sun fighting back.</p>
+<p><strong>Tactics.</strong> <strong>Xotzil</strong> opens with <em>fire storm</em> on the party if he has the slot, then <em>spirit guardians</em>. The Red Claws stay next to him, so that his Blood Ward can send attacks to them. The blood priest heals him and casts <em>hold person</em> on the strongest warrior. <strong>Xotzil</strong> uses Drink Deep on wounded characters, and Fire of the Drowned Sun each time it recharges.</p>
+<p><strong>Ending the rite.</strong> The rite ends if <strong>Xotzil</strong> dies, if the sunstone is set on the gold disc (an action, while the creature that does it stands on the disc), or if both urns are tipped into the water. If the rite ends, the voice of the blessing never rises from the sacred well, and the priests at the summit stop the killing in fear.</p>
+<p><strong>Treasure.</strong> <strong>Xotzil</strong> carries the <em>obsidian heart-knife</em> (see Appendix B) and wears gold and jade worth 2,500 gp. The bones on the altar hide a gold sun-mask of the old faith (1,500 gp), which <strong>Mother Cuetla</strong> would weep to see.</p></div><h4 class="area">After the Fight</h4><div class="cols">
+<p class="keep"><strong>The rite broken.</strong> When <strong>Xotzil</strong> dies or the rite ends, read:</p>
+<blockquote class="read">
+<p class="keep">The red stream from the shaft slows to a drip, and then it stops. Far above, the drums falter and fall silent. For a long moment there is no sound but the sea beyond the crack in the wall. Then, from high above the stone, comes a wail of ten thousand voices.</p>
+</blockquote>
+<p>No blessing rises from the sacred well. On the summit, the priests stop the killing and argue with each other. The crowd in the plaza sees its holy men afraid, and the feast breaks up in panic. The captives who are still alive (twelve, less one for each round of the fight) are left in their ropes on the summit, guarded by 2 <strong>blood priests</strong> and 4 <strong>Red Claws</strong>.</p>
+<p><strong>The hunt.</strong> Ten minutes after the rite ends, the priests send the Red Claws down into the undercroft. Each 10 minutes that the party stays in the undercroft or the shrine, roll a d6. On a 1 or 2, a band of 1 <strong>blood priest</strong> and 2 <strong>Red Claws</strong> finds it.</p>
+<p class="keep"><strong>Ways out.</strong> The party has these ways out of the holy isle:</p>
+<ul>
+<li><strong>The Father's Throat.</strong> From area D6, with <em>water breathing</em>, an hour of swimming to the sea cave below the cliffs.</li>
+<li><strong>The sacred stream.</strong> Back up through the undercroft to area U16, and out to the second sea cave.</li>
+<li><strong>Through the city.</strong> Up the stair in the Runewheel Vault and out through the Priests' Houses into a city in uproar. The Pilgrims' Stair is crowded with frightened pilgrims all night. A party in disguise passes with a successful DC 13 Dexterity (Stealth) group check. On a failure, 4 <strong>Red Claws</strong> at the gate see through the disguise.</li>
+</ul>
+<p><strong>The captives.</strong> A party that climbs to the summit can free the surviving captives from their guards. Each captive freed is a witness who saw the feast fail. A witness from <strong>Yaoxi</strong>'s own tribe can win her trust (see "Yaoxi, the Speaker's Daughter"). The captives need canoes, or a ship, to leave the isle.</p>
+<p><strong>What the party finds.</strong> If the party did not take the papers from the Council Chamber (area U14), the priests burn them before dawn. The <em>obsidian heart-knife</em> and <strong>Xotzil</strong>'s crown of red feathers are known to every Lizardfolk in the isles. Shown to the chiefs, they prove that the grand priest is dead.</p>
+<p><strong>The news.</strong> Word reaches Sehir by canoe in two days. The Muster goes down by 2 for the stopped feast (see "The Feast of the Drowned Sun"). If <strong>Xotzil</strong> is dead, the priests are broken (see "Freeing the Lizardfolk"). The Soul in <strong>Itzaxal</strong> also learns that the party is in the isles. From now on, the Speaker keeps 2 more <strong>Jade Jaws</strong> with him at night.</p>
+<p><strong>If Xotzil lives.</strong> If the party flees the shrine before the rite ends, <strong>Xotzil</strong> speaks the Father's blessing, and the Muster goes up by 2. In the days that follow, Feathered Fangs on <strong>paragriffons</strong> watch the strait by day, and the Red Claws hunt the party across the great isle. <strong>Xotzil</strong> knows its faces, and he names it as the enemy of the Father to every tribe.</p></div></section>
+<section id="sehir-seat-of-the-speaker"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Sehir, Seat of the Speaker</h2><div class="wide"><p class="dc">Sehir is the greatest city of the Lizardfolk and the seat of the Great Speaker. It stands on an island in a wide, shallow lake, joined to the shore by three stone causeways. Thirty thousand Lizardfolk live in the city. Now the shores of the lake are covered with the camps of the tribes, and the war host is twenty thousand strong and still growing.</p>
+</div><figure><img src="img/sehir-lake.jpg" alt="Map of Sehir and the lake"></figure><div class="wide sect"><h3>Arrival at the Lake</h3>
+<blockquote class="read">
+<p>The trees end at the edge of a great lake, flat and bright as a mirror. On it floats a city: canals and gardens, white walls and red pyramids, and three long roads of stone that run out across the water to it. On every shore, smoke rises from ten thousand cooking fires. Drums beat in the camps, and the lake is crowded with canoes. Above the city, a great pyramid lifts a golden shrine into the sky, and from its top flies a banner of green feathers as long as a ship.</p>
+</blockquote>
+<h3>Places in Sehir</h3>
+</div><div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">The Causeways</h4>
+<p class="keep">Three causeways, each two miles long and wide enough for ten Lizardfolk abreast, join the city to the north, west and south shores. Each has wooden bridges that can be pulled up in war. Jade Jaws guard each causeway gate. The Lizardfolk themselves often swim.</p>
+</div><div class="sub"><h4 class="area">The Floating Gardens</h4>
+<p>Most of the city's edge is made of gardens built on rafts of reeds and mud, with canals between them. Farmers grow maize, beans, peppers and flowers here. The gardens are the easiest way into the city unseen: a party in a canoe at night passes with a successful DC 15 Dexterity (Stealth) check.</p>
+</div><div class="sub"><h4 class="area">The Canoe Yards</h4>
+<p class="keep">On the south shore, hundreds of Lizardfolk cut and burn great trees into war canoes, each long enough for forty warriors. Two hundred canoes are done. A hundred more are needed before the host can sail.</p>
+<p><strong>Sabotage.</strong> Fire spreads well in the yards, which are full of pitch and dry wood. A party that sets the yards ablaze at night lowers the Muster by 1 and destroys a quarter of the canoes. The yards have 30 Lizardfolk workers (use <strong>Lizardfolk Ravager</strong> stats for the 6 overseers, and treat the others as commoners) and a guard of 4 <strong>Jade Jaws</strong>.</p>
+</div><div class="sub"><h4 class="area">The Beast Pens</h4>
+<p>On the west shore, behind log walls, the beast-masters keep the war beasts of the host: great crocodiles, horned dinosaurs, and a pair of <strong>tyrannosaurus rexes</strong> with painted war towers on their backs. A beast set loose in the camps causes chaos for a night.</p>
+</div><div class="sub"><h4 class="area">The Great Market</h4>
+<p>The market of Sehir fills a plaza the size of a town. Everything in the isles is for sale here: food, feathers, jade, obsidian, slaves, cacao, cotton cloth, gold dust, live paragriffon chicks. Market judges keep order. A stranger here is noticed but not stopped, if they buy and do not fight.</p>
+</div><div class="sub"><h4 class="area">The House of Feathers</h4>
+<p>The lodge of the Feathered Fangs, the sky-riders of the Speaker. Its roof is a great nest of beams where sixty <strong>paragriffons</strong> roost. Their riders are proud, loud and jealous of the Jade Jaws. Their captain, <strong>Ometl</strong>, wants the glory of the war and does not care whose war it is.</p>
+</div><div class="sub"><h4 class="area">The House of Jade</h4>
+<p class="keep">The lodge of the Jade Jaws, the shock warriors of the Speaker. They wear jade-scale armour and crocodile-head helms, and they fight with obsidian-edged clubs. Their captain is the Speaker's daughter, <strong>Yaoxi</strong>.</p>
+<figure class="inl"><img src="img/jade-jaw.jpg" alt="A Jade Jaw of Sehir" loading="lazy"><figcaption>A Jade Jaw of Sehir</figcaption></figure>
+
+</div><div class="sub"><h4 class="area">The Speaker's Palace</h4>
+<p>A sprawl of courts, gardens and painted halls beside the Great Pyramid, with a zoo of jungle beasts and a pool for the Speaker's crocodiles. One hundred <strong>Jade Jaws</strong> guard it. The Speaker's throne room has a high seat carved as a crocodile whose open jaws frame the Speaker's head.</p>
+<p class="keep"><strong>Itzaxal</strong> sleeps little now. At night he walks to the edge of the lake and listens to the water. Two <strong>Jade Jaws</strong> follow him at a distance.</p>
+</div><div class="sub"><h4 class="area">The Pyramid of the Speaker</h4>
+<p class="keep">The great pyramid of Sehir has two shrines at its top: a red one of the Drowned Father, new, and a gold one of the Sun Crocodile, old and closed. Each dawn, the Speaker climbs to the red shrine to hear his god.</p>
+</div><div class="sub"><h4 class="area">The Great Court</h4>
+<p class="keep">The ball court of Sehir, the largest in the isles, where the Sun Game is played before the Speaker on feast days and before a war. The next game is set for the day after the feast of the Drowned Sun: the Speaker will bless the host with it.</p>
+</div></div></div></section>
+<section id="the-speaker"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Speaker</h2><div class="wide"><p class="dc">The Soul of <strong>Mhogdd'dhri</strong> sits in the Great Speaker like a leech in a wound. To free the Lizardfolk, the party must reach <strong>Itzaxal</strong>, beat him, and burn the touch out of him. His daughter can open the way.</p></div><div class="cols"><div class="sub"><h3>Yaoxi, the Speaker's Daughter</h3>
+<figure class="inl"><img src="img/p-yaoxi.jpg" alt="Yaoxi, the Speaker's daughter" loading="lazy"><figcaption>Yaoxi, captain of the Jade Jaws</figcaption></figure>
+
+<p class="keep"><strong>Yaoxi</strong> is a tall, quiet Lizardfolk woman with green scales and a scar across her snout. She loves her father, and she sees that something has taken him. His eyes are wrong, and he no longer remembers her mother's name. She has told no one.</p>
+<p class="keep"><strong>Winning her.</strong> <strong>Yaoxi</strong> will not help strangers on their word. She needs proof. Any two of these convince her:</p>
+<ul>
+<li>The papers from the Council Chamber in the City of Blood (area U14).</li>
+<li>Word that the party stopped the feast of the Drowned Sun, from a witness she trusts (a freed captive from her own tribe, or <strong>Mother Cuetla</strong>).</li>
+<li>The sunstone held up in front of her father. In its light, <strong>Itzaxal</strong>'s shadow on the wall is not his own: it is a long, coiling shape with too many jaws.</li>
+<li>A successful DC 20 Charisma (Persuasion) check, made once, after the party has shown her any one of the above.</li>
+</ul>
+<p><strong>If she helps.</strong> <strong>Yaoxi</strong> gets the party into the palace at night, or she and her Jade Jaws stand aside during the fight with her father. She asks the party to free him, not kill him. If the party kills him in front of her, she becomes its enemy, and she leads the Jade Jaws to war with the rest.</p></div></div><div class="wide sect"><h3>Reaching the Speaker</h3>
+<p class="keep">There are three ways to reach <strong>Itzaxal</strong>. The party can use more than one.</p>
+</div><h4 class="area">By Stealth</h4><div class="cols">
+<p>At night, the party can reach the Speaker in the palace or at the lakeside. He is never alone: 2 <strong>Jade Jaws</strong> follow him, and the Soul in him feels the sunstone when it comes within 120 feet. A fight in the palace brings 4 more <strong>Jade Jaws</strong> at the end of the third round, and 4 more each round after that, unless <strong>Yaoxi</strong> is with the party.</p></div><h4 class="area">By the Sun Game</h4><div class="cols">
+<p class="keep">By the oldest law of the Lizardfolk, anyone who wins the Sun Game in the Great Court before the Speaker may ask one boon of him, and he may not refuse it. A team of outsiders has never played. The Lizardfolk would laugh to see it, and they would watch.</p>
+<p><strong>Entering the game.</strong> A team of up to six enters by putting its names before the Speaker's judges with a gift of gold or jade worth 500 gp. <strong>Itzaxal</strong>, or the thing in him, accepts with pleasure. It wants to see the party broken in front of the tribes.</p>
+<p><strong>Playing.</strong> The Sun Game is played with a heavy rubber ball that players may strike only with hips, elbows and knees. The aim is to put the ball through a stone ring high on the wall. Run it as three rounds against a team of Jade Jaws. In each round, each player makes one check, chosen by its player and described in play:</p>
+<ul>
+<li>Strength (Athletics) to drive the ball, Dexterity (Acrobatics) to keep it in the air, or Wisdom (Insight) to read the other team. The DC is 17.</li>
+<li>A spell that the judges do not see (DC 15 Wisdom (Perception) check for the judges) can give one player advantage. A spell they see costs the team the round.</li>
+</ul>
+<p class="keep">A round goes to the team with three or more successes. Win two rounds of three to win the game. If the team loses, its players join the captives for the next feast, unless they fight their way out.</p>
+<p><strong>The boon.</strong> The winners may ask for anything. If they ask the Speaker to stand in the light of the sun before the tribes, the Soul in him cannot refuse without showing itself. It answers with rage: "The Father asks no leave of the sun." <strong>Itzaxal</strong> draws his weapon and attacks, with 2 <strong>Jade Jaws</strong> at his side. Now the whole host watches the fight. This is the best place to free him.</p></div><h4 class="area">By War</h4><div class="cols">
+<p class="keep">If the party brings an army, see "The Battle of Sehir". Even then, the Speaker himself fights at the top of his pyramid in the end.</p></div><h4 class="area">Battle with the Speaker</h4><div class="cols">
+<p class="keep">When the party faces <strong>Itzaxal</strong> (see Appendix A), the Soul speaks through him in its slow, wet voice:</p>
+<blockquote class="read">
+<p class="keep">"Little Chain-bearers. You took my egg, and now you take my children? These are mine. They were always mine. The sun they fed was a candle in my dark. Come closer. Let me see what you carry."</p>
+</blockquote>
+<figure class="inl"><img src="img/p-itzaxal.jpg" alt="Itzaxal, Great Speaker of Sehir" loading="lazy"><figcaption>Itzaxal, Great Speaker of Sehir</figcaption></figure>
+
+<p class="keep"><strong>Where the fight happens.</strong> The way the party reaches him sets the place:</p>
+<ul>
+<li><strong>By stealth:</strong> at the lakeside at night, with 2 <strong>Jade Jaws</strong>. More Jade Jaws come from the palace, as "By Stealth" says.</li>
+<li><strong>By the Sun Game:</strong> in the Great Court, with 2 <strong>Jade Jaws</strong>, before the eyes of the whole host. No one else joins in. The tribes watch to see whom the sun favours.</li>
+<li><strong>By war:</strong> at the top of the Pyramid of the Speaker, in front of the two shrines, with 2 <strong>Jade Jaws</strong> and 1 <strong>Red Claw</strong> if the priests are unbroken.</li>
+</ul>
+<p><strong>Tactics.</strong> <strong>Itzaxal</strong> fights with all his strength. When a character carries a Chain of Maedhrosaer within 30 feet of him, he attacks that character first. He bites a small foe and uses Death Roll on it, and he uses Speaker's Command each turn so that his Jade Jaws strike with him. He saves The Father Speaks for the character who holds the sunstone, to make it strike its friends.</p>
+<p><strong>Yaoxi in the fight.</strong> If <strong>Yaoxi</strong> is the party's friend and is present, she and her Jade Jaws stand aside. When her father drops to 0 hit points, she calls out to him by name, and he hesitates: he has disadvantage on his saving throw against the sunstone.</p>
+<p class="keep"><strong>Who wins.</strong> A party of six 12th-level characters can beat <strong>Itzaxal</strong> and two Jade Jaws, but it is a very hard fight, close to deadly. If the party is weak or already hurt, let <strong>Yaoxi</strong> or the sunstone tip the balance.</p></div><h4 class="area">Breaking the Touch</h4><div class="cols">
+<p class="keep">The touch of the Soul sits in <strong>Itzaxal</strong> like a leech. When he drops to 0 hit points, he does not die. Instead, the Soul's grip holds him up. At the start of his next turn, he stands with 60 hit points, unless one of these happens first:</p>
+<ul>
+<li>A creature within 10 feet of him holds up the sunstone in sunlight, or after speaking its command word in darkness, and uses an action to call on the Sun Crocodile. <strong>Itzaxal</strong> must make a DC 15 Wisdom saving throw, with disadvantage. On a failure, the touch burns out of him in a coil of black smoke and green light.</li>
+<li>A creature casts <em>dispel evil and good</em>, <em>greater restoration</em>, <em>remove curse</em> at 5th level or higher, or <em>wish</em> on him. The spell drives the touch out.</li>
+</ul>
+<p class="keep">Once the touch is gone, <strong>Itzaxal</strong> falls unconscious with 0 hit points, but stable. When he wakes, he is weak, old and ashamed, but himself again. If the party kills him instead, the touch leaves him at once and flies into the lake as a shadow.</p>
+<p><strong>Where the touch goes.</strong> The Soul does not die. It pulls back the part of itself that was in <strong>Itzaxal</strong> and flies over the sea to its other servants. This makes it stronger at the finale, in the Husk at Nazjar or in <strong>Leomaris</strong>. It also tells the Soul that the party is coming.</p></div></section>
+<section id="freeing-the-lizardfolk"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Freeing the Lizardfolk</h2><div class="wide"><p class="dc">The aim of the adventure is to break the Soul's hold on the Lizardfolk and keep their host out of the last war. Two blows matter most: the Speaker, and the priests of the City of Blood.</p></div><div class="cols"><div class="sub"><h3>The Two Blows</h3>
+<p><strong>The Speaker freed.</strong> If the party frees <strong>Itzaxal</strong> and he wakes, he calls the chiefs of the tribes to the Great Court. He tells them what sat inside him, and he takes back his call to war. Most of the tribes are glad. They want to go home.</p>
+<p><strong>The Speaker killed.</strong> If the party kills <strong>Itzaxal</strong>, the tribes need a new Speaker. <strong>Yaoxi</strong> is his heir. If she is the party's friend, she sends the tribes home, but many warriors want revenge, and some go to the priests. If she is the party's enemy, she leads the host herself.</p>
+<p><strong>The priests broken.</strong> If <strong>Xotzil</strong> is dead or the feast of the Drowned Sun failed, the priests of the Drowned Father lose their hold on the tribes. If the party also shows the council papers to the chiefs, the cult falls apart. <strong>Mother Cuetla</strong> comes to Sehir and lights the gold shrine of the Sun Crocodile on the Speaker's pyramid again.</p>
+<p class="keep"><strong>The priests unbroken.</strong> If <strong>Xotzil</strong> lives and his feast was held, he names the Speaker a traitor to the Father and calls the faithful to him. The Red Claws and the most devoted tribes go with him.</p>
+<h4 class="area tt">The War Fleets at the Finale</h4><div class="span">
+<p class="keep">When the Body wakes in the Well at the finale, the Lizardfolk war fleets sail on the same night. How many of them sail depends on what the party did here. Use the highest row that is true.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>What the party did</th>
+<th>The war fleets that sail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Speaker freed, and the priests broken</td>
+<td><strong>None.</strong> No Lizardfolk sail with the Soul. <strong>Itzaxal</strong> sends a war band of Jade Jaws and Feathered Fangs, led by <strong>Yaoxi</strong>, to help defend one city the party chooses.</td>
+</tr>
+<tr>
+<td>The Speaker freed, the priests unbroken</td>
+<td><strong>One fleet</strong>, to Nazjar. <strong>Xotzil</strong> sails with the Red Claws and the faithful.</td>
+</tr>
+<tr>
+<td>The Speaker killed, <strong>Yaoxi</strong> a friend, and the priests broken</td>
+<td><strong>One fleet</strong>, to Nazjar. Warriors who want revenge go to sea under the war chief <strong>Cotzal</strong>.</td>
+</tr>
+<tr>
+<td>The Speaker killed, and the priests unbroken</td>
+<td><strong>Three fleets</strong>: Nazjar, Trinis and one more. <strong>Xotzil</strong> names himself Speaker and leads the host.</td>
+</tr>
+<tr>
+<td>The Speaker freed or killed, but the Muster reached 10 first</td>
+<td><strong>Three fleets</strong>: Nazjar, Trinis and one more. They sailed before the news reached the camps.</td>
+</tr>
+<tr>
+<td>Nothing done, or the party fled</td>
+<td><strong>All five fleets.</strong></td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p class="keep">When three fleets sail, the third goes to the city where the party has made the most friends, because the Soul wants to hurt it most.</p>
+<p><strong>What a fleet does.</strong> A fleet that reaches a city keeps that city's warriors at home. Allies from that city cannot come to Nazjar for the second front, and they cannot send help to the party at the Well. A city with no fleet against it can send its help. So each fleet that the party stops here is one more ally at the finale.</p>
+<p><strong>Mustering early.</strong> If the Muster reaches 10 before the party has struck its blows, the fleets sail at once. They gather with the Merrow off the Vashj'ari Isles before they split. The party can still follow them and turn two of the fleets back, as the table shows.</p></div></section>
+<section id="the-battle-of-sehir"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Battle of Sehir</h2><div class="wide"><p class="dc">Use this chapter only if the players choose open war: if they bring the allies they made in the isles to the Fanged Isles and storm Sehir. It is a rough frame, not a full war game. The characters fight their own fights, and the armies round them are run with a few dice each round.</p></div><div class="cols"><div class="sub"><h3>How the Battle Works</h3>
+<ol>
+<li><strong>Gather the allies.</strong> Use the table in "Gathering the Allies" to find which allied units the party brings.</li>
+<li><strong>Set the host.</strong> Each phase lists the Lizardfolk units that hold that ground. Earlier adventures change these lists, as the table and the phases show.</li>
+<li><strong>Fight three phases in order.</strong> Each phase lasts a set number of rounds. The side with more units left at the end of the phase wins it.</li>
+<li><strong>Play each round.</strong> The armies fight with the rules in "Running a Round", and the characters play out one Hero Moment.</li>
+<li><strong>Finish at the top.</strong> In phase 3 the party fights <strong>Itzaxal</strong> at the top of the pyramid as a normal combat.</li>
+</ol>
+<h4 class="area tt">Gathering the Allies</h4><div class="span">
+<p>Each ally in the table below joins only if the party earned its help in an earlier adventure, and asks for it. The party also needs ships for the army. The Pirate Lords of the Jaw, the dwarf clans of Dhem Tarum and the sea elves of Trinis can each provide them. With no ships, only the sea elves, the lagoon folk and the fey can reach the isles.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Ally</th>
+<th>It joins if</th>
+<th>Allied units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The dwarf clans of Dhem Tarum</td>
+<td>The party cleared the Hall of the Fire Giant King for the clan council</td>
+<td>2 Dwarf Shields</td>
+</tr>
+<tr>
+<td>The Knights of Ileand</td>
+<td>The party fought beside the Knights in Nazjar</td>
+<td>1 Knights</td>
+</tr>
+<tr>
+<td>The Pirate Lords of the Jaw</td>
+<td>The party won the trust of the lords at the moot</td>
+<td>1 Pirate Crews, and ships</td>
+</tr>
+<tr>
+<td>The lagoon folk</td>
+<td>The party freed them or fought beside them at the Jaw</td>
+<td>1 Lagoon Skirmishers</td>
+</tr>
+<tr>
+<td>The sea elves of Trinis</td>
+<td><strong>Nerrocen</strong> sits on his throne again</td>
+<td>1 Mako Guard, and ships</td>
+</tr>
+<tr>
+<td>The Floating City</td>
+<td>High Magister <strong>Vlimuqiohr</strong> owes the party a favour</td>
+<td>1 Magisters</td>
+</tr>
+<tr>
+<td>Illadria's court</td>
+<td>The party kept its bargain with the fey queen</td>
+<td>1 Sidhe Knights</td>
+</tr>
+<tr>
+<td><strong>Belarum Ironblood</strong></td>
+<td>The party saved him in Azjhara</td>
+<td>No unit. +2 to the allied Command roll</td>
+</tr>
+<tr>
+<td>The sun-faithful</td>
+<td><strong>Mother Cuetla</strong> trusts the party</td>
+<td>1 Lizardfolk War Band from the start; the sunstone (see "Running a Round")</td>
+</tr>
+<tr>
+<td>The Lizardkin Queen's tribe</td>
+<td>The Queen of Khuragzir lived, and made peace with the party</td>
+<td>1 Lizardfolk War Band from phase 2. One War Band of the host also leaves in phase 2</td>
+</tr>
+<tr>
+<td><strong>Yaoxi</strong> and the Jade Jaws</td>
+<td><strong>Yaoxi</strong> is the party's friend (see "Yaoxi, the Speaker's Daughter")</td>
+<td>1 Jade Jaws from phase 2. The other Jade Jaws unit of the host stands aside in phase 2</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<p><strong>Lizardfolk on both sides.</strong> War Bands and Jade Jaws can fight for either side, as the table shows. A Lizardfolk unit that joins the allies uses the same numbers that it has in the host. Red Claws, Feathered Fangs, War Beasts and Shamans always fight for the host.</p>
+<p class="keep"><strong>A smaller host.</strong> If the party stopped the feast of the Drowned Sun, the tribes doubt the war. Remove 1 War Band from the host in phase 1.</p>
+<h4 class="area tt">Allied Units</h4><div class="span">
+<p class="keep">A unit is a company of a few hundred warriors, a pack of war beasts or a circle of spellcasters.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Unit</th>
+<th>Attack</th>
+<th>Defence</th>
+<th>Hits</th>
+<th>Damage</th>
+<th>Morale</th>
+<th>Special</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dwarf Shields</td>
+<td>+5</td>
+<td>16</td>
+<td>7</td>
+<td>2</td>
+<td>+5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Knights</td>
+<td>+7</td>
+<td>16</td>
+<td>6</td>
+<td>3</td>
+<td>+6</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pirate Crews</td>
+<td>+4</td>
+<td>12</td>
+<td>6</td>
+<td>2</td>
+<td>+1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lagoon Skirmishers</td>
+<td>+4</td>
+<td>13</td>
+<td>4</td>
+<td>1</td>
+<td>+2</td>
+<td>Swim</td>
+</tr>
+<tr>
+<td>Mako Guard</td>
+<td>+6</td>
+<td>15</td>
+<td>6</td>
+<td>2</td>
+<td>+4</td>
+<td>Swim</td>
+</tr>
+<tr>
+<td>Magisters</td>
+<td>+7</td>
+<td>11</td>
+<td>3</td>
+<td>2</td>
+<td>+2</td>
+<td>Spells, fire</td>
+</tr>
+<tr>
+<td>Sidhe Knights</td>
+<td>+7</td>
+<td>16</td>
+<td>5</td>
+<td>3</td>
+<td>+5</td>
+<td>Fly</td>
+</tr>
+</tbody>
+</table></div><div class="cols">
+<h4 class="area tt">Lizardfolk Units</h4><div class="span">
+<p class="keep">These units make up the host. The first two can also join the allies.</p>
+</div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Unit</th>
+<th>Attack</th>
+<th>Defence</th>
+<th>Hits</th>
+<th>Damage</th>
+<th>Morale</th>
+<th>Special</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lizardfolk War Band</td>
+<td>+4</td>
+<td>12</td>
+<td>6</td>
+<td>1</td>
+<td>+1</td>
+<td>Either side</td>
+</tr>
+<tr>
+<td>Jade Jaws</td>
+<td>+6</td>
+<td>15</td>
+<td>6</td>
+<td>2</td>
+<td>+4</td>
+<td>Either side</td>
+</tr>
+<tr>
+<td>Feathered Fangs</td>
+<td>+6</td>
+<td>14</td>
+<td>4</td>
+<td>2</td>
+<td>+2</td>
+<td>Fly</td>
+</tr>
+<tr>
+<td>Red Claws</td>
+<td>+7</td>
+<td>13</td>
+<td>5</td>
+<td>2</td>
+<td>+6</td>
+<td>Fearless</td>
+</tr>
+<tr>
+<td>War Beasts</td>
+<td>+5</td>
+<td>13</td>
+<td>8</td>
+<td>3</td>
+<td>+0</td>
+<td>Fear fire</td>
+</tr>
+<tr>
+<td>Shamans</td>
+<td>+5</td>
+<td>11</td>
+<td>3</td>
+<td>1</td>
+<td>+2</td>
+<td>Spells, heal</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Special</h3>
+<ul>
+<li><strong>Either side.</strong> The unit can fight for the host or for the allies (see "Gathering the Allies").</li>
+<li><strong>Fly.</strong> Only units that fly or cast spells can attack a flying unit. A flying unit can attack any unit.</li>
+<li><strong>Swim.</strong> On the lake and the causeways, a swimming unit gets +2 on attacks, and Lizardfolk units that attack it get no bonus from the water.</li>
+<li><strong>Spells.</strong> The unit can attack any unit, flying units too.</li>
+<li><strong>Fire.</strong> The unit's attacks count as fire.</li>
+<li><strong>Heal.</strong> At the end of each round, the Shamans give 1 hit back to one other unit of the host.</li>
+<li><strong>Fearless.</strong> The Red Claws do not make morale checks while <strong>Xotzil</strong> lives.</li>
+<li><strong>Fear fire.</strong> The War Beasts take double damage from attacks that count as fire.</li>
+</ul>
+</div><div class="sub"><h3>Commanders</h3>
+<p class="keep">One character or one allied leader commands the allies. Its Command bonus is its Charisma modifier plus its proficiency bonus. <strong>Itzaxal</strong> commands the host with Command +9.</p>
+</div><div class="sub"><h3>Running a Round</h3>
+<p class="keep">One round is about 10 minutes of battle.</p>
+<ol>
+<li><strong>Initiative.</strong> Each commander rolls d20 + Command. The higher roll goes first, and all of that side's units get +1 on attacks this round.</li>
+<li><strong>Attacks.</strong> The sides take turns. Each unit attacks one enemy unit once: d20 + Attack against the target's Defence. On a hit, the target loses hits equal to the Damage.</li>
+<li><strong>20 and 1.</strong> A natural 20 deals double damage. A natural 1 deals no damage, and the attacker's unit makes a morale check at once.</li>
+<li><strong>Morale.</strong> At the end of the round, each unit that has half its hits or fewer makes a morale check: d20 + Morale, DC 12. On a failure, it breaks and leaves the battle.</li>
+<li><strong>Heroes.</strong> Once in each round, the party plays out one Hero Moment from the phase it is in. Its result takes effect at the start of the next round.</li>
+</ol>
+<p class="keep"><strong>Lost units.</strong> A unit that has no hits left is gone. When a side loses its last unit, or its commander falls, every unit on that side makes a morale check.</p>
+<p class="keep"><strong>The sunstone.</strong> Once in the battle, <strong>Mother Cuetla</strong> (or a character) can hold up the sunstone at the start of a round. That round, Red Claws and Shamans get −2 on attacks and morale checks.</p>
+</div><div class="sub"><h3>Phase 1: The Lake Shore</h3>
+<p>The allies take Redwater Landing, march two days up the Red River, and come out of the jungle on the south shore of the lake, among the camps of the tribes and the canoe yards. The host meets them with <strong>4 War Bands</strong>, <strong>1 War Beasts</strong> and <strong>1 Feathered Fangs</strong>.</p>
+<p class="keep">The phase lasts 3 rounds. The allies win it if the host has fewer units in the fight than they do at the end of the third round. If they lose it, they fall back to the ships, and the battle ends. The party can still reach the Speaker by other means.</p>
+<p class="keep"><strong>Hero Moments.</strong></p>
+<ul>
+<li><strong>Bring Down the Beast.</strong> A <strong>tyrannosaurus rex</strong> with a war tower on its back, and 2 <strong>Feathered Fangs</strong> on 2 <strong>paragriffons</strong> that guard it. Success: the War Beasts unit loses 4 hits and makes a morale check at once.</li>
+<li><strong>Silence the Drums.</strong> On a mound behind the war bands, 2 <strong>blood priests</strong> and 2 <strong>Lizardfolk Champions</strong> beat the great war drums. Success: every unit of the host has −1 on morale checks for the rest of the battle.</li>
+<li><strong>Hold the Yards.</strong> 4 <strong>Lizardfolk Ravagers</strong> and 1 <strong>Lizardfolk Champion</strong> try to drive the allies back into the lake. Success: one allied unit gets back 2 hits.</li>
+</ul>
+</div><div class="sub"><h3>Phase 2: The Causeways</h3>
+<p>The allies push out along the south causeway to the city. The bridges are pulled up, and the host holds the causeway with <strong>2 Jade Jaws</strong>, <strong>2 War Bands</strong>, <strong>1 Feathered Fangs</strong> and <strong>1 Shamans</strong>. If the priests of the City of Blood are unbroken, add <strong>1 Red Claws</strong>.</p>
+<p>Only two units on each side can fight on the causeway at once, but swimming and flying units can join from the water and the air. The phase lasts 3 rounds, and the allies win it as in phase 1. If they lose it, they hold the south shore, and the host holds the city.</p>
+<p class="keep"><strong>The Queen's tribe.</strong> If the Lizardkin Queen of Khuragzir is with the allies, her War Band joins them at the start of this phase. It calls to the tribes on the causeway, and one War Band of the host leaves the battle.</p>
+<p class="keep"><strong>Yaoxi.</strong> If <strong>Yaoxi</strong> is the party's friend, she brings one unit of Jade Jaws over to the allies at the start of this phase. The other Jade Jaws unit of the host stands aside and does not fight.</p>
+<p class="keep"><strong>Hero Moments.</strong></p>
+<ul>
+<li><strong>Bridge the Gap.</strong> 3 <strong>Jade Jaws</strong> hold the broken bridge. Success: the allies can bring a third unit onto the causeway next round.</li>
+<li><strong>The Duel in the Air.</strong> The captain of the Feathered Fangs, <strong>Ometl</strong> (a <strong>Feathered Fang</strong> with 150 hit points), and 2 more <strong>Feathered Fangs</strong> on <strong>paragriffons</strong> attack the party from above. Success: the Feathered Fangs unit breaks.</li>
+<li><strong>Into the Water.</strong> 2 <strong>giant crocodiles</strong> and 4 <strong>Lizardfolk Ravagers</strong> fight the party in the lake beside the causeway. Success: every swimming allied unit gets +2 on attacks next round.</li>
+</ul>
+</div><div class="sub"><h3>Phase 3: The Speaker's Pyramid</h3>
+<p>The allies break into the city. The host makes its last stand round the Pyramid of the Speaker, with what is left of its units and <strong>1 Jade Jaws</strong> of the palace guard. At the top, in front of the two shrines, <strong>Itzaxal</strong> waits for the party with 2 <strong>Jade Jaws</strong>, and 1 <strong>Red Claw</strong> if the priests are unbroken.</p>
+<p>Run the fight at the top as a normal combat. Each round of the fight is one round of battle below. If the party frees <strong>Itzaxal</strong>, he stands up and orders the host to stop. The battle ends at once. If the party kills him, every unit of the host makes a morale check, and the battle goes on until one side breaks.</p>
+<p class="keep"><strong>Victory.</strong> If the allies win, the war host is broken. Use "The War Fleets at the Finale" with the Speaker freed or killed as it happened. Allies who lost units in the battle bring fewer warriors to the finale.</p></div></div></section>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Conclusion</h2><div class="wide"><p class="dc">When the war fires go out on the shores of the lake, the tribes go home in their canoes, and the Fanged Isles are quiet for the first time in a year. What the party carries away from here shapes the last war.</p></div><div class="cols"><div class="sub"><h3>Rewards</h3>
+<p class="keep"><strong>Level.</strong> Each character reaches 13th level when the party frees the Lizardfolk, or wins the Battle of Sehir.</p>
+<p><strong>The Speaker's gift.</strong> A freed <strong>Itzaxal</strong> gives the party what he can: the <em>cloak of the Feathered Fang</em> (see Appendix B), a chest of jade and gold worth 6,000 gp, and the friendship of Sehir. Any character may name one Lizardfolk tribe as friends.</p>
+<p class="keep"><strong>Mother Cuetla.</strong> The old priestess asks the party to keep the sunstone until the Drowned Father sleeps again. "It was made to bring the sun up out of the black water. You will need it where you are going."</p>
+</div><div class="sub"><h3>Toward the Well</h3>
+<p class="keep">The Soul of <strong>Mhogdd'dhri</strong> knows now that the party is coming for it. These threads lead on to the Well of the Abyss.</p>
+<ul>
+<li><strong>The Father's Bed.</strong> The drawing from the Council Chamber (area U14) shows the Well of the Abyss: a trench at the bottom of the sea, the titan Maedhrosaer asleep in it, and six marks round it for the six Chains. A sage, or <strong>Vlimuqiohr</strong> of the Floating City, can read the stars on the drawing and say where in the sea the Well lies.</li>
+<li><strong>The letters of Leomaris and the war map.</strong> The Merrow of the Sea of Tricks will join the fleets off Nazjar and Trinis "when the Father rises". The war map names all five targets. The party can warn Nazjar, Trinis, Vrask, Dos Palantis and Dhem Tarum before any fleet that still sails arrives.</li>
+<li><strong>The touch that fled.</strong> The part of the Soul that left the Speaker has gone back to its master. The Soul's other servants grow bolder: in Nazjar the Husk stirs in its graveyard, and in the deep, <strong>Leomaris</strong> hears his god more clearly than ever.</li>
+<li><strong>The Father's Throat.</strong> The passage under the Drowned Shrine (area D6) runs down to the sea, and, the priests say, on to the Father's Bed. The party may find a use for it.</li>
+<li><strong>Yaoxi's war band.</strong> If <strong>Itzaxal</strong> was freed and the priests broken, <strong>Yaoxi</strong> waits at Sehir with her Jade Jaws and Feathered Fangs. She takes them to defend the city that the party names when the fleets of the Soul come.</li>
+<li><strong>The Mark of the Deep.</strong> A character with the Mark of the Deep who stood in the Drowned Shrine heard the Voice call it by name. It will hear that voice again, much louder, when it goes down into the Well.</li>
+</ul></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The named characters in this table use the standard blocks given.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mother Cuetla, last high priestess of the sun</td>
+<td><strong>priest</strong></td>
+</tr>
+<tr>
+<td>The sun-priests of the Sun Court</td>
+<td><strong>priest</strong></td>
+</tr>
+<tr>
+<td>Yaoxi, captain of the Jade Jaws</td>
+<td><strong>Jade Jaw</strong> (this appendix), with 150 hit points</td>
+</tr>
+<tr>
+<td>Ometl, captain of the Feathered Fangs</td>
+<td><strong>Feathered Fang</strong> (this appendix), with 150 hit points</td>
+</tr>
+<tr>
+<td>Itzpa, the Speaker's tithe-taker</td>
+<td><strong>blood priest</strong> (this appendix)</td>
+</tr>
+<tr>
+<td>Cotzal, war chief of the river tribe</td>
+<td><strong>Lizardfolk Champion</strong> (this appendix)</td>
+</tr>
+<tr>
+<td>Tlam, the old sacred crocodile</td>
+<td><strong>giant crocodile</strong>, with 150 hit points</td>
+</tr>
+<tr>
+<td>Hesk Varro, factor of Redwater Landing</td>
+<td><strong>noble</strong></td>
+</tr>
+<tr>
+<td>Sunfeather, Mother Cuetla's mount</td>
+<td><strong>paragriffon</strong> (this appendix)</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Itzaxal, Great Speaker of Sehir</h4>
+<p class="t">Large humanoid (lizardfolk), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 19 (natural armor, jade shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 230 (20d10 + 120)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., swim 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>24 (+7)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>22 (+6)</div><div><span>INT</span>12 (+1)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>18 (+4)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +12, Con +11, Wis +8</p>
+<p class="keep"><span class="k">Skills</span> Athletics +12, Intimidation +9, Perception +8</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 18</p>
+<p class="keep"><span class="k">Languages</span> Common, Draconic, telepathy 60 ft.</p>
+<p class="keep"><span class="k">Challenge</span> 15 (13,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> Itzaxal can hold his breath for 1 hour.</p>
+<p class="keep"><b><i>Legendary Resistance (3/Day).</i></b> If Itzaxal fails a saving throw, he can choose to succeed instead.</p>
+<p><b><i>Soul-Touched.</i></b> The Soul of Mhogdd'dhri sees through Itzaxal's eyes and speaks through his mouth. He knows when the sunstone comes within 120 feet of him. When he drops to 0 hit points, he does not die: see "Breaking the Touch" in the chapter "The Speaker".</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Itzaxal makes two Macuahuitl attacks and one Bite attack.</p>
+<p class="keep"><b><i>Macuahuitl.</i></b> <i>Melee Weapon Attack:</i> +12 to hit, reach 10 ft., one target. <i>Hit:</i> 18 (2d10 + 7) slashing damage plus 7 (2d6) necrotic damage.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +12 to hit, reach 5 ft., one target. <i>Hit:</i> 16 (2d8 + 7) piercing damage, and the target is grappled (escape DC 20) if it is Large or smaller. Until this grapple ends, Itzaxal can't bite another target.</p>
+<p><b><i>Voice of the Drowned Father (Recharge 5–6).</i></b> The Soul speaks through Itzaxal. Each creature of his choice in a 30-foot cone must make a DC 18 Wisdom saving throw. On a failure, a creature takes 45 (10d8) psychic damage and is frightened for 1 minute. On a success, it takes half as much damage and isn't frightened. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Death Roll.</i></b> Itzaxal rolls with the creature he has grappled. It must succeed on a DC 20 Strength saving throw or take 23 (3d10 + 7) bludgeoning damage and be knocked prone.</p>
+<p class="keep"><b><i>Speaker's Command.</i></b> Up to three lizardfolk allies within 60 feet of Itzaxal that can hear him can each use a reaction to move up to half their speed and make one weapon attack.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">Itzaxal can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Itzaxal regains spent legendary actions at the start of his turn.</p>
+<p class="keep"><b><i>Strike.</i></b> Itzaxal makes one Macuahuitl attack.</p>
+<p class="keep"><b><i>Tail Sweep (Costs 2 Actions).</i></b> Each creature within 10 feet of Itzaxal must succeed on a DC 20 Dexterity saving throw or take 14 (2d6 + 7) bludgeoning damage and be knocked prone.</p>
+<p><b><i>The Father Speaks (Costs 3 Actions).</i></b> One creature that Itzaxal can see within 60 feet of him must succeed on a DC 18 Wisdom saving throw. On a failure, the creature must use its reaction to move up to its speed and make one weapon attack against a creature of Itzaxal's choice.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Xotzil, Mouth of the Drowned Father</h4>
+<p class="t">Medium humanoid (lizardfolk), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor, gold and jade)</p>
+<p class="keep"><span class="k">Hit Points</span> 165 (22d8 + 66)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>22 (+6)</div><div><span>CHA</span>16 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +8, Wis +11, Cha +8</p>
+<p class="keep"><span class="k">Skills</span> Insight +11, Perception +11, Religion +7</p>
+<p class="keep"><span class="k">Damage Resistances</span> necrotic, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 21</p>
+<p class="keep"><span class="k">Languages</span> Common, Deep Speech, Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 13 (10,000 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Blood Price.</i></b> When a creature that Xotzil can see within 60 feet of him drops to 0 hit points, he regains 15 hit points, and he can roll to recharge Fire of the Drowned Sun.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> Xotzil can hold his breath for 15 minutes.</p>
+<p class="keep"><b><i>Legendary Resistance (2/Day).</i></b> If Xotzil fails a saving throw, he can choose to succeed instead.</p>
+<p class="keep"><b><i>Mad with Whispers.</i></b> Xotzil has advantage on saving throws against being charmed, and he can't be surprised.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> Xotzil is a 15th-level spellcaster. His spellcasting ability is Wisdom (spell save DC 19, +11 to hit with spell attacks). He has these cleric spells prepared:</p>
+<p>Cantrips (at will): <i>guidance</i>, <i>sacred flame</i>, <i>thaumaturgy</i>, <i>toll the dead</i><br>1st level (4 slots): <i>bane</i>, <i>command</i>, <i>inflict wounds</i><br>2nd level (3 slots): <i>hold person</i>, <i>silence</i>, <i>spiritual weapon</i><br>3rd level (3 slots): <i>bestow curse</i>, <i>dispel magic</i>, <i>spirit guardians</i><br>4th level (3 slots): <i>banishment</i>, <i>blight</i>, <i>freedom of movement</i><br>5th level (2 slots): <i>contagion</i>, <i>insect plague</i><br>6th level (1 slot): <i>harm</i><br>7th level (1 slot): <i>fire storm</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Xotzil makes two Heart-Knife attacks, or he makes one Heart-Knife attack and casts a cantrip.</p>
+<p class="keep"><b><i>Heart-Knife.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 4 (1d4 + 2) piercing damage plus 14 (4d6) necrotic damage.</p>
+<p><b><i>Fire of the Drowned Sun (Recharge 5–6).</i></b> Green fire bursts in a 20-foot-radius sphere centred on a point that Xotzil can see within 120 feet of him. Each creature in the sphere must make a DC 19 Dexterity saving throw, taking 35 (10d6) fire damage on a failure, or half as much damage on a success.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Blood Ward.</i></b> When Xotzil is hit by an attack, a willing lizardfolk ally within 5 feet of him becomes the target of the attack instead.</p>
+<h5>Legendary Actions</h5>
+<p class="keep">Xotzil can take 2 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Xotzil regains spent legendary actions at the start of his turn.</p>
+<p class="keep"><b><i>Cantrip.</i></b> Xotzil casts a cantrip.</p>
+<p><b><i>Drink Deep (Costs 2 Actions).</i></b> One creature within 30 feet of Xotzil that has fewer hit points than its hit point maximum must succeed on a DC 19 Constitution saving throw or take 18 (4d8) necrotic damage. Xotzil regains hit points equal to the necrotic damage taken.</p>
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
+<div class="stat">
+<div class="hk"><h4>Blood Priest</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 91 (14d8 + 28)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>12 (+1)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>11 (+0)</div><div><span>WIS</span>17 (+3)</div><div><span>CHA</span>13 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +6, Religion +3</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 16</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The priest can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Spellcasting.</i></b> The priest is a 9th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 14, +6 to hit with spell attacks). It has these cleric spells prepared:</p>
+<p>Cantrips (at will): <i>sacred flame</i>, <i>thaumaturgy</i>, <i>toll the dead</i><br>1st level (4 slots): <i>bane</i>, <i>command</i>, <i>inflict wounds</i><br>2nd level (3 slots): <i>hold person</i>, <i>spiritual weapon</i><br>3rd level (3 slots): <i>bestow curse</i>, <i>spirit guardians</i><br>4th level (3 slots): <i>blight</i>, <i>guardian of faith</i><br>5th level (1 slot): <i>contagion</i></p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The priest makes two Obsidian Knife attacks.</p>
+<p class="keep"><b><i>Obsidian Knife.</i></b> <i>Melee Weapon Attack:</i> +4 to hit, reach 5 ft., one target. <i>Hit:</i> 3 (1d4 + 1) piercing damage plus 7 (2d6) necrotic damage.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Blood Offering.</i></b> The priest cuts its own tongue and takes 7 (2d6) necrotic damage. The next spell it casts this turn has its save DC raised by 2.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Feathered Fang</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (feather and hide armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 97 (15d8 + 30)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>14 (+2)</div><div><span>DEX</span>18 (+4)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>12 (+1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Acrobatics +7, Animal Handling +5, Perception +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The Feathered Fang can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Sky Rider.</i></b> While it rides a paragriffon, the Feathered Fang has advantage on saving throws against being knocked prone or dismounted, and its mount can't be charmed or frightened.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Feathered Fang makes three Atlatl Dart attacks or two Obsidian Blade attacks.</p>
+<p class="keep"><b><i>Obsidian Blade.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+<p class="keep"><b><i>Atlatl Dart.</i></b> <i>Ranged Weapon Attack:</i> +7 to hit, range 60/240 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage plus 3 (1d6) poison damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Jade Jaw</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (jade-scale armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 136 (16d8 + 64)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>20 (+5)</div><div><span>DEX</span>12 (+1)</div><div><span>CON</span>18 (+4)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>11 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Str +8, Con +7</p>
+<p class="keep"><span class="k">Skills</span> Athletics +8, Intimidation +3, Perception +4</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Hold Breath.</i></b> The Jade Jaw can hold its breath for 15 minutes.</p>
+<p><b><i>Jaguar Leap.</i></b> The Jade Jaw's long jump is up to 30 feet, with or without a running start. If it jumps at least 15 feet toward a creature and then hits it with a Macuahuitl attack on the same turn, the target must succeed on a DC 16 Strength saving throw or be knocked prone.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Jade Jaw makes two Macuahuitl attacks and one Bite attack.</p>
+<p class="keep"><b><i>Macuahuitl.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 12 (2d6 + 5) slashing damage.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +8 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (1d8 + 5) piercing damage.</p>
+<h5>Reactions</h5>
+<p class="keep"><b><i>Shield Wall.</i></b> When a creature that the Jade Jaw can see attacks a target other than the Jade Jaw within 5 feet of it, the Jade Jaw imposes disadvantage on the attack roll.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Red Claw</h4>
+<p class="t">Medium humanoid (lizardfolk), chaotic evil</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 127 (17d8 + 51)</p>
+<p class="keep"><span class="k">Speed</span> 40 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>10 (+0)</div><div><span>CHA</span>9 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +7, Perception +3, Stealth +6</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 13</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 6 (2,300 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Blood Frenzy.</i></b> The Red Claw has advantage on melee attack rolls against any creature that doesn't have all its hit points.</p>
+<p class="keep"><b><i>Drink and Rise.</i></b> When the Red Claw reduces a creature to 0 hit points with its Bite, it regains 10 hit points.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> The Red Claw can hold its breath for 15 minutes.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Red Claw makes one Bite attack and two Claws attacks.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) slashing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Champion</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 18 (natural armor, shield)</p>
+<p class="keep"><span class="k">Hit Points</span> 130 (20d8 + 40)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>18 (+4)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>9 (−1)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +7, Intimidation +8, Perception +4, Stealth +6, Survival +4</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> Common, Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Champion's Resistance.</i></b> The champion's shield is made of white dragon scales. The champion has resistance to cold damage.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p class="keep"><b><i>Indomitable (1/Day).</i></b> The champion rerolls a failed saving throw. It must use the new roll.</p>
+<p class="keep"><b><i>Shield Adept.</i></b> If the champion is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, it can use its reaction to take no damage if it succeeds on the saving throw.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The champion makes three melee attacks: one with its bite and two with a different weapon, or two ranged attacks with its javelins.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage.</p>
+<p class="keep"><b><i>Boneblade.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 8 (1d8 + 4) slashing damage.</p>
+<p class="keep"><b><i>Fangspear.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage.</p>
+<p class="keep"><b><i>Javelin.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 30/120 ft., one target. <i>Hit:</i> 7 (1d6 + 4) piercing damage.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Lizardfolk Ravager</h4>
+<p class="t">Medium humanoid (lizardfolk), neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 16 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 120 (16d8 + 48)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>17 (+3)</div><div><span>DEX</span>11 (+0)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>7 (−2)</div><div><span>WIS</span>11 (+0)</div><div><span>CHA</span>8 (−1)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Athletics +5, Perception +2, Survival +2</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 12</p>
+<p class="keep"><span class="k">Languages</span> Draconic</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Thick Scales.</i></b> The ravager adds its Constitution modifier to its AC instead of its Dexterity modifier.</p>
+<p class="keep"><b><i>Hold Breath.</i></b> The lizardfolk can hold its breath for 15 minutes.</p>
+<p><b><i>Pounce.</i></b> If the ravager moves at least 15 feet straight toward a creature and then hits it with a claw attack on the same turn, the target must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is prone, the ravager can make one bite attack against it as a bonus action.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The ravager makes three attacks: one with its bite and two with its claws.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 7 (1d8 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d6 + 3) slashing damage.</p>
+</div>
+
+<figure class="inl"><img src="img/paragriffon.jpg" alt="A paragriffon of the Fanged Isles" loading="lazy"><figcaption>A paragriffon of the Fanged Isles</figcaption></figure>
+
+<div class="stat">
+<div class="hk"><h4>Paragriffon</h4>
+<p class="t">Large monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 53 (7d10 + 14)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., fly 80 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>14 (+2)</div><div><span>INT</span>3 (−4)</div><div><span>WIS</span>14 (+2)</div><div><span>CHA</span>10 (+0)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Mimicry.</i></b> The paragriffon can mimic the sounds of other large creatures or similar loud sounds, such as trumpets or explosions. A creature that hears the sounds can tell they are imitations with a successful DC 13 Wisdom (Insight) check.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The paragriffon makes three attacks: two with its beak and one with its claws.</p>
+<p class="keep"><b><i>Beak.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 6 (1d6 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d6 + 3) slashing damage.</p>
+<p><b><i>Screeching Squawk (Recharge 5–6).</i></b> The paragriffon makes a loud screech in a 15-foot cone. Each creature in that area must succeed on a DC 13 Constitution saving throw or take 7 (2d6) thunder damage and be deafened until the end of its next turn. On a successful save, it takes half as much damage and isn't deafened.</p>
+<p class="keep"><b><i>Undulating Chirp.</i></b> The paragriffon targets a creature within 15 feet of it. The target must succeed on a DC 13 Constitution saving throw or have disadvantage on all attack rolls and ability checks until the start of the paragriffon's next turn.</p>
+</div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Sun Court</p>
+<h4>Sunstone of Tonaxi</h4>
+<p class="t">Wondrous item, legendary (requires attunement)</p>
+<img class="art clear" src="img/items/sunstone.jpg" alt="Sunstone of Tonaxi" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A disc of beaten gold the size of a hand, set with a fire opal. A carved crocodile holds the opal in its jaws.</li>
+<li>As an action, you can speak its command word to make the stone shed bright light in a 30-foot radius and dim light for a further 30 feet, or to put the light out. This light is sunlight.</li>
+<li>Once per dawn, you can use the stone to cast <i>sunbeam</i> (save DC 17).</li>
+<li><b>Burn Out the Touch.</b> As an action, you hold up the shining stone within 10 feet of a Soul-touched creature that has 0 hit points. The creature makes a DC 15 Wisdom saving throw with disadvantage. On a failure, the touch of the Soul of Mhogdd'dhri is burned out of it.</li>
+<li>While the stone shines, creatures within its bright light have advantage on saving throws against being frightened or charmed by servants of the Old Voice.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-sunstone" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-sunstone" hidden>
+<p class="keep">The sun-priests say that the stone holds the first light of the world, which the Sun Crocodile carried up out of the black water on the first morning.</p>
+<p class="keep">In the undercroft of the City of Blood, the stone wakes the last statue of the Sun Crocodile (area U12), quiets the Four Jaws (area U6), and cleanses the fonts of the Drowned Shrine (area D5).</p>
+<p class="keep">Mother Cuetla believes it was made for one more task: to bring light down into the deep, where the Drowned Father sleeps.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Drowned Shrine</p>
+<h4>Obsidian Heart-Knife</h4>
+<p class="t">Weapon (dagger), very rare (requires attunement)</p>
+<img class="art" src="img/items/heart-knife.jpg" alt="Obsidian Heart-Knife" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A long knife of black glass with a hilt of gold wire, still sticky with old blood.</li>
+<li>You gain a +2 bonus to attack and damage rolls made with this magic weapon. It deals an extra 2d6 necrotic damage on a hit.</li>
+<li>When you reduce a creature to 0 hit points with this knife, you regain hit points equal to twice your level.</li>
+<li><b>Curse.</b> While you are attuned to the knife, you have disadvantage on saving throws against the Old Voice and its servants, and you dream each night of the sea. A <i>remove curse</i> spell ends the attunement. The sunstone, touched to the blade, cracks it, and it becomes a common obsidian knife.</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="kick">The Speaker's Gift</p>
+<h4>Cloak of the Feathered Fang</h4>
+<p class="t">Wondrous item, rare (requires attunement)</p>
+<img class="art clear" src="img/items/cloak.jpg" alt="Cloak of the Feathered Fang" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A short cloak of red, blue and yellow feathers, worn by the captains of the Feathered Fangs.</li>
+<li>When you fall while wearing it, you can glide: you fall 60 feet per round, take no falling damage, and move up to 2 feet horizontally for every 1 foot you fall.</li>
+<li>Once per dawn, you can call a <b>paragriffon</b> from the sky with a whistle. It arrives in 1d4 rounds, if you are outdoors, and serves you as a mount for 8 hours. It obeys you and fights for you, then flies home.</li>
+<li>Lizardfolk who see you wear it know you as a friend of the Speaker.</li>
+</ul>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../lu-golu-shrine/index.html"><small>‹ Previous</small><span>Hidden Shrine of Lu&#x27;Golu</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../azjhara/index.html"><small>Next ›</small><span>The Temple of Azjhara</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>
