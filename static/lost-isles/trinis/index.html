@@ -72,6 +72,7 @@ td:first-child{font-weight:700;white-space:nowrap}
  background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
  box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
 .card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
 .card .t{font-style:italic;font-size:14px;margin:0}
 .card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
 .card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
@@ -132,6 +133,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 .split.nave figure.side img{max-height:none;width:100%}
 figure img[src="img/trinis-key.jpg"]{width:100%}
 .cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
 .split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
 .stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
 .span{column-span:all}
@@ -154,7 +156,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <p class="by">An adventure for six characters of 8th level</p>
 
 </header>
-<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#getting-to-trinis"><span>Getting to Trinis</span></a></li><li><a href="#the-city-of-trinis"><span>The City of Trinis</span></a></li><li><a href="#bawl-s-deep-and-the-resistance"><span>Bawl&#x27;s Deep and the Resistance</span></a></li><li><a href="#the-missions"><span>The Missions</span></a></li><li><a href="#the-tide-blessing"><span>The Tide Blessing</span></a></li><li><a href="#the-temple-of-drozev"><span>The Temple of Drozev</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li><li><a href="#appendix-c-mission-maps"><span>Appendix C: Mission Maps</span></a></li></ol></nav>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#getting-to-trinis"><span>Getting to Trinis</span></a></li><li><a href="#the-city-of-trinis"><span>The City of Trinis</span></a></li><li><a href="#the-deep-and-the-resistance"><span>The Deep and the Resistance</span></a></li><li><a href="#the-missions"><span>The Missions</span></a></li><li><a href="#the-tide-blessing"><span>The Tide Blessing</span></a></li><li><a href="#the-temple-of-drozev"><span>The Temple of Drozev</span></a></li><li><a href="#aftermath"><span>Aftermath</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li><li><a href="#appendix-c-mission-maps"><span>Appendix C: Mission Maps</span></a></li></ol></nav>
 <p class="dc lead">This adventure is for six characters of 8th level. It takes place in Trinis, the sea elf city under its dome on the bed of the Sea of Tricks. <strong>Ricven</strong>'s brother, <strong>King Leomaris</strong>, worships an idol of the Old Voice in the closed Temple of Drozev, and he and his Royal Guard slowly change into Merrow. The party joins the city's resistance, runs its missions, and leads a coup to put the true king, <strong>Nerrocen</strong>, back on the throne.</p>
 <section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Plot</h3>
 <p>The Merrow now control <strong>Ricven</strong>'s empire. Their leader, <strong>Ricven</strong>'s brother and king, <strong>Leomaris</strong>, found an idol of the Old Voice in the depths of the ocean. He and his followers started to worship it and were driven mad by the insidious Old Voice. The real king, <strong>Nerrocen</strong>, was driven off so that <strong>Leomaris</strong> could take his place and raise the empire to fight for the Old Voice, side by side with the Lizardfolk, when the Old Voice's avatar is released from its watery prison.</p>
@@ -174,7 +176,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </div><div class="sub"><h3>Drozev's Voice</h3>
 <p class="keep">Drozev, the Sea Queen, still speaks from her failing temple. She cannot act, but she can whisper. Through the adventure she speaks to one character in dreams and at key moments. She guides the party toward her altar, where the idol can be broken for good.</p></div></div></section>
 <section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has four parts. The party can spend as long as it likes on the missions, but the Tide Blessing comes in 10 days.</p></div><div class="cols"><ol>
-<li><strong>The resistance.</strong> The party enters Trinis, makes contact through Bawl's Deep (17), and meets <strong>Ghul Indra</strong> and the cadre leaders.</li>
+<li><strong>The resistance.</strong> The party enters Trinis, makes contact through the Deep (17), and meets <strong>Ghul Indra</strong> and the cadre leaders.</li>
 <li><strong>The missions.</strong> The party runs missions for the resistance in any order: steal Royal Guard uniforms, rescue <strong>Queen Aerwyna</strong>, win over <strong>Captain Kelde</strong> and the Mako Guard, and more. Each success raises the Uprising track. Each loud failure raises the Crackdown track.</li>
 <li><strong>The Tide Blessing.</strong> <strong>Leomaris</strong> and his barons show themselves at a public rite in the palace grounds (6). The resistance makes its distraction. <strong>Nerrocen</strong> shows his face to the crowd.</li>
 <li><strong>The coup.</strong> The militia and the resistance take the palace. The party goes into the Temple of Drozev (7) in Royal Guard harness, crosses it, and faces <strong>Leomaris</strong> at the idol.</li>
@@ -202,14 +204,14 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <li><strong>Smuggled down.</strong> <strong>Jurmala</strong> can hide the party in the cargo of a trade bubble. A successful DC 15 Charisma (Deception) check gets them past the gatelocks (2).</li>
 <li><strong>Under their own power.</strong> With <em>water breathing</em> or potions, the party can swim down and enter through a gatelock, or through a crack that <strong>Jurmala</strong> knows.</li>
 </ul>
-<p class="keep"><strong>Jurmala</strong> steers the party to Bawl's Deep (17). If he does not, a cadre leader sees <strong>Ricven</strong>'s face in the street, which is half his brother's face, and makes contact.</p></div></div></section>
+<p class="keep"><strong>Jurmala</strong> steers the party to the Deep (17). If he does not, a cadre leader sees <strong>Ricven</strong>'s face in the street, which is half his brother's face, and makes contact.</p></div></div></section>
 <section id="the-city-of-trinis"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The City of Trinis</h2><div class="wide"><p class="keep">When the party first passes through the gatelocks into the dome, read:</p>
 <blockquote class="read">
 <p>Trinis is a pristine, symmetrical, ordered and regimented city. The buildings gleam in white marble (or white plaster in the common quarters), the polished street cobbles glitter and the dappled, sea-filtered sunlight through the dome overhead makes constant hypnotic patterns on every bright surface.</p>
 <p>Shops, temples, libraries and halls mark their wares and services with tall, narrow, bright coloured vertical cloth banners which hang the entire height of the building and the city folk - Sea Elves, Selachian, Triton, Merfolk and even an occasional Sahuagin or Kua-Toa throng the streets.</p>
 <p class="keep">But all is not well and the facade of perfection cracks. The closer to the centre of the city and the royal palace, the greyer the marble becomes. A corruption seeps through the very stones of the city and the source is in the palace itself.</p>
 </blockquote>
-</div><figure><img src="img/trinis-key.jpg" alt="Trinis. The numbers match the key below." loading="lazy"><figcaption>Trinis. The numbers match the key below.</figcaption></figure><div class="cols"><div class="sub"><h3>The Key to Trinis</h3>
+</div><figure><img src="img/trinis-key.jpg" alt="Map of Trinis with numbered places" loading="lazy"></figure><div class="cols"><div class="sub"><h3>The Key to Trinis</h3>
 <p class="keep"><strong>1. Dome Wards.</strong> These enormous magical wards, hundreds of metres across, ensure Trinis’ dome remains intact</p>
 <p><strong>2. Gatelocks.</strong> Magical many-layered airlocks, garrisoned by the Mako Guard these portals admit very few outsiders. The only traffic under the new ruler is food from the kelp fields and fishing grounds outside the city, and limited, approved trade from the Boat Market.</p>
 <p><strong>3. Royal Barracks and Parade Ground.</strong> This used to be where the honoured Royal Guard trained and slept but now <strong>Laekces</strong>, the corrupted Captain of the Guard treats this walled compound like his personal fiefdom. Commoners and captured resistance members fight raging sea creatures for his amusement, dancing girls and alcohol are rife and his men have grown slovenly while they bask in his power and slowly mutate into the corrupted Merrow.</p>
@@ -225,7 +227,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <p class="keep"><strong>13. Tradehalls and Guildhalls.</strong> An array of impressive, large, white marble buildings, decorated with finely carved friezes. They contain large meeting halls and smaller rooms, and are shared amongst local merchant and trade guilds.</p>
 <p class="keep"><strong>14. Merchants Quarter.</strong> 15. <strong>Alchemists and Arcanists Quarter</strong> - Noisome and perfumed vapours hang in the air in these quarters. Potion sellers, alchemical factories, soap makers, herbalists, enchanters and more ply their trade</p>
 <p><strong>16. The Tide Clock.</strong> A tall bronze water clock in a small round plaza. Sea water runs through its glass pipes, and its bells ring each turn of the tide across the city. The pump house under the plaza also feeds the city's fountains. <strong>Merrin</strong>, the old clockkeeper, is a quiet friend of the resistance, and the cells set their meetings by its bells.</p>
-<p class="keep"><strong>17. Bawl's Deep.</strong> A Tavern run by the Selachian, <strong>Bawl</strong>.</p>
+<p class="keep"><strong>17. The Deep.</strong> A Tavern run by the Selachian, <strong>Bawl</strong>.</p>
 <p><strong>18. Fountains.</strong> The only source of freshwater in the city. Magically purified from the surrounding ocean. Several large and small circular fountains are situated around the city. Many wealthier houses and buildings have a private fountain inside.</p>
 <p><strong>19. The Shrine of Voices.</strong> An ornate two storey carved stone wall panel, hundreds of feet long, decorated with many holy symbols and representations of the gods and their avatars. All faiths were represented. A week or so after the players arrive however, many symbols have been profaned. Nobody is seen making the changes. They grow out of the stone as the temple's corruption grows. Eyes removed. Faces once lifted in song now deformed into screams of tortured agony. Holy symbols reversed. Arms lifted in rapture hacked into the semblance of tendrils and tentacles.</p>
 <p><strong>20. The Golem's Pottery.</strong> A neat potter's workshop, served by a single clay golem. The golem will accept commands from anyone, but only follows commands to craft goblets, bowls, and other simple thrown wares. It is powered by coins placed in a clay hopper by the door.</p>
@@ -236,8 +238,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <p class="keep"><strong>25. The House of Andromas.</strong> A two-storey stone-walled theatre, home of a female elf named <strong>Arwel</strong> and her troupe.</p>
 <p class="keep"><strong>26. The Minstrel's Retreat.</strong> An elegant tavern, often used by merchants for business meetings and dealings.</p>
 </div></div><figure><img src="img/trinis-quarters.jpg" alt="The quarters of Trinis." loading="lazy"><figcaption>The quarters of Trinis.</figcaption></figure></section>
-<section id="bawl-s-deep-and-the-resistance"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> Bawl&#x27;s Deep and the Resistance</h2><div class="wide"><p class="dc">Bawl's Deep (17) is the tavern where the resistance is based. A large Selachian named <strong>Bawl</strong> runs it (<strong>gladiator</strong> with a swimming speed of 40 feet and a bite that deals 2d8 piercing damage). The resistance gathers, plans and rests here without fear of <strong>Leomaris</strong>'s followers. <strong>Bawl</strong> knows the pulse of the city and shares what he hears. He takes his role as protector of the resistance seriously, and he fights to defend his tavern or goes on a mission as backup if he is asked.</p>
-</div><figure><img src="img/bawls-deep.jpg" alt="Bawl's Deep: first floor, second floor and cellar." loading="lazy"><figcaption>Bawl's Deep: first floor, second floor and cellar.</figcaption></figure><div class="cols"><div class="sub"><h3>Making Contact</h3>
+<section id="the-deep-and-the-resistance"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Deep and the Resistance</h2><div class="wide"><p class="dc">The Deep (17) is the tavern where the resistance is based. A large Selachian named <strong>Bawl</strong> runs it (<strong>gladiator</strong> with a swimming speed of 40 feet and a bite that deals 2d8 piercing damage). The resistance gathers, plans and rests here without fear of <strong>Leomaris</strong>'s followers. <strong>Bawl</strong> knows the pulse of the city and shares what he hears. He takes his role as protector of the resistance seriously, and he fights to defend his tavern or goes on a mission as backup if he is asked.</p>
+</div><figure><img src="img/bawls-deep.jpg" alt="The Deep: first floor, second floor and cellar." loading="lazy"><figcaption>The Deep: first floor, second floor and cellar.</figcaption></figure><div class="cols"><div class="sub"><h3>Making Contact</h3>
 <p class="keep"><strong>The test.</strong> <strong>Bawl</strong> serves the party and asks, "Is the tide high?" A wrong answer gets them thrown out, and a cell follows them for a day before it tries again. The right answer, "It turns tonight", opens the back room.</p>
 <p class="keep"><strong>The back room.</strong> <strong>Ghul Indra</strong> meets the party with two cadre leaders. <strong>Indra</strong> tells them:</p>
 <ul>
@@ -274,7 +276,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </tr>
 <tr>
 <td>Bawl</td>
-<td>Owner of Bawl's Deep</td>
+<td>Owner of the Deep</td>
 <td>see above</td>
 </tr>
 <tr>
@@ -346,16 +348,16 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </table></div><div class="cols"><div class="sub"><h3>The Royal Barracks</h3>
 <p class="keep">The armoury and the queen's prison both lie inside the walls of the Royal Barracks (3). Use the Royal Barracks map in Appendix C for both missions. Each square on that map is 10 feet.</p>
 <ul>
-<li><strong>B1. Gatehouse.</strong> The only gate, on the palace side. 4 Royal Guard (<strong>merrow</strong>) hold it day and night.</li>
+<li><strong>B1. Gatehouse.</strong> The only gate, in the middle of the front wall, on the palace side. An iron gate closes each end of the passage. 4 Royal Guard (<strong>merrow</strong>) hold it day and night from the guardroom beside it.</li>
 <li><strong>B2. Parade Ground.</strong> Open ground. At night 2 Royal Guard walk the walls with lanterns.</li>
-<li><strong>B3. Barracks Halls.</strong> About 30 Royal Guard sleep here. A loud fight anywhere in the yard wakes them in 1d4 rounds.</li>
-<li><strong>B4. Captain's Hall.</strong> <strong>Laekces</strong> holds court and sleeps here. <strong>Queen Aerwyna</strong> is kept in a locked side room.</li>
+<li><strong>B3. Barracks Halls.</strong> The main barracks fills the west end of the yard. About 30 Royal Guard sleep in its north and south halls. A loud fight anywhere in the yard wakes them in 1d4 rounds.</li>
+<li><strong>B4. Captain's Hall.</strong> Between the two halls of the main barracks. <strong>Laekces</strong> holds court and sleeps here. <strong>Queen Aerwyna</strong> is kept in a locked side room.</li>
 <li><strong>B5. The Arena.</strong> A flooded pit ringed by stone seats, where captives fight sea creatures for <strong>Laekces</strong>'s amusement.</li>
-<li><strong>B6. Storehouse.</strong> Its cellar backs onto the cellar of Feaneli's Forge (22), outside the wall.</li>
-<li><strong>B7. Armoury (24).</strong> Indra's tunnel from the Militia Guardhouse at 23e comes up in its cellar.</li>
+<li><strong>B6. Storehouse.</strong> The east block of the gatehouse. Its cellar backs onto the cellar of Feaneli's Forge (22), outside the wall.</li>
+<li><strong>B7. Armoury (24).</strong> In the north-east corner of the yard, against the wall. <strong>Indra</strong>'s tunnel from the Militia Guardhouse at 23e comes up in its cellar.</li>
 </ul>
 </div><div class="sub"><h3>Steal the Uniforms</h3>
-<p>The armoury (24) stands inside the walls of the Royal Barracks (3). It is the storehouse and workshop for the Royal Guard's uniforms and weapons. <strong>Ghul Indra</strong> dug a tunnel to its cellar from the militia guardhouse at 23e (B7 on the Royal Barracks map).</p>
+<p>The armoury (24) stands inside the walls of the Royal Barracks (3). It is the storehouse and workshop for the Royal Guard's uniforms and weapons. <strong>Ghul Indra</strong> dug a tunnel to its cellar (B7 on the Royal Barracks map) from the militia guardhouse at 23e.</p>
 <p class="keep">The uniform of the Royal Guard is a harness of black coral. The wards on the Temple of Drozev let a creature in black coral pass. Without one, nobody gets in unharmed.</p>
 <p><strong>The guard.</strong> <strong>Ghul Cyraenan</strong> (<strong>sahuagin baron</strong>) and 6 Royal Guard (<strong>merrow</strong>) hold the armoury at night. If Royal Guard blood falls on the armoury floor, two suits of black coral armour on stands wake as <strong>helmed horrors</strong> and join the fight.</p>
 <p class="keep"><strong>Treasure.</strong> A black coral harness for each character, and racks of weapons. Every weapon on the racks is a <em>+1 weapon</em>.</p>
@@ -378,10 +380,10 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </div><div class="sub"><h3>Arm the Cells</h3>
 <p class="keep">The cells need weapons. Ingor's Armory (21) is a cluttered armourer's workshop with shields from many kingdoms, and <strong>Ingor</strong> sells quietly to the resistance. The party must move the weapons past 2 street patrols at the current Crackdown level.</p>
 <p class="keep">The clay golem at the Golem's Pottery (20) obeys anyone, but it only makes goblets, bowls and other simple thrown wares. It runs on coins put in a clay hopper by the door. A clever party has it make sealed jars to hide the blades in.</p>
-</div><div class="sub"><h3>Take Baron Ligurian</h3>
-<p><strong>Anenon</strong> the trademaster serves <strong>Baron Ligurian</strong> against his will. He can tell the party when the baron is alone in the Tradehalls (13). <strong>Ligurian</strong> (<strong>noble</strong>) has 2 Royal Guard (<strong>merrow</strong>) and 4 Mako Guard (<strong>guards</strong>) with him. He is half changed and begs for a cure. If the party spares him, he draws a plan of the temple cellars and tells the party about the portal behind the altar.</p>
-</div><div class="sub"><h3>Search the Palace</h3>
-<p><strong>Captain Kelde</strong> will not break his word to the queen on rumours alone, and the Warden Magisters in the Hall of Wardens (5) cannot judge a king without proof. Somewhere in the Royal Palace (6) is the proof that <strong>Leomaris</strong> feeds his own people to the temple. Use the Royal Palace map in Appendix C.</p>
+</div><div class="sub"><h3>Bring in the King</h3>
+<p class="keep"><strong>Nerrocen</strong> waits in the kelp fields outside the dome. The party must get him through the gatelocks (2) past the Mako Guard garrison, by disguise, by bribe, through <strong>Ghul Indra</strong>'s duty roster, or by force.</p>
+</div><div class="sub colbreak"><h3>Search the Palace</h3>
+<p><strong>Captain Kelde</strong> will not break his word to the queen (see <strong>Queen Aerwyna</strong> in "The Royal Family" in the Adventure Background) on rumours alone, and the Warden Magisters in the Hall of Wardens (5) cannot judge a king without proof. Somewhere in the Royal Palace (6) is the proof that <strong>Leomaris</strong> feeds his own people to the temple. Use the Royal Palace map in Appendix C.</p>
 <p><strong>Getting in.</strong> By day the palace is busy with clerks, servants, petitioners and Wardens' runners. The party can pass as any of them. The resistance can supply clerks' robes and a forged petition. <strong>Ghul Indra</strong> can put a character on the Mako Guard detail at the Wardens' Passage (P17).</p>
 <figure class="inl"><img src="img/throne-hall.jpg" alt="The Throne Hall (P9)." loading="lazy"><figcaption>The Throne Hall (P9).</figcaption></figure>
 
@@ -401,8 +403,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </ul>
 <p><strong>The steward.</strong> <strong>Caelor</strong> served <strong>Nerrocen</strong> for forty years and hates what the palace has become, but he is afraid. A character who speaks for the true king and succeeds on a DC 15 Charisma (Persuasion) check turns him. He then hides the party, lowers its Suspicion by 1, and gives it the key to the Temple Passage.</p>
 <p><strong>Reward.</strong> The ledger gives advantage on the check to turn <strong>Captain Kelde</strong>, and it is proof for the crowd at the Tide Blessing. Uprising +1. With the key, the party can reach the temple cellars through the Temple Passage on the night of the coup. The wards on the far door still burn anyone without a black coral harness.</p>
-</div><div class="sub"><h3>Bring in the King</h3>
-<p class="keep"><strong>Nerrocen</strong> waits in the kelp fields outside the dome. The party must get him through the gatelocks (2) past the Mako Guard garrison, by disguise, by bribe, through <strong>Ghul Indra</strong>'s duty roster, or by force.</p>
+</div><div class="sub"><h3>Take Baron Ligurian</h3>
+<p><strong>Anenon</strong> the trademaster serves <strong>Baron Ligurian</strong> against his will. He can tell the party when the baron is alone in the Tradehalls (13). <strong>Ligurian</strong> (<strong>noble</strong>) has 2 Royal Guard (<strong>merrow</strong>) and 4 Mako Guard (<strong>guards</strong>) with him. He is half changed and begs for a cure. If the party spares him, he draws a plan of the temple cellars and tells the party about the portal behind the altar.</p>
 </div><div class="sub"><h3>The Scholars' Tears</h3>
 <figure class="inl"><img src="img/scholar.jpg" alt="A scholar of the College of Arcanists." loading="lazy"><figcaption>A scholar of the College of Arcanists.</figcaption></figure>
 
@@ -410,9 +412,9 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <p><strong>Finding her.</strong> <strong>Indra</strong> or <strong>Merrin</strong> can name the college, but not the priest. The party must ask around without alarming the scholars: a successful DC 14 Intelligence (Investigation) or Charisma (Persuasion) check finds her. A failure by 5 or more reaches the ears of a scholar who informs for the king. Raise the Crackdown track by 1.</p>
 <p><strong>Earning her trust.</strong> <strong>Ilvara</strong> fears a trap. A successful DC 16 Intelligence (Religion) check, or the right words, earns her trust. If the character who hears Drozev in dreams repeats the first whisper to her, she trusts the party at once.</p>
 <p><strong>Reward.</strong> <strong>Ilvara</strong> gives the party 6 vials of Drozev's Tears (see Appendix B). They are the only way to stop the idol's lair actions in the Temple of Drozev, and they halt the change in a half-changed prisoner. If <strong>Queen Aerwyna</strong> is free, she and <strong>Ilvara</strong> can bless 2 more vials before the Tide Blessing.</p>
-</div><div class="sub"><h3>Leomaris's Response</h3>
-<p>As the resistance and the party disrupt <strong>Leomaris</strong>'s rule, he responds with more and more force. He uses his barons and the changed Royal Guard to hunt down anyone who stands in his way. He spreads lies about the resistance and reminds the city of the power of the idol and its guard.</p>
-<p class="keep">The <strong>Crackdown</strong> track measures his grip. It runs from 0 to 6. It goes up by 1 for each loud failure, for each body the Royal Guard finds, and for every 2 days that pass. Use this table for the patrols that the party meets in the streets.</p>
+<h4 class="area tt">Leomaris's Response</h4>
+<div class="span"><p>As the resistance and the party disrupt <strong>Leomaris</strong>'s rule, he responds with more and more force. He uses his barons and the changed Royal Guard to hunt down anyone who stands in his way. He spreads lies about the resistance and reminds the city of the power of the idol and its guard.</p><p class="keep">The <strong>Crackdown</strong> track measures his grip. It runs from 0 to 6. It goes up by 1 for each loud failure, for each body the Royal Guard finds, and for every 2 days that pass. Use this table for the patrols that the party meets in the streets.</p></div>
+
 </div></div><div class="tw"><table class="stack">
 <thead>
 <tr>
@@ -440,7 +442,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <tr>
 <td>6</td>
 <td>As above, twice as often</td>
-<td>Laekces raids Bawl's Deep. Run the raid as a fight, then move the resistance to the House of Andromas (25)</td>
+<td>Laekces raids the Deep. Run the raid as a fight, then move the resistance to the House of Andromas (25)</td>
 </tr>
 </tbody>
 </table></div><div class="cols"><div class="sub"><h3>The Shrine of Voices</h3>
@@ -532,8 +534,41 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <div class="sub"><h3>The Restored King</h3>
 <p><strong>Nerrocen</strong> takes the throne again, with <strong>Aerwyna</strong> beside him. The Temple of Drozev opens again, and the Shrine of Voices slowly heals. Trinis becomes an ally for the rest of the campaign. Its Mako Guard and Drozev's priests can join the fight to come.</p>
 <p class="keep"><strong>Reward.</strong> <strong>Nerrocen</strong> gives the party a royal pardon, a Trinis ship, and the friendship of the throne.</p></div></div></section>
-<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The lesser barons use these blocks: <strong>Chalakon</strong> a <strong>gladiator</strong>, <strong>Nater</strong> a <strong>knight</strong>, <strong>Ecthelion</strong> a <strong>mage</strong>, and <strong>Ligurian</strong> a <strong>noble</strong> with 2 <strong>merrow</strong> guards. The temple priestesses are <strong>sahuagin priestesses</strong>.</p>
-</div><h4 class="area">Named Characters</h4><div class="cols">
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. The temple priestesses are <strong>sahuagin priestesses</strong>. <strong>Ghul Cyraenan</strong>, <strong>Laekces</strong>'s second, and the most changed of the Royal Guard use the <strong>sahuagin baron</strong> stat block. The lesser barons and their guards use the blocks in this table.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghul Cyraenan, Laekces's second</td>
+<td><strong>sahuagin baron</strong></td>
+</tr>
+<tr>
+<td>The most changed of the Royal Guard</td>
+<td><strong>sahuagin baron</strong></td>
+</tr>
+<tr>
+<td>Baron Chalakon</td>
+<td><strong>gladiator</strong></td>
+</tr>
+<tr>
+<td>Baron Nater</td>
+<td><strong>knight</strong></td>
+</tr>
+<tr>
+<td>Baron Ecthelion</td>
+<td><strong>mage</strong></td>
+</tr>
+<tr>
+<td>Baron Ligurian</td>
+<td><strong>noble</strong>, with 2 <strong>merrow</strong> guards</td>
+</tr>
+</tbody>
+</table></div><h4 class="area">Named Characters</h4><div class="cols">
 <div class="stat">
 <div class="hk"><h4>King Leomaris</h4>
 <p class="t">Medium aberration (sea elf), chaotic evil</p></div>
@@ -614,9 +649,7 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 <p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 9 (2d4 + 4) piercing damage.</p>
 <p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +7 to hit, reach 5 ft., one target. <i>Hit:</i> 11 (2d6 + 4) slashing damage.</p>
 <p class="keep"><b><i>Trident.</i></b> <i>Melee or Ranged Weapon Attack:</i> +7 to hit, reach 5 ft. or range 20/60 ft., one target. <i>Hit:</i> 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack.</p>
-</div>
-
-<p class="keep"><strong>Ghul Cyraenan</strong>, <strong>Laekces</strong>'s second, and the most changed of the Royal Guard use the <strong>sahuagin baron</strong> stat block.</p></div><h4 class="area">Other Creatures</h4><div class="cols">
+</div></div><h4 class="area">Other Creatures</h4><div class="cols">
 <div class="stat">
 <div class="hk"><h4>The Idol of the Old Voice</h4>
 <p class="t">Tiny object</p></div>
@@ -636,8 +669,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 </div></div></section>
 <section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">11</span> Appendix B: Magic Items</h2><div class="wide"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p></div><div class="cols"><div class="card">
 <p class="kick">Royal Guard Armoury</p>
-<div class="hk"><h4>Black Coral Harness</h4>
-<p class="t">Wondrous item, uncommon</p></div>
+<h4>Black Coral Harness</h4>
+<p class="t">Wondrous item, uncommon</p>
 <div class="tr"></div>
 <ul>
 <li>This harness of black coral plates is the uniform of the Royal Guard.</li>
@@ -648,8 +681,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">College of Arcanists</p>
-<div class="hk"><h4>Drozev's Tears</h4>
-<p class="t">Potion, uncommon</p></div>
+<h4>Drozev's Tears</h4>
+<p class="t">Potion, uncommon</p>
 <div class="tr"></div>
 <ul>
 <li>This vial holds holy water that the old priests of Drozev blessed.</li>
@@ -661,8 +694,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">Gift of Captain Kelde</p>
-<div class="hk"><h4>Pearl of the Clear Tide</h4>
-<p class="t">Wondrous item, rare</p></div>
+<h4>Pearl of the Clear Tide</h4>
+<p class="t">Wondrous item, rare</p>
 <div class="tr"></div>
 <ul>
 <li>As an action, you hold this pearl to your eye. For 10 minutes, you see through illusions and shape changes within 60 feet of you, and you see the true form of each creature there.</li>
@@ -672,8 +705,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">Captain Laekces</p>
-<div class="hk"><h4>Amphibious Armor</h4>
-<p class="t">Armor (light, medium, or heavy), rare (requires attunement)</p></div>
+<h4>Amphibious Armor</h4>
+<p class="t">Armor (light, medium, or heavy), rare (requires attunement)</p>
 <img class="art clear" src="img/items/armor.jpg" alt="Amphibious Armor" loading="lazy">
 <div class="tr"></div>
 <ul>
@@ -683,8 +716,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">Baron Ligurian</p>
-<div class="hk"><h4>Compass of Seeking</h4>
-<p class="t">Wondrous item, rare</p></div>
+<h4>Compass of Seeking</h4>
+<p class="t">Wondrous item, rare</p>
 <img class="art clear" src="img/items/compass.jpg" alt="Compass of Seeking" loading="lazy">
 <div class="tr"></div>
 <ul>
@@ -694,8 +727,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">Temple Cellars</p>
-<div class="hk"><h4>Anchor of Transference</h4>
-<p class="t">Wondrous item, very rare</p></div>
+<h4>Anchor of Transference</h4>
+<p class="t">Wondrous item, very rare</p>
 <img class="art clear" src="img/items/anchor.jpg" alt="Anchor of Transference" loading="lazy">
 <div class="tr"></div>
 <ul>
@@ -705,8 +738,8 @@ figure img[src="img/trinis-key.jpg"]{width:100%}
 
 <div class="card">
 <p class="kick">King Leomaris</p>
-<div class="hk"><h4>Cloak of the Kraken</h4>
-<p class="t">Wondrous item, legendary (requires attunement)</p></div>
+<h4>Cloak of the Kraken</h4>
+<p class="t">Wondrous item, legendary (requires attunement)</p>
 <img class="art clear" src="img/items/cloak.jpg" alt="Cloak of the Kraken" loading="lazy">
 <div class="tr"></div>
 <ul>

@@ -72,6 +72,7 @@ td:first-child{font-weight:700;white-space:nowrap}
  background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
  box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
 .card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
 .card .t{font-style:italic;font-size:14px;margin:0}
 .card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
 .card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
@@ -127,6 +128,9 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 .pair figure{margin:0;flex:0 1 auto}
 .pair figure img{max-height:340px;width:auto;max-width:100%}
 .wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+
+figure.inl.npcpic{column-span:none;margin:0 0 16px;break-inside:avoid;text-align:center}
+figure.inl.npcpic img{width:auto;max-width:100%;max-height:420px;border-width:2px}
 </style>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
@@ -143,10 +147,8 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 </header>
 <nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#asran"><span>Asran</span></a></li><li><a href="#the-sealed-archive"><span>The Sealed Archive</span></a></li><li><a href="#into-the-mountains"><span>Into the Mountains</span></a></li><li><a href="#the-frozen-tomb"><span>The Frozen Tomb</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
 <p class="dc lead">This adventure is for six characters of 4th level. It follows <em>Stormkirk's Blight</em>. The characters carry <strong>Barendd Gorunn</strong>'s letter south to Asran, where <strong>Paquil</strong> the Librarian asks a favour before he will help them: to clear a sealed room in his library where a brass oracle has talked a lord to death. Then the old dwarven road takes them up into the Asren Mountains toward Khuragzir. A blizzard drives them into a barrow in the ice, the tomb of a battle maiden of Khuragzir, and deeper still into the caves of goblins and a beast that swims in a warm lake.</p>
-<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><p class="dc">Asran was the trade town of Khuragzir, and it grew rich on dwarven gold. When the Lizardfolk horde came a hundred years ago it streamed through the town and took the fortress in the peaks. The trade road up the mountains has been broken and empty ever since. Asran keeps what it can of the old days in its great Library, where <strong>Paquil</strong> the Librarian guards the dwarves' records.</p>
-<p>Long before the horde, Khuragzir had human allies in the lowlands. One of them, <strong>Riran Kelsamuth</strong>, the Argent Squire of Khuragzir, buried his daughter <strong>Taenya</strong>, a battle maiden who fell in battle, in a barrow high on the road to the fortress. He blamed her death on his court wizard, <strong>Kaloc</strong>, and with the help of dark powers he bound the wizard to guard her body forever as a wight. Rockfalls and ice have since broken into the back of the barrow, and the caves behind it are home to a band of runaway goblins and a young remorhaz.</p></div></section>
-<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="cols"><p class="keep">The adventure has three parts.</p>
-<ol>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="wide"><p class="dc">Asran was the trade town of Khuragzir, and it grew rich on dwarven gold. When the Lizardfolk horde came a hundred years ago it streamed through the town and took the fortress in the peaks. The trade road up the mountains has been broken and empty ever since. Asran keeps what it can of the old days in its great Library, where <strong>Paquil</strong> the Librarian guards the dwarves' records.</p></div><div class="cols"><p>Long before the horde, Khuragzir had human allies in the lowlands. One of them, <strong>Riran Kelsamuth</strong>, the Argent Squire of Khuragzir, buried his daughter <strong>Taenya</strong>, a battle maiden who fell in battle, in a barrow high on the road to the fortress. He blamed her death on his court wizard, <strong>Kaloc</strong>, and with the help of dark powers he bound the wizard to guard her body forever as a wight. Rockfalls and ice have since broken into the back of the barrow, and the caves behind it are home to a band of runaway goblins and a young remorhaz.</p></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has three parts.</p></div><div class="cols"><ol>
 <li><strong>Asran.</strong> The characters bring <strong>Barendd</strong>'s letter to <strong>Paquil</strong>. Before he will talk about Khuragzir, he asks them to find <strong>Lord Maxwell</strong>, who went into the Library's Sealed Archive two days ago and has not come out.</li>
 <li><strong>The road into the mountains.</strong> <strong>Paquil</strong> gives the characters his task for Khuragzir and the key to the Lord's vault. The old road climbs for a week through high, cold passes.</li>
 <li><strong>The Frozen Tomb.</strong> A blizzard drives the characters into the barrow. To get out they must go down through the tomb, past the battle maiden's guardian, and out through the goblin caves and the remorhaz's lair to the far side of the pass.</li>
@@ -181,7 +183,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 <div class="npc noimg"><div><div class="hk"><h4>Haddic Runebuckle</h4><p>Chief diplomat at the Dwarven Consulate in the Noble Quarter, and brother of the dwarf king of the Fire Isles. He is polite and careful. He will not help anyone go to Khuragzir in the dwarves' name, but he will not stop them either. An Ironblood character who visits him is treated with great respect.</p></div></div></div>
 <div class="npc noimg"><div><div class="hk"><h4>Jane</h4><p class="keep">The halfling who owns the Crossed Axes tavern in the Noble Quarter. She hears every rumour in town. She can sell the characters cold weather gear (thick coats, gloves and boots, 15 gp a set) and tells them the old road is no place to be caught in a storm.</p></div></div></div>
 </div></div></div><div class="cols"><div class="sub"><h3>The Tale of Khuragzir</h3>
-<p class="keep">Jane, or any storyteller in the Crossed Axes, tells this tale when the characters ask about Khuragzir. Read or paraphrase it.</p>
+<p class="keep"><strong>Jane</strong>, or any storyteller in the Crossed Axes, tells this tale when the characters ask about Khuragzir. Read or paraphrase it.</p>
 <blockquote class="read"><p class="keep">Gather to hear the tales of the Isles. Our Lost Isles have been home to many over the ages. Dwarves, Lizardfolk, Fey, and Elves all rule realms on the isles and their civilisations have risen and fallen and risen again. Cities are built on ruins built on legends. Why, even our little corner has it’s own share of tales. Fey Armadas at the Mistway Gate, Pirate Kings of The Jaw raiding off our coasts and Dwarven treasure in the Asren Mountains. And so begins the tale of Khuragzir the fortress. High in the peaks above the port city of Asran, Khuragzir was a Dwarven stronghold on the fringes of their empire. As the outpost furthest from their centre of power on the Isle of Fire, Khuragzir engaged in diplomacy and trade with the Humans and Fey of the Misty Isles. Prosperity flowed from its gates down the mountains and out into the world. The hordes came from the Fanged Isles far to the north east. During the Wars, Asran fell to the onslaught and Khuragzir came under siege. The hold fell to the might of the Warlord and the small handful of dwarves that remained sealed tight the remains of their fortune and fled by secret ways back to their kingdom, leaving tales of hidden riches and the savage rites of shamen they had witnessed that befouled their honoured halls. Asran was rebuilt, a shadow of it’s former grandeur without the wealth of the Dwarves paving it’s streets. The trade ways to the fortress lay in disrepair and became blocked. But the invaders remained, lurking in the darkness in the mountains. Khuragzir’s location was never lost but none had nerve to seek the stronghold and its mysteries. Rumors suggest that powerful creatures have laired there and now the time has come to try to reclaim the hidden halls and their fabulous treasures. Seek the Library of Asran and Paquil the Librarian.</p></blockquote></div></div>
 </section>
 <section id="the-sealed-archive"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Sealed Archive</h2><div class="cols"><div class="split"><div>
@@ -317,8 +319,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 <li>500 cp, 9,000 sp, 1,900 gp, 90 pp.</li>
 </ul>
 <p class="keep">The lair has another exit at the base of the same frozen waterfall as area 10. The characters will find themselves on the shore of a small half-frozen lake. The blizzard has ended, and they are most of the way up the mountain pass.</p></div></section>
-<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Conclusion</h2><div class="cols"><p class="dc">From the frozen lake, the old road is easy to find again. Half a day's climb takes the characters over the top of the pass. Below them, on the far side, the broken trade road winds up to the gates of Khuragzir. The adventure goes on in <a href="../khuragzir/index.html"><em>Khuragzir</em></a>.</p>
-<p class="keep"><strong>Things to carry forward:</strong></p>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> Conclusion</h2><div class="wide"><p class="dc">From the frozen lake, the old road is easy to find again. Half a day's climb takes the characters over the top of the pass. Below them, on the far side, the broken trade road winds up to the gates of Khuragzir. The adventure goes on in <a href="../khuragzir/index.html"><em>Khuragzir</em></a>.</p></div><div class="cols"><p class="keep"><strong>Things to carry forward:</strong></p>
 <ul>
 <li>The arms and armour in area 8 carry the mark of Khuragzir. An Ironblood character, or <strong>Barendd</strong>, knows the mark at once.</li>
 <li>If <strong>Paquil</strong> hears of the battle maiden's tomb, he wants every word of the inscription for the Library.</li>
@@ -326,6 +327,7 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 </ul></div></section>
 <section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Appendix A: Creatures</h2><p class="keep">Named characters come first, then the other creatures in alphabetical order.</p>
 <h4 class="area">Named Characters</h4><div class="cols">
+<figure class="inl npcpic"><img src="img/p-kaloc.jpg" alt="Kaloc, the Bound Wizard" loading="lazy"><figcaption>Kaloc, the Bound Wizard</figcaption></figure>
 <div class="stat">
 <div class="hk"><h4>Kaloc, the Bound Wizard</h4>
 <p class="t">Medium undead (wight), neutral evil</p></div>
@@ -633,50 +635,59 @@ footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacit
 
 </div>
 </section>
-<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix B: Magic Items</h2><div class="cols"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p>
-<div class="card">
-<p class="kick">Lair of the Remorhaz · Area 12</p>
-<div class="hk"><h4>Weapon of Warning</h4>
-<p class="t">Weapon (staff), uncommon</p></div>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix B: Magic Items</h2><div class="wide"><p class="keep">Magic items named in <em>italics</em> in this adventure use their standard descriptions unless this appendix gives one.</p></div><div class="cols"><div class="card">
+<p class="kick">Lair of the Remorhaz</p>
+<h4>Weapon of Warning</h4>
+<p class="t">Weapon (staff), uncommon</p>
 <div class="tr"></div>
-<p class="keep">This magic weapon warns you of danger. While the weapon is on your person, you have advantage on <i>initiative</i> rolls.</p>
-<p>In addition, you and any of your companions within 30 ft of you can’t be surprised, except when incapacitated by something other than non-magical sleep. The weapon magically awakens you and any companions within range if any of you are sleeping naturally when combat begins.</p>
+<ul>
+<li>This magic weapon warns you of danger. While the weapon is on your person, you have advantage on <i>initiative</i> rolls.</li>
+<li>In addition, you and any of your companions within 30 ft of you can’t be surprised, except when incapacitated by something other than non-magical sleep. The weapon magically awakens you and any companions within range if any of you are sleeping naturally when combat begins.</li>
+</ul>
 </div>
 
 <div class="card">
-<p class="kick">Lair of the Remorhaz · Area 12</p>
-<div class="hk"><h4>Boots of Elvenkind</h4>
-<p class="t">Wondrous item, uncommon</p></div>
+<p class="kick">Lair of the Remorhaz</p>
+<h4>Boots of Elvenkind</h4>
+<p class="t">Wondrous item, uncommon</p>
 <div class="tr"></div>
-<p class="keep">While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on <i>Dexterity (Stealth)</i> checks that rely on moving silently.</p>
+<ul>
+<li>While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on <i>Dexterity (Stealth)</i> checks that rely on moving silently.</li>
+</ul>
 </div>
 
 <div class="card">
-<p class="kick">Lair of the Remorhaz · Area 12</p>
-<div class="hk"><h4>Ring of Mind Shielding</h4>
-<p class="t">Ring, uncommon (requires attunement)</p></div>
+<p class="kick">Lair of the Remorhaz</p>
+<h4>Ring of Mind Shielding</h4>
+<p class="t">Ring, uncommon (requires attunement)</p>
 <div class="tr"></div>
-<p class="keep">While wearing this ring, you are immune to magic that allows other creatures to read your thoughts, determine whether you are lying, know your alignment, or know your creature type. Creatures can telepathically communicate with you only if you allow it.</p>
-<p class="keep">You can use an action to cause the ring to become Invisible until you use another action to make it visible, until you remove the ring, or until you die.</p>
-<p>If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.</p>
+<ul>
+<li>While wearing this ring, you are immune to magic that allows other creatures to read your thoughts, determine whether you are lying, know your alignment, or know your creature type. Creatures can telepathically communicate with you only if you allow it.</li>
+<li>You can use an action to cause the ring to become Invisible until you use another action to make it visible, until you remove the ring, or until you die.</li>
+<li>If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.</li>
+</ul>
 <button class="seal" type="button" data-lore="lore-3" aria-expanded="false">Read lore</button>
 <div class="lore" id="lore-3" hidden><p class="keep">A good find for anyone who dreamed of slimy faces at Stormkirk. The ring keeps the Old Voice and those it has touched out of the wearer’s head.</p></div>
 </div>
 
 <div class="card">
-<p class="kick">Lair of the Remorhaz · Area 12</p>
-<div class="hk"><h4>Gauntlets of Ogre Power</h4>
-<p class="t">Wondrous item, uncommon (requires attunement)</p></div>
+<p class="kick">Lair of the Remorhaz</p>
+<h4>Gauntlets of Ogre Power</h4>
+<p class="t">Wondrous item, uncommon (requires attunement)</p>
 <div class="tr"></div>
-<p class="keep">Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher without them.</p>
+<ul>
+<li>Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher without them.</li>
+</ul>
 </div>
 
 <div class="card">
-<p class="kick">Goblin Warrens · Area 11</p>
-<div class="hk"><h4>Wolf Pelt Armor</h4>
-<p class="t">Armor (hide), uncommon</p></div>
+<p class="kick">Goblin Warrens</p>
+<h4>Wolf Pelt Armor</h4>
+<p class="t">Armor (hide), uncommon</p>
 <div class="tr"></div>
-<p class="keep">This hide armor is made from the pelt of a huge grey wolf, its head worn as a hood. While you wear it, you have advantage on <i>Wisdom (Perception)</i> checks that involve hearing.</p>
+<ul>
+<li>This hide armor is made from the pelt of a huge grey wolf, its head worn as a hood. While you wear it, you have advantage on <i>Wisdom (Perception)</i> checks that involve hearing.</li>
+</ul>
 <button class="seal" type="button" data-lore="lore-5" aria-expanded="false">Read lore</button>
 <div class="lore" id="lore-5" hidden><p class="keep">The chief of the Dead Wolf tribe wore it until Wolfclaw stole it and ran with his followers into the mountains. The Dead Wolf tribe still wants it back.</p></div>
 </div></div></section>
