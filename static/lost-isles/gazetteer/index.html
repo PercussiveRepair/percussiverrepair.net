@@ -145,6 +145,11 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 #the-gods .cols:not(.intro)>p{grid-column:2;margin-top:0}
 @media(max-width:700px){#the-gods .cols:not(.intro){grid-template-columns:120px 1fr;column-gap:16px}}
 .stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.pair figure.por{flex:0 0 auto;max-width:none}.pair figure.por img{height:240px;width:auto;max-width:none}
+.mp{display:flex;gap:18px;justify-content:center;align-items:flex-start}.mp>div{flex:1 1 0;max-width:460px}figure .mp img{width:100%;height:auto;max-height:none}.mp p.cap{font-style:italic;font-size:13.5px;margin:6px 0 0;text-align:center}
+.cols .colbreak{break-before:column;height:0;margin:0;padding:0}
+.scfig{margin:6px 0 16px;break-inside:avoid;text-align:center}.scfig img.scene{margin:0 auto}.scfig p.cap{font-style:italic;font-size:13.5px;margin:6px 0 0;text-align:center}
+img.scene.tall{max-height:540px;width:auto;max-width:100%;display:block;margin-left:auto;margin-right:auto}
 </style>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
@@ -174,7 +179,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <ul>
 <li><strong>The Mist Sea</strong> lies between the old lands and the isles. Ships such as the <em>Rose Marie</em> carry passengers across it to Farport.</li>
 <li><strong>The Lusting Sea</strong> is choppy and haunted by pirates. The Jaw and the Floating City both stand in it.</li>
-<li><strong>The Serpent Sea</strong> runs past the Serpent's Teeth to Valustra and the Mistway Gate.</li>
+<li><strong>The Serpent Sea</strong> runs north-east from the Mistway Gate to the Vashj'ari Isles. The Serpent's Teeth and Valustra lie on its far northern side.</li>
 <li><strong>The Sea of Tricks</strong> looks like empty water. The sea elf city of Trinis lies on its bed, and Illadria's Refuge lies beyond it.</li>
 <li><strong>The Lost Seas</strong> and <strong>the Malantis Sea</strong> are the wide, open waters between the island chains.</li>
 </ul>
@@ -351,7 +356,8 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">Fell</span> 100 years ago, to the Lizardfolk</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/khuragzir.jpg" width="800" height="500" alt="Khuragzir in the mountains"></p>
+<div class="scfig"><img class="scene" src="img/khuragzir.jpg" width="800" height="500" alt="Khuragzir in the mountains"><p class="cap">Khuragzir in the mountains</p></div>
+
 <p>Khuragzir was a great dwarf fortress, with mines and forges deep under the mountains. It made Asran rich. A hundred years ago the Lizardfolk took it, and no dwarf has come back from it since. The dwarves of Asran still speak of the Ironblood lords, and of treasure that waits in their vaults.</p>
 <div class="dm">
 <p><strong>The God Egg.</strong> The dwarves dug too deep and found a God Egg, the prison of the Soul of <strong>Mhogdd'dhri</strong>. The Soul called the Lizardfolk of the Fanged Isles. They took the fortress and have spent a hundred years on the rite to hatch the egg. A young white dragon, <strong>Vorlianth</strong>, helps them for a share of what comes. The party arrives as the rite reaches its end.</p>
@@ -365,7 +371,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <li><strong>The Sentinel City of Gadun.</strong> Stone Golem Army. Guards against incursions from the Mistway Gate. Ships occasionally see the golem boats patrolling the open sea.</li>
 </ul></div></section>
 <section id="the-lusting-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> The Lusting Sea</h2><div class="cols intro"><p class="dc">The Lusting Sea is choppy, misty and full of pirates. Two powers face each other across it: the wizards of the Floating City, and the pirate haven at the Jaw. The pirates raid the wizards often. They seldom come home.</p>
-</div><h4 class="area">The Floating City</h4><div class="cols">
+</div><figure><img src="img/area-lusting-sea.jpg" width="895" height="746" alt="The Lusting Sea" loading="lazy"><figcaption>The Lusting Sea</figcaption></figure><h4 class="area">The Floating City</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Magocracy, the Lusting Sea</p>
 <div class="tr"></div>
@@ -374,7 +380,8 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">Known for</span> Magical learning; the Corprisium</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/floating-city.jpg" width="1000" height="625" alt="The Floating City"></p>
+<div class="scfig"><img class="scene" src="img/floating-city.jpg" width="1000" height="625" alt="The Floating City"><p class="cap">The Floating City</p></div>
+
 <p>Mostly a magical enclave of research and knowledge, the Floating City doesn't actually float on the sea but is called that because it seems to. It is built on a flat rock plateau that juts from the Lusting Sea around which many wide waterfalls cascade, presenting the appearance of a column of water suspending the city.</p>
 <p>It is often attacked by desperate pirate clans from the Jaw eager for the power and riches housed there. They are usually utterly destroyed by the magical might of the <strong>Corprisium</strong> ("the group of people who name things"), the college of wizards on the isle who keep a vigilant watch over their surrounding seas.</p>
 <p class="keep">The Floating City is a Magocracy, ruled by a High Magister and his Collegiate of Elders. It is also a center of magical learning in the Lost Isles.</p>
@@ -401,12 +408,13 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <blockquote class="read">
 <p>Sailing out of the choppy Lusting Sea and through the islands ringing the smoother waters of the lagoon, you see a tall spire loom from the mist. Elaborate and fey in it’s construction, it reaches for the sky in swooping arches of seemingly impossible stone. Bright terracotta steeples rise from every turret and slender bridges span gaps in the heights. Lurking around the base, at complete antithesis, like an overgrown graveyard around a newly built church, is an agglomeration of piers, jetties, tethered rafts, permanently moored ships and disused barges is a shanty town of astonishing proportions. This, then, must be the Port of the Black Sand, the haven of the Pirate Lords.</p>
 </blockquote>
-<p class="keep"><img class="scene" src="img/jaw-spire.jpg" width="1000" height="739" alt="The Pirate Kings' Spire"></p>
+<div class="scfig"><img class="scene" src="img/jaw-spire.jpg" width="1000" height="739" alt="The Pirate Kings' Spire"><p class="cap">The Pirate Kings' Spire</p></div>
+
 <p>The Jaw is a sunken volcano forming an atoll ring of islands, in the centre of which is the floating pirate haven: Port of the Black Sand surrounding the Tower of the Jaw, now called the Pirate Kings Spire. The tower was found abandoned by the three Pirate Lords: <strong>Ulrich "Whitemane" Smythe</strong>, <strong>Gertie "Devil's Grin" Gartside</strong> and <strong>Simpson "Dog" Thorpe</strong>.</p>
 <div class="pair">
 <figure class="por"><img src="img/p-ulrich.jpg" width="481" height="820" alt="Ulrich Smythe"><figcaption>Ulrich "Whitemane" Smythe</figcaption></figure>
-<figure class="por"><img src="img/p-gertie.jpg" width="435" height="900" alt="Gertie Gartside"><figcaption>Gertie "Devil's Grin" Gartside</figcaption></figure>
-<figure class="por"><img src="img/p-simpson.jpg" width="520" height="681" alt="Simpson Thorpe"><figcaption>Simpson "Dog" Thorpe</figcaption></figure>
+<figure class="por"><img src="img/p-gertie.jpg" width="281" height="803" alt="Gertie Gartside"><figcaption>Gertie "Devil's Grin" Gartside</figcaption></figure>
+<figure class="por"><img src="img/p-simpson.jpg" width="403" height="621" alt="Simpson Thorpe"><figcaption>Simpson "Dog" Thorpe</figcaption></figure>
 </div>
 
 <p class="keep">Ships that sail near the Jaw had best sail fast. The Lords' flotillas take what they can catch, and their prisoners fight for the crowd in the arena at Greger's Grotto.</p>
@@ -415,28 +423,104 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><strong>Captured.</strong> When the party sails past the Jaw, a heavily armed flotilla takes it to the arena.</p>
 <p class="keep"><a class="go" href="../jaw/index.html">Adventure: Prisoners of the Jaw</a></p>
 </div></div></section>
-<section id="the-serpent-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Serpent Sea</h2><div class="cols intro"><p class="dc">The Serpent Sea runs past the rocks of the Serpent's Teeth to the elf isle of Valustra and the Mistway Gate. Few ships go this way without good reason.</p>
+<section id="the-serpent-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Serpent Sea</h2><div class="cols intro"><p class="dc">The Serpent Sea runs north-east from the Mistway Gate, off the Misty Isles, to the western shores of the Vashj'ari Isles. The rocks of the Serpent's Teeth and the elf isle of Valustra lie on its far northern side. Few ships go this way without good reason. Its fogs are thicker than anywhere else in the isles, its currents turn without warning, and sailors say that on still nights they hear music under the water.</p>
+</div><figure><img src="img/area-serpent-sea.jpg" width="1148" height="1062" alt="The Serpent Sea" loading="lazy"><figcaption>The Serpent Sea</figcaption></figure><h4 class="area">The Serpent's Teeth</h4><div class="cols">
+<div class="stat fact">
+<p class="t">Scattered isles and sea stacks, the north-west of the Serpent Sea</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">People</span> None</p>
+<p class="keep"><span class="k">Known for</span> Galekites, sea serpents, storm winds</p>
+</div>
+
+<p>The Serpent's Teeth are a wide, ragged arc of small rocky isles and black sea stacks far to the north-west, beyond the main shipping lanes. They do not close off the sea: a ship can sail round them with ease, and most captains do, because nothing good waits among the Teeth.</p>
+<p>Flocks of galekites roost on the highest stacks. These lean, white and blue drakes look like young dragons from a distance, with long beards of skin that hang from their jaws. Their shrill calls carry for miles, and the winds round their roosts never blow the same way twice. No seabirds nest in the Teeth.</p>
+<p class="keep">Families of sea serpents live in the deep channels between the isles. The old serpents rarely leave the Teeth, but the young ones hunt as far south as the open Serpent Sea.</p>
+<div class="dm">
+<p class="keep"><strong>A galekite roost.</strong> A roost holds about six galekites. Where three or more roost together, the air round the stack is wild with storm magic. On initiative count 20, choose one effect:</p>
+<ul>
+<li>Lightning strikes a point the roost can see within 120 feet. Each creature within 5 feet of it makes a DC 13 Dexterity saving throw, taking 11 (2d10) lightning damage on a failure.</li>
+<li>A whirlwind fills a 30-foot radius. Each creature in it makes a DC 13 Strength saving throw or falls prone.</li>
+<li>A cloud of spray fills a 30-foot cube until the next initiative count 20. The area is heavily obscured.</li>
+</ul>
+<p class="keep">Within 1 mile of a roost the winds are erratic. Checks to steer a ship there have disadvantage.</p>
+<p class="keep"><strong>Sea serpents.</strong> A young sea serpent uses the plesiosaurus stat block with a swim speed of 60 feet. An old one uses the dragon turtle stat block, without the steam breath.</p>
+</div>
+<div class="dm">
+<div class="stat">
+<h4>Galekite</h4>
+<p class="t">Large dragon, unaligned</p>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 55 (10d10)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft., fly 80 ft.</p>
+<div class="tr"></div>
+<div class="abil">
+<div><span>STR</span>16 (+3)</div>
+<div><span>DEX</span>17 (+3)</div>
+<div><span>CON</span>10 (+0)</div>
+<div><span>INT</span>5 (−3)</div>
+<div><span>WIS</span>12 (+1)</div>
+<div><span>CHA</span>5 (−3)</div>
+</div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Flyby.</i></b> The galekite doesn't provoke opportunity attacks when it flies out of an enemy's reach.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The galekite makes two attacks: one with its bite and one with its claws.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one creature. <i>Hit:</i> 7 (1d8 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d6 + 3) slashing damage.</p>
+<p class="keep"><b><i>Gale Breath (Recharge 5–6).</i></b> The galekite exhales a blast of wind in a 30-foot cone. Each creature in that area must succeed on a DC 13 Strength saving throw or be pushed 30 feet away from the galekite and knocked prone.</p>
+</div>
+</div>
 </div><h4 class="area">The Mistway Gate</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Portal to the Feywild</p>
 <div class="tr"></div>
 <p class="keep"><span class="k">Guardians</span> Twin blue dragons</p>
+<p class="keep"><span class="k">Watched by</span> The golems of Gadun, the elves of Valustra</p>
 </div>
 
 <p class="keep">The Mistway Gate is a portal to the Fey realm, protected by twin blue dragons. Whatever comes through the gate must also pass the stone golems of Gadun in the Misty Isles, which exist for that one purpose.</p>
-<p class="keep"><img class="scene" src="img/mistway-gate.jpg" width="667" height="754" alt="The Mistway Gate"></p>
+<p>Two great cliffs rise out of the sea at the south-western end of the Serpent Sea. Each is carved in the shape of a robed and hooded figure, so old that wind and salt have worn their faces away. Between them a channel runs into a wall of bright, glowing mist. Ships that sail into the mist do not come out on the far side of the cliffs. They come out somewhere else.</p>
+<p>The twin dragons circle high above the cliffs, or lie on the heads of the statues like cats on a wall. They let most ships pass in, but very few pass out. Sailors who have seen the gate speak of strange lights in the mist, of time that runs slow or fast, and of crews who came back after one night to find that ten years had gone by. In the old tales, Fey armadas once sailed out of the gate, and the golem boats of Gadun still patrol the open sea in case they come again.</p>
+<div class="dm">
+<p><strong>The far side.</strong> The gate opens into the Feywild, the same realm as the Lambent Delirium. A ship that goes through comes out on a glowing sea in the realm of the fey, near Illadria's lands. <strong>Tamsin Dask</strong>, the lost sister of <strong>Wenna Dask</strong> of the Floating City, may have gone into the Feywild this way.</p>
+<p><strong>The dragons.</strong> Use the adult blue dragon stat block for each of the twins. They are bound by an old pact to stop anything from the Feywild that would harm the isles. They do not care about ships that go in. A party that wants to come out the same way must show the dragons that it brings no fey army behind it.</p>
+<p class="keep"><a class="go" href="../lambent/index.html">Adventure: The Lambent Delirium</a></p>
+</div>
+<div class="colbreak"></div>
+
+<div class="scfig"><img class="scene" src="img/mistway-gate.jpg" width="667" height="754" alt="The Mistway Gate"><p class="cap">The Mistway Gate</p></div>
+
 </div><h4 class="area">Valustra</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Elf isle, the Serpent Sea</p>
 <div class="tr"></div>
 <p class="keep"><span class="k">People</span> Elves</p>
 <p class="keep"><span class="k">Settlements</span> The Serpentspire and Loshan</p>
+<p class="keep"><span class="k">Known for</span> The Serpentspire, watchers of the gate</p>
 </div>
 
 <p class="keep">Valustra is the isle of the elves. Only the Serpentspire and Loshan are inhabited.</p>
-<p class="keep"><img class="scene" src="img/serpentspire.jpg" width="391" height="1000" alt="The Serpentspire"></p></div></section>
+<p>Most of Valustra is old forest under a near-constant mist. Ruined elf halls and roads of white stone lie among the trees, broken and green with moss. The elves left them long ago and moved into the two places they still hold. They do not talk to outsiders about why.</p>
+<div class="scfig"><img class="scene tall" src="img/serpentspire.jpg" width="391" height="1000" alt="The Serpentspire"><p class="cap">The Serpentspire</p></div>
+
+<h4>The Serpentspire</h4>
+<p>A tall, slender white tower on a rocky islet off the south-west coast of Valustra, alone in the open sea. A great stone serpent winds round it from the cliff to the top. A light burns in the cage at its peak through every night. The elves who keep it are scholars and watchers. From the top of the tower they look south-west down the length of the Serpent Sea, and nothing that comes north from the Mistway Gate passes without their notice.</p>
+<div class="scfig"><img class="scene tall" src="img/loshan.jpg" width="700" height="924" alt="Loshan"><p class="cap">Loshan</p></div>
+
+<h4>Loshan</h4>
+<p>The only harbour on Valustra, at the north end of the isle. Loshan fills a narrow inlet between steep cliffs, where waterfalls fall from the forest above. Its halls are tall and sharply pointed, built of pale timber and set against the rock, and stone quays curve round the water below them. Outsiders may land here and nowhere else on the isle. Ships come to buy elven wine, rope and sailcloth, or to ask the elves for news of the gate. Visitors must stay in the harbour quarter and leave by the next tide.</p>
+<div class="dm">
+<p><strong>The watchers.</strong> The keepers of the Serpentspire see anything that comes north from the Mistway Gate. They send word to Gadun by sending stones whenever something comes out of the gate. They know more about the Feywild than anyone in the isles outside the Floating City, and they will share it with a party that earns their trust.</p>
+<p class="keep"><strong>The empty isle.</strong> Why the elves left the rest of Valustra is left open. It can be an old plague, a war with the fey, or something that still sleeps in the forest. Use it as a hook if the party goes ashore without leave.</p>
+</div></div></section>
 <section id="the-fire-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Fire Isles</h2><div class="cols intro"><p class="dc">The Fire Isles, which the dwarves call the Azhrian Isles, are a chain of volcanic islands. They are cold lands for all their fire. The dwarf clans rule them from Dhem Tarum, and their mines run deep under the volcanoes.</p>
-</div><h4 class="area">Dhem Tarum</h4><div class="cols">
+</div><figure><div class="mp"><div><img src="img/area-azhrian-isles.jpg" width="360" height="300" alt="The Azhrian Isles"><p class="cap">The Azhrian Isles</p></div><div><img src="img/area-isle-of-fire.jpg" width="420" height="350" alt="The Isle of Fire"><p class="cap">The Isle of Fire</p></div></div></figure><h4 class="area">Dhem Tarum</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Dwarf capital, the Fire Isles</p>
 <div class="tr"></div>
@@ -450,6 +534,10 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><a class="go" href="../dhem-tarum-city/index.html">City: Dhem Tarum, Seat of the Clans</a></p>
 <p class="keep"><a class="go" href="../fire-isles/index.html">Adventure: Hall of the Fire Giant King</a></p>
 </div>
+<div class="colbreak"></div>
+
+<div class="scfig"><img class="scene" src="img/dhem-tarum-port.jpg" width="800" height="800" alt="The wharves of Dhem Tarum"><p class="cap">The wharves of Dhem Tarum</p></div>
+
 </div><h4 class="area">The Fire Giant's Volcano</h4><div class="cols">
 <div class="stat fact">
 <h4>The Hall of the Fire Giant King</h4>
@@ -469,7 +557,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 </div></div></section>
 <section id="the-isles-of-seshaan"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Isles of Seshaan</h2><div class="cols intro"><p class="dc">Seshaan is a loose collection of city states of humans, dwarves and elves. Seshaan used to be run by a reclusive emperor. When the last of his line died out in secrecy, his bureaucracy continued running his empire and eventually quietly transitioned to a Hegemony run by a Council of Elder Statesmen, elected from within the bureaucracy.</p>
 <p class="keep">Since there is now no Imperial imperative to expand the empire, the Nazjar military and navy have become largely ceremonial and are a fraction of their previous numbers.</p>
-</div><h4 class="area">Nazjar</h4><div class="cols">
+</div><figure><img src="img/area-seshaan.jpg" width="980" height="1217" alt="The Isles of Seshaan" loading="lazy"><figcaption>The Isles of Seshaan</figcaption></figure><h4 class="area">Nazjar</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Capital city of Seshaan</p>
 <div class="tr"></div>
@@ -490,7 +578,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <li><strong>Iszhal</strong> is an elf port. Its captains trade as far as the boat market above Trinis.</li>
 </ul></div></section>
 <section id="the-vashj-ari-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> The Vashj&#x27;ari Isles</h2><div class="cols intro"><p class="dc">The Vashj'ari Isles are hot, rich and decadent. Slug-men rule here. Humans serve them as soldiers, clerks and shopkeepers, and crab-men do the heavy labour. The Seven Sons, heads of the Lu crime families, rule the isles from Vrask. Opium, tea and knowledge pass through their hands.</p>
-</div><h4 class="area">Vrask</h4><div class="cols">
+</div><figure><img src="img/area-vashjari.jpg" width="957" height="673" alt="The Vashj'ari Isles" loading="lazy"><figcaption>The Vashj'ari Isles</figcaption></figure><h4 class="area">Vrask</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Chief city of the Vashj'ari Isles</p>
 <div class="tr"></div>
@@ -501,8 +589,12 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 
 <p class="keep">Vrask is the seat of the Seven Sons and the main city of the isles. It lies not far from the Jaw, and its traders reach as far as the boat market above Trinis. Vrask is home to famous scholars of artifacts.</p>
 <div class="dm">
-<p class="keep"><strong>The Seven Sons.</strong> The Old Voice whispers to the Sons. After the Soul escapes Khuragzir, they are Soul-touched, and they want the green Chain in the shrine outside Lu'Golu. Vrask's scholars can read part of the God Egg's runes.</p>
+<p class="keep"><strong>The Seven Sons.</strong> The Old Voice whispers to the Sons. After the Soul escapes Khuragzir, it touches the Fourth Son, <strong>Lu Mapahu</strong>, and he wants the green Chain in the shrine outside Lu'Golu. Vrask's scholars can read part of the God Egg's runes.</p>
 </div>
+<div class="colbreak"></div>
+
+<div class="scfig"><img class="scene" src="img/vrask.jpg" width="1000" height="575" alt="Vrask"><p class="cap">Vrask</p></div>
+
 </div><h4 class="area">Lu'Golu, the Yellow City</h4><div class="cols">
 <div class="stat fact">
 <p class="t">The Yellow City, on the Golden River delta</p>
@@ -512,7 +604,8 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">Known for</span> Opium and tea, the League of the Road, the Gilded Stumps</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/lu-golu.jpg" width="1000" height="625" alt="Lu'Golu, the Yellow City"></p>
+<div class="scfig"><img class="scene" src="img/lu-golu.jpg" width="1000" height="625" alt="Lu'Golu, the Yellow City"><p class="cap">Lu'Golu, the Yellow City</p></div>
+
 <blockquote class="read">
 <p>The sea turns brown, then green, then the colour of strong tea. Ahead, the Golden River splits into a hundred channels, and on every bank and island stands the city. Its towers, domes and stepped temples are built of a yellow stone that catches the sun and burns like gold. Long before you can make out a single street, you can smell it: incense, rotting fruit, wet smoke, pepper and sewage, all at once.</p>
 </blockquote>
@@ -520,6 +613,8 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p>The City is based around the Golden River delta. The city stretches back into the jungle with the older portions away from the delta and the river falling gradually more and more into disrepair, before finally being swallowed into the greenery. Two gilded stumps in the main channel are all that is left of an old golden bridge.</p>
 <p class="keep"><strong>The Old Town.</strong> As one moves West the city gradually quietens and grows less and less busy. First houses, then entire streets, then finally entire neighbourhoods seem abandoned and partly overgrown.</p>
 <p>These jungle ruins indicate that once the city was even larger than it is now, but over millennia its population has receded and moved southwards, leaving ancient suburbs to rot in the jungle. The people of the city-proper fear the Old Town, and tell of ghosts and spirits living there, as well as criminal exiles and mad men. The people also believe that in the ruins are treasures and strange artefacts beyond the imagination of ordinary men.</p>
+<div class="scfig"><img class="scene" src="img/lu-golu-jungle.jpg" width="1000" height="563" alt="Where the Yellow City meets the jungle"><p class="cap">Where the Yellow City meets the jungle</p></div>
+
 <div class="dm">
 <p><strong>The shrine.</strong> A hidden shrine lies in the Old Town. The priest-kings once held the golden bridge up with a chain of the gods: the green Chain of Maedhrosaer, which now lies in the shrine's hidden room. The Fourth Son, <strong>Lu Mapahu</strong>, takes a new drug, the amber haze, from the shrine. Nobody outside his House knows where it comes from.</p>
 <p class="keep"><a class="go" href="../lu-golu-city/index.html">City: Lu'Golu, the Yellow City</a>
@@ -530,7 +625,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <li><strong>Trask</strong>, <strong>Shim'Ba</strong> and <strong>Shazra</strong> are lesser towns of the isles.</li>
 </ul></div></section>
 <section id="the-fanged-isles"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> The Fanged Isles</h2><div class="cols intro"><p class="dc">The Fanged Isles are the homeland of the Lizardfolk. Their cities are built of stepped stone and great plazas, and their faith runs on blood. A century ago a Lizardfolk horde crossed the sea, swept through Asran and took Khuragzir. Few outsiders who land here come back.</p>
-</div><h4 class="area">Sehir</h4><div class="cols">
+</div><figure><img src="img/area-fanged-isles.jpg" width="807" height="1019" alt="The Fanged Isles" loading="lazy"><figcaption>The Fanged Isles</figcaption></figure><h4 class="area">Sehir</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Political capital of the Lizardfolk</p>
 <div class="tr"></div>
@@ -550,13 +645,14 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">People</span> Lizardfolk priests and shamans</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/city-of-blood.jpg" width="1000" height="563" alt="The City of Blood"></p>
+<div class="scfig"><img class="scene" src="img/city-of-blood.jpg" width="1000" height="563" alt="The City of Blood"><p class="cap">The City of Blood</p></div>
+
 <p class="keep">The City of Blood is the holy city of the Lizardfolk, the centre of their priesthood and their rites.</p>
 <div class="dm">
 <p class="keep"><strong>The priests</strong> bless the war that Sehir plans. A grand priest hears the Old Voice and is mad with its whispers.</p>
 </div></div></section>
 <section id="the-sea-of-tricks"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> The Sea of Tricks</h2><div class="cols intro"><p class="dc">The Sea of Tricks looks like empty water. Under it lies Trinis, the domed city of the sea elves. Beyond it lies Illadria's Refuge, the court of a fey queen.</p>
-</div><h4 class="area">Trinis</h4><div class="cols">
+</div><figure><img src="img/area-sea-of-tricks.jpg" width="1136" height="540" alt="The Sea of Tricks" loading="lazy"><figcaption>The Sea of Tricks</figcaption></figure><h4 class="area">Trinis</h4><div class="cols">
 <div class="stat fact">
 <p class="t">Undersea city of the sea elves</p>
 <div class="tr"></div>
@@ -565,7 +661,8 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">Temple</span> Drozev, the Sea Queen</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/trinis-dome.jpg" width="1000" height="723" alt="The dome of Trinis"></p>
+<div class="scfig"><img class="scene" src="img/trinis-dome.jpg" width="1000" height="723" alt="The dome of Trinis"><p class="cap">The dome of Trinis</p></div>
+
 <p>Trinis lies under a great dome of air on the bed of the Sea of Tricks. It is the heart of the sea elf empire. Trade reaches it through a boat market moored to barren rocks on the surface above, where the trademasters of Trinis meet captains from all over the isles. <strong>King Leomaris</strong> took the throne from <strong>King Nerrocen</strong>. Travellers say the city has grown closed and fearful.</p>
 <div class="dm">
 <p><strong>The idol.</strong> <strong>Leomaris</strong> found an idol of the Old Voice in the deep. He drove out the true king, <strong>Nerrocen</strong>, and holds vile rites in the closed Temple of Drozev. A resistance meets in the Deep, a tavern in the common quarters, waiting for the true king to return. The city's map, key, people and secrets are in its own book.</p>
@@ -580,10 +677,13 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">People</span> Fey</p>
 </div>
 
-<p class="keep"><img class="scene" src="img/illadria-refuge.jpg" width="1000" height="750" alt="Illadria's Refuge"></p>
-<figure class="por"><img src="img/p-illadria.jpg" width="600" height="840" alt="Illadria, the Fey Queen"><figcaption>Illadria, the Fey Queen</figcaption></figure>
-
 <p class="keep">Court of the Fey Queen <strong>Illadria</strong>: a dock and a fey stronghold beyond the Sea of Tricks.</p>
+<div class="scfig"><img class="scene" src="img/illadria-refuge.jpg" width="1000" height="750" alt="Illadria's Refuge"><p class="cap">Illadria's Refuge</p></div>
+
+<div class="scfig"><img class="scene tall" src="img/p-illadria.jpg" width="600" height="840" alt="Illadria, the Fey Queen"><p class="cap">Illadria, the Fey Queen</p></div>
+
+<div class="colbreak"></div>
+
 <div class="dm">
 <figure class="por"><img src="img/p-nerrocen.jpg" width="400" height="766" alt="Nerrocen"><figcaption>Nerrocen</figcaption></figure>
 <p><strong>Nerrocen.</strong> <strong>Ricven</strong>'s stepfather, <strong>Nerrocen</strong>, is being held, kept and honored here as a hostage, prisoner and guest. <strong>Illadria</strong> is keeping him to use against <strong>Ricven</strong>'s brother and father, <strong>Leomaris</strong>, should he attempt to invade her lands. She can threaten to release him and support his battle for the throne. But she refuses to release him because he's "safe where he is" and she's "supporting him", although in truth he is more of a hostage.</p>
@@ -651,7 +751,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <tr>
 <td>Green (Constitution, poison)</td>
 <td>The hidden shrine outside Lu'Golu</td>
-<td>The Seven Sons</td>
+<td><strong>Lu Mapahu</strong>, the Fourth Son</td>
 <td>10 to 11</td>
 <td><a href="../lu-golu-shrine/index.html">Hidden Shrine of Lu'Golu</a></td>
 </tr>
@@ -668,7 +768,7 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <ul>
 <li><strong>King Leomaris</strong> of Trinis, through the idol he found in the deep.</li>
 <li><strong>Vesh Maganti</strong> of Nazjar.</li>
-<li><strong>The Seven Sons</strong> of the Vashj'ari Isles.</li>
+<li><strong>Lu Mapahu</strong>, the Fourth Son of the Vashj'ari Isles.</li>
 <li><strong>The ruler of Sehir</strong> and the grand priest of the Lizardfolk.</li>
 <li><strong>Malachi</strong>, master of the Temple of Azjhara.</li>
 <li><strong>Illadria</strong>, who resists by her own fey power. She fears that <strong>Leomaris</strong> will unlock the true power of his idol.</li>
@@ -681,8 +781,10 @@ figure.por figcaption{font-size:12.5px;line-height:1.25}
 <p class="keep"><span class="k">Holds</span> The Heart of Maedhrosaer</p>
 </div>
 
+</div><figure><img src="img/area-sea-of-blood.jpg" width="1136" height="600" alt="The Sea of Blood" loading="lazy"><figcaption>The Sea of Blood</figcaption></figure><div class="cols">
 <p>Halfway between Rosh and Zil'Rasha, a bank of white fog sits on the warm Sea of Blood and never moves. Fishermen call it the White. Ice floats out of it in high summer, and ships that sail into it come out where they went in. Inside the fog, on an isle sheathed in ice and snow in every season, stands the Temple of Azjhara. A map and a key that open a way through the fog wait in a secret compartment of a chest in Khuragzir. The temple was the last known destination of the dwarf <strong>Belarum Ironblood</strong>. Inside, the necromancer <strong>Malachi</strong> drains the Heart of Maedhrosaer to open a rift to the Old Voice's realm.</p>
 <p class="keep"><a class="go" href="../azjhara/index.html">Adventure: The Temple of Azjhara</a></p>
+
 </div><h4 class="area">The Well of the Abyss</h4><div class="cols">
 <div class="stat fact">
 <p class="t">A trench at the bottom of the ocean</p>
