@@ -158,7 +158,7 @@ def add_cover():
     if not has_cover:
         s = re.sub(r'(<p class="by">.*?</p>\n)', lambda m: m.group(1) + fig, s, count=1, flags=re.S)
     write(idx, s)
-    print('cover and chart done')
+    print('cover done')
 
 
 def seal():
