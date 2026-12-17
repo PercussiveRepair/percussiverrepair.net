@@ -21,6 +21,12 @@ KEEP = ['sealed']  # our own folders, kept when a new build is imported
 MIDDLEWARE = os.path.join(REPO, 'functions', 'lost-isles', '_middleware.js')
 COVER = 'gazetteer/img/khuragzir.jpg'  # picture under the title on the contents page
 COVER_ALT = 'Khuragzir in the mountains'
+SITE_CSS_MARK = '/* ---------- site colours (grey-brown) ---------- */'
+SITE_CSS = SITE_CSS_MARK + '''
+:root{--desk:#3d3635;--li-desk:#3d3635}
+body{background:#3d3635 radial-gradient(ellipse at 50% 0,#4e4645 0,#3d3635 70%)!important}
+.li-bar{background:linear-gradient(180deg,#4a4241,#3d3635)}
+'''
 CSS_MARK = '/* ---------- chapter menu (replaces the old <select>) ---------- */'
 
 MENU_CSS = r'''/* ---------- chapter menu (replaces the old <select>) ---------- */
@@ -143,7 +149,10 @@ def add_menus():
     css = os.path.join(BOOK, 'assets', 'site.css')
     c = read(css)
     if CSS_MARK not in c:
-        write(css, c.rstrip('\n') + '\n' + MENU_CSS)
+        c = c.rstrip('\n') + '\n' + MENU_CSS
+    if SITE_CSS_MARK not in c:
+        c = c.rstrip('\n') + '\n' + SITE_CSS
+    write(css, c)
     print(f'menu added to {n} pages')
 
 
@@ -175,7 +184,7 @@ def seal():
         s = s.replace('</head>', '<style>.li-lock{color:#7a1c1c;font-weight:bold}</style>\n</head>', 1)
     write(idx, s)
     css = os.path.join(BOOK, 'assets', 'site.css')
-    c = re.sub(r'\n/\* sealed adventures \*/.*', '', read(css), flags=re.S)
+    c = re.sub(r'\n/\* sealed adventures \*/\n[^\n]*\n?', '\n', read(css))
     sel = ','.join(f'.li-col a[data-page="{x}"]::after' for x in locked)
     c += ('\n/* sealed adventures */\n' + sel +
           '{content:"sealed";margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:3px;'

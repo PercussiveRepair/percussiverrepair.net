@@ -110,5 +110,11 @@
  .li-panel::before{display:none}}
 @media (prefers-reduced-motion:reduce){.li-panel{animation:none}.li-burger i{transition:none}}
 
+/* ---------- site colours (grey-brown) ---------- */
+:root{--desk:#3d3635;--li-desk:#3d3635}
+body{background:#3d3635 radial-gradient(ellipse at 50% 0,#4e4645 0,#3d3635 70%)!important}
+.li-bar{background:linear-gradient(180deg,#4a4241,#3d3635)}
+
+
 /* sealed adventures */
 .li-col a[data-page="jaw"]::after,.li-col a[data-page="nazjar"]::after,.li-col a[data-page="lu-golu-shrine"]::after,.li-col a[data-page="sehir"]::after,.li-col a[data-page="azjhara"]::after,.li-col a[data-page="well"]::after,.li-col a[data-page="bestiary"]::after{content:"sealed";margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:3px;font:700 9px/14px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7;vertical-align:1px}
