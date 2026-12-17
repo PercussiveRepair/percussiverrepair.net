@@ -8,7 +8,8 @@ What it does, in order:
      static/lost-isles/sealed/ (the password page) is kept.
   2. Swaps the old "Go to…" <select> in each page's top bar for the chapter menu
      (skipped if the book build already has it), and adds the menu style to assets/site.css.
-  3. Seals the adventures named in LOCKED in functions/lost-isles/_middleware.js:
+  3. Puts the cover picture (COVER) under the title on the contents page.
+  4. Seals the adventures named in LOCKED in functions/lost-isles/_middleware.js:
      hides their chapter lists on the contents page and marks them in the menus.
 Run it again at any time: every step can be repeated safely.
 """
@@ -18,6 +19,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(REPO, 'static', 'lost-isles')
 KEEP = ['sealed']
 MIDDLEWARE = os.path.join(REPO, 'functions', 'lost-isles', '_middleware.js')
+COVER = 'gazetteer/img/khuragzir.jpg'  # picture under the title on the contents page
+COVER_ALT = 'Khuragzir in the mountains'
 CSS_MARK = '/* ---------- chapter menu (replaces the old <select>) ---------- */'
 
 MENU_CSS = r'''/* ---------- chapter menu (replaces the old <select>) ---------- */
@@ -144,6 +147,20 @@ def add_menus():
     print(f'menu added to {n} pages')
 
 
+def add_cover():
+    idx = os.path.join(BOOK, 'index.html')
+    s = read(idx)
+    if 'class="li-cover"' in s or not os.path.isfile(os.path.join(BOOK, COVER)):
+        return
+    fig = (f'<figure class="li-cover"><img src="{COVER}" alt="{COVER_ALT}" width="800" height="500"></figure>\n'
+           '<style>.li-cover{margin:22px auto 6px;max-width:800px;padding:6px;background:linear-gradient(170deg,#f4e8d1,#e8d8b5);'
+           'border:1px solid #c59b27;box-shadow:0 0 0 3px #f4e8d1,0 0 0 4px #7a1c1c,0 8px 22px rgba(43,29,18,.35)}'
+           '.li-cover img{display:block;width:100%;height:auto}</style>\n')
+    s = re.sub(r'(<p class="by">.*?</p>\n)', lambda m: m.group(1) + fig, s, count=1, flags=re.S)
+    write(idx, s)
+    print('cover:', COVER)
+
+
 def seal():
     locked = re.search(r'const LOCKED = \[(.*?)\]', read(MIDDLEWARE)).group(1)
     locked = re.findall(r'"([^"]+)"', locked)
@@ -171,4 +188,5 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         unpack(sys.argv[1])
     add_menus()
+    add_cover()
     seal()
