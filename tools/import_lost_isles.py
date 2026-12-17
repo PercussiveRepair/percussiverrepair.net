@@ -8,8 +8,7 @@ What it does, in order:
      static/lost-isles/sealed/ (the password page) is kept.
   2. Swaps the old "Go to…" <select> in each page's top bar for the chapter menu
      (skipped if the book build already has it), and adds the menu style to assets/site.css.
-  3. Puts the cover picture (COVER) under the title on the contents page, and the
-     chart of the whole isles (extras/lost-isles-map-*.jpg) at the top of World Lore.
+  3. Puts the cover picture (COVER) under the title on the contents page.
   4. Seals the adventures named in LOCKED in functions/lost-isles/_middleware.js:
      hides their chapter lists on the contents page and marks them in the menus.
 Run it again at any time: every step can be repeated safely.
@@ -18,7 +17,7 @@ import html, os, re, shutil, sys, tempfile, zipfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(REPO, 'static', 'lost-isles')
-KEEP = ['sealed', 'extras']  # our own folders, kept when a new build is imported
+KEEP = ['sealed']  # our own folders, kept when a new build is imported
 MIDDLEWARE = os.path.join(REPO, 'functions', 'lost-isles', '_middleware.js')
 COVER = 'gazetteer/img/khuragzir.jpg'  # picture under the title on the contents page
 COVER_ALT = 'Khuragzir in the mountains'
@@ -158,15 +157,6 @@ def add_cover():
            '.li-cover img{display:block;width:100%;height:auto}</style>\n')
     if not has_cover:
         s = re.sub(r'(<p class="by">.*?</p>\n)', lambda m: m.group(1) + fig, s, count=1, flags=re.S)
-    if os.path.isfile(os.path.join(BOOK, 'extras', 'lost-isles-map-1600.jpg')) and 'class="li-chart"' not in s:
-        chart = ('<figure class="li-chart"><a href="extras/lost-isles-map-2400.jpg" title="Open the full-size chart">'
-                 '<img src="extras/lost-isles-map-1600.jpg" alt="Chart of the Lost Seas: every isle and sea of the campaign" '
-                 'width="1600" height="1093" loading="lazy"></a>'
-                 '<figcaption>The Lost Seas. Select the chart to open it full size. Map by Daniel A. S&oslash;rensen.</figcaption></figure>'
-                 '<style>.li-chart{margin:6px 0 18px;padding:6px;background:#e8d8b5;border:1px solid #c59b27;box-shadow:0 4px 14px rgba(43,29,18,.3)}'
-                 '.li-chart img{display:block;width:100%;height:auto}.li-chart a{display:block;cursor:zoom-in}'
-                 '.li-chart figcaption{margin:6px 4px 0;font-size:12.5px;font-style:italic;text-align:center}</style>')
-        s = re.sub(r'(<section class="li-group"><h2>World Lore</h2><p>.*?</p>)', lambda m: m.group(1) + chart, s, count=1, flags=re.S)
     write(idx, s)
     print('cover and chart done')
 
