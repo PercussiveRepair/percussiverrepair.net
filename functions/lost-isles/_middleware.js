@@ -5,7 +5,7 @@
 // or set a Cloudflare variable LOST_ISLES_PASSWORD, which wins over PASSWORD.
 
 // Keep this list in step with static/_routes.json (which also lists /lost-isles/sealed/*) and the lock marks in static/lost-isles/index.html.
-const LOCKED = ["jaw", "nazjar", "lu-golu-shrine", "sehir", "azjhara", "well"];
+const LOCKED = ["jaw", "nazjar", "lu-golu-shrine", "sehir", "azjhara", "well", "bestiary"];
 const PASSWORD = "pacifish";
 const COOKIE = "lost_isles_key";
 const MAX_AGE = 60 * 60 * 24 * 90; // 90 days

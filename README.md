@@ -40,7 +40,7 @@ Tips:
 
 ## The Lost Isles campaign book
 
-`static/lost-isles/` is a ready-built static site (the D&D campaign book), published at `/lost-isles/`. Hugo copies it as-is. To update it, replace the folder with the contents of a new `lost-isles-book.zip`, then run the lock step again (below).
+`static/lost-isles/` is a ready-built static site (the D&D campaign book), published at `/lost-isles/`. Hugo copies it as-is. To update it from a new build, run `python3 tools/import_lost_isles.py path/to/lost-isles-book.zip`. It replaces the book (keeping the password page), adds the chapter menu to the top bar, and seals the locked adventures.
 
 Adventures the players have not reached yet are sealed with a password, checked on the server by a Cloudflare Pages Function:
 
@@ -49,7 +49,7 @@ Adventures the players have not reached yet are sealed with a password, checked 
 - `static/_routes.json` sends only those folders (and `/lost-isles/sealed/`) to the function, so the rest of the site never runs it. Keep both lists the same.
 - The password is for fun, not security, and is printed on the password page: **pacifish** (`PASSWORD` in the middleware; a Cloudflare variable `LOST_ISLES_PASSWORD` overrides it). Case and spaces do not matter. Changing it signs everyone out.
 - After the party finishes an adventure, remove its folder name from both lists to open it.
-- On the contents page, sealed adventures have their chapter list removed (spoilers) and a "sealed" mark. A fresh zip does not have these marks, so after an update, remove the `<details>` list of each sealed entry again.
+- On the contents page, sealed adventures have their chapter list removed (spoilers) and a "sealed" mark; the chapter menu marks them too. The import script does this from `LOCKED`, so after changing `LOCKED`, run `python3 tools/import_lost_isles.py` (no zip) to update the marks.
 
 Local test: run `bash build.sh`, then `npx wrangler pages dev public`.
 
