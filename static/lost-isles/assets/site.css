@@ -119,3 +119,5 @@ body{background:#3d3635 radial-gradient(ellipse at 50% 0,#4e4645 0,#3d3635 70%)!
 
 /* sealed adventures */
 .li-col a[data-page="jaw"]::after,.li-col a[data-page="nazjar"]::after,.li-col a[data-page="lu-golu-shrine"]::after,.li-col a[data-page="sehir"]::after,.li-col a[data-page="azjhara"]::after,.li-col a[data-page="well"]::after,.li-col a[data-page="bestiary"]::after,.li-col a[data-page="dm-book"]::after{content:"sealed";margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:3px;font:700 9px/14px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7;vertical-align:1px}
+/* ---------- contents rows: long notes wrap ---------- */
+@media(min-width:601px){.li-row em{white-space:normal;flex:0 1 auto;max-width:55%;text-align:right}}

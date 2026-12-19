@@ -27,6 +27,10 @@ SITE_CSS = SITE_CSS_MARK + '''
 body{background:#3d3635 radial-gradient(ellipse at 50% 0,#4e4645 0,#3d3635 70%)!important}
 .li-bar{background:linear-gradient(180deg,#4a4241,#3d3635)}
 '''
+ROW_CSS_MARK = "/* ---------- contents rows: long notes wrap ---------- */"
+ROW_CSS = ROW_CSS_MARK + '''
+@media(min-width:601px){.li-row em{white-space:normal;flex:0 1 auto;max-width:55%;text-align:right}}
+'''
 CSS_MARK = '/* ---------- chapter menu (replaces the old <select>) ---------- */'
 
 MENU_CSS = r'''/* ---------- chapter menu (replaces the old <select>) ---------- */
@@ -150,6 +154,8 @@ def add_menus():
     c = read(css)
     if CSS_MARK not in c:
         c = c.rstrip('\n') + '\n' + MENU_CSS
+    if ROW_CSS_MARK not in c:
+        c = c.rstrip('\n') + '\n' + ROW_CSS
     if SITE_CSS_MARK not in c:
         c = c.rstrip('\n') + '\n' + SITE_CSS
     write(css, c)
