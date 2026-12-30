@@ -39,9 +39,7 @@ HERO_CSS = HERO_CSS_MARK + '''
 '''
 # Cross-links the site adds to book pages: (page, text to find, text to put right after it).
 LINKS = [
-    ('gazetteer',  # The Serpent's Teeth: last line of its DM box, like the other "Adventure:" buttons
-     '<p class="keep"><strong>Sea serpents.</strong> A young sea serpent uses the plesiosaurus stat block with a swim speed of 60 feet. An old one uses the dragon turtle stat block, without the steam breath.</p>',
-     '\n<p class="keep"><a class="go" href="../teeth/index.html">Adventure: The Song of the Teeth</a></p>'),
+    # The master book now carries the Gazetteer -> Song of the Teeth link itself (30 Dec).
 ]
 CSS_MARK = '/* ---------- chapter menu (replaces the old <select>) ---------- */'
 
