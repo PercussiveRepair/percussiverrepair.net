@@ -8,7 +8,8 @@ What it does, in order:
      static/lost-isles/sealed/ (the password page) is kept.
   2. Swaps the old "Go to…" <select> in each page's top bar for the chapter menu
      (skipped if the book build already has it), and adds the menu style to assets/site.css.
-  3. Puts the cover picture (COVER) under the title on the contents page.
+  3. Puts the cover picture (COVER) under the title on the contents page,
+     and the dedication (tools/lost-isles-dedication.html) after the last group.
   4. Seals the adventures named in LOCKED in functions/lost-isles/_middleware.js:
      hides their chapter lists on the contents page and marks them in the menus.
 Run it again at any time: every step can be repeated safely.
@@ -182,6 +183,18 @@ def add_cover():
     print('cover done')
 
 
+def add_dedication():
+    """Dedication to James Hardacre at the bottom of the contents page, after the last group."""
+    idx = os.path.join(BOOK, 'index.html')
+    s = read(idx)
+    if 'class="li-dedication"' in s:
+        return
+    ded = read(os.path.join(REPO, 'tools', 'lost-isles-dedication.html')).strip()
+    i = s.rindex('</section>') + len('</section>')
+    write(idx, s[:i] + ded + s[i:])
+    print('dedication added')
+
+
 def seal():
     locked = re.search(r'const LOCKED = \[(.*?)\]', read(MIDDLEWARE)).group(1)
     locked = re.findall(r'"([^"]+)"', locked)
@@ -210,4 +223,5 @@ if __name__ == '__main__':
         unpack(sys.argv[1])
     add_menus()
     add_cover()
+    add_dedication()
     seal()
