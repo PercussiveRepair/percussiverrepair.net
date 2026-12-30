@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Song of the Teeth · The Lost Isles</title>
+<meta name="claude:search" content="A tabletop roleplaying adventure page set out like a fantasy sourcebook on parchment: a side quest for an elf hero, who must retune three sea bells among storm-wrapped sea stacks and sing a vast sea serpent back to sleep in a drowned hall, against an old elf singer whose mind is held by a dark god. It has read-aloud boxes, keyed areas, stat blocks and magic item cards.">
+<style>
+/* VOICE: a game master's sourcebook chapter, read at the table.
+   IDEA: a printed 5e sourcebook page on aged parchment.
+   PICTURE: the chapter itself, with framed stat blocks and magic item cards.
+   COLOUR and TYPE: parchment, crimson, burnished gold, charcoal ink; Cinzel, Libre Baskerville, Uncial Antiqua.
+   LAYOUT: one parchment page on a dark desk, two columns on wide screens, tapered red rules between sections. */
+:root{color-scheme:light;--p1:#f4e8d1;--p2:#e8d8b5;--red:#7a1c1c;--gold:#c59b27;--ink:#2b1d12;--tint:rgba(197,155,39,.14);--desk:#241710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk) radial-gradient(ellipse at 50% 0,#3a2618 0,var(--desk) 70%);color:var(--ink);font:14px/1.6 "Libre Baskerville",Georgia,serif;overflow-x:clip;padding:clamp(0px,3vw,40px) 0 80px}
+.page{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,72px) 64px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 20% 10%,rgba(255,250,235,.55),transparent 55%),
+  radial-gradient(ellipse at 85% 90%,rgba(160,110,50,.18),transparent 50%),
+  linear-gradient(170deg,var(--p1),var(--p2));
+ box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(120,75,25,.35),inset 0 0 8px rgba(90,55,20,.5)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,155,39,.55);outline:3px double rgba(197,155,39,.35);outline-offset:4px;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px}.brass{flex:none}body{padding:0}.page::before{inset:6px}}
+header{text-align:center;padding-bottom:8px}
+.kick{font:700 15px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+h1{font:900 clamp(32px,5.4vw,56px)/1.05 Cinzel,serif;color:var(--red);margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,220,.7)}
+.by{font-style:italic;font-size:14px;margin:12px 0 0;opacity:.8}
+.orn{display:block;width:min(420px,80%);height:22px;margin:18px auto 6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px}
+.brass{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 13.5px/1.2 Cinzel,serif;color:#3b2508;text-decoration:none;
+ background:radial-gradient(ellipse at 50% 30%,#f6dfa0,#d9b25a 60%,#a97d24);border:2px solid #7d5a17;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,60,10,.45),0 2px 4px rgba(40,20,5,.35);transition:transform .15s,box-shadow .15s}
+.brass:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45),0 4px 8px rgba(40,20,5,.4)}
+.brass:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rule{height:6px;margin:44px 0 14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font:700 clamp(24px,3vw,30px)/1.1 Cinzel,serif;color:var(--red);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--gold);text-wrap:balance}
+h3{font:700 19px/1.2 Cinzel,serif;color:var(--red);margin:26px 0 8px;break-after:avoid}
+p{margin:0 0 .9em;hyphens:auto}
+.lead{font-size:15.5px}
+.dc::first-letter{font-family:"Uncial Antiqua",serif;float:left;font-size:4.1em;line-height:.85;margin:.06em .1em 0 0;color:var(--red);text-shadow:1px 1px 0 var(--gold)}
+b{color:#4a1410}
+.new{display:inline-block;font:700 10.5px/1 Cinzel,serif;color:#5a4108;background:rgba(197,155,39,.28);border:1px solid var(--gold);border-radius:3px;padding:3px 5px 2px;vertical-align:2px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin:0 0 .5em}li::marker{color:var(--red)}
+@media(min-width:1000px){.cols{column-count:2;column-gap:48px;column-rule:1px solid rgba(197,155,39,.35)}.cols>p,.cols li{orphans:3;widows:3}}
+.tw{column-span:all;overflow-x:auto;margin:10px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+th{font:700 13.5px/1.25 Cinzel,serif;color:var(--red);text-align:left;padding:9px 10px;border-bottom:1px solid var(--gold);vertical-align:bottom}
+td{padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--tint)}
+td:first-child{font-weight:700;white-space:nowrap}
+/* stat block */
+.stat{break-inside:avoid;column-span:none;margin:22px 0;padding:16px 18px;background:#fdf1dc linear-gradient(180deg,rgba(255,255,255,.35),transparent);color:var(--ink);font-size:14px;line-height:1.45;
+ border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);box-shadow:0 0 0 1px #9c7a24,0 6px 14px rgba(60,30,5,.35)}
+.stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0}
+.stat .t{font-style:italic;margin:2px 0 8px}
+.stat .tr{height:4px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);margin:8px 0}
+.stat p{margin:0 0 .4em}.stat .k{color:var(--red);font-weight:700}
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--gold);margin:6px 0;text-align:center;background:rgba(197,155,39,.08)}
+.abil div{padding:5px 2px;border-left:1px solid rgba(197,155,39,.7)}.abil div:first-child{border-left:0}
+.abil span{display:block;font:700 12.5px Cinzel,serif;color:var(--red)}
+@media(max-width:420px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}.abil div:nth-child(4){border-left:0}.abil div:nth-child(-n+3){border-bottom:1px solid rgba(197,155,39,.7)}}
+.stat h5{font:700 16px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--red);margin:12px 0 6px}
+.stat .src{font-size:12.5px;font-style:italic;opacity:.75;margin-top:8px}
+/* magic item card */
+.card{break-inside:avoid;column-span:none;position:relative;margin:26px auto;max-width:440px;padding:22px 22px 20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 20%,#fbf3e0,#ead9b2 80%);border:3px solid var(--gold);border-radius:6px;
+ box-shadow:inset 0 0 0 5px #f4e8d1,inset 0 0 0 7px rgba(197,155,39,.7),inset 0 0 40px rgba(130,85,25,.3),0 10px 24px rgba(50,25,5,.45)}
+.card h4{font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance}
+.card h4,.cols .card h4,.cols .card h4:not(.area){font:900 22px/1.15 Cinzel,serif;color:var(--red);margin:4px 0 2px;text-wrap:balance;font-variant:normal;letter-spacing:0}
+.card .t{font-style:italic;font-size:14px;margin:0}
+.card img.art{display:block;margin:12px auto 4px;max-width:100%;max-height:230px;width:auto;height:auto;border:2px solid var(--gold);border-radius:3px;box-shadow:0 2px 7px rgba(43,29,18,.35)}
+.card img.art.clear{border:0;box-shadow:none;mix-blend-mode:multiply}
+.card svg{display:block;width:100%;height:auto;max-height:150px;margin:10px 0 4px}
+.card .tr{height:4px;background:var(--red);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);margin:10px 0 12px}
+.card ul{text-align:left;list-style:none;padding:0;font-size:14px}.card li{padding-left:1.2em;position:relative}
+.card li::before{content:"\25C6";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.2em}
+.lore{text-align:left;font-size:14px;font-style:italic;border-top:1px solid rgba(197,155,39,.6);padding-top:10px;margin-top:6px}
+.lore[hidden]{display:none}
+.seal{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:0;display:grid;place-items:center;margin:6px auto 0;color:#f6d9c0;font:700 11px/1.05 Cinzel,serif;text-align:center;
+ background:radial-gradient(circle at 38% 32%,#b23a2c,#7a1c1c 55%,#4b0d0d);
+ box-shadow:inset 0 0 0 5px rgba(90,15,15,.75),inset 0 0 0 7px rgba(200,80,60,.35),0 3px 6px rgba(30,5,5,.5);
+ clip-path:polygon(50% 0,61% 4%,72% 2%,79% 10%,90% 13%,92% 25%,99% 34%,96% 46%,100% 56%,94% 66%,95% 78%,85% 85%,79% 95%,67% 95%,57% 100%,46% 96%,35% 99%,26% 92%,15% 89%,11% 78%,2% 70%,5% 58%,0 47%,6% 37%,4% 25%,13% 18%,19% 7%,31% 6%,40% 1%);transition:transform .2s}
+.seal:hover{transform:rotate(-8deg) scale(1.05)}
+.top{position:fixed;right:18px;bottom:18px;z-index:5;text-decoration:none;margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;font:700 12px/1.6 Cinzel,serif;color:var(--red)}.stack td:empty{display:none}}
+
+.contents{display:block;max-width:640px;margin:26px auto 10px;padding:18px 26px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:rgba(255,250,235,.35)}
+.contents .ch{font:700 20px/1.1 Cinzel,serif;color:var(--red);text-align:center;border:0;margin:0 0 10px;padding:0}
+.toc{margin:0;padding:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;margin:0}
+.toc a{display:flex;align-items:baseline;gap:8px;min-height:36px;padding:6px 2px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc a::before{content:counter(c);font:700 15px Cinzel,serif;color:var(--red);min-width:1.6em;text-align:right}
+.toc a::after{content:"";flex:1;border-bottom:2px dotted rgba(122,28,28,.45);transform:translateY(-4px);order:3}
+.toc a span{order:2}.toc a:hover span{color:var(--red);text-decoration:underline}
+h2 .num{display:inline-block;min-width:1.2em;color:var(--gold)}
+.cols>h4.area,h4.area{column-span:all;font:700 18px/1.2 Cinzel,serif;color:var(--red);margin:24px 0 6px;break-after:avoid;border-bottom:1px solid rgba(122,28,28,.35);padding-bottom:3px}
+blockquote.read{margin:10px 0 16px;padding:12px 16px;background:rgba(255,252,240,.7);border:1px solid rgba(156,122,36,.7);border-left:5px solid var(--red);box-shadow:2px 3px 8px rgba(80,45,10,.22);break-inside:avoid}
+blockquote.read p{margin:0 0 .6em;font-style:italic}blockquote.read p:last-child{margin:0}
+figure{column-span:all;margin:14px 0 24px;text-align:center}
+figure img{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(50,25,5,.45)}
+figcaption{font-style:italic;font-size:13.5px;margin-top:6px}
+.stat ul{padding-left:1.2em}.card .kick{margin:0}
+.cols p,.cols li,.cols blockquote.read,.cols.whole .sub{break-inside:avoid}.cols .sub>h3:first-child{margin-top:0}.cols>*:first-child{margin-top:0}
+footer{margin-top:40px;text-align:center;font-size:13px;font-style:italic;opacity:.7}
+@media print{body{background:none;padding:0}.page{box-shadow:none}nav,.top,.seal{display:none}.lore[hidden]{display:block}}
+.hk{break-inside:avoid}
+.split{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:0 0 18px}
+.split figure.side{margin:0}
+.split figure.side img{max-height:420px;width:auto;max-width:100%}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.cols h4:not(.area){font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:14px 0 4px}
+.npcgrid{column-span:all;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 24px}
+.npcgrid>.gt,.npcgrid>.gi{grid-column:1/-1;margin:12px 0 0}
+.npcgrid>.gt{font:700 19px/1.2 Cinzel,serif;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.npc{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.npc img{width:128px;flex:0 0 128px;height:auto;border:2px solid var(--gold);background:#fff;box-shadow:0 2px 6px rgba(43,29,18,.25)}
+.npc h4{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 4px}
+.npc p{margin:0}
+@media (max-width:720px){.npcgrid{grid-template-columns:1fr}}
+.pair{column-span:all;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:10px 0 24px}
+.pair figure{margin:0;flex:0 1 auto}
+.pair figure img{max-height:340px;width:auto;max-width:100%}
+.parts{column-span:all;columns:2;column-gap:34px;margin:4px 0 22px;padding-left:22px}.parts li{break-inside:avoid;margin:0 0 8px}@media(max-width:760px){.parts{columns:1}}
+.cut{margin:4px 0 14px;padding:7px 12px;border:1px solid rgba(156,122,36,.6);border-left:5px solid var(--gold,#c59b27);background:rgba(197,155,39,.12);font-size:13.5px;break-inside:avoid}
+.wide{margin:0 0 6px}.wide.sect>h3:first-child{margin-top:26px}
+.side{break-inside:avoid;margin:10px 0 16px;padding:12px 16px;background:var(--tint);border:2px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(244,232,209,.9),2px 3px 8px rgba(80,45,10,.18)}
+.side>h5{font:700 15px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 6px;letter-spacing:.03em}
+.side p:last-child{margin-bottom:0}
+.split.nave figure.side img{max-height:none;width:100%}
+figure img[src="img/trinis-key.jpg"]{width:100%}
+.cols figure.inl{column-span:none;margin:6px 0 16px;break-inside:avoid}.cols figure.inl img{width:100%;border-width:2px}
+@media(min-width:1000px){.cols .sub.colbreak{break-before:column}}
+.split .st{font:700 17px/1.2 Cinzel,serif;color:var(--red);font-variant:small-caps;margin:0 0 8px;letter-spacing:.02em}
+.stat h4,.cols .stat h4{font:900 22px/1.1 Cinzel,serif;color:var(--red);margin:0;font-variant:normal;letter-spacing:0}
+.span{column-span:all}
+.npcgrid>.npc.full{grid-column:1/-1}
+.keyc{margin-top:4px}
+.keyc h4.area{column-span:none}
+.keyc .sub{break-inside:avoid}
+.keyc>.sub>h4.area{margin-top:8px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:6px 10px 4px 0;padding:8px 18px 8px 8px;border-radius:999px;
+ font:700 14px/1.2 Cinzel,serif;color:#fff6e0;text-decoration:none;
+ background:radial-gradient(circle at 30% 30%,#a8322c,#7a1c1c 55%,#561010);border:2px solid var(--gold);
+ box-shadow:0 2px 0 #3d0b0b,0 4px 10px rgba(60,20,10,.35),inset 0 1px 0 rgba(255,220,180,.35)}
+.go::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#e8c35a,#c59b27 50%,#8a6a14);box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 1px 2px rgba(0,0,0,.4)}
+a.go:hover{filter:brightness(1.12)}
+a.go:active{transform:translateY(1px)}
+
+figure.inl.npcpic{column-span:none;margin:0 0 16px;break-inside:avoid;text-align:center}
+figure.inl.npcpic img{width:auto;max-width:100%;max-height:420px;border-width:2px}
+</style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="li-bar" aria-label="Book"><a class="li-home" href="../index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L21 11 L11 21 L1 11 Z" fill="#7a1c1c" stroke="#c59b27" stroke-width="1.5"/><circle cx="11" cy="11" r="3" fill="#c59b27"/></svg><span>Lost Isles</span></a><span class="li-here">Act 2 · <b>The Song of the Teeth</b></span><details class="li-menu"><summary aria-label="Chapters"><span class="li-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="li-menu-label">Chapters</span></summary><div class="li-panel"><div class="li-col"><h3>World Lore</h3><p>The regions, gods and cities of the isles</p><ol><li><a href="../gazetteer/index.html" data-page="gazetteer">Gazetteer of the Lost Isles</a></li><li><a href="../farport-city/index.html" data-page="farport-city">Farport, Gateway to the Isles</a></li><li><a href="../asran-city/index.html" data-page="asran-city">Asran, Town of the Library</a></li><li><a href="../dhem-tarum-city/index.html" data-page="dhem-tarum-city">Dhem Tarum, Seat of the Clans</a></li><li><a href="../nazjar-city/index.html" data-page="nazjar-city">Nazjar, Capital of Seshaan</a></li><li><a href="../lu-golu-city/index.html" data-page="lu-golu-city">Lu&#x27;Golu, the Yellow City</a></li><li><a href="../trinis-city/index.html" data-page="trinis-city">Trinis, City Beneath the Waves</a></li></ol></div><div class="li-col"><h3>Act 1</h3><p>Adventures for levels 1 to 4</p><ol><li><a href="../prologue/index.html" data-page="prologue">Prologue</a></li><li><a href="../stormkirk/index.html" data-page="stormkirk">Stormkirk&#x27;s Blight</a></li><li><a href="../path-of-ink-and-ice/index.html" data-page="path-of-ink-and-ice">The Path of Ink and Ice</a></li><li><a href="../khuragzir/index.html" data-page="khuragzir">Khuragzir</a></li></ol></div><div class="li-col"><h3>Act 2</h3><p>Adventures for levels 5 to 11</p><ol><li><a href="../floating-city/index.html" data-page="floating-city">The Floating City</a></li><li><a href="../fire-isles/index.html" data-page="fire-isles">Fire Isles: Hall of the Fire Giant King</a></li><li><a href="../illadria/index.html" data-page="illadria">Illadria&#x27;s Refuge</a></li><li><a href="../lambent/index.html" data-page="lambent">The Lambent Delirium</a></li><li><a href="../trinis/index.html" data-page="trinis">King of an Empire Lost</a></li><li><a href="../jaw/index.html" data-page="jaw">Prisoners of the Jaw</a></li><li><a href="../nazjar/index.html" data-page="nazjar">Of Thieves and Undead</a></li><li><a href="../lu-golu-shrine/index.html" data-page="lu-golu-shrine">Hidden Shrine of Lu&#x27;Golu</a></li><li><a href="../teeth/index.html" data-page="teeth" aria-current="page">The Song of the Teeth</a></li></ol></div><div class="li-col"><h3>Act 3</h3><p>Adventures for levels 12 to 15</p><ol><li><a href="../sehir/index.html" data-page="sehir">Sehir and the City of Blood</a></li><li><a href="../azjhara/index.html" data-page="azjhara">The Temple of Azjhara</a></li><li><a href="../well/index.html" data-page="well">The Well of the Abyss</a></li></ol></div><div class="li-col"><h3>Bestiary</h3><p>Every creature and named character of the isles</p><ol><li><a href="../bestiary/index.html" data-page="bestiary">Bestiary of the Lost Isles</a></li></ol></div><div class="li-col"><h3>Heroes</h3><p>The six player characters</p><ol><li><a href="../player-book/index.html" data-page="player-book">Heroes of the Lost Isles</a></li><li><a href="../dm-book/index.html" data-page="dm-book">Secrets of the Heroes</a></li></ol></div><div class="li-panel-foot"><a href="../index.html">Full contents</a><a href="#start">Back to top</a></div></div></details><span class="li-step"><a class="li-btn" href="../lu-golu-shrine/index.html" title="Hidden Shrine of Lu&#x27;Golu">‹ <span class="li-t">Previous</span></a><a class="li-btn" href="../sehir/index.html" title="Sehir and the City of Blood"><span class="li-t">Next</span> ›</a></span></nav><script>(function(){var d=document.querySelector(".li-menu");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script>
+<div class="page">
+<header id="start">
+<p class="kick">Lost Isles</p>
+<h1>The Song of the Teeth</h1>
+<svg class="orn" viewBox="0 0 420 22" aria-hidden="true"><path d="M0 11 L180 9 L195 11 L180 13 Z M420 11 L240 9 L225 11 L240 13 Z" fill="#7a1c1c"/><path d="M210 2 L219 11 L210 20 L201 11 Z" fill="#c59b27" stroke="#7a1c1c"/><circle cx="210" cy="11" r="2.5" fill="#7a1c1c"/></svg>
+<p class="by">An adventure for six characters of 11th level</p>
+
+</header>
+<nav class="contents" aria-label="Contents"><h2 class="ch">Contents</h2><ol class="toc"><li><a href="#adventure-background"><span>Adventure Background</span></a></li><li><a href="#adventure-overview"><span>Adventure Overview</span></a></li><li><a href="#the-silent-sea"><span>The Silent Sea</span></a></li><li><a href="#loshan"><span>Loshan</span></a></li><li><a href="#the-serpent-s-teeth"><span>The Serpent&#x27;s Teeth</span></a></li><li><a href="#the-drowned-hall"><span>The Drowned Hall</span></a></li><li><a href="#the-last-verse"><span>The Last Verse</span></a></li><li><a href="#conclusion"><span>Conclusion</span></a></li><li><a href="#appendix-a-creatures"><span>Appendix A: Creatures</span></a></li><li><a href="#appendix-b-magic-items"><span>Appendix B: Magic Items</span></a></li></ol></nav>
+<p class="dc lead">This adventure is for six characters of 11th level, and they reach 12th level at its end. It is a side quest for <strong>Nimlye Induith</strong>. Run it after the Hidden Shrine of Lu'Golu, when the party sails west across the Serpent Sea. The music under the water that sailors hear on still nights stops in the middle of a note. The elves of Loshan call <strong>Nimlye</strong> to Valustra, because the song that keeps a vast sea serpent asleep under the Serpent's Teeth is failing, and the Old Voice wants her awake.</p>
+<section id="adventure-background"><div class="rule" aria-hidden="true"></div><h2><span class="num">1</span> Adventure Background</h2><div class="cols"><div class="sub"><h3>The Mother of the Teeth</h3>
+<p class="keep">Under the Serpent's Teeth sleeps <strong>Vaethis</strong>, the Mother of the Teeth. She is a sea serpent older than the elves of Valustra, and she is longer than a war fleet under sail. The young sea serpents that hunt the channels of the Teeth are her brood.</p>
+<p>The Lizardfolk call the Old Voice the Drowned Father, a great serpent asleep below the sea. <strong>Vaethis</strong> is of the same deep blood. She is not the Old Voice, and she does not serve it, but she dreams of the dark below the sea, and the Old Voice can hear her dreams.</p>
+</div><div class="sub"><h3>The First Waking</h3>
+<p>About fifteen hundred years ago, <strong>Vaethis</strong> woke. She rose out of the Teeth and broke the west coast of Valustra. The sea came into the low forest, and it drowned the elf halls and the people in them. The elves fought her with spear and spell, and they could not kill her.</p>
+<p>An order of elf bards, the Singers, did what the warriors could not. They went out to the tallest stack of the Teeth, the Crown, and they sang to her. For nine days and nights they sang, and many of them died, but at last the Mother sank back into the deep and slept. The Singers cut a hall into the Crown above her, and they never left it.</p>
+</div><div class="sub"><h3>Why the Elves Left Valustra</h3>
+<p>The elves who lived through the first waking swore an oath. They would not rebuild their halls in the forest until the Mother was dead. They moved into Loshan, at the north tip of the isle, and into the Serpentspire, where they could watch the sea. The rest of Valustra went back to the forest and the mist.</p>
+<p>Not every elf swore the oath. The Lord of the Forest Halls, <strong>Galathil Induith</strong>, would not live on a rock and wait. He took ship with his household and sailed out through the Mistway Gate, and Valustra never heard of him again. The elves of Loshan call his people the Lost House. The elves do not talk to outsiders about any of it. It is a shame to them that they could not kill her.</p>
+</div><div class="sub"><h3>The Song</h3>
+<p>The Singers made three song-bells and hung them in sea caves on three stacks of the Teeth. The bells are hollow, made of silver and white coral, and the tide rings them. Their notes carry the Song of Sleep through the channels, day and night. This is the music under the water that sailors hear.</p>
+<p>The bells carry the Song, but they cannot hold the true melody by themselves. One Singer always lives in the Drowned Hall under the Crown. The Singer keeps the bells in tune and sings the Song to the Mother at each new moon. Over the centuries the order grew smaller. For the last two hundred years there was only one Singer: <strong>Aelindra</strong>.</p>
+</div><div class="sub"><h3>The Touch</h3>
+<p><strong>Aelindra</strong> is old now, even for an elf. She has lived alone in the Drowned Hall for two hundred years, and she dreams the Mother's dreams. When the Soul of <strong>Mhogdd'dhri</strong> fled north from Khuragzir, weak and torn, it touched the minds of powerful people as it passed. It found <strong>Aelindra</strong> through the Mother's dreams, deep under the Teeth.</p>
+<p>The touch was slow. Each season <strong>Aelindra</strong> changed one note of the Song, and each change felt right to her. The young serpents grew restless and hunted farther south each year. Now she sings the Song of Waking. She cracked one bell with her own hands. At the last new moon, the music under the water stopped.</p>
+</div><div class="sub"><h3>What the Old Voice Wants</h3>
+<p>The Soul does not need <strong>Vaethis</strong> to win anything. It wants her awake on the night of its war. A waking Mother in the Serpent Sea will break any allied fleet that sails through it, and she will cut the sea road between the Misty Isles and the east. That is one more fire for the allies to fight while the Body wakes in the Well of the Abyss.</p></div></div></section>
+<section id="adventure-overview"><div class="rule" aria-hidden="true"></div><h2><span class="num">2</span> Adventure Overview</h2><div class="wide"><p class="keep">The adventure has three parts.</p></div><div class="cols"><ol>
+<li><strong>The Silent Sea and Loshan.</strong> The music stops, a young serpent attacks the party's ship, and a swan-ship of Loshan finds the party. In Loshan the elders ask <strong>Nimlye</strong> to go to the Drowned Hall. The party learns the first verse of the Song and gets the song-scroll.</li>
+<li><strong>The Serpent's Teeth.</strong> The party sails into the Teeth. It can retune the three song-bells before it goes to the Crown. A galekite roost, a nest of young serpents and the ghosts of drowned Singers guard them.</li>
+<li><strong>The Drowned Hall.</strong> The party goes into the hall under the Crown, faces <strong>Aelindra</strong> and the Drowned Choir, and sings the last verse of the Song while the Mother's head rises out of the sea.</li>
+</ol>
+<div class="sub"><h3>Why Nimlye</h3>
+<p class="keep"><strong>Nimlye</strong> is the last of the royal house of Isilmere, a far realm of the elves. When she was sixteen, dark elves killed her family in front of her. She escaped with her bow and a gold necklace that her mother told her never to take off.</p>
+<p><strong>Nimlye</strong> does not know it, but her house began in Valustra. The Lost House of <strong>Galathil Induith</strong> came at last to a far shore and founded Isilmere, and its lords became its kings. In fifteen hundred years, Isilmere forgot where it came from.</p>
+<p>The necklace remembers. It is Valustra work, and its pendant holds a small pearl of white coral, carved with waves: the mark of the Singers. On the night <strong>Galathil</strong> sailed, a Singer gave it to his wife, so that the Song would always have a voice outside the Teeth. It was handed down from mother to daughter ever since. The pearl still holds one note of the Song, and the Song knows Valustra blood.</p>
+<p>When the music stopped, the seeing pool at the top of the Serpentspire showed the watchers one face, <strong>Nimlye</strong>'s, with a white light at her throat. The old Singers had a saying: "The Song chooses its singer." The elders trust that saying more than they trust their own wishes, so they send for <strong>Nimlye</strong> and not for one of their own.</p>
+<p><strong>Nimlye</strong> does not need to know how to sing. The Song is in her now, like a tune half heard in a dream. As the adventure goes on, she hears more of it: the first verse in Loshan, a verse at each bell, and the last verse in the Drowned Hall. Give her player each verse as she learns it.</p>
+</div><div class="sub"><h3>Running the Adventure</h3>
+<p><strong>The clock.</strong> The Mother wakes fully at the next spring tide, 10 days after the music stops. Each song-bell that the party retunes adds 2 days. Keep a count of the days. If the clock runs out before the party reaches the Chamber of the Song (area H8), the Mother wakes (see "Conclusion").</p>
+<p><strong>The Song checks.</strong> To sing a verse of the Song, a character makes a Charisma (Performance) check. <strong>Nimlye</strong> has advantage on every check of the Song. Any other elf also has advantage. A character can use a musical instrument it is proficient with in place of its voice.</p>
+<p class="keep"><strong>Travel.</strong> From the Vashj'ari Isles, the Serpent Sea crossing to Loshan takes about 6 days. From Loshan to the Teeth is 1 day on a swan-ship. The bell stacks and the Crown are a few hours apart by sea.</p>
+<p class="keep"><strong>After the adventure.</strong> The party sails on from Loshan to whatever comes next. The Fanged Isles lie far to the east. Loshan can carry the party there, or back to the Misty Isles.</p></div></div></section>
+<section id="the-silent-sea"><div class="rule" aria-hidden="true"></div><h2><span class="num">3</span> The Silent Sea</h2><div class="wide"><p class="dc">The adventure starts at sea, on the party's own ship or on a ship it has hired, as it crosses the Serpent Sea. If the party does not sail this way, see "Other Ways In" below.</p>
+</div><figure><img src="img/area-serpent-sea.jpg" alt="The Serpent Sea" loading="lazy"><figcaption>The Serpent Sea</figcaption></figure><div class="cols"><div class="sub"><h3>The Music Stops</h3>
+<p class="keep">Run this scene on the second or third night out from the Vashj'ari Isles, when the sea is still.</p>
+<blockquote class="read">
+<p>The wind has dropped away to nothing, and the sails hang slack. The sea is flat and black, and the stars lie on it as if on glass. Then, from somewhere below the hull, you hear it: a low, slow music, like bells rung under deep water, rising and falling. The sailors go quiet and look at each other. One of them makes the sign against bad luck. "The serpent song," he whispers. "Don't listen too long." The music goes on, sweet and sad, and then, in the middle of a note, it stops. The silence afterward is worse.</p>
+</blockquote>
+<p><strong>Nimlye</strong> feels the music stop like a cold drop in her chest, and the gold necklace at her throat turns cold. For a moment she hears the rest of the note in her head, and the shape of a tune that goes on after it, although she has never heard it before.</p>
+<p class="keep">The crew is afraid. The captain wants to turn south and sail along the coast of the Misty Isles, far from the Teeth. The party can talk the crew round with a successful DC 15 Charisma (Persuasion or Intimidation) check.</p>
+</div><div class="sub"><h3>The Young Serpents</h3>
+<figure class="inl npcpic"><img src="img/young-serpent.jpg" alt="A young sea serpent attacks" loading="lazy"><figcaption>A young sea serpent attacks</figcaption></figure>
+
+<blockquote class="read">
+<p class="keep">Dawn comes grey and cold. A long shadow moves under the water off the bow, then another. A green, scaled head as big as a rowing boat breaks the surface, and a pale eye rolls toward the ship. The water boils as the second one comes up on the other side.</p>
+</blockquote>
+<p>Two <strong>young sea serpents</strong> (see Appendix A) attack the ship. They are far south of the Teeth, where their kind never hunts, and they are restless and hungry. Each one rams the ship once, then tries to drag a sailor or a character into the sea. A serpent dives and swims away when it has 40 hit points or fewer.</p>
+<p class="keep">A character who knows the sea, or who makes a successful DC 15 Intelligence (Nature) check, knows that sea serpents of this size never leave the Teeth. Something has driven them out.</p>
+</div><div class="sub"><h3>The Swan-Ship</h3>
+<blockquote class="read">
+<p>Before noon, a white shape comes out of the fog to the north. It is a ship, slim and fast, with a prow carved in the shape of a swan's neck and sails as pale as the mist. Elves stand at its rail. As it draws close, its captain calls across the water in a clear voice: "Is Nimlye with you? The Song is silent. The elders of Loshan ask her to come."</p>
+</blockquote>
+<p class="keep">The swan-ship is the <em>Mistwing</em>, out of Loshan. Its captain, <strong>Liraen</strong>, is a young elf woman, quick and serious. The watchers of the Serpentspire saw the party's ship and sent her to find it. She does not know much more:</p>
+<ul>
+<li>"The Song is the music you heard. It is what keeps the Mother asleep. The Mother is under the Teeth."</li>
+<li>"When it stopped, the seeing pool on the Serpentspire showed your face, <strong>Nimlye</strong>. Nobody knows why. The elders want to speak to you."</li>
+<li>"The Teeth are not safe. The young serpents are hunting the whole sea."</li>
+</ul>
+<p class="keep"><strong>Liraen</strong> offers to guide the party's ship to Loshan, or to carry the party there on the <em>Mistwing</em>. The trip takes 2 days.</p>
+</div><div class="sub"><h3>Other Ways In</h3>
+<p class="keep">If the party does not sail the Serpent Sea, the call can find <strong>Nimlye</strong> in another way:</p>
+<ul>
+<li>An elf of Loshan finds her in a port, such as Lu'Golu, Farport or Asran, with the same message as <strong>Liraen</strong>.</li>
+<li>The Serpentspire sends word by sending stone to the golem city of Gadun, and from there to Asran. The message is for <strong>Nimlye</strong> by name.</li>
+</ul>
+<p class="keep">In either case, the <em>Mistwing</em> waits in the nearest port to carry the party to Loshan.</p></div></div></section>
+<section id="loshan"><div class="rule" aria-hidden="true"></div><h2><span class="num">4</span> Loshan</h2><div class="wide"><p class="dc">Loshan is the only harbour on Valustra, at the north end of the isle. Outsiders may land here and nowhere else on the isle, and they must stay in the harbour quarter and leave by the next tide. While the Song is silent, the elders lift this rule for the party.</p></div><div class="cols"><figure class="inl"><img src="img/loshan.jpg" alt="Loshan" loading="lazy"><figcaption>Loshan</figcaption></figure>
+
+<blockquote class="read">
+<p>The swan-ship slips between two high cliffs into a narrow inlet, and the sound of the sea falls away behind you. Waterfalls pour from the dark forest above and break into mist on the rocks. Tall halls of pale timber stand against the cliffs, their roofs sharp as spear points, and stone quays curve round the still water below them. Elves stop their work on the quays to watch you come in. Nobody calls out. Somewhere a single bell rings, once, and then is quiet.</p>
+</blockquote>
+<div class="sub"><h3>The Council of the Quays</h3>
+<p class="keep">The elders of Loshan meet the party in the highest hall, above the inlet. Its tall windows look out over the sea to the south-west, toward the Teeth. There are three elders:</p>
+<ul>
+<li><strong>Saerwen Ilphael</strong>, the eldest. She is very old, tall and thin, with white hair to her waist. She saw the first waking as a child. She speaks slowly, and she does not waste words.</li>
+<li><strong>Thallan Vey</strong>, keeper of the harbour. He is practical and worried about trade and ships.</li>
+<li><strong>Ithrandel Vael</strong>, captain of the Loshan guard. He is a hard, proud warrior in silver mail (see "The Captain Who Wants a Kill").</li>
+</ul>
+<p class="keep"><strong>Saerwen</strong> tells the party the story of the Mother, the first waking and the Song (see "Adventure Background"). She does not hide the shame of the elves. Then she tells the party what she wants:</p>
+<ul>
+<li>"Go to the Drowned Hall, under the Crown. Find <strong>Aelindra</strong>, our Singer. If she lives, help her. If she does not, the Song must be sung by someone else."</li>
+<li>"We cannot go ourselves. We swore not to set foot in the Teeth while the Mother lives. Our oath is older than this hall."</li>
+<li>"The Song chose <strong>Nimlye</strong>. I knew it when I saw the pearl at her throat. I watched a Singer give that pearl to the Lady of the Forest Halls, on the night the Lost House sailed. I was a child. You have your lord's face, <strong>Nimlye</strong> Induith. The Lost House has come home."</li>
+</ul>
+<p><strong>What the elders give.</strong> The elders give the party the song-scroll and the chart from the Singers' house (see below), and two Singers' pearls for each character (see Appendix B). If the party has no ship, <strong>Liraen</strong> and the <em>Mistwing</em> carry it to the Teeth.</p>
+<p class="keep"><strong>What the elders offer.</strong> If the party puts the Mother back to sleep, Loshan will owe it a debt. <strong>Saerwen</strong> says that the elves will stand with the party when it needs them most. She means it.</p>
+</div><div class="sub colbreak"><h3>The Captain Who Wants a Kill</h3>
+<figure class="inl npcpic" style="float:right;width:42%;margin:4px 0 8px 14px"><img style="max-height:none;width:100%" src="img/p-ithrandel.jpg" alt="Ithrandel Vael" loading="lazy"><figcaption>Ithrandel Vael</figcaption></figure>
+
+<p class="keep"><strong>Ithrandel Vael</strong> speaks against the plan in front of the council. He is not touched by the Soul. He is angry, and he is ashamed of his people.</p>
+<ul>
+<li>"The Singers failed. They put her to sleep, and we have hidden on this rock for fifteen hundred years. Now she wakes again."</li>
+<li>"She is half asleep. She will never be weaker than she is now. This is the time to kill her."</li>
+</ul>
+<p><strong>Ithrandel</strong> keeps <strong>Tidebreaker</strong> (see Appendix B), an old elf harpoon made to kill the Mother, that no one ever dared to use. After the council he finds the party alone. He offers it <strong>Tidebreaker</strong> if it promises to strike at the Mother when she rises. He also offers to come with the party with four of his guards, but the elders forbid it, and he does not break the oath in the end.</p>
+<p><strong>Ithrandel</strong> is wrong: the Mother cannot be killed by a few heroes with one harpoon. But he is honest and brave. If the party treats him with respect, he becomes an ally, whatever it decides. If the Mother wakes, he leads the ships of Loshan against her (see "Conclusion").</p>
+</div><div class="sub"><h3>The Singers' House</h3>
+<p class="keep">The house of the Singers stands at the top of the town, shut and dusty. Nobody has lived in it for two hundred years. <strong>Saerwen</strong> opens it for the party.</p>
+<blockquote class="read">
+<p>Dust lies thick on the floor of a round hall. Faded paintings cover the walls: elves in white robes standing on a black rock in a storm, their mouths open in song, and below them in the sea, a coil like the back of a hill. A great bell of white coral hangs from the roof, its clapper tied with a silver cord. On a table under the bell lie a leather case and a rolled sea chart.</p>
+</blockquote>
+<p class="keep"><strong>The song-scroll.</strong> The leather case holds a long scroll in Elvish, with the words and the notes of the three bell verses. A character who reads it knows the verses, but only <strong>Nimlye</strong> can feel how the tune goes.</p>
+<p class="keep"><strong>The chart.</strong> The chart shows the Teeth, with the three bell stacks marked in silver and the Crown in red: the Gull Stack, the Weeping Stack and the Drowned Bell. It also marks a safe channel through the reefs.</p>
+<p><strong>The first verse.</strong> If <strong>Nimlye</strong> touches the coral bell, or sleeps or trances in the house, she hears the first verse of the Song in a dream. In the dream she stands on the black rock in the storm, among the Singers, and sings with them. She wakes knowing it. From now on she knows which way the Crown is, as surely as she knows which way is down.</p>
+</div><div class="sub"><h3>The Serpentspire</h3>
+<p class="keep">During the council, or the morning after, the watcher <strong>Eluvan Sorrel</strong> comes over by boat from the Serpentspire. He is a scholar, nervous and kind, with ink on his fingers.</p>
+<figure class="inl npcpic" style="float:right;width:42%;margin:4px 0 8px 14px"><img style="max-height:none;width:100%" src="img/serpentspire.jpg" alt="The Serpentspire" loading="lazy"><figcaption>The Serpentspire</figcaption></figure>
+
+<p class="keep"><strong>Eluvan</strong> tells the party what the watchers saw:</p>
+<ul>
+<li>For more than a year, the young serpents hunted farther south each month.</li>
+<li>A month ago, a green light burned under the sea round the Crown for three nights.</li>
+<li>The galekites of the Gull Stack are wild. The storm round their roost has not stopped for ten days.</li>
+<li>Lizardfolk canoes from the Fanged Isles watch the Teeth from far off. He does not know why.</li>
+</ul>
+<p><strong>Eluvan</strong> also knows something that the elders do not say: "When the Singers' order grew small, <strong>Aelindra</strong> wrote to us that she dreamed the Mother's dreams. In her last letter, two winters ago, she wrote that the Mother dreamed of a well, very deep, and a voice in it. Then she stopped writing."</p></div></div></section>
+<section id="the-serpent-s-teeth"><div class="rule" aria-hidden="true"></div><h2><span class="num">5</span> The Serpent&#x27;s Teeth</h2><div class="wide"><p class="dc">The Serpent's Teeth are a wide, ragged arc of small rocky isles and black sea stacks far to the north-west of the Serpent Sea. Galekites roost on the highest stacks, and families of sea serpents live in the deep channels between the isles. With the chart from the Singers' house, a ship can reach the Teeth from Loshan in 1 day.</p></div><div class="cols"><blockquote class="read">
+<p>The Teeth come up out of the sea one by one: black stacks, sheer as walls, white with spray at the foot and crowned with wheeling, shrieking shapes. The wind changes every few minutes, and the swell runs in strange directions between the rocks. In the far distance, taller than all the rest, one great stack stands alone, with a ring of broken spires round its top like a crown.</p>
+</blockquote>
+<div class="sub"><h3>Sailing the Teeth</h3>
+<p class="keep">The three bell stacks and the Crown are a few hours apart by sea. The party can visit the bell stacks in any order, or skip them and go straight to the Crown.</p>
+<p><strong>Steering.</strong> Within 1 mile of a galekite roost the winds are erratic. Checks to steer a ship there have disadvantage. With <strong>Liraen</strong> or the chart, the ship needs no checks away from the roosts. Without both, the ship's pilot makes a DC 15 Wisdom (Survival) check for each leg of the trip. On a failure, the ship strikes a reef and takes 1 hour to free it.</p>
+<h4 class="area tt">Encounters in the Teeth</h4><div class="span">
+<p class="keep">Each time the party sails from one stack to the next, roll a d6. On a 5 or 6, roll on this table.</p>
+</div></div></div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>d6</th>
+<th>Encounter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Fog.</strong> A thick fog rolls in for 1d4 hours. The ship must stop, or the pilot makes the steering check with disadvantage.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>A young serpent.</strong> A <strong>young sea serpent</strong> rises next to the ship and tries to take a sailor. It flees when it has 60 hit points or fewer.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Galekites on the hunt.</strong> 4 <strong>galekites</strong> dive at the ship. They flee when two of them die.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A dead whale.</strong> A great dead whale floats in the channel, bitten nearly in two. Something much larger than a young serpent did it.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Lizardfolk scouts.</strong> A long canoe with 6 <strong>lizardfolk</strong> and 1 <strong>lizardfolk shaman</strong> watches the ship from far off. They serve the Soul. If caught, they say that their god told them to watch the serpent's rock and wait.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The music.</strong> For a moment the party hears a few notes of the Song under the water, wrong and harsh. Each character makes a DC 13 Wisdom saving throw. On a failure, it dreams of a deep, dark well that night and gains no benefit from a long rest.</td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>The Song-Bells</h3>
+<p>Each bell hangs in a sea cave on its stack. To retune a bell, a character stands in the bell cave and sings the bell's verse from the song-scroll for 1 minute, then makes a DC 15 Charisma (Performance) check. On a success, the bell rings true. On a failure, the bell rings harshly, and the guardians of the stack come at once. The character can try again after the fight.</p>
+<p class="keep">Each bell that the party retunes does two things:</p>
+<ul>
+<li>It adds 2 days to the clock (see "Running the Adventure").</li>
+<li><strong>Nimlye</strong> learns the bell's verse in full. In the Chamber of the Song, the singer can reroll one failed check of the last verse for each bell that rings true.</li>
+</ul>
+<p class="keep">When the first bell rings true, the party hears it carry under the water, far and clear, and the sea seems to grow calmer for a moment.</p>
+</div><div class="sub"><h3>The Gull Stack</h3>
+<blockquote class="read">
+<p>A tower of black rock rises sheer from the sea, its top lost in a whirl of dark cloud. Lightning flickers inside the cloud. Pale shapes with long wings and long, bearded jaws circle the summit and scream into the wind. Halfway up the seaward face, a cave mouth opens, and from inside it comes a sound like a bell, ringing wild and out of time with every gust.</p>
+</blockquote>
+<p class="keep">The galekites took the bell cave as their roost when the Song began to fail. Their roost is now the largest in the Teeth. 8 <strong>galekites</strong> (see Appendix A) nest here, and the storm round the stack never stops.</p>
+<figure class="inl npcpic"><img src="img/galekite.jpg" alt="A galekite" loading="lazy"><figcaption>A galekite</figcaption></figure>
+
+<p><strong>Reaching the cave.</strong> The cave is 80 feet up the cliff. A character can climb to it with a successful DC 15 Strength (Athletics) check. On a failure by 5 or more, the character falls. The galekites attack anyone who climbs the cliff or flies near the cave.</p>
+<p class="keep"><strong>The roost.</strong> While three or more galekites live, the storm gives these effects. On initiative count 20 (losing initiative ties), choose one:</p>
+<ul>
+<li>Lightning strikes a point that the roost can see within 120 feet. Each creature within 5 feet of that point makes a DC 13 Dexterity saving throw, taking 11 (2d10) lightning damage on a failed save, or half as much damage on a successful one.</li>
+<li>A whirlwind fills a 30-foot radius. Each creature in it makes a DC 13 Strength saving throw or falls prone. A creature that is flying or climbing falls instead.</li>
+<li>A cloud of spray fills a 30-foot cube until the next initiative count 20. The area is heavily obscured.</li>
+</ul>
+<p><strong>The bell cave.</strong> The cave is 30 feet deep, full of old nests, bones and eggshells. The bell hangs from the roof over a pool that opens to the sea below. Among the bones lie the remains of a sailor, with a silver ring and 140 gp in a rotted purse.</p>
+<p class="keep">When the bell rings true, the storm round the stack dies away to an ordinary wind, and any galekites that are left fly off to the north.</p>
+</div><div class="sub"><h3>The Weeping Stack</h3>
+<blockquote class="read">
+<p>This stack leans out over the sea like a broken tooth. Water runs down its face from a dozen cracks and falls in silver threads, so that the whole rock seems to weep. At its foot, a wide cave mouth swallows and spits out the swell. From inside comes a single cracked note, over and over, like a voice that has lost its tune.</p>
+</blockquote>
+<p class="keep">This is the cracked bell. <strong>Aelindra</strong> came here a month ago and struck it with a hammer of stone. The crack runs from the lip halfway to the crown.</p>
+<p><strong>The nest.</strong> The cave is wide and half flooded, 60 feet across, with a ledge of rock round the inside above the water. 3 <strong>young sea serpents</strong> (see Appendix A) nest in the water below the bell. They are the largest of the Mother's brood, and they are guarding their eggs, which lie in the deep water like round, green stones. They attack anything that comes into the cave.</p>
+<p class="keep"><strong>The cracked bell.</strong> The bell hangs from the roof 20 feet above the water. Before it can be retuned, the crack must be closed. A character can do this in one of these ways:</p>
+<ul>
+<li>Cast <em>mending</em> on the bell as a 3rd-level spell or higher. Elf magic in the coral answers it.</li>
+<li>Make a DC 18 check with smith's tools or jeweller's tools, with silver to fill the crack (at least 50 gp worth). This takes 10 minutes.</li>
+<li>Cast <em>fabricate</em> or <em>wish</em>, or any other magic that the DM rules is strong enough.</li>
+</ul>
+<p><strong>The eggs.</strong> There are seven eggs. A character who breaks the eggs gets no reward for it. If the party leaves the eggs alone, it hears the Mother sigh in her sleep in the Chamber of the Song (area H8), and the first lair action there does not happen.</p>
+</div><div class="sub"><h3>The Drowned Bell</h3>
+<figure class="inl npcpic"><img src="img/drowned-choir.jpg" alt="The Drowned Choir" loading="lazy"><figcaption>The Drowned Choir</figcaption></figure>
+
+<blockquote class="read">
+<p>The chart shows no stack here, only a ring of white water where the sea breaks over a hidden reef. When you look down, you see dark rock under the waves, and a cave mouth 60 feet below. Something pale drifts in its mouth, like a bundle of white weed. Then it turns, and it has a face.</p>
+</blockquote>
+<p class="keep">The third bell hangs in a sea cave in a stack that the sea has nearly worn away. The cave is 60 feet under the water. The party needs the Singers' pearls, or other magic, to breathe here.</p>
+<p><strong>The guardians.</strong> 4 <strong>Drowned Choir</strong> (see Appendix A) guard the cave for <strong>Aelindra</strong>. They are the ghosts of the Singers who died in the first waking, and the Song of Waking has bent them. They sing as they fight, a cold, sweet sound that carries a long way under the water.</p>
+<p><strong>The bell cave.</strong> The cave is round, 40 feet across, and full of water. The bell hangs in the middle. White coral grows over the walls in the shapes of singing faces. Under the water, a character sings by humming, and its check has disadvantage unless it is an elf or it uses magic to speak, such as the Singers' pearls.</p>
+<p><strong>Freeing the Choir.</strong> If the bell rings true while any Drowned Choir are still here, they stop fighting. For a moment they look like elves again, in white robes. One of them says: "Thank you. She sings the wrong song now. Sing the right one to her, at the end." Then they fade. The Drowned Choir in the Drowned Hall do not fade, because <strong>Aelindra</strong> still holds them.</p></div></div></section>
+<section id="the-drowned-hall"><div class="rule" aria-hidden="true"></div><h2><span class="num">6</span> The Drowned Hall</h2><div class="wide"><p class="dc">The Crown is the tallest stack of the Teeth. The Singers cut their hall into its foot, half above the sea and half below it. The lower rooms are flooded, but the Singers left pockets of air in them. The Mother sleeps in a vast flooded cavern under the stack.</p></div><div class="wide"><blockquote class="read">
+<p>The Crown fills the sky ahead of you, a black tower of rock ringed at its top by broken spires. Round its foot the sea is strangely calm, and dark green, as if something huge lies under it. A carved arch stands at the line of the low tide, half under the swell. Two figures of stone flank it, robed and hooded, with their mouths open as if they sing. Faintly, from somewhere deep inside the rock, you hear a woman's voice singing. The tune is beautiful, and it is wrong.</p>
+</blockquote></div><h4 class="area tt">Areas of the Drowned Hall</h4><figure><img src="img/drowned-hall.jpg" alt="The Drowned Hall"></figure><div class="wide sect"><p>The halls are cut from black rock and lined with white coral. Unless an area says otherwise, the ceilings are 15 feet high, and the rooms are dark. In the flooded areas, the water is cold but calm.</p></div><div class="wide sect"><p>A character who listens can hear <strong>Aelindra</strong> singing from anywhere in the hall. Each time the party enters a new area, roll a d6. On a 1, a <strong>Drowned Choir</strong> drifts in through the wall, looks at the party, and drifts away to warn her. After that, she and the Choir in area H5 are ready.</p></div>
+
+<div class="wide sect"><div class="cols keyc"><div class="sub"><h4 class="area">H1. The Sea Gate</h4>
+<p>The arch at the low tide line is 15 feet tall. Behind it, a stone door, carved with waves, blocks the way. The door has no handle or lock. It opens to the first verse of the Song: a character who sings it with a successful DC 12 Charisma (Performance) check opens it. <strong>Nimlye</strong> opens it by touching it.</p>
+<p class="keep">A character can also force the door with a successful DC 25 Strength (Athletics) check, or break it (AC 17, 80 hit points, immunity to poison and psychic damage). If the door is forced or broken, the Drowned Choir in area H5 hear it.</p>
+<p class="keep">Behind the door, a wide stair climbs out of the sea to area H2.</p>
+</div><div class="sub"><h4 class="area">H2. The Hall of Echoes</h4>
+<blockquote class="read">
+<p class="keep">A long, high hall runs into the dark. Its walls curve inward like the inside of a shell, and every footstep comes back to you twice, then three times, louder each time.</p>
+</blockquote>
+<p class="keep">This hall is 80 feet long and 30 feet high. The Singers built it to train their voices. It throws back every sound, louder.</p>
+<p><strong>The echo.</strong> When a creature in the hall makes a loud noise (such as a shout, the clash of a weapon on armour, or a spell with a verbal component), the sound rings back. Each creature in the hall makes a DC 15 Constitution saving throw, taking 9 (2d8) thunder damage on a failed save, or half as much damage on a successful one. A creature can cross the hall quietly with no check. A fight here is loud.</p>
+<p class="keep">A character who hums the first verse of the Song as it walks hears the echo turn soft and sweet, and it does not hurt anyone while the song goes on.</p>
+</div><div class="sub"><h4 class="area">H3. The Singers' Cells</h4>
+<p class="keep">Twelve small cells open off a long passage. Each one holds a stone bed, a shelf and a niche for a lamp. Eleven of them are empty and dusty. The last one is <strong>Aelindra</strong>'s.</p>
+<p class="keep"><strong>Aelindra's cell.</strong> The cell holds a bed of sealskin, a harp with three broken strings, and a stack of notebooks bound in fish leather. A character who reads the notebooks (Elvish) learns the story of the touch:</p>
+<ul>
+<li>The early notebooks are full of careful notes about the Song and the Mother's dreams, in a small, neat hand.</li>
+<li>About two years ago, the notes change. She writes of "a kind voice in the dream, deep down, that calls the Mother daughter". She writes that the old Song is "a cage, and cruel".</li>
+<li>In the last notebook, the hand is large and wild. The last page says only: "Let her wake. Let her go home to him."</li>
+</ul>
+<p class="keep">A character who reads the notebooks and makes a successful DC 15 Intelligence (Arcana or Religion) check knows that <strong>Aelindra</strong> is not mad. Something is in her mind, like the Lizardfolk priests and others the party has seen.</p>
+<p class="keep"><strong>Treasure.</strong> A coral box under the bed holds 300 gp in old elf coins, a silver circlet with a moonstone (250 gp), and a <em>potion of greater healing</em>.</p>
+</div><div class="sub"><h4 class="area">H4. The Flooded Library</h4>
+<blockquote class="read">
+<p class="keep">Stairs lead down into still, black water. Under the surface, you can see shelves cut into the rock, row after row, holding hundreds of sealed jars of white clay.</p>
+</blockquote>
+<p class="keep">This room is fully flooded, 40 feet across and 20 feet deep. The Singers kept their scrolls in sealed jars. Most hold notes on the Song, old elf poems and records of the Teeth.</p>
+<p><strong>The true last verse.</strong> A character who searches the jars for 10 minutes, and makes a successful DC 14 Intelligence (Investigation) check, finds a jar sealed with silver. It holds the last verse of the Song of Sleep, in the hand of the first Singers. If <strong>Nimlye</strong> reads it, she knows that <strong>Aelindra</strong> sings it wrong. Then she can use it to free <strong>Aelindra</strong> (see "Breaking the Touch").</p>
+<p class="keep"><strong>The guardian.</strong> A <strong>young sea serpent</strong> has found its way into the library through a crack in the floor. It lies coiled between the shelves. It attacks anyone who swims in.</p>
+</div><div class="sub"><h4 class="area">H5. The Choir Loft</h4>
+<blockquote class="read">
+<p>A round chamber opens above you, with tiers of stone seats rising up its walls like a theatre. On every tier, pale figures float in rows, their hair drifting as if in water, their mouths open. They are singing, softly, all together. As you come in, every head turns toward you, and the song grows loud.</p>
+</blockquote>
+<p class="keep">The Singers gathered here to practise the Song. Now 5 <strong>Drowned Choir</strong> (see Appendix A) sing the Song of Waking here for <strong>Aelindra</strong>. They attack as soon as they see the party. This is the hardest fight before the end.</p>
+<p class="keep">If any Drowned Choir from the Drowned Bell were freed, they appear here once the fight starts. Each one stands in the way of one of the Choir here, and that Choir has disadvantage on its attack rolls.</p>
+<p class="keep"><strong>The loft.</strong> The floor is 40 feet across. The tiers rise 30 feet to a gallery that leads to area H6. A stair also climbs the wall.</p>
+</div><div class="sub"><h4 class="area">H6. The Listening Pool</h4>
+<blockquote class="read">
+<p class="keep">In the middle of a small, dark room lies a round pool, perfectly still. Its surface shows no reflection. Instead, as you look into it, it shows something else: darkness, deeper than any sea, and far down in it, something that moves.</p>
+</blockquote>
+<p>The Singers used this pool to watch the Mother's dreams. A character who looks into the pool for more than a moment sees the dream: a trench in the sea floor so deep that light has never touched its bottom, a vast metal giant with its arms locked round something that moves, and a slow, wet voice that calls, "Daughter. Come home."</p>
+<p>The character makes a DC 15 Wisdom saving throw. On a failure, it hears the voice inside its own head until it finishes a long rest. During that time, it has disadvantage on Wisdom saving throws. A character who has seen the Well of the Abyss, or who carries the Mark of the Deep, knows what it is seeing.</p>
+</div><div class="sub"><h4 class="area">H7. The Eye Window</h4>
+<blockquote class="read">
+<p>One wall of this long room is not stone, but a sheet of clear crystal, 25 feet across. Beyond it lies a flooded cavern, vast and green-dark. Something fills the cavern. It is a coil of scales, each one as big as a shield, and it goes on and on, out of sight. Then, close to the crystal, an eye opens. It is gold, and as big as a ship's sail. Its pupil narrows and looks at you.</p>
+</blockquote>
+<p>The Mother is half awake. Her eye follows the party as it walks across the room. Each character who sees the eye makes a DC 15 Wisdom saving throw. On a failure, the character is frightened of <strong>Vaethis</strong> until the end of its next turn. Nothing else happens. The crystal cannot be broken by anything less than a <em>wish</em>.</p>
+<p class="keep">If the clock has run out, the eye is open wide, and the whole room shakes. See "The Mother Wakes" in "Conclusion".</p>
+</div><div class="sub"><h4 class="area">H8. The Chamber of the Song</h4>
+<blockquote class="read">
+<p>A round chamber opens over a great hole in the floor, full of dark sea water that rises and falls like slow breath. A tongue of black stone runs out over the water. At its end stands an old elf woman in white, her hair loose and long and white as foam, her arms raised. She is singing to the water. Her voice fills the chamber, sweet and terrible, and the water answers her. It heaves, and it rises.</p>
+</blockquote>
+<p class="keep">This is where the Singers sang to the Mother. The chamber is 60 feet across. The hole in its middle is 30 feet across, and the water in it opens into the Mother's cavern. <strong>Aelindra</strong> stands at the end of the stone tongue. See "The Last Verse".</p>
+</div></div></div></section>
+<section id="the-last-verse"><div class="rule" aria-hidden="true"></div><h2><span class="num">7</span> The Last Verse</h2><div class="wide"><p class="dc">The end of the adventure is one fight in the Chamber of the Song (area H8). While the party fights <strong>Aelindra</strong>, an elven character must sing the last verse of the Song of Sleep.</p>
+</div><figure><img src="img/mother-rises.jpg" alt="The Mother of the Teeth rises in the Chamber of the Song" loading="lazy"><figcaption>The Mother of the Teeth rises in the Chamber of the Song</figcaption></figure><div class="cols"><div class="sub"><h3>Aelindra</h3>
+<figure class="inl npcpic"><img src="img/p-aelindra.jpg" alt="Aelindra, the Last Singer" loading="lazy"><figcaption>Aelindra, the Last Singer</figcaption></figure>
+
+<p><strong>Aelindra</strong> has kept the Drowned Hall alone for two hundred years. The touch of the Soul has turned her love for the Mother into pity, and her pity into a plan: let the Mother wake and go home to the voice that calls her. She does not see that the voice is the Old Voice, or what the Mother will do to the isles.</p>
+<p class="keep">When the party comes in, she stops singing for a moment and turns. Read:</p>
+<blockquote class="read">
+<p class="keep">"You came to sing the cage shut again. I know. I heard the bells.</p>
+<p class="keep">"She dreams of her father, every night. Do you know what it is to keep a child from her father, for fifteen hundred years?</p>
+<p class="keep">"Go home. You cannot sing it. Nobody can sing it now but me."</p>
+</blockquote>
+<p>She will not stop. If a character tries to reason with her, she listens with a sad smile, then begins to sing again. A character who reads her the last page of her own notebook (area H3), or tells her what the voice in the Well is, can make a DC 20 Charisma (Persuasion) check. On a success, she hesitates. She does not act in the first round of the fight.</p>
+</div><div class="sub"><h3>The Fight</h3>
+<p class="keep"><strong>Aelindra</strong> (see Appendix A) fights with 2 <strong>Drowned Choir</strong> at her side. If the party already fought the Drowned Choir in area H5, only the Choir who are left come.</p>
+<p class="keep"><strong>Round 2.</strong> At the start of round 2, the water in the hole heaves, and the head of <strong>Vaethis</strong> rises through it. Read:</p>
+<blockquote class="read">
+<p>The water bulges, then bursts. A head rises out of the hole, green-black, scaled, as long as a ship, with a jaw full of teeth like white stone pillars. Weed hangs from it. Water pours off it in torrents. The gold eye from the window rolls and finds you. The Mother is not awake, not yet. She moves like a sleeper in a dream. But she moves.</p>
+</blockquote>
+<p class="keep">From then on, the head of <strong>Vaethis</strong> takes lair actions (see Appendix A). It does not take turns of its own.</p>
+</div><div class="sub"><h3>Singing the Last Verse</h3>
+<p>To put the Mother back to sleep, a character must sing the last verse of the Song of Sleep. The character stands within 30 feet of the hole and uses its action to sing. It makes a DC 17 Charisma (Performance) check. A character who has never heard the Song (who has not learned a verse from the song-scroll or in a dream) has disadvantage on this check. <strong>Nimlye</strong> and other elves have advantage, as usual.</p>
+<ul>
+<li><strong>Three successes</strong> put <strong>Vaethis</strong> back to sleep. See "Conclusion".</li>
+<li><strong>Three failures</strong> wake her. See "The Mother Wakes".</li>
+<li>If <strong>Aelindra</strong> is still singing at the end of round 6, the Mother wakes.</li>
+</ul>
+<p class="keep">The successes do not need to be in a row, and different characters can sing. The singer can reroll one failed check for each song-bell that the party retuned.</p>
+<p><strong>Keeping the singer safe.</strong> <strong>Aelindra</strong> and the head of the Mother both try to stop the singer. If the singer takes damage while it sings, it makes a DC 10 Constitution saving throw (or half the damage taken, if higher). On a failure, that round's check fails.</p>
+</div><div class="sub"><h3>Breaking the Touch</h3>
+<p class="keep">The touch of the Soul sits in <strong>Aelindra</strong> like a leech. When she drops to 0 hit points, she does not die. The Soul's grip holds her up. At the start of her next turn, she stands with 60 hit points, unless one of these happens first:</p>
+<ul>
+<li>A creature within 30 feet of her that knows the true last verse (from the jar in area H4) uses its action to sing it to her. <strong>Aelindra</strong> makes a DC 15 Wisdom saving throw, with disadvantage. On a failure, the touch burns out of her in a coil of black smoke and green light.</li>
+<li>A creature casts <em>dispel evil and good</em>, <em>greater restoration</em>, <em>remove curse</em> at 5th level or higher, or <em>wish</em> on her. The spell drives the touch out.</li>
+<li>If the party has the sunstone of Tonaxi from the City of Blood, a creature attuned to it can use its action to hold up the shining stone within 10 feet of her. In its light, her shadow on the wall is a long coil with too many jaws. <strong>Aelindra</strong> makes a DC 15 Wisdom saving throw, with disadvantage. On a failure, the touch burns out of her.</li>
+</ul>
+<p class="keep">Once the touch is gone, <strong>Aelindra</strong> falls unconscious with 0 hit points, but stable. When she wakes, she remembers everything, and she weeps. If the party kills her instead, the touch leaves her at once and flies down into the water as a shadow.</p>
+<p><strong>Aelindra freed.</strong> If <strong>Aelindra</strong> is freed while the last verse is still being sung, she wakes at the start of the next round, weak but herself. She crawls to the edge of the stone tongue and sings with the singer. From then on, the singer has advantage on its checks, even if it had disadvantage.</p>
+<p><strong>Where the touch goes.</strong> The Soul does not die. It pulls back the part of itself that was in <strong>Aelindra</strong> and flies over the sea to its other servants. This makes it stronger at the finale. It also tells the Soul that the party is coming.</p>
+</div><div class="sub"><h3>Tidebreaker</h3>
+<p>If the party took <strong>Tidebreaker</strong> from <strong>Ithrandel</strong>, it can try to kill the Mother instead of singing. This does not work. The head of <strong>Vaethis</strong> has AC 20 and 300 hit points. If the head drops to 0 hit points, it sinks out of sight, wounded and awake, and the Mother wakes (see "The Mother Wakes"). She is not dead. Nobody can kill her here.</p>
+<p class="keep">A party that tries both can still win. A strike from <strong>Tidebreaker</strong> that deals 30 or more damage to the head makes it flinch, and the head takes no lair action in the next round.</p></div></div></section>
+<section id="conclusion"><div class="rule" aria-hidden="true"></div><h2><span class="num">8</span> Conclusion</h2><div class="cols"><div class="sub"><h3>The Mother Sleeps</h3>
+<p class="keep">When the third success is sung, read:</p>
+<blockquote class="read">
+<p>The last note goes out over the water, low and true, and for a moment nothing moves. Then, far below, a bell answers. Another. A third. The great head sways. The gold eye half closes, and opens, and closes. Slowly, like a ship going down, the Mother sinks back into the dark water. The last thing you see is the eye, gold and calm now, before the sea closes over it. The water in the hole lies still. Somewhere below you, faint and sweet, the music under the water begins again.</p>
+</blockquote>
+<p class="keep">Any Drowned Choir that are left fade away, smiling. If <strong>Aelindra</strong> is still fighting, she screams and attacks the singer until the touch is broken or she dies.</p>
+<p><strong>If Aelindra lives,</strong> she stays in the Drowned Hall. She keeps the true Song, and she asks the party to tell the elders that she is sorry. If the party asks, she tells it what she saw in the Mother's dreams: the Well of the Abyss, the titan Maedhrosaer, and the voice that calls the Mother "daughter".</p>
+<p><strong>If Aelindra died,</strong> the Song needs a new Singer. The bells will hold the Mother for a few years without one, but not forever. <strong>Saerwen</strong> asks <strong>Nimlye</strong> to think about it, and to come back to Loshan when her road is done. It is not an order.</p>
+</div><div class="sub"><h3>The Mother Wakes</h3>
+<p class="keep">If the clock runs out, or the last verse fails, the Mother wakes. Read:</p>
+<blockquote class="read">
+<p>The water explodes upward. The head rises, and rises, and goes on rising, until it fills the chamber. The gold eye is open wide now, and it does not see you at all. It looks south and east, across the whole sea, toward a voice that calls it. Then the Mother turns, and the whole Crown shakes as she tears herself free of the rock and goes.</p>
+</blockquote>
+<p class="keep">The party must get out of the hall. The Crown shakes, the flooded rooms fill, and rock falls. Each character makes a DC 15 Dexterity saving throw as it escapes, taking 22 (4d10) bludgeoning damage on a failed save, or half as much damage on a successful one.</p>
+<p><strong>Vaethis</strong> swims south into the Serpent Sea. On the night of the Soul's war, she breaks one allied fleet in the Serpent Sea, or she cuts the sea road between the Misty Isles and the east (see The Well of the Abyss). <strong>Ithrandel</strong> leads the swan-ships of Loshan against her, and few of them come home. Loshan sends no help to the finale.</p>
+<p class="keep">If <strong>Aelindra</strong> is freed after the Mother wakes, she begs the party to let her try again, later, with the bells. That can be a quest for another day.</p>
+</div><div class="sub"><h3>Rewards</h3>
+<p class="keep"><strong>Experience.</strong> The party reaches 12th level at the end of the adventure.</p>
+<p><strong>The Singers' gift.</strong> If the Mother sleeps, the elders of Loshan give <strong>Nimlye</strong> <em>Lullaby</em>, the blade of the Singers' guard (see Appendix B). It hung in the Singers' house for two hundred years, waiting for a hand. If <strong>Aelindra</strong> lives, she gives it to <strong>Nimlye</strong> herself.</p>
+<p class="keep"><strong>Tidebreaker.</strong> If the party took <strong>Tidebreaker</strong>, <strong>Ithrandel</strong> lets it keep the harpoon: "Keep it until she wakes. Then bring it back to me."</p>
+<p class="keep"><strong>Allies at the finale.</strong> If the Mother sleeps, Loshan keeps its word:</p>
+<ul>
+<li>The swan-ships of Loshan join the allies on the night of the Soul's war. They can carry the party, or stand with one of the cities under attack.</li>
+<li>The watchers of the Serpentspire see every war fleet that sails west through the Serpent Sea, and they send word to the party by sending stone.</li>
+<li>If <strong>Aelindra</strong> lives, she can tell the party what she saw of the Well of the Abyss in the Mother's dreams. The party has advantage on checks to find the way down to the Well.</li>
+</ul></div></div></section>
+<section id="appendix-a-creatures"><div class="rule" aria-hidden="true"></div><h2><span class="num">9</span> Appendix A: Creatures</h2><div class="wide"><p class="dc">Creatures named in <strong>bold</strong> in this adventure use their standard stat blocks unless this appendix gives one. These named characters use the standard blocks given.</p>
+</div><div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Standard Stat Block to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liraen, captain of the <em>Mistwing</em></td>
+<td><strong>scout</strong>, with 40 hit points</td>
+</tr>
+<tr>
+<td>Ithrandel Vael, if he fights</td>
+<td><strong>champion</strong>, with Fey Ancestry</td>
+</tr>
+<tr>
+<td>The guards of Loshan</td>
+<td><strong>veteran</strong></td>
+</tr>
+<tr>
+<td>Eluvan Sorrel and the watchers</td>
+<td><strong>mage</strong></td>
+</tr>
+<tr>
+<td>Lizardfolk scouts</td>
+<td><strong>lizardfolk</strong> and <strong>lizardfolk shaman</strong></td>
+</tr>
+</tbody>
+</table></div><div class="cols"><div class="sub"><h3>Named Characters</h3>
+<div class="stat">
+<div class="hk"><h4>Aelindra, the Last Singer</h4>
+<p class="t">Medium humanoid (elf), chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (coral robes)</p>
+<p class="keep"><span class="k">Hit Points</span> 180 (24d8 + 72)</p>
+<p class="keep"><span class="k">Speed</span> 30 ft., swim 30 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>8 (−1)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>16 (+3)</div><div><span>INT</span>14 (+2)</div><div><span>WIS</span>16 (+3)</div><div><span>CHA</span>20 (+5)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Saving Throws</span> Con +7, Wis +7, Cha +9</p>
+<p class="keep"><span class="k">Skills</span> History +6, Perception +7, Performance +13</p>
+<p class="keep"><span class="k">Damage Resistances</span> psychic, thunder</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 17</p>
+<p class="keep"><span class="k">Languages</span> Common, Deep Speech, Elvish, Primordial</p>
+<p class="keep"><span class="k">Challenge</span> 11 (7,200 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> Aelindra can breathe air and water.</p>
+<p class="keep"><b><i>Fey Ancestry.</i></b> Magic can't put Aelindra to sleep.</p>
+<p class="keep"><b><i>The Soul's Grip.</i></b> When Aelindra drops to 0 hit points, she does not die. At the start of her next turn, she stands with 60 hit points, unless the touch is broken first (see "Breaking the Touch").</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> Aelindra makes two attacks with Waking Note, or one with her Coral Staff and one with Waking Note.</p>
+<p class="keep"><b><i>Coral Staff.</i></b> <i>Melee Weapon Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 5 (1d6 + 2) bludgeoning damage plus 10 (3d6) psychic damage.</p>
+<p class="keep"><b><i>Waking Note.</i></b> <i>Ranged Spell Attack:</i> +9 to hit, range 120 ft., one target. <i>Hit:</i> 27 (5d10) thunder damage.</p>
+<p><b><i>Song of the Deep (Recharge 5–6).</i></b> Aelindra sings a verse of the Mother's dream. Each creature of her choice within 30 feet of her that can hear her makes a DC 17 Wisdom saving throw. On a failed save, a creature takes 27 (6d8) psychic damage and is incapacitated until the end of its next turn. On a successful save, it takes half as much damage and is not incapacitated.</p>
+<h5>Bonus Actions</h5>
+<p class="keep"><b><i>Drowned Chorus.</i></b> Aelindra chooses one Drowned Choir that she can see within 60 feet. It moves up to its speed and makes one Drowning Touch attack.</p>
+<h5>Reactions</h5>
+<p><b><i>Countersong.</i></b> When a creature that Aelindra can hear within 60 feet makes a check to sing the last verse, she sings against it. The creature has disadvantage on the check. She can use this reaction once per round, and not while she is incapacitated.</p>
+</div>
+
+</div><div class="sub"><h3>Other Creatures</h3>
+<div class="stat">
+<div class="hk"><h4>Drowned Choir</h4>
+<p class="t">Medium undead, chaotic neutral</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 13</p>
+<p class="keep"><span class="k">Hit Points</span> 66 (12d8 + 12)</p>
+<p class="keep"><span class="k">Speed</span> 0 ft., fly 40 ft. (hover), swim 40 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>7 (−2)</div><div><span>DEX</span>16 (+3)</div><div><span>CON</span>12 (+1)</div><div><span>INT</span>10 (+0)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>17 (+3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Resistances</span> acid, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+<p class="keep"><span class="k">Damage Immunities</span> cold, necrotic, poison</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 11</p>
+<p class="keep"><span class="k">Languages</span> Elvish</p>
+<p class="keep"><span class="k">Challenge</span> 5 (1,800 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Incorporeal Movement.</i></b> The Drowned Choir can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.</p>
+<p class="keep"><b><i>Water Form.</i></b> Under water, the Drowned Choir is invisible while it does not move.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The Drowned Choir makes two Drowning Touch attacks.</p>
+<p class="keep"><b><i>Drowning Touch.</i></b> <i>Melee Spell Attack:</i> +6 to hit, reach 5 ft., one target. <i>Hit:</i> 12 (2d8 + 3) cold damage. A creature that breathes air and is hit can't speak until the end of its next turn, as its lungs fill with phantom sea water.</p>
+<p><b><i>Wailing Verse (Recharge 5–6).</i></b> The Drowned Choir sings a high, cold note. Each creature within 30 feet of it that can hear it makes a DC 14 Constitution saving throw. On a failed save, a creature takes 18 (4d8) thunder damage and can't speak until the end of its next turn. On a successful save, it takes half as much damage only.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Young Sea Serpent</h4>
+<p class="t">Huge monstrosity, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 15 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 150 (12d12 + 72)</p>
+<p class="keep"><span class="k">Speed</span> 10 ft., swim 60 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>22 (+6)</div><div><span>DEX</span>14 (+2)</div><div><span>CON</span>22 (+6)</div><div><span>INT</span>4 (−3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>7 (−2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +4, Stealth +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 120 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 7 (2,900 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Amphibious.</i></b> The serpent can breathe air and water.</p>
+<p class="keep"><b><i>Siege Monster.</i></b> The serpent deals double damage to objects and structures, including ships.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The serpent makes two attacks: one with its bite and one with its coils.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 15 ft., one target. <i>Hit:</i> 22 (3d10 + 6) piercing damage.</p>
+<p><b><i>Coils.</i></b> <i>Melee Weapon Attack:</i> +9 to hit, reach 10 ft., one Large or smaller creature. <i>Hit:</i> 17 (2d10 + 6) bludgeoning damage, and the target is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the serpent can't use its coils on another target. If the serpent swims away or dives, it takes the grappled creature with it.</p>
+<p><b><i>Ram (Recharge 5–6).</i></b> The serpent strikes a ship or other vehicle within 10 feet of it. The ship takes 33 (6d10) bludgeoning damage, doubled by Siege Monster. Each creature on its deck makes a DC 15 Dexterity saving throw or falls prone. A creature that fails by 5 or more is thrown into the sea.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Galekite</h4>
+<p class="t">Large dragon, unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 14 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 55 (10d10)</p>
+<p class="keep"><span class="k">Speed</span> 20 ft., fly 80 ft.</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>16 (+3)</div><div><span>DEX</span>17 (+3)</div><div><span>CON</span>10 (+0)</div><div><span>INT</span>5 (−3)</div><div><span>WIS</span>12 (+1)</div><div><span>CHA</span>5 (−3)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Skills</span> Perception +5</p>
+<p class="keep"><span class="k">Senses</span> darkvision 60 ft., passive Perception 15</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> 3 (700 XP)</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Flyby.</i></b> The galekite doesn't provoke opportunity attacks when it flies out of an enemy's reach.</p>
+<h5>Actions</h5>
+<p class="keep"><b><i>Multiattack.</i></b> The galekite makes two attacks: one with its bite and one with its claws.</p>
+<p class="keep"><b><i>Bite.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 10 ft., one creature. <i>Hit:</i> 7 (1d8 + 3) piercing damage.</p>
+<p class="keep"><b><i>Claws.</i></b> <i>Melee Weapon Attack:</i> +5 to hit, reach 5 ft., one target. <i>Hit:</i> 10 (2d6 + 3) slashing damage.</p>
+<p class="keep"><b><i>Gale Breath (Recharge 5–6).</i></b> The galekite exhales a blast of wind in a 30-foot cone. Each creature in that area must succeed on a DC 13 Strength saving throw or be pushed 30 feet away from the galekite and knocked prone.</p>
+</div>
+
+<div class="stat">
+<div class="hk"><h4>Vaethis, the Mother of the Teeth</h4>
+<p class="t">Gargantuan monstrosity (titan), unaligned</p></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Armor Class</span> 20 (natural armor)</p>
+<p class="keep"><span class="k">Hit Points</span> 300 (the head only)</p>
+<p class="keep"><span class="k">Speed</span> —</p>
+<div class="tr"></div>
+<div class="abil"><div><span>STR</span>30 (+10)</div><div><span>DEX</span>8 (−1)</div><div><span>CON</span>30 (+10)</div><div><span>INT</span>6 (−2)</div><div><span>WIS</span>18 (+4)</div><div><span>CHA</span>14 (+2)</div></div>
+<div class="tr"></div>
+<p class="keep"><span class="k">Damage Immunities</span> cold, psychic</p>
+<p class="keep"><span class="k">Condition Immunities</span> charmed, frightened, grappled, paralyzed, prone, restrained, stunned</p>
+<p class="keep"><span class="k">Senses</span> truesight 120 ft., passive Perception 14</p>
+<p class="keep"><span class="k">Languages</span> —</p>
+<p class="keep"><span class="k">Challenge</span> —</p>
+<div class="tr"></div>
+<p class="keep"><b><i>Half Asleep.</i></b> In the Chamber of the Song, only the Mother's head rises out of the water. It takes no turns. It acts only with its lair actions. If the head drops to 0 hit points, it sinks out of sight, and the Mother wakes.</p>
+<p class="keep"><b><i>Beyond the Party.</i></b> The Mother cannot be killed in this adventure. Her body fills the cavern under the Crown and stretches for miles.</p>
+<h5>Lair Actions</h5>
+<p class="keep">On initiative count 20 (losing initiative ties), the head of the Mother takes one lair action. It can't use the same one two rounds in a row.</p>
+<p><b><i>Wave.</i></b> The water in the hole surges over the chamber floor. Each creature on the floor makes a DC 18 Strength saving throw. On a failed save, a creature takes 16 (3d10) bludgeoning damage and is knocked prone, or is pulled 20 feet toward the hole (the DM's choice). A creature pulled into the hole is in deep water next to the head.</p>
+<p><b><i>Coil.</i></b> A loop of the Mother's body sweeps through the chamber in a line 60 feet long and 10 feet wide. Each creature in the line makes a DC 18 Dexterity saving throw, taking 33 (6d10) bludgeoning damage on a failed save, or half as much damage on a successful one.</p>
+<p><b><i>Roar.</i></b> The head roars. Each creature in the chamber makes a DC 18 Constitution saving throw. On a failed save, a creature takes 22 (4d10) thunder damage and is deafened until the end of its next turn. The next check to sing the last verse has disadvantage.</p>
+<p><b><i>Dream Pull.</i></b> The gold eye finds one creature that the head can see. The creature makes a DC 18 Wisdom saving throw. On a failed save, it is charmed until the end of its next turn. On its turn, it must move toward the hole by the safest way and do nothing else.</p>
+</div></div></div></section>
+<section id="appendix-b-magic-items"><div class="rule" aria-hidden="true"></div><h2><span class="num">10</span> Appendix B: Magic Items</h2><div class="cols"><div class="card">
+<p class="kick">The Singers' House, Loshan</p>
+<h4>Lullaby</h4>
+<p class="t">Weapon (any sword or longbow), very rare (requires attunement)</p>
+<img class="art" src="img/items/lullaby.jpg" alt="Lullaby" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A slim elf weapon of pale silver, inlaid with white coral in the shape of waves. When it moves, it hums a low note, too soft to hear in a fight.</li>
+<li>You gain a +2 bonus to attack and damage rolls made with this magic weapon.</li>
+<li><b>Lullaby.</b> When you hit a creature with this weapon, you can sing one note of the Song of Sleep. The creature makes a DC 17 Wisdom saving throw. On a failed save, it falls unconscious for 1 minute. It wakes if it takes damage, or if another creature uses an action to shake it awake. Undead, constructs and creatures that can't be charmed or put to sleep are not affected. Once you use this property, you can't use it again until the next dawn.</li>
+<li><b>Singer's Ear.</b> While you are attuned to this weapon, you have advantage on saving throws against effects that you must hear to be affected by, such as songs and the whispers of the Old Voice.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-lullaby" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-lullaby" hidden>
+<p>The Singers did not fight. When they went out to the Teeth, a guard went with them, to keep them safe while they sang. Each guard carried a weapon like this one, and each weapon learned one note of the Song. This is the last of them. It hung in the Singers' house for two hundred years, waiting for a hand.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Guard of Loshan</p>
+<h4>Tidebreaker</h4>
+<p class="t">Weapon (trident or spear), very rare (requires attunement)</p>
+<img class="art" src="img/items/tidebreaker.jpg" alt="Tidebreaker" loading="lazy">
+<div class="tr"></div>
+<ul>
+<li>A long elf harpoon of black wood and pale steel, with a barbed head and a coil of thin silver line at its butt.</li>
+<li>You gain a +2 bonus to attack and damage rolls made with this magic weapon.</li>
+<li><b>Serpent Bane.</b> When you hit a sea serpent or a dragon turtle with this weapon, the target takes an extra 4d6 piercing damage. Against <b>Vaethis</b>, the extra damage is 6d6.</li>
+<li><b>Silver Line.</b> When you throw this weapon, its line stays tied to your hand, up to 120 feet. After the attack, the weapon flies back to your hand. If you hit a Large or larger creature with it, you can choose to stay tied to it. While you are tied, you move with the creature whenever it moves away from you, and you can use a bonus action to pull yourself up to 30 feet along the line toward it. The line breaks if you let go, or if it takes 20 slashing damage.</li>
+</ul>
+<button class="seal" type="button" data-lore="lore-tidebreaker" aria-expanded="false">Read lore</button>
+<div class="lore" id="lore-tidebreaker" hidden>
+<p>The smiths of Loshan made Tidebreaker in the year after the first waking, to kill the Mother if she ever rose again. Nobody ever used it. <b>Ithrandel Vael</b>'s family has kept it for fifteen hundred years, and each captain of the guard has polished it and hung it back on the wall.</p>
+</div>
+</div>
+
+<div class="card">
+<p class="kick">The Elders of Loshan</p>
+<h4>Singers' Pearl</h4>
+<p class="t">Wondrous item, uncommon</p>
+<div class="tr"></div>
+<ul>
+<li>A small pale pearl with a faint blue light inside it.</li>
+<li>When you put the pearl under your tongue, you can breathe water and air, and you can speak and sing normally under water, for 1 hour. Then the pearl dissolves.</li>
+</ul>
+</div></div></section>
+<footer>Lost Isles campaign book</footer>
+</div>
+<nav class="li-foot" aria-label="Previous and next"><a class="li-card prev" href="../lu-golu-shrine/index.html"><small>‹ Previous</small><span>Hidden Shrine of Lu&#x27;Golu</span></a><span class="li-mid"><a href="../index.html">Contents</a></span><a class="li-card next" href="../sehir/index.html"><small>Next ›</small><span>Sehir and the City of Blood</span></a></nav>
+<a class="seal top" href="#start" aria-label="Back to top">Top</a>
+<script>
+/* Keep each subsection whole in one column, unless that leaves the two columns very uneven. */
+{
+ const colH = c => {
+  const r = c.getBoundingClientRect(), mid = r.left + r.width / 2, h = [0, 0];
+  for (const e of c.querySelectorAll(':scope>*, :scope>.sub>*'))
+   for (const f of e.getClientRects()) { const i = f.left < mid ? 0 : 1; h[i] = Math.max(h[i], f.bottom - r.top); }
+  return h;
+ };
+ const fit = () => {
+  for (const c of document.querySelectorAll('.cols')) {
+   c.classList.add('whole');
+   if (getComputedStyle(c).columnCount !== '2') continue;
+   const [a, b] = colH(c), d = Math.abs(a - b);
+   if (d > 90 && d > 0.12 * Math.max(a, b)) c.classList.remove('whole');
+  }
+ };
+ fit(); document.fonts && document.fonts.ready.then(fit);
+ let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+}
+</script>
+<script>
+{
+ for (const c of document.querySelectorAll('.stack td')) {
+  let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+  c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+ for (const b of document.querySelectorAll('button[data-lore]')) {
+  b.addEventListener('click', () => {
+   const l = document.getElementById(b.dataset.lore);
+   l.hidden = !l.hidden;
+   b.textContent = l.hidden ? 'Read lore' : 'Hide lore';
+   b.setAttribute('aria-expanded', String(!l.hidden));
+  });
+ }
+}
+</script>
+</body>
+</html>
