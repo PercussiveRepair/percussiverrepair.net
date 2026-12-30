@@ -10,6 +10,7 @@ What it does, in order:
      (skipped if the book build already has it), and adds the menu style to assets/site.css.
   3. Puts the cover picture (COVER) under the title on the contents page,
      and the dedication (tools/lost-isles-dedication.html) after the last group.
+     Adds the cross-links in LINKS (e.g. Gazetteer -> adventure) if the build lacks them.
   4. Seals the adventures named in LOCKED in functions/lost-isles/_middleware.js:
      hides their chapter lists on the contents page and marks them in the menus.
 Run it again at any time: every step can be repeated safely.
@@ -36,6 +37,12 @@ HERO_CSS_MARK = "/* ---------- player book: Player / Race / Class columns line u
 HERO_CSS = HERO_CSS_MARK + '''
 @media(min-width:601px){:is(#pascual-maganti,#ezekiel-tarmikos,#ricven-waveharp,#elyorac-redollan,#korrick-ironblood,#nimlye-induith)>.tw>table.stack{table-layout:fixed}}
 '''
+# Cross-links the site adds to book pages: (page, text to find, text to put right after it).
+LINKS = [
+    ('gazetteer',  # The Serpent's Teeth: last line of its DM box, like the other "Adventure:" buttons
+     '<p class="keep"><strong>Sea serpents.</strong> A young sea serpent uses the plesiosaurus stat block with a swim speed of 60 feet. An old one uses the dragon turtle stat block, without the steam breath.</p>',
+     '\n<p class="keep"><a class="go" href="../teeth/index.html">Adventure: The Song of the Teeth</a></p>'),
+]
 CSS_MARK = '/* ---------- chapter menu (replaces the old <select>) ---------- */'
 
 MENU_CSS = r'''/* ---------- chapter menu (replaces the old <select>) ---------- */
@@ -195,6 +202,19 @@ def add_dedication():
     print('dedication added')
 
 
+def add_links():
+    for page, find, add in LINKS:
+        p = os.path.join(BOOK, page, 'index.html')
+        s = read(p)
+        if add.strip() in s:
+            continue
+        if find not in s:
+            print('link NOT added (text not found):', page, add.strip())
+            continue
+        write(p, s.replace(find, find + add, 1))
+        print('link added:', page, '->', add.strip())
+
+
 def seal():
     locked = re.search(r'const LOCKED = \[(.*?)\]', read(MIDDLEWARE)).group(1)
     locked = re.findall(r'"([^"]+)"', locked)
@@ -224,4 +244,5 @@ if __name__ == '__main__':
     add_menus()
     add_cover()
     add_dedication()
+    add_links()
     seal()
